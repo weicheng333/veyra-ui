@@ -48,12 +48,13 @@ The showcase site runs on the Vite development server (normally `http://localhos
 | `/` | Public landing page. Full-screen hero, material showcase, capabilities, theme preview, and the primary **Explore** entry. |
 | `/explore` | Internal library overview: product positioning, core capabilities, style showcase, Element Plus adapter, and Vue usage. |
 | `/themes` | Theme catalog inside the documentation shell. |
-| `/themes/flat-smoked-glass-v5` | Flat Smoked Glass V5 detail page and live component gallery. |
+| `/themes/flat-smoked-glass-v5` | Flat Smoked Glass V5 detail page (material, specs, install). |
+| `/themes/flat-smoked-glass-v5/components` | Component gallery for the theme: index sidebar, live samples, usage notes and Native/Element Plus code tabs. |
 | `/guides/platforms` | Platform usage guidance. |
 | `/guides/component-adapters` | Third-party component-library adapter guidance. |
-| `/roadmap` | Project roadmap. |
+| `/roadmap` | Project roadmap (hidden in production builds). |
 
-The landing page and the internal shell deliberately use different layouts and navigation, while sharing one Vue Router history and the browser's normal back/forward behavior.
+The landing page and the internal shell deliberately use different layouts and navigation, while sharing one Vue Router history and the browser's normal back/forward behavior. Route changes always reset the scroll position to the top instantly.
 
 ## Build
 
@@ -61,6 +62,8 @@ The landing page and the internal shell deliberately use different layouts and n
 pnpm build
 pnpm typecheck
 ```
+
+The root scripts run **Turborepo** (`turbo run build` / `turbo run typecheck`). The first build is cached under `.turbo/`; subsequent unchanged builds report `FULL TURBO`. No Turborepo key is required for local builds. Remote caching is optional and would require Vercel Remote Cache credentials (`TURBO_TOKEN`, `TURBO_TEAM`).
 
 The static website output is `apps/showcase/dist`. It can be deployed to any static hosting provider. Configure SPA fallback so unknown paths serve `index.html`.
 

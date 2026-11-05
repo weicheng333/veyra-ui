@@ -3,6 +3,7 @@ import LandingPage from '../views/LandingPage.vue'
 import LibraryOverview from '../views/LibraryOverview.vue'
 import ThemeCatalog from '../views/ThemeCatalog.vue'
 import ThemeDetail from '../views/ThemeDetail.vue'
+import ThemeComponents from '../views/ThemeComponents.vue'
 import PlatformGuide from '../views/PlatformGuide.vue'
 import AdapterGuide from '../views/AdapterGuide.vue'
 import RoadmapView from '../views/RoadmapView.vue'
@@ -14,6 +15,7 @@ export const router = createRouter({
     { path: '/explore', name: 'overview', component: LibraryOverview },
     { path: '/themes', name: 'themes', component: ThemeCatalog },
     { path: '/themes/flat-smoked-glass-v5', name: 'theme-detail', component: ThemeDetail },
+    { path: '/themes/flat-smoked-glass-v5/components', name: 'theme-components', component: ThemeComponents },
     { path: '/guides/platforms', name: 'platforms', component: PlatformGuide },
     { path: '/guides/component-adapters', name: 'adapters', component: AdapterGuide },
     {
@@ -29,6 +31,7 @@ export const router = createRouter({
   ],
   scrollBehavior(to) {
     if (to.hash) return { el: to.hash, behavior: 'smooth' }
-    return { top: 0, behavior: 'smooth' }
+    // Every page change starts at the very top; no smooth scroll from the previous page bottom.
+    return { top: 0 }
   },
 })

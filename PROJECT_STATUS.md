@@ -8,7 +8,9 @@
 - Official site: Vue 3 + TypeScript + Vite + Vue Router
 - Current theme package: Flat Smoked Glass V5
 - Third-party adapter implemented: Element Plus CSS adapter
-- Website pages: Official landing page, internal library overview, theme catalog, theme detail/component gallery, platform usage, component adapters, roadmap
+- Website pages: Official landing page, internal library overview, theme catalog, theme detail (material/specs/install), component gallery page, platform usage, component adapters, roadmap
+- Component gallery: `/themes/flat-smoked-glass-v5/components` — sidebar index, live samples, usage notes, Native/Element Plus code tabs
+- Build system: Turborepo (`turbo run build` / `turbo run typecheck`), local cache verified; no Turborepo key required locally
 - Official landing: SpaceX-inspired full-screen homepage with a direct **Explore** entry into the internal platform
 - Local build verification: `pnpm typecheck` and `pnpm build` pass; production preview checked on all routes (desktop 1440px and mobile 390px).
 - Remote deployment: Not configured; user plans to deploy later.

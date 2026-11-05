@@ -7,7 +7,7 @@ Build and maintain **Veyra UI**, a framework-agnostic UI design system with mult
 1. A public official landing page at `/` with a full-screen, SpaceX-inspired presentation and an **Explore** entry.
 2. An internal library overview at `/explore` explaining product positioning, core capabilities, style showcase, component adapters and usage.
 3. An official website with a theme catalog at `/themes`.
-4. A theme detail page for each available style, showing its component samples.
+4. A theme detail page for each available style (material, specs, install) plus a dedicated component gallery page with live samples, usage notes and Native/Element Plus code tabs.
 5. Platform usage guidance (CSS/Web, Vue, React, Figma, SwiftUI, Android Compose; clearly distinguish implemented adapters from guidance/planned adapters).
 6. Third-party component-library integration guidance and a working Element Plus adapter demonstration.
 7. A project roadmap and handoff context so a future coding agent can continue the work.
@@ -41,8 +41,8 @@ These are deferred for a later discussion. Do not silently reintroduce them into
 ## Commands
 - `pnpm install`
 - `pnpm dev`
-- `pnpm build`
-- `pnpm typecheck`
+- `pnpm build` (Turborepo; local cache, no key required)
+- `pnpm typecheck` (Turborepo)
 
 ## Before finishing a task
 1. Summarize changed files and behavior.
