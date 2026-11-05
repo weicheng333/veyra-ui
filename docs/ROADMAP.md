@@ -24,7 +24,8 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Route changes reset scroll to the top instantly (router `{ top: 0 }`, global smooth scrolling removed; in-page sidebar anchors remain smooth).
 - [x] Turborepo build pipeline (`turbo run build` / `turbo run typecheck`), local cache verified with `FULL TURBO`; no Turborepo key required locally, remote cache optional.
 - [x] Contained and trimmed the gooey active-tab liquid: inset 2px on every side, within a `.goo-clip` frame using `clip-path: inset(0 round 999px)` (the goo filter's blur escapes `overflow: hidden`), removing the orange layer's vertical overflow while preserving the horizontal goo stretch.
-- [x] Typography system: **Smiley Sans (得意黑)** as the display typeface for headings (self-hosted woff2, SIL OFL 1.1), **Inter** for UI/body, **DM Mono** for metadata/code (both self-hosted via Fontsource). Rebalanced the type scale: smaller display headings, metadata floor 10.5–11px, larger body/code text.
+- [x] Global typography: Smiley Sans for UI/body text, DM Mono 12px for code, landing hero max 95px, internal h1 46–56px, section display max 56px, access/quote 88/84px, landing metadata 10.5–13px, internal metadata 12–14px.
+- [x] Landing scroll: custom 100px wheel/touch gesture snaps to next/previous section, small scrolls stay free, reduced-motion and open-menu safe; hero and quote statements stay on one line.
 - [x] Added Vue DevTools to the development environment via `vite-plugin-vue-devtools` (dev-only; production builds unaffected).
 - [ ] Verify Element Plus selector compatibility against the installed version.
 

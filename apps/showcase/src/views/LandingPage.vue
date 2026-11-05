@@ -103,10 +103,7 @@
               <span class="hero-badge-divider"></span>
               <span class="hero-badge-mono">FSG / V5</span>
             </p>
-            <h1>
-              <span class="hero-line">{{ t('landing.heroLine1') }}</span>
-              <span class="hero-line hero-line--dim">{{ t('landing.heroLine2') }}</span>
-            </h1>
+            <h1>{{ t('landing.heroLine1') }}<span class="hero-line--dim">{{ t('landing.heroLine2') }}</span></h1>
             <p class="hero-lead">{{ t('landing.heroLead') }}</p>
             <div class="hero-actions">
               <RouterLink class="landing-btn landing-btn--solid" to="/explore">
@@ -222,13 +219,7 @@
         <div class="landing-shell">
           <div class="section-heading" data-reveal>
             <p class="section-label">{{ t('landing.capabilitiesIndex') }}</p>
-            <div class="section-heading-row">
-              <h2 class="display">
-                {{ t('landing.capabilitiesTitleA') }}<br />
-                <span class="display-dim">{{ t('landing.capabilitiesTitleB') }}</span>
-              </h2>
-              <p class="section-body">{{ t('landing.capabilitiesBody') }}</p>
-            </div>
+            <p class="section-body">{{ t('landing.capabilitiesBody') }}</p>
           </div>
 
           <div class="pillar-grid">
@@ -281,8 +272,7 @@
         <div class="landing-shell quote-inner" data-reveal>
           <p class="section-label">{{ t('landing.quoteIndex') }}</p>
           <blockquote>
-            <p>{{ t('landing.quoteLine1') }}</p>
-            <p class="quote-dim">{{ t('landing.quoteLine2') }}</p>
+            <p>{{ t('landing.quoteLine1') }}<span class="quote-dim">{{ t('landing.quoteLine2') }}</span></p>
           </blockquote>
           <p class="quote-body">{{ t('landing.quoteBody') }}</p>
           <RouterLink class="text-arrow" to="/guides/component-adapters">{{ t('landing.quoteLink') }} <span aria-hidden="true">↗</span></RouterLink>
@@ -422,6 +412,14 @@ const reduceMotion = ref(false)
 let revealObserver: IntersectionObserver | undefined
 let pointerFrame = 0
 let previousOverflow = ''
+const SNAP_THRESHOLD = 100
+const SNAP_LOCK_MS = 900
+let snapAccumulator = 0
+let snapResetTimer: number | undefined
+let snapLockTimer: number | undefined
+let snapLocked = false
+let touchStartY = 0
+let touchStartIndex = 0
 
 function makeStars(count: number): Star[] {
   let seed = 20260214
@@ -493,12 +491,103 @@ watch(menuOpen, (open) => {
   }
 })
 
+function getSnapSections(): HTMLElement[] {
+  if (!root.value) return []
+  return Array.from(root.value.querySelectorAll<HTMLElement>('main > section, .landing-footer'))
+}
+
+function currentSnapIndex(sections: HTMLElement[]): number {
+  const y = window.scrollY
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight
+  if (maxScroll > 0 && y >= maxScroll - 2) return sections.length - 1
+  let index = 0
+  for (let i = 0; i < sections.length; i += 1) {
+    const top = sections[i].getBoundingClientRect().top + y
+    if (top <= y + 24) index = i
+  }
+  return index
+}
+
+function snapToSection(index: number, sections: HTMLElement[]): void {
+  const target = sections[index]
+  if (!target) return
+  const top = target.getBoundingClientRect().top + window.scrollY
+  snapLocked = true
+  if (snapLockTimer !== undefined) window.clearTimeout(snapLockTimer)
+  window.scrollTo({
+    top,
+    behavior: reduceMotion.value ? 'auto' : 'smooth',
+  })
+  snapLockTimer = window.setTimeout(() => {
+    snapLocked = false
+  }, SNAP_LOCK_MS)
+}
+
+/**
+ * Section snapping: once a wheel gesture travels more than 100px, glide to
+ * the next/previous landing section. Small scrolls stay free so tall sections
+ * can still be explored without being forced around.
+ */
+function onWheel(event: WheelEvent): void {
+  if (reduceMotion.value || menuOpen.value || event.ctrlKey || event.metaKey) return
+  if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
+
+  // The landing page owns vertical scrolling: nothing moves until the gesture
+  // passes the 100px threshold, then it snaps to the adjacent section.
+  event.preventDefault()
+  if (snapLocked) return
+
+  if (snapAccumulator !== 0 && Math.sign(snapAccumulator) !== Math.sign(event.deltaY)) {
+    snapAccumulator = 0
+  }
+  snapAccumulator += event.deltaY
+  if (snapResetTimer !== undefined) window.clearTimeout(snapResetTimer)
+  snapResetTimer = window.setTimeout(() => {
+    snapAccumulator = 0
+  }, 500)
+
+  if (Math.abs(snapAccumulator) < SNAP_THRESHOLD) return
+
+  const sections = getSnapSections()
+  if (sections.length < 2) return
+  const direction = snapAccumulator > 0 ? 1 : -1
+  const current = currentSnapIndex(sections)
+  const next = Math.max(0, Math.min(sections.length - 1, current + direction))
+  snapAccumulator = 0
+  if (next === current) return
+
+  snapToSection(next, sections)
+}
+
+function onTouchStart(event: TouchEvent): void {
+  if (reduceMotion.value || menuOpen.value || event.touches.length !== 1) return
+  touchStartY = event.touches[0].clientY
+  touchStartIndex = currentSnapIndex(getSnapSections())
+}
+
+function onTouchEnd(event: TouchEvent): void {
+  if (reduceMotion.value || menuOpen.value || snapLocked) return
+  const touch = event.changedTouches[0]
+  if (!touch) return
+  const delta = touchStartY - touch.clientY
+  if (Math.abs(delta) < SNAP_THRESHOLD) return
+  const sections = getSnapSections()
+  if (sections.length < 2) return
+  const direction = delta > 0 ? 1 : -1
+  const next = Math.max(0, Math.min(sections.length - 1, touchStartIndex + direction))
+  if (next === touchStartIndex) return
+  snapToSection(next, sections)
+}
+
 onMounted(() => {
   document.body.classList.add('has-landing')
   reduceMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
   document.addEventListener('keydown', onKeydown)
+  window.addEventListener('wheel', onWheel, { passive: false })
+  window.addEventListener('touchstart', onTouchStart, { passive: true })
+  window.addEventListener('touchend', onTouchEnd, { passive: true })
 
   const revealTargets = root.value?.querySelectorAll<HTMLElement>('[data-reveal]') ?? []
   if (reduceMotion.value || !('IntersectionObserver' in window)) {
@@ -524,6 +613,11 @@ onBeforeUnmount(() => {
   document.body.style.overflow = previousOverflow
   window.removeEventListener('scroll', onScroll)
   document.removeEventListener('keydown', onKeydown)
+  window.removeEventListener('wheel', onWheel)
+  window.removeEventListener('touchstart', onTouchStart)
+  window.removeEventListener('touchend', onTouchEnd)
+  if (snapResetTimer !== undefined) window.clearTimeout(snapResetTimer)
+  if (snapLockTimer !== undefined) window.clearTimeout(snapLockTimer)
   revealObserver?.disconnect()
   if (pointerFrame) cancelAnimationFrame(pointerFrame)
 })

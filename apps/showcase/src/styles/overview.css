@@ -60,13 +60,13 @@
   justify-content: space-between;
   gap: 12px;
   color: #77777f;
-  font: 8px "DM Mono", monospace;
+  font: 14px var(--font-display);
   letter-spacing: 0.14em;
 }
 
 .overview-status-foot {
   color: #5f5f67;
-  font-size: 7px;
+  font-size: 14px;
 }
 
 .overview-live {
@@ -112,7 +112,7 @@
 
 .overview-facts span {
   color: #77777f;
-  font: 8px "DM Mono", monospace;
+  font: 14px var(--font-display);
   letter-spacing: 0.1em;
 }
 
@@ -143,7 +143,7 @@
 .overview-definition-copy p {
   margin: 0 0 14px;
   color: #92929a;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.95;
 }
 
@@ -160,7 +160,7 @@
   position: relative;
   padding-left: 20px;
   color: #b0b0b7;
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.6;
 }
 
@@ -170,7 +170,7 @@
   top: 0;
   left: 0;
   color: #e9a77c;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .overview-not {
@@ -181,7 +181,7 @@
 }
 
 .overview-not strong {
-  font-size: 11px;
+  font-size: 14px;
   letter-spacing: 0.04em;
 }
 
@@ -198,7 +198,7 @@
   position: relative;
   padding-left: 16px;
   color: #85858e;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -215,7 +215,7 @@
 
 .overview-arch-label {
   color: #66666f;
-  font: 9px "DM Mono", monospace;
+  font: 14px var(--font-display);
   letter-spacing: 0.14em;
 }
 
@@ -241,17 +241,17 @@
 
 .overview-arch-node span {
   color: #d69a72;
-  font: 8px "DM Mono", monospace;
+  font: 14px var(--font-display);
 }
 
 .overview-arch-node strong {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .overview-arch-node small {
   color: #7d7d85;
-  font-size: 9px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -301,7 +301,7 @@
 .overview-cap p {
   margin: 0 0 16px;
   color: #898991;
-  font-size: 10.5px;
+  font-size: 14px;
   line-height: 1.8;
 }
 
@@ -310,7 +310,7 @@
   margin-top: auto;
   padding: 5px 8px;
   border-radius: 99px;
-  font: 8px "DM Mono", monospace;
+  font: 14px var(--font-display);
   letter-spacing: 0.1em;
 }
 
@@ -354,7 +354,7 @@
 
 .overview-stage-label {
   color: #85858e;
-  font: 8px "DM Mono", monospace;
+  font: 14px var(--font-display);
   letter-spacing: 0.14em;
 }
 
@@ -368,7 +368,7 @@
 .overview-sample-row .dsg-button--v5 {
   min-height: 56px;
   padding: 0 18px;
-  font-size: 10px;
+  font-size: 14px;
 }
 
 .overview-sample-card {
@@ -385,7 +385,7 @@
 
 .overview-stage-foot {
   color: #66666f;
-  font: 8px "DM Mono", monospace;
+  font: 14px var(--font-display);
   letter-spacing: 0.05em;
 }
 
@@ -401,7 +401,7 @@
 .overview-showcase-copy > p {
   margin: 0 0 18px;
   color: #92929a;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.9;
 }
 
@@ -423,12 +423,12 @@
 .overview-spec-rows span {
   flex: none;
   color: #d69a72;
-  font: 8px "DM Mono", monospace;
+  font: 14px var(--font-display);
 }
 
 .overview-spec-rows strong {
   color: #c3c3c9;
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 500;
   text-align: right;
 }
@@ -463,7 +463,7 @@
   max-width: 520px;
   margin: 14px 0 0;
   color: #8f8f97;
-  font-size: 12px;
+  font-size: 14px;
   line-height: 1.9;
 }
 
@@ -508,18 +508,18 @@
 .overview-steps li > span {
   padding-top: 2px;
   color: #d69a72;
-  font: 9px "DM Mono", monospace;
+  font: 14px var(--font-display);
 }
 
 .overview-steps strong {
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 500;
 }
 
 .overview-steps p {
   margin: 5px 0 0;
   color: #85858e;
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.7;
 }
 
@@ -532,7 +532,7 @@
   border-radius: 6px;
   background: #151518;
   color: #c8c8ce;
-  font: 8.5px/1.6 "DM Mono", monospace;
+  font: 14px/1.6 var(--font-display);
 }
 
 .overview-usage .code-block {
@@ -569,12 +569,12 @@
 
 .overview-next-grid span {
   color: #66666f;
-  font: 8px "DM Mono", monospace;
+  font: 14px var(--font-display);
 }
 
 .overview-next-grid strong {
   max-width: 130px;
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.5;
 }
@@ -584,7 +584,7 @@
   top: 14px;
   right: 14px;
   color: #e9a77c;
-  font-size: 12px;
+  font-size: 14px;
   font-style: normal;
 }
 
@@ -717,30 +717,30 @@
 .overview-hero-copy h1 { font-size: clamp(34px, 3.6vw, 46px); letter-spacing: -1.8px; }
 .overview-hero-copy .lead { font-size: 15px; }
 .overview-status-head,
-.overview-status-foot { font-size: 10px; }
+.overview-status-foot { font-size: 14px; }
 .overview-facts strong { font-size: 30px; }
-.overview-facts span { font-size: 10px; }
+.overview-facts span { font-size: 14px; }
 .overview-section h2 { font-size: clamp(24px, 2.4vw, 30px); }
-.overview-definition-copy p { font-size: 13.5px; }
-.overview-points li { font-size: 12.5px; }
-.overview-not li { font-size: 11.5px; }
-.overview-arch-label { font-size: 10px; }
-.overview-arch-node strong { font-size: 12px; }
-.overview-arch-node small { font-size: 10.5px; }
+.overview-definition-copy p { font-size: 14px; }
+.overview-points li { font-size: 14px; }
+.overview-not li { font-size: 14px; }
+.overview-arch-label { font-size: 14px; }
+.overview-arch-node strong { font-size: 14px; }
+.overview-arch-node small { font-size: 14px; }
 .overview-cap h3 { font-size: 15px; }
-.overview-cap p { font-size: 12px; }
-.overview-cap-tag { font-size: 9px; }
-.overview-showcase-copy > p { font-size: 13px; }
-.overview-spec-rows span { font-size: 9.5px; }
-.overview-spec-rows strong { font-size: 11.5px; }
-.overview-split-copy > p { font-size: 13px; }
-.overview-steps strong { font-size: 13px; }
-.overview-steps p { font-size: 11.5px; }
-.overview-steps code { font-size: 10px; }
-.overview-next-grid span { font-size: 9.5px; }
-.overview-next-grid strong { font-size: 12px; }
+.overview-cap p { font-size: 14px; }
+.overview-cap-tag { font-size: 14px; }
+.overview-showcase-copy > p { font-size: 14px; }
+.overview-spec-rows span { font-size: 14px; }
+.overview-spec-rows strong { font-size: 14px; }
+.overview-split-copy > p { font-size: 14px; }
+.overview-steps strong { font-size: 14px; }
+.overview-steps p { font-size: 14px; }
+.overview-steps code { font-size: 14px; }
+.overview-next-grid span { font-size: 14px; }
+.overview-next-grid strong { font-size: 14px; }
 .overview-stage-label,
-.overview-stage-foot { font-size: 9.5px; }
+.overview-stage-foot { font-size: 14px; }
 
 @media (max-width: 560px) {
   .overview-hero-copy h1 { font-size: 32px; letter-spacing: -1.4px; }
@@ -752,5 +752,25 @@
 .overview-spec-rows span,
 .overview-next-grid span,
 .overview-stage-label,
-.overview-stage-foot { font-size: 10.5px; }
-.overview-status-head { font-size: 10.5px; }
+.overview-stage-foot { font-size: 14px; }
+.overview-status-head { font-size: 14px; }
+
+/* Final readability pass: overview metadata 12px, descriptions 13–14px. */
+.overview-facts span,
+.overview-cap-tag,
+.overview-spec-rows span,
+.overview-next-grid span,
+.overview-stage-label,
+.overview-stage-foot,
+.overview-status-head,
+.overview-status-foot { font-size: 12px; }
+.overview-definition-copy p,
+.overview-split-copy > p { font-size: 14px; }
+.overview-points li { font-size: 13.5px; }
+.overview-not li,
+.overview-cap p,
+.overview-showcase-copy > p { font-size: 13px; }
+.overview-spec-rows strong,
+.overview-next-grid strong { font-size: 12.5px; }
+.overview-steps p { font-size: 13px; }
+.overview-steps code { font-size: 11.5px; }
