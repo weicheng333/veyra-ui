@@ -1,0 +1,24 @@
+{
+  "id": "card",
+  "status": "draft",
+  "material": "flat-smoked-glass-v5",
+  "shapeRole": "card",
+  "content": [
+    "optional header",
+    "main content",
+    "optional footer/actions"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "disabled"
+  ],
+  "rules": [
+    "Reuse the same material; only shape, spacing and elevation may vary by recipe.",
+    "Avoid stacking multiple heavy shadows in dense layouts."
+  ],
+  "pendingDecisions": [
+    "Define padding, header/footer slots and interactive card behavior."
+  ]
+}

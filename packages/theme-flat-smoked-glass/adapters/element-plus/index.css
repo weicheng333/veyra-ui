@@ -1,0 +1,122 @@
+/*
+ * Optional Element Plus adapter for Flat Smoked Glass V5.
+ * Import Element Plus base CSS first, then this file.
+ * Supported peer range: element-plus >=2.8.0 <3.
+ * This file styles Element Plus DOM; it does not bundle Element Plus.
+ */
+:root {
+  --el-color-primary: #f56a1c;
+  --el-color-primary-light-3: #f89155;
+  --el-color-primary-light-5: #fab18a;
+  --el-color-primary-light-7: #fcd0ba;
+  --el-color-primary-light-8: #fde0d0;
+  --el-color-primary-light-9: #fff0e7;
+  --el-color-primary-dark-2: #d9540d;
+  --el-bg-color: #202024;
+  --el-bg-color-page: #171719;
+  --el-bg-color-overlay: #29292e;
+  --el-text-color-primary: #e7e7e9;
+  --el-text-color-regular: #c5c5ca;
+  --el-text-color-secondary: #9999a2;
+  --el-border-color: #4a4a52;
+  --el-border-color-light: #3b3b42;
+  --el-fill-color: #29292e;
+  --el-fill-color-light: #303036;
+  --el-fill-color-lighter: #35353b;
+  --el-mask-color: rgba(0, 0, 0, 0.58);
+  --el-border-radius-base: 10px;
+  --el-border-radius-round: 999px;
+}
+
+/* Buttons */
+.el-button:not(.is-text):not(.is-link) {
+  border: 1px solid transparent;
+  background: var(--dsg-glass-background, linear-gradient(135deg, #29292e, #2e2e33));
+  color: var(--dsg-text-primary, #e7e7e9);
+  box-shadow: var(--dsg-shadow-v5, 0 6px 13px rgba(0,0,0,.28), inset 0 1px 0 rgba(0,0,0,.2));
+  transition: filter 180ms ease, transform 180ms ease, color 180ms ease;
+}
+.el-button:not(.is-text):not(.is-link):hover {
+  color: #fff;
+  border-color: rgba(190, 191, 198, 0.38);
+  background: var(--dsg-glass-background);
+  filter: brightness(1.08);
+}
+.el-button:not(.is-text):not(.is-link):active { transform: translateY(1px); filter: brightness(.96); }
+.el-button--primary:not(.is-text):not(.is-link) {
+  color: #fff;
+  background: linear-gradient(135deg, #f56a1c, #d9540d);
+  border-color: rgba(255,255,255,.12);
+  box-shadow: 0 5px 14px rgba(217,84,13,.25), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.el-button.is-disabled, .el-button.is-disabled:hover { opacity: .45; }
+
+/* Inputs and textareas */
+.el-input__wrapper, .el-select__wrapper {
+  background: #29292e !important;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.24), inset 0 -1px 0 rgba(255,255,255,.055), 0 0 0 1px #4a4a52 !important;
+  border-radius: 10px;
+}
+.el-input__wrapper.is-focus, .el-select__wrapper.is-focused {
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.24), 0 0 0 1px #f56a1c !important;
+}
+.el-input__inner, .el-textarea__inner { color: #e7e7e9; }
+.el-input__inner::placeholder, .el-textarea__inner::placeholder { color: #85858e; }
+.el-textarea__inner {
+  background: #29292e;
+  border: 1px solid #4a4a52;
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.24);
+}
+.el-textarea__inner:focus { border-color: #f56a1c; }
+
+/* Cards, tags and switches */
+.el-card {
+  --el-card-bg-color: #29292e;
+  background: var(--dsg-glass-background);
+  border: 1px solid rgba(125,125,135,.35);
+  color: #e7e7e9;
+  box-shadow: var(--dsg-shadow-v5);
+}
+.el-card__header { border-bottom-color: rgba(255,255,255,.08); }
+.el-tag { border-color: rgba(190,191,198,.25); }
+.el-switch__core { background: #45454d; border-color: #65656e; }
+.el-switch.is-checked .el-switch__core { background: #f56a1c; border-color: #f56a1c; }
+
+/* Tables */
+.el-table, .el-table tr, .el-table th.el-table__cell, .el-table td.el-table__cell {
+  background: transparent;
+  color: #d9d9de;
+}
+.el-table { --el-table-border-color: rgba(255,255,255,.09); --el-table-header-bg-color: rgba(255,255,255,.035); --el-table-row-hover-bg-color: rgba(255,255,255,.055); --el-table-current-row-bg-color: rgba(245,106,28,.10); }
+.el-table__inner-wrapper::before { background-color: rgba(255,255,255,.10); }
+.el-table th.el-table__cell { color: #a9a9b1; font-weight: 600; }
+
+/* Dialog and drawer surfaces. Overlay is kept separate from the material. */
+.el-overlay { background-color: rgba(0,0,0,.58); }
+.el-dialog, .el-drawer {
+  background: var(--dsg-glass-background, linear-gradient(135deg, #29292e, #2e2e33));
+  color: #e7e7e9;
+  border: 1px solid transparent;
+  box-shadow: 0 18px 50px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.035);
+}
+.el-dialog { border-radius: 22px; }
+.el-drawer { border-radius: 22px 0 0 22px; }
+.el-dialog__header, .el-drawer__header { color: #e7e7e9; border-bottom: 1px solid rgba(255,255,255,.07); }
+.el-dialog__body, .el-drawer__body { color: #c5c5ca; }
+
+/* Popper content can be teleported to body. This selector is intentionally global. */
+.dsg-ep-popper.el-popper, .el-select__popper.el-popper, .el-picker__popper.el-popper {
+  background: var(--dsg-glass-background, linear-gradient(135deg, #29292e, #2e2e33));
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #e7e7e9;
+  box-shadow: 0 12px 30px rgba(0,0,0,.42);
+}
+.dsg-ep-popper .el-select-dropdown__item { color: #d9d9de; }
+.dsg-ep-popper .el-select-dropdown__item.hover, .dsg-ep-popper .el-select-dropdown__item:hover { background: rgba(255,255,255,.07); }
+.dsg-ep-popper .el-select-dropdown__item.selected { color: #f89155; }
+
+@media (prefers-reduced-motion: reduce) {
+  .el-button { transition: none !important; }
+}

@@ -1,0 +1,111 @@
+# Project Context — UI Design System
+
+> This file is the short handoff brief for Codex and other coding agents. Read it before changing architecture or scope.
+
+## What we are building
+A reusable UI Design System that maintains multiple visual themes in one pnpm Monorepo. Each theme is independently publishable as an npm package. A theme package contains its source tokens, framework-agnostic styles, component recipes/specifications and optional adapters for third-party component libraries.
+
+The repository also contains an official Vue website with two presentation layers: a public, cinematic landing page at `/` and an internal documentation-style product platform from `/explore`. The website is the public-facing catalog and documentation portal, not the product application itself.
+
+## Product goals
+- Present the design system as a product through a memorable official landing page.
+- Give the landing page one clear primary action, **Explore**, which enters the internal platform.
+- Let a user understand what the library is and what it can do before browsing themes.
+- Let a user browse available visual themes.
+- Let a user open a theme and inspect its visual samples by component.
+- Explain how to use a theme on different platforms.
+- Explain how to adapt the theme to an existing component library without bundling that library.
+- Allow consuming projects to install only the theme package they need.
+- Preserve a clear path to publish each theme independently.
+
+## V1 scope
+- Vue 3 + TypeScript + Vite + Vue Router official website.
+- Public landing page (`/`) with a full-screen hero, material showcase, capabilities, theme preview, and Explore entry.
+- Internal library overview (`/explore`) covering product positioning, core capabilities, style showcase, Element Plus adapter, and Vue usage.
+- pnpm Monorepo.
+- Shared core token package.
+- First theme package: Flat Smoked Glass V5.
+- Native CSS theme adapter.
+- Element Plus adapter CSS and live examples.
+- Theme catalog (`/themes`), theme detail/component gallery, platform guide, adapter guide, roadmap page.
+- README, architecture, roadmap and this agent handoff file.
+
+## Deferred by explicit user decision
+Do not implement these now:
+1. A repeatable process for creating future visual styles from reference images.
+2. A historical record of the image-to-code reconstruction conversation.
+
+These topics will be discussed later. Do not add them to the V1 website navigation or current task list.
+
+## Architecture
+```text
+ui-design-system/
+├── apps/showcase/                  # Vue official site
+├── packages/tokens-core/           # Shared style-independent foundations
+├── packages/theme-flat-smoked-glass/ # First independent theme package
+│   ├── tokens/theme.tokens.json
+│   ├── css/index.css
+│   ├── adapters/element-plus/index.css
+│   └── components/specs/*.json
+├── docs/
+├── AGENTS.md
+└── pnpm-workspace.yaml
+```
+
+## Key technical decisions
+- Monorepo: pnpm workspaces.
+- Website: Vue 3, TypeScript, Vite, Vue Router.
+- The landing page uses its own layout (`meta.layout = 'landing'`) and does not render `SiteShell`; every internal route renders inside the documentation shell.
+- Landing styles live in `apps/showcase/src/styles/landing.css`; internal overview styles live in `overview.css`. Both are imported after the shared shell CSS.
+- Route map: `/` landing → `/explore` overview → `/themes` catalog → `/themes/flat-smoked-glass-v5` detail; guides remain at `/guides/platforms`, `/guides/component-adapters`, and `/roadmap`.
+- Internal routes use a single full-width content column: the left sidebar was removed from `SiteShell`, so navigation is topbar-only. Topbar nav tabs are right-aligned (brand left, language switch rightmost). The active tab keeps a V5 glass pill at rest; the orange gooey liquid layer is transparent at rest and only appears during tab/locale changes, flowing for ~0.9s before fading out. `prefers-reduced-motion` hides the orange liquid and keeps the static glass pill.
+- The roadmap is hidden in production builds: `import.meta.env.PROD` removes the topbar roadmap tab and a `beforeEnter` guard redirects `/roadmap` to `/`. It stays visible in development (`pnpm dev`, DEV). Any staging served from a `pnpm build` artifact is treated as PROD.
+- The theme detail page adds a collapsible component-index sidebar (categories basic/form/data/feedback) with scroll-spy highlighting, `localStorage` persistence and a narrow icon rail when collapsed; it is hidden on ≤820px. Each component sample adds a one-line usage note and a code block below the preview; Native / Element Plus tabs reuse the same `GooIndicator`, with the glass tab pill visible at rest and the orange liquid appearing only while switching tabs.
+- Component library used for demonstration: Element Plus.
+- Element Plus is a dependency of the showcase app / peer integration target, not bundled into the theme package.
+- Import order: Element Plus base CSS → theme native CSS → theme Element Plus adapter.
+- Native CSS entry works without Element Plus.
+- The package scope `@ui-design-system` is a placeholder. Replace it before publishing to npm.
+- V1 actual adapters: native CSS and Element Plus.
+- React can use native CSS directly; no React-specific adapter is required for basic styling.
+- Figma, SwiftUI, Android Compose and React Native are guidance only in V1; do not claim production adapters exist.
+
+## Approved V5 visual constraints
+- Flat dark smoked surface; no convex/domed top highlight.
+- Surface colors: #29292E → #2B2B30 → #2E2E33.
+- Diagonal lighting: top-left light, top-right dark, bottom-left dark, bottom-right light.
+- Small lower-right surface glow.
+- Inner rim and restrained outer/inner shadows.
+- No `backdrop-filter` in the approved V5 baseline.
+- Preserve the seven-layer background ordering in the native CSS adapter.
+
+## Current status
+- V1 repository structure and website source are generated.
+- Official landing page, internal library overview, theme catalog and detail pages are implemented.
+- Platform usage and third-party adapter guides are implemented.
+- Element Plus adapter CSS is included and used by the showcase.
+- `pnpm typecheck` and `pnpm build` pass locally. Browser checks cover all routes at 1440px, 390px and 320px, including Explore navigation, browser back/forward, mobile menu, locale switch, sidebar removal, topbar alignment, indicator alignment, gooey stretch, reduced-motion fallback, production roadmap hiding and horizontal-overflow checks.
+- Internal shell navigation was revamped (sidebar removed, full-width content, right-aligned topbar nav with a gooey V5-glass active indicator, and roadmap hidden in production). The gooey indicator, responsive behavior and CSS scoping were verified with Playwright; the production build hides the roadmap tab and redirects `/roadmap` to `/`.
+- Theme detail documentation was added and browser-verified: single-column component sections, collapsible component-index sidebar (basic/form/data/feedback, scroll-spy + `localStorage` + 48px rail), per-sample usage notes with inline code, and Native/Element Plus code tabs reusing the shared gooey indicator. Playwright checks cover 1440/390/320px, all 7 sidebar targets, scroll-spy including page-bottom fallback, no initial indicator flash, first internal navigation after entering from the landing page, tab switching/fade-out, reduced motion, and production roadmap hiding.
+- Component specs copied from the previous archive remain drafts; they are not all approved or complete.
+- No JSON-to-CSS generator yet.
+- No automated tests or visual regression pipeline yet.
+- No npm publish configuration / credentials yet.
+- The production JS bundle is still a single large chunk because Element Plus is registered globally; route-level/code-splitting optimization is still open.
+
+## Next work (priority order)
+1. Verify Element Plus adapter selectors against the actual installed Element Plus version, especially Drawer and teleported poppers.
+2. Refine Button, Input, Select, Card, List Item and Drawer component specifications and states.
+3. Add JSON Schema validation for tokens and component specs.
+4. Add JSON-to-CSS generation so JSON and CSS cannot drift.
+5. Consider lazy-loading internal routes and Element Plus so the landing page ships less JavaScript.
+6. Add Changesets / CI and prepare independent theme package publishing.
+7. Deploy `apps/showcase/dist` to static hosting after SPA fallback is configured.
+
+## How an agent should work
+- Start by reading `AGENTS.md`, this file, `docs/ARCHITECTURE.md` and `docs/ROADMAP.md`.
+- Keep the site, core tokens and theme package boundaries intact.
+- Avoid changing approved V5 material values without explicit user approval.
+- If adding a new third-party adapter, put it under the theme package's `adapters/<library>/` directory and document peer version support.
+- Update the roadmap and project context when tasks are completed or scope changes.
+- At the end, report actual verification only. If dependencies could not be installed or the build could not run, say so clearly.

@@ -1,0 +1,15 @@
+{
+  "name": "ui-design-system",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.15.4",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @ui-design-system/showcase dev",
+    "build": "pnpm -r --if-present run build",
+    "typecheck": "pnpm -r --if-present run typecheck",
+    "preview": "pnpm --filter @ui-design-system/showcase preview"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "button",
+  "status": "draft",
+  "material": "flat-smoked-glass-v5",
+  "shapeRole": "pill",
+  "referenceSize": {
+    "height": "72px",
+    "horizontalPadding": "17px",
+    "contentGap": "12px"
+  },
+  "content": [
+    "optional leading icon",
+    "label",
+    "optional trailing icon"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus-visible",
+    "pressed",
+    "disabled",
+    "loading"
+  ],
+  "rules": [
+    "Use the approved V5 material without changing its gradient layer order.",
+    "Keep text and icon above material pseudo-elements.",
+    "Do not add a broad convex highlight."
+  ],
+  "pendingDecisions": [
+    "Define compact/standard sizes.",
+    "Define icon-only and destructive variants.",
+    "Validate keyboard focus treatment."
+  ]
+}

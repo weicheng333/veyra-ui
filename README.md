@@ -1,0 +1,93 @@
+# UI Design System
+
+**Version:** 0.1.0 · **Status:** V1 foundation
+
+A pnpm Monorepo for maintaining reusable UI themes and publishing each theme as an independently installable package. The official showcase site is built with Vue 3, TypeScript, Vite, and Vue Router.
+
+The public site has two presentation layers:
+
+- **Official landing page (`/`)** — a cinematic, SpaceX-inspired product homepage for the design system.
+- **Internal product platform (`/explore` onward)** — the documentation-style shell with the library overview, theme catalog, component gallery, platform guidance, adapter guide, and roadmap.
+
+## Repository layout
+
+```text
+ui-design-system/
+├── apps/
+│   └── showcase/                       # Official Vue website
+├── packages/
+│   ├── tokens-core/                    # Shared style-independent tokens
+│   └── theme-flat-smoked-glass/        # First publishable theme
+│       ├── tokens/
+│       ├── css/                        # Framework-agnostic CSS
+│       ├── adapters/element-plus/      # Optional Element Plus adapter
+│       └── components/specs/           # Component specifications (drafts)
+├── docs/
+├── AGENTS.md                           # Coding-agent handoff instructions
+└── pnpm-workspace.yaml
+```
+
+## Requirements
+
+- Node.js 20 or newer
+- pnpm 9.15 or newer (activate with Corepack if needed: `corepack enable` then `corepack prepare pnpm@9.15.4 --activate`)
+
+## Run locally
+
+```bash
+pnpm install
+pnpm dev
+```
+
+The showcase site runs on the Vite development server (normally `http://localhost:5173`).
+
+## Website routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Public landing page. Full-screen hero, material showcase, capabilities, theme preview, and the primary **Explore** entry. |
+| `/explore` | Internal library overview: product positioning, core capabilities, style showcase, Element Plus adapter, and Vue usage. |
+| `/themes` | Theme catalog inside the documentation shell. |
+| `/themes/flat-smoked-glass-v5` | Flat Smoked Glass V5 detail page and live component gallery. |
+| `/guides/platforms` | Platform usage guidance. |
+| `/guides/component-adapters` | Third-party component-library adapter guidance. |
+| `/roadmap` | Project roadmap. |
+
+The landing page and the internal shell deliberately use different layouts and navigation, while sharing one Vue Router history and the browser's normal back/forward behavior.
+
+## Build
+
+```bash
+pnpm build
+pnpm typecheck
+```
+
+The static website output is `apps/showcase/dist`. It can be deployed to any static hosting provider. Configure SPA fallback so unknown paths serve `index.html`.
+
+## Install the first theme in another project
+
+```bash
+pnpm add @ui-design-system/theme-flat-smoked-glass
+```
+
+Import the CSS after the component library's default stylesheet:
+
+```ts
+import 'element-plus/dist/index.css'
+import '@ui-design-system/theme-flat-smoked-glass/css'
+import '@ui-design-system/theme-flat-smoked-glass/element-plus'
+```
+
+The theme package does **not** install or bundle Element Plus. Install `element-plus` separately in the consuming application. The Element Plus adapter is an optional stylesheet integration.
+
+> The package scope `@ui-design-system` is a placeholder for the eventual npm organization scope. Change package names and import examples together before publishing.
+
+## V1 implementation status
+
+- Implemented: SpaceX-inspired official landing page, internal library overview, theme catalog/detail pages, platform guide, third-party adapter guide, roadmap page, native CSS theme entry, Element Plus CSS adapter.
+- Verified locally: `pnpm typecheck`, `pnpm build`, production preview, all routes, explore-to-internal navigation, browser back/forward, mobile menu, locale switch, and responsive widths at 1440px and 390px.
+- Draft: many component specifications; component samples are illustrative and still require design review.
+- Not implemented yet: JSON-to-CSS code generation, Figma/SwiftUI/Compose/React Native adapters, npm publishing pipeline, automated visual regression.
+- Deferred by agreement: new-style-from-reference workflow and image-to-code reconstruction history.
+
+See `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, and `docs/ROADMAP.md` before continuing development.

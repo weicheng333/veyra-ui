@@ -1,0 +1,16 @@
+{
+  "name": "@ui-design-system/tokens-core",
+  "version": "0.1.0",
+  "description": "Style-independent design foundations shared by UI themes.",
+  "files": [
+    "tokens/",
+    "css/"
+  ],
+  "exports": {
+    "./tokens": "./tokens/core.tokens.json",
+    "./css": "./css/index.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

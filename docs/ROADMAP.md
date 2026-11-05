@@ -1,0 +1,54 @@
+# Roadmap — V1 onward
+
+This roadmap intentionally excludes the previously discussed new-style creation workflow and image-to-code reconstruction history. Those topics are postponed.
+
+## V1 — Official portal and first theme (implemented)
+- [x] pnpm Monorepo workspace.
+- [x] Vue 3 + TypeScript + Vite + Vue Router showcase app.
+- [x] SpaceX-inspired official landing page with full-screen hero, material showcase, capabilities and theme preview.
+- [x] Explicit **Explore** entry from the landing page into the internal platform.
+- [x] Internal library overview covering positioning, capabilities, style showcase, adapters and usage.
+- [x] Theme catalog page.
+- [x] Flat Smoked Glass V5 detail page and component sample gallery.
+- [x] Platform usage guide.
+- [x] Third-party component-library adapter guide.
+- [x] Native CSS theme package entry.
+- [x] Element Plus adapter entry and live showcase examples.
+- [x] Agent handoff documentation (`AGENTS.md`, project context).
+- [x] Install dependencies and run a local production build.
+- [x] Browser review at 1440px, 390px and 320px, Explore navigation, back/forward, mobile menu, locale switch and overflow.
+- [x] Showcase navigation/layout revamp: left sidebar removed (full-width content), topbar nav right-aligned, gooey V5-glass active indicator, and roadmap hidden in production builds (`import.meta.env.PROD` hides the entry and a `beforeEnter` guard redirects `/roadmap` → `/`). Verified with Playwright across 1440/390/320px; gooey stretch, reduced-motion fallback and production hiding all pass.
+- [x] Theme detail documentation: transparent-at-rest gooey indicator (reusable `GooIndicator`), collapsible component-index sidebar (basic/form/data/feedback, scroll-spy + `localStorage`), single-column component sections, per-sample usage notes with inline code, and Native/Element Plus code tabs reusing the gooey indicator. Verified with Playwright at 1440/390/320px: all 7 sidebar targets, scroll-spy and bottom fallback, no initial indicator flash, code tab switching/fade, reduced motion and production roadmap hiding pass.
+- [ ] Verify Element Plus selector compatibility against the installed version.
+
+## V1.1 — Token and component quality
+- [ ] Define JSON Schema for core tokens, theme tokens and component specs.
+- [ ] Complete Button, Input, Select, Card, List Item and Drawer specs.
+- [ ] Define size/density variants and interaction states.
+- [ ] Accessibility review: focus visibility, keyboard behavior, contrast, reduced motion.
+- [ ] Add a component preview state matrix.
+- [ ] Lazy-load internal routes and Element Plus to reduce the landing page JavaScript bundle.
+- [ ] Add a second theme slot so the style showcase can compare more than one visual language.
+
+## V1.2 — Build and release automation
+- [ ] Implement JSON token validation.
+- [ ] Implement JSON → CSS generation.
+- [ ] Add generated-file consistency checks.
+- [ ] Add Changesets or equivalent independent package versioning.
+- [ ] Add GitHub Actions for typecheck/build/package validation.
+- [ ] Prepare npm publishing (replace placeholder scope and add secrets only in CI settings).
+
+## V1.3 — Additional adapters
+- [ ] Evaluate Ant Design adapter.
+- [ ] Evaluate Naive UI adapter.
+- [ ] Validate React usage with the native CSS entry.
+- [ ] Figma token/style mapping.
+- [ ] Assess SwiftUI and Android Compose implementation requirements.
+
+## Deployment checklist
+- [x] `pnpm install` succeeds on the target machine.
+- [x] `pnpm typecheck` succeeds.
+- [x] `pnpm build` succeeds.
+- [x] `apps/showcase/dist` is generated.
+- [ ] Static host is configured with SPA history fallback.
+- [ ] Check root and nested routes on the deployed domain.

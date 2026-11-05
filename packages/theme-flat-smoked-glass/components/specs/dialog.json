@@ -1,0 +1,25 @@
+{
+  "id": "dialog",
+  "status": "draft",
+  "material": "flat-smoked-glass-v5",
+  "shapeRole": "panel",
+  "content": [
+    "title",
+    "description",
+    "body",
+    "actions",
+    "close action"
+  ],
+  "states": [
+    "opening",
+    "open",
+    "closing"
+  ],
+  "rules": [
+    "Separate modal scrim from dialog material.",
+    "Define clear action hierarchy."
+  ],
+  "pendingDecisions": [
+    "Define width tiers, mobile behavior, confirmation and destructive variants."
+  ]
+}

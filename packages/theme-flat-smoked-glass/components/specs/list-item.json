@@ -1,0 +1,28 @@
+{
+  "id": "list-item",
+  "status": "draft",
+  "material": "flat-smoked-glass-v5",
+  "shapeRole": "standard",
+  "content": [
+    "leading icon/avatar",
+    "title",
+    "description",
+    "optional metadata",
+    "trailing action/status"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "selected",
+    "focused",
+    "disabled",
+    "dragging"
+  ],
+  "rules": [
+    "Support dense and comfortable density variants.",
+    "Keep selection state distinct from hover state."
+  ],
+  "pendingDecisions": [
+    "Define row heights, divider policy, drag handle and nested list behavior."
+  ]
+}

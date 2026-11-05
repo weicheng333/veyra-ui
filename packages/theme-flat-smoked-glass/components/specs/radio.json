@@ -1,0 +1,21 @@
+{
+  "id": "radio",
+  "status": "draft",
+  "material": "flat-smoked-glass-v5",
+  "shapeRole": "compact",
+  "content": [
+    "radio indicator",
+    "label",
+    "optional helper text"
+  ],
+  "states": [
+    "unselected",
+    "selected",
+    "hover",
+    "focus",
+    "disabled"
+  ],
+  "pendingDecisions": [
+    "Design selected indicator, group spacing and keyboard behavior."
+  ]
+}

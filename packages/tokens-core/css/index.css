@@ -1,0 +1,25 @@
+/* Shared foundations. Theme packages may override semantic values. */
+:root {
+  --uds-space-1: 4px;
+  --uds-space-2: 8px;
+  --uds-space-3: 12px;
+  --uds-space-4: 16px;
+  --uds-space-5: 20px;
+  --uds-space-6: 24px;
+  --uds-space-8: 32px;
+
+  --uds-radius-compact: 10px;
+  --uds-radius-standard: 16px;
+  --uds-radius-card: 24px;
+  --uds-radius-panel: 30px;
+  --uds-radius-pill: 999px;
+
+  --uds-font-family-ui: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --uds-font-size-caption: 11px;
+  --uds-font-size-body: 14px;
+  --uds-font-size-title: 18px;
+
+  --uds-motion-fast: 120ms;
+  --uds-motion-standard: 180ms;
+  --uds-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="UI Design System">
+  <rect width="64" height="64" rx="15" fill="#0c0c0e"/>
+  <rect x="7.5" y="7.5" width="49" height="49" rx="12" fill="#1b1b1f" stroke="#3a3a42" stroke-width="1.5"/>
+  <g fill="#f56a1c" transform="translate(32 32) skewX(-12)">
+    <rect x="-12" y="-9" width="5" height="18" rx="2.5" opacity="0.55"/>
+    <rect x="-3" y="-15" width="5" height="30" rx="2.5"/>
+    <rect x="6" y="-11" width="5" height="22" rx="2.5" opacity="0.75"/>
+  </g>
+</svg>

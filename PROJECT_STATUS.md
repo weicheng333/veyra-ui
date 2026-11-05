@@ -1,0 +1,16 @@
+# Project Status
+
+- Project: UI Design System
+- Version: 0.1.0
+- Repository model: pnpm Monorepo
+- Official site: Vue 3 + TypeScript + Vite + Vue Router
+- Current theme package: Flat Smoked Glass V5
+- Third-party adapter implemented: Element Plus CSS adapter
+- Website pages: Official landing page, internal library overview, theme catalog, theme detail/component gallery, platform usage, component adapters, roadmap
+- Official landing: SpaceX-inspired full-screen homepage with a direct **Explore** entry into the internal platform
+- Local build verification: `pnpm typecheck` and `pnpm build` pass; production preview checked on all routes (desktop 1440px and mobile 390px).
+- Remote deployment: Not configured; user plans to deploy later.
+- Local migration: Repository is self-contained; clone/extract and run the commands in `docs/LOCAL_DEVELOPMENT.md`.
+- Deferred: new-style creation workflow and image-to-code reconstruction history.
+
+Read `AGENTS.md` and `docs/PROJECT_CONTEXT.md` before continuing.

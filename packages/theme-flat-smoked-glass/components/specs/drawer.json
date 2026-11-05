@@ -1,0 +1,24 @@
+{
+  "id": "drawer",
+  "status": "draft",
+  "material": "flat-smoked-glass-v5",
+  "shapeRole": "panel",
+  "content": [
+    "header/title",
+    "close action",
+    "scrollable body",
+    "optional footer/actions"
+  ],
+  "states": [
+    "opening",
+    "open",
+    "closing"
+  ],
+  "rules": [
+    "Treat the drawer surface and page scrim as separate layers.",
+    "Keep body content scroll independent from the header/footer where appropriate."
+  ],
+  "pendingDecisions": [
+    "Define width by breakpoint, side, scrim, motion, nested drawer and responsive behavior."
+  ]
+}

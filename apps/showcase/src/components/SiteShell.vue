@@ -1,0 +1,122 @@
+<template>
+  <div class="site-shell">
+    <header class="topbar">
+      <RouterLink class="brand" to="/" :title="t('shell.backToSite')">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>UI / SYSTEM</strong><small>{{ t('brand.subtitle') }}</small></span>
+      </RouterLink>
+      <nav class="topnav" ref="navEl">
+        <GooIndicator :left="indicator.left" :width="indicator.width" :height="32" :switching="switching" />
+        <RouterLink to="/explore" class="topnav-overview" :class="{ active: route.path === '/explore' }">{{ t('nav.overview') }}</RouterLink>
+        <RouterLink to="/themes" class="topnav-themes" :class="{ active: route.path === '/themes' || route.path.startsWith('/themes/') }">{{ t('nav.themes') }}</RouterLink>
+        <RouterLink to="/guides/platforms" class="topnav-platforms" :class="{ active: route.path.startsWith('/guides/platforms') }">{{ t('nav.platforms') }}</RouterLink>
+        <RouterLink to="/guides/component-adapters" class="topnav-adapters" :class="{ active: route.path.startsWith('/guides/component-adapters') }">{{ t('nav.adapters') }}</RouterLink>
+        <RouterLink v-if="!isProd" to="/roadmap" class="topnav-roadmap" :class="{ active: route.path === '/roadmap' }">{{ t('nav.roadmap') }}</RouterLink>
+      </nav>
+      <div class="topbar-meta">
+        <div class="lang-switch" role="group" :aria-label="t('lang.label')">
+          <button
+            v-for="loc in SUPPORTED_LOCALES"
+            :key="loc"
+            type="button"
+            :class="{ active: locale === loc }"
+            :aria-pressed="locale === loc"
+            @click="changeLocale(loc)"
+          >{{ shortLabel(loc) }}</button>
+        </div>
+        <span class="live-dot"></span><span>{{ t('topbar.foundation') }}</span>
+      </div>
+    </header>
+
+    <div class="layout">
+      <main class="main-content">
+        <RouterView />
+        <footer class="site-footer"><span>{{ t('footer.left') }}</span><span>{{ t('footer.right') }}</span></footer>
+      </main>
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useRoute, RouterLink, RouterView } from 'vue-router'
+import { useI18n } from 'vue-i18n'
+import GooIndicator from './GooIndicator.vue'
+import { SUPPORTED_LOCALES, setLocale, type SupportedLocale } from '../i18n'
+
+const route = useRoute()
+const { t, locale } = useI18n()
+
+const isProd = import.meta.env.PROD
+
+const navEl = ref<HTMLElement | null>(null)
+const indicator = ref({ left: 0, width: 0 })
+const switching = ref(false)
+const INDICATOR_PAD_X = 14
+let switchTimer: number | undefined
+
+function measureActive(): void {
+  const nav = navEl.value
+  if (!nav) return
+  const active = nav.querySelector<HTMLElement>('a.active')
+  if (!active || active.offsetWidth === 0) {
+    indicator.value = { left: 0, width: 0 }
+    return
+  }
+  indicator.value = {
+    left: active.offsetLeft - INDICATOR_PAD_X,
+    width: active.offsetWidth + INDICATOR_PAD_X * 2,
+  }
+}
+
+function triggerSwitch(): void {
+  switching.value = true
+  if (switchTimer !== undefined) window.clearTimeout(switchTimer)
+  switchTimer = window.setTimeout(() => {
+    switching.value = false
+  }, 900)
+}
+
+function onNavChange(): void {
+  nextTick(() => {
+    measureActive()
+    triggerSwitch()
+  })
+}
+
+let routeWatchInitialized = false
+
+function onRouteChange(_to: string, from: string): void {
+  nextTick(() => {
+    measureActive()
+    if (!routeWatchInitialized) {
+      routeWatchInitialized = true
+      // Skip the initial router resolution (START_LOCATION "/" -> current route).
+      // A first change from an internal route is a real user navigation and should animate.
+      if (from === '/') return
+    }
+    triggerSwitch()
+  })
+}
+
+function shortLabel(loc: SupportedLocale): string {
+  return loc === 'zh-CN' ? '中' : 'EN'
+}
+
+function changeLocale(loc: SupportedLocale): void {
+  setLocale(loc)
+}
+
+onMounted(() => {
+  nextTick(measureActive)
+  window.addEventListener('resize', measureActive)
+})
+
+onBeforeUnmount(() => {
+  window.removeEventListener('resize', measureActive)
+  if (switchTimer !== undefined) window.clearTimeout(switchTimer)
+})
+
+watch(() => route.path, onRouteChange)
+watch(() => locale.value, onNavChange)
+</script>

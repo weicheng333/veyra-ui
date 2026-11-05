@@ -1,0 +1,29 @@
+{
+  "id": "select",
+  "status": "draft",
+  "material": "flat-smoked-glass-v5",
+  "shapeRole": "standard",
+  "content": [
+    "label",
+    "selected value",
+    "placeholder",
+    "dropdown indicator",
+    "optional clear affordance"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "open",
+    "selected",
+    "disabled",
+    "error"
+  ],
+  "rules": [
+    "Dropdown menu is a separate glass surface layer.",
+    "Selected and hovered options need clear differentiation."
+  ],
+  "pendingDecisions": [
+    "Define menu elevation, option height, multi-select and searchable variants."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "input",
+  "status": "draft",
+  "material": "flat-smoked-glass-v5",
+  "shapeRole": "standard",
+  "content": [
+    "label",
+    "input value",
+    "placeholder",
+    "optional leading/trailing affordance",
+    "helper/error text"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "focus",
+    "filled",
+    "disabled",
+    "readonly",
+    "error"
+  ],
+  "rules": [
+    "Prioritize text legibility over transparency.",
+    "Focus indicator must be distinguishable from the material edge.",
+    "Error state must not rely on color alone."
+  ],
+  "pendingDecisions": [
+    "Choose inset versus flat surface treatment.",
+    "Define heights, padding, label placement and validation layout."
+  ]
+}
