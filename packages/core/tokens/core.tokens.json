@@ -1,8 +1,8 @@
 {
   "$schema": "https://design-tokens.github.io/community-group/format/",
   "meta": {
-    "name": "Core Foundations",
-    "version": "0.1.0",
+    "name": "Veyra Core Foundations",
+    "version": "0.2.0",
     "status": "draft",
     "description": "Style-independent foundations shared by themes. Values marked provisional require product-level review."
   },

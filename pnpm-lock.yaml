@@ -10,7 +10,7 @@ importers:
 
   apps/showcase:
     dependencies:
-      '@ui-design-system/theme-flat-smoked-glass':
+      '@veyra-ui/theme-flat-smoked-glass':
         specifier: workspace:*
         version: link:../../packages/theme-flat-smoked-glass
       element-plus:
@@ -42,16 +42,16 @@ importers:
         specifier: ^2.2.0
         version: 2.2.12(typescript@5.7.3)
 
+  packages/core: {}
+
   packages/theme-flat-smoked-glass:
     dependencies:
-      '@ui-design-system/tokens-core':
+      '@veyra-ui/core':
         specifier: workspace:*
-        version: link:../tokens-core
+        version: link:../core
       element-plus:
         specifier: '>=2.8.0 <3'
         version: 2.14.7(vue@3.5.44(typescript@5.7.3))
-
-  packages/tokens-core: {}
 
 packages:
 

@@ -1,7 +1,7 @@
-# Agent Instructions — UI Design System
+# Agent Instructions — Veyra Design System
 
 ## Project mission
-Build and maintain a framework-agnostic UI design system with multiple independently publishable visual themes. The repository is a pnpm Monorepo. The official website is a Vue 3 + TypeScript + Vite application.
+Build and maintain **Veyra UI**, a framework-agnostic UI design system with multiple independently publishable visual themes. The repository is a pnpm Monorepo. The official website is **Veyra Design System**, a Vue 3 + TypeScript + Vite application. npm scope: `@veyra-ui`; GitHub repository: `veyra-ui`; current version: `0.2.0`.
 
 ## Current product scope (V1)
 1. A public official landing page at `/` with a full-screen, SpaceX-inspired presentation and an **Explore** entry.
@@ -21,8 +21,8 @@ These are deferred for a later discussion. Do not silently reintroduce them into
 ## Architecture decisions
 - Use pnpm workspaces (Monorepo).
 - `apps/showcase`: Vue 3 + TypeScript + Vite + Vue Router official website.
-- `packages/tokens-core`: shared, style-independent design tokens.
-- `packages/theme-flat-smoked-glass`: first independently publishable theme package.
+- `packages/core`: shared, style-independent design tokens (`@veyra-ui/core`).
+- `packages/theme-flat-smoked-glass`: first independently publishable theme package (`@veyra-ui/theme-flat-smoked-glass`).
 - Theme packages own their tokens, native CSS adapter, component recipes/specs, and optional third-party library adapters.
 - Do not bundle Element Plus, Ant Design, or other component libraries inside a theme package. They are peer integrations; the showcase app may install Element Plus to demonstrate the adapter.
 - Keep the native CSS adapter framework-agnostic. Keep Element Plus overrides in a separate adapter entry point.

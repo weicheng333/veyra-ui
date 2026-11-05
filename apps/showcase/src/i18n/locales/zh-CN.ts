@@ -1,6 +1,6 @@
 export default {
   brand: {
-    subtitle: '设计语言库',
+    subtitle: 'Veyra UI',
   },
   topbar: {
     foundation: 'V1 基础版',
@@ -20,7 +20,7 @@ export default {
     backToSite: '返回官网首页',
   },
   footer: {
-    left: 'UI DESIGN SYSTEM',
+    left: 'VEYRA DESIGN SYSTEM',
     right: 'V1 基础版 · 由 VUE 构建',
   },
   common: {
@@ -199,7 +199,7 @@ export default {
     footerAdapters: '组件适配器',
     footerRoadmap: '路线图',
     footerHome: '官网首页',
-    footerRights: 'UI DESIGN SYSTEM · V1 FOUNDATION',
+    footerRights: 'VEYRA DESIGN SYSTEM · V1 FOUNDATION',
     footerBuilt: '用 VUE 3 + VITE 构建',
     menu: '菜单',
     close: '关闭',
@@ -210,7 +210,7 @@ export default {
     eyebrow: '库概览 / V1',
     titleA: '一个设计系统。',
     titleB: '一套可发布的视觉语言。',
-    lead: 'UI Design System 是一个框架无关、多主题的 UI 设计系统。它以 pnpm Monorepo 维护，每个主题作为独立 npm 包发布，交付设计令牌、原生 CSS 适配器、组件配方和可选的第三方组件库适配器。',
+    lead: 'Veyra Design System 是一个框架无关、多主题的 UI 设计系统。它以 pnpm Monorepo 维护，每个主题作为独立 npm 包发布，交付设计令牌、原生 CSS 适配器、组件配方和可选的第三方组件库适配器。',
     actionThemes: '浏览主题目录',
     actionStart: '快速开始',
     factsIndex: '当前状态',

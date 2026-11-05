@@ -6,7 +6,7 @@ type DeepStringify<T> = {
 
 const enUS: DeepStringify<typeof zhCN> = {
   brand: {
-    subtitle: 'DESIGN LANGUAGE LIBRARY',
+    subtitle: 'VEYRA UI',
   },
   topbar: {
     foundation: 'V1 FOUNDATION',
@@ -26,7 +26,7 @@ const enUS: DeepStringify<typeof zhCN> = {
     backToSite: 'Back to official site',
   },
   footer: {
-    left: 'UI DESIGN SYSTEM',
+    left: 'VEYRA DESIGN SYSTEM',
     right: 'V1 FOUNDATION · BUILT WITH VUE',
   },
   common: {
@@ -205,7 +205,7 @@ const enUS: DeepStringify<typeof zhCN> = {
     footerAdapters: 'Component adapters',
     footerRoadmap: 'Roadmap',
     footerHome: 'Official home',
-    footerRights: 'UI DESIGN SYSTEM · V1 FOUNDATION',
+    footerRights: 'VEYRA DESIGN SYSTEM · V1 FOUNDATION',
     footerBuilt: 'BUILT WITH VUE 3 + VITE',
     menu: 'Menu',
     close: 'Close',
@@ -216,7 +216,7 @@ const enUS: DeepStringify<typeof zhCN> = {
     eyebrow: 'LIBRARY OVERVIEW / V1',
     titleA: 'One design system.',
     titleB: 'A publishable visual language.',
-    lead: 'UI Design System is a framework-agnostic, multi-theme UI system maintained as a pnpm monorepo. Every theme ships as an independent npm package with design tokens, a native CSS adapter, component recipes and optional third-party component-library adapters.',
+    lead: 'Veyra Design System is a framework-agnostic, multi-theme UI system maintained as a pnpm monorepo. Every theme ships as an independent npm package with design tokens, a native CSS adapter, component recipes and optional third-party component-library adapters.',
     actionThemes: 'Browse the themes',
     actionStart: 'Quick start',
     factsIndex: 'CURRENT STATUS',

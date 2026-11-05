@@ -30,7 +30,7 @@
           <div class="visual-corner">{{ t('catalog.cornerLabel') }}</div>
         </div>
         <div class="theme-card-body">
-          <div class="theme-meta"><span class="theme-category">{{ t('catalog.themeCategory') }}</span><span>v1.0.0</span></div>
+          <div class="theme-meta"><span class="theme-category">{{ t('catalog.themeCategory') }}</span><span>v0.2.0</span></div>
           <h3>{{ t('catalog.themeTitle') }}</h3>
           <p>{{ t('catalog.themeDesc') }}</p>
           <div class="theme-tags"><span>{{ t('catalog.tagFlat') }}</span><span>{{ t('catalog.tagDiagonal') }}</span><span>{{ t('catalog.tagDark') }}</span></div>

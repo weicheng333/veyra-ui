@@ -1,7 +1,7 @@
 {
-  "name": "@ui-design-system/showcase",
+  "name": "@veyra-ui/showcase",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -10,7 +10,7 @@
     "preview": "vite preview --host 0.0.0.0"
   },
   "dependencies": {
-    "@ui-design-system/theme-flat-smoked-glass": "workspace:*",
+    "@veyra-ui/theme-flat-smoked-glass": "workspace:*",
     "element-plus": "^2.9.7",
     "vue": "^3.5.13",
     "vue-i18n": "^11.4.18",

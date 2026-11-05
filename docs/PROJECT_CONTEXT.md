@@ -1,11 +1,11 @@
-# Project Context — UI Design System
+# Project Context — Veyra Design System
 
 > This file is the short handoff brief for Codex and other coding agents. Read it before changing architecture or scope.
 
 ## What we are building
-A reusable UI Design System that maintains multiple visual themes in one pnpm Monorepo. Each theme is independently publishable as an npm package. A theme package contains its source tokens, framework-agnostic styles, component recipes/specifications and optional adapters for third-party component libraries.
+**Veyra UI** is a reusable, framework-agnostic UI design system. It maintains multiple visual themes in one pnpm Monorepo; each theme is independently publishable as an npm package and contains its source tokens, framework-agnostic styles, component recipes/specifications and optional adapters for third-party component libraries.
 
-The repository also contains an official Vue website with two presentation layers: a public, cinematic landing page at `/` and an internal documentation-style product platform from `/explore`. The website is the public-facing catalog and documentation portal, not the product application itself.
+The repository also contains the official **Veyra Design System** website with two presentation layers: a public, cinematic landing page at `/` and an internal documentation-style product platform from `/explore`. The website is the public-facing catalog and documentation portal, not the product application itself.
 
 ## Product goals
 - Present the design system as a product through a memorable official landing page.
@@ -39,9 +39,9 @@ These topics will be discussed later. Do not add them to the V1 website navigati
 
 ## Architecture
 ```text
-ui-design-system/
+veyra-design-system/
 ├── apps/showcase/                  # Vue official site
-├── packages/tokens-core/           # Shared style-independent foundations
+├── packages/core/                  # @veyra-ui/core — shared design foundations
 ├── packages/theme-flat-smoked-glass/ # First independent theme package
 │   ├── tokens/theme.tokens.json
 │   ├── css/index.css
@@ -65,7 +65,7 @@ ui-design-system/
 - Element Plus is a dependency of the showcase app / peer integration target, not bundled into the theme package.
 - Import order: Element Plus base CSS → theme native CSS → theme Element Plus adapter.
 - Native CSS entry works without Element Plus.
-- The package scope `@ui-design-system` is a placeholder. Replace it before publishing to npm.
+- The npm organization scope is `@veyra-ui`. Packages: `@veyra-ui/core` (shared tokens) and `@veyra-ui/theme-flat-smoked-glass` (first theme). The root project is versioned `0.2.0`; the GitHub repository name is `veyra-ui`.
 - V1 actual adapters: native CSS and Element Plus.
 - React can use native CSS directly; no React-specific adapter is required for basic styling.
 - Figma, SwiftUI, Android Compose and React Native are guidance only in V1; do not claim production adapters exist.
@@ -80,6 +80,7 @@ ui-design-system/
 - Preserve the seven-layer background ordering in the native CSS adapter.
 
 ## Current status
+- Version 0.2.0, branded as **Veyra Design System** (official website) / **Veyra UI** (component library); npm scope `@veyra-ui`, GitHub repository `veyra-ui`.
 - V1 repository structure and website source are generated.
 - Official landing page, internal library overview, theme catalog and detail pages are implemented.
 - Platform usage and third-party adapter guides are implemented.

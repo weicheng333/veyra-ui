@@ -19,9 +19,9 @@ import CodeBlock from '../components/CodeBlock.vue'
 
 const { t } = useI18n()
 
-const installCode = `pnpm add @ui-design-system/theme-flat-smoked-glass`
+const installCode = `pnpm add @veyra-ui/theme-flat-smoked-glass`
 const cssCode = computed(() => `<div class="dsg-glass dsg-glass--pill dsg-button--v5">\n  ${t('platforms.codeConnect')}\n</div>\n\n<div class="dsg-glass dsg-glass--card dsg-card--v1">\n  ${t('platforms.codeDeviceCard')}\n</div>`)
-const vueImportCode = `import '@ui-design-system/theme-flat-smoked-glass/css'`
+const vueImportCode = `import '@veyra-ui/theme-flat-smoked-glass/css'`
 const vueUsageCode = computed(() => `<template>\n  <button class="dsg-glass dsg-glass--pill dsg-button--v5">\n    ${t('platforms.codeConnect')}\n  </button>\n</template>`)
-const reactCode = computed(() => `import '@ui-design-system/theme-flat-smoked-glass/css'\n\nexport function DeviceCard() {\n  return (\n    <article className="dsg-glass dsg-glass--card dsg-card--v1">\n      ${t('platforms.codeDeviceCard')}\n    </article>\n  )\n}`)
+const reactCode = computed(() => `import '@veyra-ui/theme-flat-smoked-glass/css'\n\nexport function DeviceCard() {\n  return (\n    <article className="dsg-glass dsg-glass--card dsg-card--v1">\n      ${t('platforms.codeDeviceCard')}\n    </article>\n  )\n}`)
 </script>

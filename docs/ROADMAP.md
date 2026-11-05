@@ -19,6 +19,7 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Browser review at 1440px, 390px and 320px, Explore navigation, back/forward, mobile menu, locale switch and overflow.
 - [x] Showcase navigation/layout revamp: left sidebar removed (full-width content), topbar nav right-aligned, gooey V5-glass active indicator, and roadmap hidden in production builds (`import.meta.env.PROD` hides the entry and a `beforeEnter` guard redirects `/roadmap` → `/`). Verified with Playwright across 1440/390/320px; gooey stretch, reduced-motion fallback and production hiding all pass.
 - [x] Theme detail documentation: transparent-at-rest gooey indicator (reusable `GooIndicator`), collapsible component-index sidebar (basic/form/data/feedback, scroll-spy + `localStorage`), single-column component sections, per-sample usage notes with inline code, and Native/Element Plus code tabs reusing the gooey indicator. Verified with Playwright at 1440/390/320px: all 7 sidebar targets, scroll-spy and bottom fallback, no initial indicator flash, code tab switching/fade, reduced motion and production roadmap hiding pass.
+- [x] Veyra rebrand: brand **Veyra**, component library **Veyra UI**, official website **Veyra Design System**, GitHub repository **veyra-ui**, npm scope **@veyra-ui** (`@veyra-ui/core` + `@veyra-ui/theme-flat-smoked-glass`), version **0.2.0**. Git initialized with `main` and `feature/veyra-rebrand`.
 - [ ] Verify Element Plus selector compatibility against the installed version.
 
 ## V1.1 — Token and component quality
@@ -36,7 +37,7 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [ ] Add generated-file consistency checks.
 - [ ] Add Changesets or equivalent independent package versioning.
 - [ ] Add GitHub Actions for typecheck/build/package validation.
-- [ ] Prepare npm publishing (replace placeholder scope and add secrets only in CI settings).
+- [ ] Prepare npm publishing for the `@veyra-ui` scope (secrets only in CI settings).
 
 ## V1.3 — Additional adapters
 - [ ] Evaluate Ant Design adapter.

@@ -26,7 +26,7 @@
           <div><strong>{{ t('overview.fact3Value') }}</strong><span>{{ t('overview.fact3Label') }}</span></div>
           <div><strong>{{ t('overview.fact4Value') }}</strong><span>{{ t('overview.fact4Label') }}</span></div>
         </div>
-        <div class="overview-status-foot"><span>UI / SYSTEM</span><span>V1.0.0 · 2026</span></div>
+        <div class="overview-status-foot"><span>VEYRA</span><span>V0.2.0 · 2026</span></div>
       </aside>
     </section>
 
@@ -200,11 +200,11 @@
         <ol class="overview-steps">
           <li>
             <span>01</span>
-            <div><strong>{{ t('overview.step1Title') }}</strong><p>{{ t('overview.step1Body') }}</p><code>pnpm add @ui-design-system/theme-flat-smoked-glass</code></div>
+            <div><strong>{{ t('overview.step1Title') }}</strong><p>{{ t('overview.step1Body') }}</p><code>pnpm add @veyra-ui/theme-flat-smoked-glass</code></div>
           </li>
           <li>
             <span>02</span>
-            <div><strong>{{ t('overview.step2Title') }}</strong><p>{{ t('overview.step2Body') }}</p><code>import '@ui-design-system/theme-flat-smoked-glass/css'</code></div>
+            <div><strong>{{ t('overview.step2Title') }}</strong><p>{{ t('overview.step2Body') }}</p><code>import '@veyra-ui/theme-flat-smoked-glass/css'</code></div>
           </li>
           <li>
             <span>03</span>
@@ -250,16 +250,16 @@ const adapterCode = `// 1. Component library defaults first
 import 'element-plus/dist/index.css'
 
 // 2. Theme foundation and material
-import '@ui-design-system/theme-flat-smoked-glass/css'
+import '@veyra-ui/theme-flat-smoked-glass/css'
 
 // 3. Optional Element Plus adapter
-import '@ui-design-system/theme-flat-smoked-glass/element-plus'`
+import '@veyra-ui/theme-flat-smoked-glass/element-plus'`
 
-const usageCode = `pnpm add @ui-design-system/theme-flat-smoked-glass
+const usageCode = `pnpm add @veyra-ui/theme-flat-smoked-glass
 
 // main.ts
 import { createApp } from 'vue'
-import '@ui-design-system/theme-flat-smoked-glass/css'
+import '@veyra-ui/theme-flat-smoked-glass/css'
 import App from './App.vue'
 
 createApp(App).mount('#app')`

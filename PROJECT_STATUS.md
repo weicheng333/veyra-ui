@@ -1,7 +1,9 @@
 # Project Status
 
-- Project: UI Design System
-- Version: 0.1.0
+- Project: Veyra Design System (official website for Veyra UI)
+- Version: 0.2.0
+- npm packages: `@veyra-ui/core`, `@veyra-ui/theme-flat-smoked-glass`
+- GitHub repository: `veyra-ui` (local git initialized; remote not yet configured)
 - Repository model: pnpm Monorepo
 - Official site: Vue 3 + TypeScript + Vite + Vue Router
 - Current theme package: Flat Smoked Glass V5

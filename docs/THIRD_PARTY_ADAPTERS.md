@@ -7,14 +7,14 @@ The design system does not bundle a component library. The consuming app install
 
 Install both packages in the consuming Vue app:
 ```bash
-pnpm add element-plus @ui-design-system/theme-flat-smoked-glass
+pnpm add element-plus @veyra-ui/theme-flat-smoked-glass
 ```
 
 Import in this order:
 ```ts
 import 'element-plus/dist/index.css'
-import '@ui-design-system/theme-flat-smoked-glass/css'
-import '@ui-design-system/theme-flat-smoked-glass/element-plus'
+import '@veyra-ui/theme-flat-smoked-glass/css'
+import '@veyra-ui/theme-flat-smoked-glass/element-plus'
 ```
 
 The Element Plus adapter currently covers primary theme variables and common visual surfaces:

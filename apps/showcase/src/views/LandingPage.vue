@@ -6,7 +6,7 @@
       <RouterLink class="landing-brand" to="/" :aria-label="t('landing.footerHome')" @click="menuOpen = false">
         <span class="landing-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="landing-brand-copy">
-          <strong>UI / SYSTEM</strong>
+          <strong>VEYRA</strong>
           <small>{{ t('brand.subtitle') }}</small>
         </span>
       </RouterLink>
@@ -352,7 +352,7 @@
             <RouterLink class="landing-btn landing-btn--ghost" to="/roadmap">{{ t('landing.accessSecondary') }}</RouterLink>
           </div>
           <div class="access-hint" aria-hidden="true">
-            <span>UI / SYSTEM</span>
+            <span>VEYRA</span>
             <span>EXPLORE THE INTERNAL</span>
             <span>V1</span>
           </div>
@@ -365,7 +365,7 @@
         <div class="footer-brand">
           <div class="footer-brand-mark">
             <span class="landing-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-            <strong>UI / SYSTEM</strong>
+            <strong>VEYRA</strong>
           </div>
           <p>{{ t('landing.footerTagline') }}</p>
         </div>
@@ -393,7 +393,7 @@
           <button type="button" @click="scrollTop">BACK TO TOP ↑</button>
         </div>
       </div>
-      <div class="footer-wordmark" aria-hidden="true">UI / SYSTEM</div>
+      <div class="footer-wordmark" aria-hidden="true">VEYRA</div>
     </footer>
   </div>
 </template>

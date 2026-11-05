@@ -4,10 +4,10 @@
 
 ### Native CSS (framework-agnostic)
 ```bash
-pnpm add @ui-design-system/theme-flat-smoked-glass
+pnpm add @veyra-ui/theme-flat-smoked-glass
 ```
 ```ts
-import '@ui-design-system/theme-flat-smoked-glass/css'
+import '@veyra-ui/theme-flat-smoked-glass/css'
 ```
 Use `.dsg-glass` with a shape role such as `.dsg-glass--pill`, `.dsg-glass--card` or `.dsg-glass--panel`.
 

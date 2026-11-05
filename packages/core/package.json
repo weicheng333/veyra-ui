@@ -1,7 +1,7 @@
 {
-  "name": "@ui-design-system/tokens-core",
-  "version": "0.1.0",
-  "description": "Style-independent design foundations shared by UI themes.",
+  "name": "@veyra-ui/core",
+  "version": "0.2.0",
+  "description": "Veyra UI core design foundations: style-independent tokens shared by Veyra themes.",
   "files": [
     "tokens/",
     "css/"

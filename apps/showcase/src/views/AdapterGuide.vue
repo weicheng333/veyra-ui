@@ -24,8 +24,8 @@ const inputValue = ref(t('detail.workspaceName'))
 const choice = ref('glass')
 const enabled = ref(true)
 
-const installCode = `pnpm add element-plus @ui-design-system/theme-flat-smoked-glass`
-const importCode = computed(() => `// ${t('adapters.codeComment1')}\nimport 'element-plus/dist/index.css'\n\n// ${t('adapters.codeComment2')}\nimport '@ui-design-system/theme-flat-smoked-glass/css'\n\n// ${t('adapters.codeComment3')}\nimport '@ui-design-system/theme-flat-smoked-glass/element-plus'`)
+const installCode = `pnpm add element-plus @veyra-ui/theme-flat-smoked-glass`
+const importCode = computed(() => `// ${t('adapters.codeComment1')}\nimport 'element-plus/dist/index.css'\n\n// ${t('adapters.codeComment2')}\nimport '@veyra-ui/theme-flat-smoked-glass/css'\n\n// ${t('adapters.codeComment3')}\nimport '@veyra-ui/theme-flat-smoked-glass/element-plus'`)
 const usageCode = computed(() => `<el-button type="primary">${t('adapters.codeSave')}</el-button>\n<el-input v-model="value" placeholder="${t('adapters.enterValue')}" />\n<el-select v-model="choice" popper-class="dsg-ep-popper">\n  <el-option label="${t('adapters.codeGlass')}" value="glass" />\n</el-select>`)
 
 watch(locale, () => {

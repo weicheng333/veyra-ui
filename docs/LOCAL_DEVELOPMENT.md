@@ -21,8 +21,8 @@ No hosting provider or deployment credentials are assumed in this V1. Add the pr
 
 ## Publish theme packages later
 Before publishing:
-- Publish `@ui-design-system/tokens-core` before the theme package, because the theme package declares it as a dependency.
-- Replace `@ui-design-system` with the real npm scope in package names and imports.
+- Publish `@veyra-ui/core` before `@veyra-ui/theme-flat-smoked-glass`, because the theme package declares the core package as a dependency.
+- Confirm npm organization access to the `@veyra-ui` scope and run `npm login` locally (never commit tokens).
 - Decide public vs private package access.
 - Add package versioning (recommended: Changesets).
 - Configure npm token as a repository secret, never commit it.

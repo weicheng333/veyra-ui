@@ -1,7 +1,7 @@
 {
-  "name": "@ui-design-system/theme-flat-smoked-glass",
-  "version": "0.1.0",
-  "description": "Flat Smoked Glass V5 theme tokens and framework-agnostic CSS with an optional Element Plus adapter.",
+  "name": "@veyra-ui/theme-flat-smoked-glass",
+  "version": "0.2.0",
+  "description": "Veyra UI Flat Smoked Glass V5 theme tokens and framework-agnostic CSS with an optional Element Plus adapter.",
   "license": "UNLICENSED",
   "files": [
     "tokens/",
@@ -28,6 +28,6 @@
     "access": "public"
   },
   "dependencies": {
-    "@ui-design-system/tokens-core": "workspace:*"
+    "@veyra-ui/core": "workspace:*"
   }
 }

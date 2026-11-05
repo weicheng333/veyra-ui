@@ -3,7 +3,7 @@
     <header class="topbar">
       <RouterLink class="brand" to="/" :title="t('shell.backToSite')">
         <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>UI / SYSTEM</strong><small>{{ t('brand.subtitle') }}</small></span>
+        <span class="brand-copy"><strong>VEYRA</strong><small>{{ t('brand.subtitle') }}</small></span>
       </RouterLink>
       <nav class="topnav" ref="navEl">
         <GooIndicator :left="indicator.left" :width="indicator.width" :height="32" :switching="switching" />

@@ -1,8 +1,8 @@
-# UI Design System
+# Veyra Design System
 
-**Version:** 0.1.0 · **Status:** V1 foundation
+**Version:** 0.2.0 · **Status:** V1 foundation
 
-A pnpm Monorepo for maintaining reusable UI themes and publishing each theme as an independently installable package. The official showcase site is built with Vue 3, TypeScript, Vite, and Vue Router.
+Veyra Design System is the official website and documentation portal for **Veyra UI**, a framework-agnostic UI design system with independently publishable visual themes. The pnpm Monorepo is maintained as `veyra-ui` on GitHub. The showcase site is built with Vue 3, TypeScript, Vite, and Vue Router.
 
 The public site has two presentation layers:
 
@@ -12,11 +12,11 @@ The public site has two presentation layers:
 ## Repository layout
 
 ```text
-ui-design-system/
+veyra-design-system/
 ├── apps/
 │   └── showcase/                       # Official Vue website
 ├── packages/
-│   ├── tokens-core/                    # Shared style-independent tokens
+│   ├── core/                           # Shared style-independent tokens (@veyra-ui/core)
 │   └── theme-flat-smoked-glass/        # First publishable theme
 │       ├── tokens/
 │       ├── css/                        # Framework-agnostic CSS
@@ -67,20 +67,20 @@ The static website output is `apps/showcase/dist`. It can be deployed to any sta
 ## Install the first theme in another project
 
 ```bash
-pnpm add @ui-design-system/theme-flat-smoked-glass
+pnpm add @veyra-ui/theme-flat-smoked-glass
 ```
 
 Import the CSS after the component library's default stylesheet:
 
 ```ts
 import 'element-plus/dist/index.css'
-import '@ui-design-system/theme-flat-smoked-glass/css'
-import '@ui-design-system/theme-flat-smoked-glass/element-plus'
+import '@veyra-ui/theme-flat-smoked-glass/css'
+import '@veyra-ui/theme-flat-smoked-glass/element-plus'
 ```
 
 The theme package does **not** install or bundle Element Plus. Install `element-plus` separately in the consuming application. The Element Plus adapter is an optional stylesheet integration.
 
-> The package scope `@ui-design-system` is a placeholder for the eventual npm organization scope. Change package names and import examples together before publishing.
+> npm packages: `@veyra-ui/core` (shared tokens) and `@veyra-ui/theme-flat-smoked-glass` (first theme). The scope `@veyra-ui` is the public npm organization scope for Veyra UI.
 
 ## V1 implementation status
 
