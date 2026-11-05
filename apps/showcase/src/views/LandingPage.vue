@@ -103,7 +103,7 @@
               <span class="hero-badge-divider"></span>
               <span class="hero-badge-mono">FSG / V5</span>
             </p>
-            <h1>{{ t('landing.heroLine1') }}<span class="hero-line--dim">{{ t('landing.heroLine2') }}</span></h1>
+            <h1>{{ t('landing.heroLine1') }} <span class="hero-line--dim">{{ t('landing.heroLine2') }}</span></h1>
             <p class="hero-lead">{{ t('landing.heroLead') }}</p>
             <div class="hero-actions">
               <RouterLink class="landing-btn landing-btn--solid" to="/explore">
@@ -272,7 +272,7 @@
         <div class="landing-shell quote-inner" data-reveal>
           <p class="section-label">{{ t('landing.quoteIndex') }}</p>
           <blockquote>
-            <p>{{ t('landing.quoteLine1') }}<span class="quote-dim">{{ t('landing.quoteLine2') }}</span></p>
+            <p>{{ t('landing.quoteLine1') }} <span class="quote-dim">{{ t('landing.quoteLine2') }}</span></p>
           </blockquote>
           <p class="quote-body">{{ t('landing.quoteBody') }}</p>
           <RouterLink class="text-arrow" to="/guides/component-adapters">{{ t('landing.quoteLink') }} <span aria-hidden="true">↗</span></RouterLink>
@@ -412,14 +412,13 @@ const reduceMotion = ref(false)
 let revealObserver: IntersectionObserver | undefined
 let pointerFrame = 0
 let previousOverflow = ''
-const SNAP_THRESHOLD = 100
-const SNAP_LOCK_MS = 900
-let snapAccumulator = 0
-let snapResetTimer: number | undefined
+const SNAP_PEEK = 100
+const SNAP_MIN_DELTA = 100
+const SNAP_LOCK_MS = 800
 let snapLockTimer: number | undefined
 let snapLocked = false
-let touchStartY = 0
-let touchStartIndex = 0
+let lastSnapY = 0
+let snapFrame = 0
 
 function makeStars(count: number): Star[] {
   let seed = 20260214
@@ -449,10 +448,15 @@ function changeLocale(loc: SupportedLocale): void {
 function scrollTo(id: string): void {
   menuOpen.value = false
   const target = document.getElementById(id)
-  target?.scrollIntoView({ behavior: reduceMotion.value ? 'auto' : 'smooth', block: 'start' })
+  if (!target) return
+  lastSnapY = target.getBoundingClientRect().top + window.scrollY
+  lockSnap()
+  target.scrollIntoView({ behavior: reduceMotion.value ? 'auto' : 'smooth', block: 'start' })
 }
 
 function scrollTop(): void {
+  lastSnapY = 0
+  lockSnap()
   window.scrollTo({ top: 0, behavior: reduceMotion.value ? 'auto' : 'smooth' })
 }
 
@@ -461,6 +465,12 @@ function onScroll(): void {
   scrolled.value = scrollY > 20
   const height = document.documentElement.scrollHeight - window.innerHeight
   progress.value = height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0
+  if (!reduceMotion.value && !menuOpen.value && !snapLocked && !snapFrame) {
+    snapFrame = requestAnimationFrame(() => {
+      snapFrame = 0
+      maybeSnap()
+    })
+  }
 }
 
 function onPointerMove(event: PointerEvent): void {
@@ -496,98 +506,87 @@ function getSnapSections(): HTMLElement[] {
   return Array.from(root.value.querySelectorAll<HTMLElement>('main > section, .landing-footer'))
 }
 
-function currentSnapIndex(sections: HTMLElement[]): number {
-  const y = window.scrollY
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight
-  if (maxScroll > 0 && y >= maxScroll - 2) return sections.length - 1
-  let index = 0
-  for (let i = 0; i < sections.length; i += 1) {
-    const top = sections[i].getBoundingClientRect().top + y
-    if (top <= y + 24) index = i
-  }
-  return index
+function sectionTop(element: HTMLElement): number {
+  return element.getBoundingClientRect().top + window.scrollY
 }
 
-function snapToSection(index: number, sections: HTMLElement[]): void {
-  const target = sections[index]
-  if (!target) return
-  const top = target.getBoundingClientRect().top + window.scrollY
+function lockSnap(ms: number = SNAP_LOCK_MS): void {
   snapLocked = true
   if (snapLockTimer !== undefined) window.clearTimeout(snapLockTimer)
-  window.scrollTo({
-    top,
-    behavior: reduceMotion.value ? 'auto' : 'smooth',
-  })
   snapLockTimer = window.setTimeout(() => {
     snapLocked = false
-  }, SNAP_LOCK_MS)
+  }, ms)
+}
+
+function snapToY(top: number): void {
+  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+  const target = Math.min(Math.max(0, top), maxScroll)
+  lastSnapY = target
+  lockSnap()
+  window.scrollTo({
+    top: target,
+    behavior: reduceMotion.value ? 'auto' : 'smooth',
+  })
 }
 
 /**
- * Section snapping: once a wheel gesture travels more than 100px, glide to
- * the next/previous landing section. Small scrolls stay free so tall sections
- * can still be explored without being forced around.
+ * Content-aware snapping: a section only becomes the target once its content
+ * has entered the viewport by 100px (and the user has scrolled at least 100px
+ * from the previous snap). This keeps tall sections readable and treats any
+ * group of short sections already filling the viewport as one block.
  */
-function onWheel(event: WheelEvent): void {
-  if (reduceMotion.value || menuOpen.value || event.ctrlKey || event.metaKey) return
-  if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return
-
-  // The landing page owns vertical scrolling: nothing moves until the gesture
-  // passes the 100px threshold, then it snaps to the adjacent section.
-  event.preventDefault()
-  if (snapLocked) return
-
-  if (snapAccumulator !== 0 && Math.sign(snapAccumulator) !== Math.sign(event.deltaY)) {
-    snapAccumulator = 0
-  }
-  snapAccumulator += event.deltaY
-  if (snapResetTimer !== undefined) window.clearTimeout(snapResetTimer)
-  snapResetTimer = window.setTimeout(() => {
-    snapAccumulator = 0
-  }, 500)
-
-  if (Math.abs(snapAccumulator) < SNAP_THRESHOLD) return
-
-  const sections = getSnapSections()
-  if (sections.length < 2) return
-  const direction = snapAccumulator > 0 ? 1 : -1
-  const current = currentSnapIndex(sections)
-  const next = Math.max(0, Math.min(sections.length - 1, current + direction))
-  snapAccumulator = 0
-  if (next === current) return
-
-  snapToSection(next, sections)
-}
-
-function onTouchStart(event: TouchEvent): void {
-  if (reduceMotion.value || menuOpen.value || event.touches.length !== 1) return
-  touchStartY = event.touches[0].clientY
-  touchStartIndex = currentSnapIndex(getSnapSections())
-}
-
-function onTouchEnd(event: TouchEvent): void {
+function maybeSnap(): void {
   if (reduceMotion.value || menuOpen.value || snapLocked) return
-  const touch = event.changedTouches[0]
-  if (!touch) return
-  const delta = touchStartY - touch.clientY
-  if (Math.abs(delta) < SNAP_THRESHOLD) return
+  const y = window.scrollY
+  const vh = window.innerHeight
   const sections = getSnapSections()
   if (sections.length < 2) return
-  const direction = delta > 0 ? 1 : -1
-  const next = Math.max(0, Math.min(sections.length - 1, touchStartIndex + direction))
-  if (next === touchStartIndex) return
-  snapToSection(next, sections)
+  const delta = y - lastSnapY
+  if (Math.abs(delta) < SNAP_MIN_DELTA) return
+  // Scrollbar drags / Home / End / long flings should not be converted into
+  // section snaps; only deliberate incremental scrolling triggers snapping.
+  if (Math.abs(delta) > vh * 1.5) {
+    lastSnapY = y
+    return
+  }
+
+  if (delta > 0) {
+    // Next block = the first section that was not fully visible at the last
+    // snap point. It becomes the target once 100px of it enters the viewport.
+    const lastViewportBottom = lastSnapY + vh
+    let target: HTMLElement | undefined
+    for (const section of sections) {
+      const top = sectionTop(section)
+      if (top <= lastSnapY + 2) continue
+      if (top + section.offsetHeight <= lastViewportBottom + 2) continue
+      target = section
+      break
+    }
+    if (target && sectionTop(target) <= y + vh - SNAP_PEEK) {
+      snapToY(sectionTop(target))
+    }
+    return
+  }
+
+  // Previous block = the closest section whose top is above the last snap
+  // point. It becomes the target once 100px of it is visible at the top edge.
+  let target: HTMLElement | undefined
+  for (const section of sections) {
+    const top = sectionTop(section)
+    if (top < lastSnapY - 2) target = section
+  }
+  if (target && sectionTop(target) + target.offsetHeight >= y + SNAP_PEEK) {
+    snapToY(sectionTop(target))
+  }
 }
 
 onMounted(() => {
   document.body.classList.add('has-landing')
   reduceMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  lastSnapY = window.scrollY
   onScroll()
   window.addEventListener('scroll', onScroll, { passive: true })
   document.addEventListener('keydown', onKeydown)
-  window.addEventListener('wheel', onWheel, { passive: false })
-  window.addEventListener('touchstart', onTouchStart, { passive: true })
-  window.addEventListener('touchend', onTouchEnd, { passive: true })
 
   const revealTargets = root.value?.querySelectorAll<HTMLElement>('[data-reveal]') ?? []
   if (reduceMotion.value || !('IntersectionObserver' in window)) {
@@ -613,10 +612,7 @@ onBeforeUnmount(() => {
   document.body.style.overflow = previousOverflow
   window.removeEventListener('scroll', onScroll)
   document.removeEventListener('keydown', onKeydown)
-  window.removeEventListener('wheel', onWheel)
-  window.removeEventListener('touchstart', onTouchStart)
-  window.removeEventListener('touchend', onTouchEnd)
-  if (snapResetTimer !== undefined) window.clearTimeout(snapResetTimer)
+  if (snapFrame) cancelAnimationFrame(snapFrame)
   if (snapLockTimer !== undefined) window.clearTimeout(snapLockTimer)
   revealObserver?.disconnect()
   if (pointerFrame) cancelAnimationFrame(pointerFrame)

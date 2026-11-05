@@ -2446,17 +2446,17 @@
 .access-hint { font-size: 14px; }
 .hero-panel-corner { font-size: 14px; }
 
-/* Single-line hero and quote statements; sizes chosen so they never wrap. */
+/* Chinese hero and quote statements stay on one line; English wraps naturally. */
 .landing-site .hero-copy h1 {
   font-size: clamp(28px, 4.8vw, 66px);
   letter-spacing: -0.03em;
-  white-space: nowrap;
 }
 .hero-line--dim { display: inline; }
 .quote-inner blockquote p {
   font-size: clamp(22px, 6.4vw, 84px);
-  white-space: nowrap;
 }
+html[lang="zh-CN"] .landing-site .hero-copy h1,
+html[lang="zh-CN"] .quote-inner blockquote p { white-space: nowrap; }
 
 /* Final readability pass: landing metadata/labels at 11–13px. */
 .landing-brand-copy small { font-size: 11px; }
