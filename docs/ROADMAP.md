@@ -26,6 +26,7 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Contained and trimmed the gooey active-tab liquid: inset 2px on every side, within a `.goo-clip` frame using `clip-path: inset(0 round 999px)` (the goo filter's blur escapes `overflow: hidden`), removing the orange layer's vertical overflow while preserving the horizontal goo stretch.
 - [x] Global typography: Smiley Sans for UI/body text, DM Mono 12px for code, landing hero max 95px, internal h1 46–56px, section display max 56px, access/quote 88/84px, landing metadata 10.5–13px, internal metadata 12–14px.
 - [x] Landing scroll: custom 100px wheel/touch gesture snaps to next/previous section, small scrolls stay free, reduced-motion and open-menu safe; hero and quote statements stay on one line.
+- [x] Theme copy cleanup: removed trailing full stops from catalog/detail/component titles and descriptions (zh/en), single-line catalog hero title, and removed the "一个内核。三层交付。" capability heading.
 - [x] Added Vue DevTools to the development environment via `vite-plugin-vue-devtools` (dev-only; production builds unaffected).
 - [ ] Verify Element Plus selector compatibility against the installed version.
 

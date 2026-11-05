@@ -63,9 +63,12 @@ function measureActive(): void {
     indicator.value = { left: 0, width: 0 }
     return
   }
+  const navWidth = nav.clientWidth
+  const left = Math.max(0, active.offsetLeft - INDICATOR_PAD_X)
+  const right = Math.min(navWidth, active.offsetLeft + active.offsetWidth + INDICATOR_PAD_X)
   indicator.value = {
-    left: active.offsetLeft - INDICATOR_PAD_X,
-    width: active.offsetWidth + INDICATOR_PAD_X * 2,
+    left,
+    width: Math.max(0, right - left),
   }
 }
 
@@ -110,6 +113,8 @@ function changeLocale(loc: SupportedLocale): void {
 onMounted(() => {
   nextTick(measureActive)
   window.addEventListener('resize', measureActive)
+  // Fonts change nav label widths after the first paint; re-measure once ready.
+  document.fonts?.ready.then(() => nextTick(measureActive)).catch(() => undefined)
 })
 
 onBeforeUnmount(() => {

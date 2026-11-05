@@ -4,7 +4,7 @@
     <section class="catalog-hero">
       <div class="hero-copy">
         <div class="eyebrow"><span class="eyebrow-line"></span> {{ t('catalog.eyebrow') }}</div>
-        <h1>{{ t('catalog.heroTitleA') }}<br /><em>{{ t('catalog.heroTitleB') }}</em></h1>
+        <h1>{{ t('catalog.heroTitleA') }} <em>{{ t('catalog.heroTitleB') }}</em></h1>
         <p class="lead">{{ t('catalog.lead') }}</p>
         <div class="hero-stats"><div><strong>01</strong><span>{{ t('catalog.statAvailable') }}</span></div><div><strong>03</strong><span>{{ t('catalog.statLayers') }}</span></div><div><strong>V1</strong><span>{{ t('catalog.statFoundation') }}</span></div></div>
       </div>
