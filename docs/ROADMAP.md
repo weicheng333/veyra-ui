@@ -23,6 +23,9 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Component gallery split into a dedicated page (`/themes/flat-smoked-glass-v5/components`); the theme detail page keeps material/specs/install and the **Explore components** button now navigates to the gallery.
 - [x] Route changes reset scroll to the top instantly (router `{ top: 0 }`, global smooth scrolling removed; in-page sidebar anchors remain smooth).
 - [x] Turborepo build pipeline (`turbo run build` / `turbo run typecheck`), local cache verified with `FULL TURBO`; no Turborepo key required locally, remote cache optional.
+- [x] Contained and trimmed the gooey active-tab liquid: inset 2px on every side, within a `.goo-clip` frame using `clip-path: inset(0 round 999px)` (the goo filter's blur escapes `overflow: hidden`), removing the orange layer's vertical overflow while preserving the horizontal goo stretch.
+- [x] Typography system: **Smiley Sans (得意黑)** as the display typeface for headings (self-hosted woff2, SIL OFL 1.1), **Inter** for UI/body, **DM Mono** for metadata/code (both self-hosted via Fontsource). Rebalanced the type scale: smaller display headings, metadata floor 10.5–11px, larger body/code text.
+- [x] Added Vue DevTools to the development environment via `vite-plugin-vue-devtools` (dev-only; production builds unaffected).
 - [ ] Verify Element Plus selector compatibility against the installed version.
 
 ## V1.1 — Token and component quality

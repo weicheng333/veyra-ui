@@ -702,3 +702,55 @@
     max-width: none;
   }
 }
+
+/* Smiley Sans (得意黑) display headings for the overview page. */
+.overview-hero-copy h1,
+.overview-section h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* ==========================================================================
+   Typography scale — align the overview with the global type system.
+   ========================================================================== */
+.overview-hero-copy h1 { font-size: clamp(34px, 3.6vw, 46px); letter-spacing: -1.8px; }
+.overview-hero-copy .lead { font-size: 15px; }
+.overview-status-head,
+.overview-status-foot { font-size: 10px; }
+.overview-facts strong { font-size: 30px; }
+.overview-facts span { font-size: 10px; }
+.overview-section h2 { font-size: clamp(24px, 2.4vw, 30px); }
+.overview-definition-copy p { font-size: 13.5px; }
+.overview-points li { font-size: 12.5px; }
+.overview-not li { font-size: 11.5px; }
+.overview-arch-label { font-size: 10px; }
+.overview-arch-node strong { font-size: 12px; }
+.overview-arch-node small { font-size: 10.5px; }
+.overview-cap h3 { font-size: 15px; }
+.overview-cap p { font-size: 12px; }
+.overview-cap-tag { font-size: 9px; }
+.overview-showcase-copy > p { font-size: 13px; }
+.overview-spec-rows span { font-size: 9.5px; }
+.overview-spec-rows strong { font-size: 11.5px; }
+.overview-split-copy > p { font-size: 13px; }
+.overview-steps strong { font-size: 13px; }
+.overview-steps p { font-size: 11.5px; }
+.overview-steps code { font-size: 10px; }
+.overview-next-grid span { font-size: 9.5px; }
+.overview-next-grid strong { font-size: 12px; }
+.overview-stage-label,
+.overview-stage-foot { font-size: 9.5px; }
+
+@media (max-width: 560px) {
+  .overview-hero-copy h1 { font-size: 32px; letter-spacing: -1.4px; }
+}
+
+/* Readability floor for overview metadata. */
+.overview-facts span,
+.overview-cap-tag,
+.overview-spec-rows span,
+.overview-next-grid span,
+.overview-stage-label,
+.overview-stage-foot { font-size: 10.5px; }
+.overview-status-head { font-size: 10.5px; }
