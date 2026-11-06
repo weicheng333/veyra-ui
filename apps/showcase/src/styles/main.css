@@ -18,7 +18,10 @@ button { font:inherit; }
 .brand-mark { width:30px; height:30px; display:flex; gap:3px; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.2); border-radius:9px; transform:rotate(-8deg); background:linear-gradient(135deg,#35353a,#1d1d20); box-shadow:0 4px 14px rgba(0,0,0,.3); }
 .brand-mark span { display:block; width:3px; border-radius:5px; background:#f18a4b; transform:skew(-18deg); }.brand-mark span:nth-child(1){height:10px;opacity:.55}.brand-mark span:nth-child(2){height:17px}.brand-mark span:nth-child(3){height:13px;opacity:.75}
 .brand-copy { display:flex; flex-direction:column; gap:2px; }.brand-copy strong { font-size:14px; letter-spacing:1.8px; }.brand-copy small { font:14px var(--font-display); letter-spacing:1.1px; color:#77777f; }
-.topnav { position:relative; display:flex; align-items:center; gap:30px; height:100%; }.topnav a { font-size:14px; color:#888890; height:100%; display:flex; align-items:center; position:relative; z-index:2; transition:color .2s; }.topnav a:hover,.topnav a.active { color:#f0f0f2; }
+/* The horizontal padding is the indicator's breathing room on the first/last tab.
+   Keep it equal to INDICATOR_PAD_X in components/SiteShell.vue; the negative
+   margin cancels the padding so the tab text does not shift. */
+.topnav { position:relative; display:flex; align-items:center; gap:30px; height:100%; padding:0 14px; margin:0 -14px; }.topnav a { font-size:14px; color:#888890; height:100%; display:flex; align-items:center; position:relative; z-index:2; transition:color .2s; }.topnav a:hover,.topnav a.active { color:#f0f0f2; }
 .goo-indicator { position:absolute; inset:0; z-index:0; pointer-events:none; }
 .goo-defs { position:absolute; width:0; height:0; overflow:hidden; }
 .goo-clip { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); border-radius:999px; overflow:hidden; clip-path:inset(0 round 999px); pointer-events:none; }

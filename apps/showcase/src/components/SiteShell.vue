@@ -52,6 +52,8 @@ const isProd = import.meta.env.PROD
 const navEl = ref<HTMLElement | null>(null)
 const indicator = ref({ left: 0, width: 0 })
 const switching = ref(false)
+// Keep in sync with the `.topnav` horizontal padding in styles/main.css: it
+// reserves this much room on the first/last tab so the pill is never clipped.
 const INDICATOR_PAD_X = 14
 let switchTimer: number | undefined
 
@@ -59,13 +61,25 @@ function measureActive(): void {
   const nav = navEl.value
   if (!nav) return
   const active = nav.querySelector<HTMLElement>('a.active')
-  if (!active || active.offsetWidth === 0) {
+  if (!active) {
     indicator.value = { left: 0, width: 0 }
     return
   }
-  const navWidth = nav.clientWidth
-  const left = Math.max(0, active.offsetLeft - INDICATOR_PAD_X)
-  const right = Math.min(navWidth, active.offsetLeft + active.offsetWidth + INDICATOR_PAD_X)
+  // Use float geometry relative to the nav border box instead of the integer
+  // `offsetLeft`/`clientWidth` pair, which used to leave a ~0.4px error and
+  // could round a side down to zero.
+  const navBox = nav.getBoundingClientRect()
+  const activeBox = active.getBoundingClientRect()
+  if (activeBox.width === 0) {
+    indicator.value = { left: 0, width: 0 }
+    return
+  }
+  const activeLeft = activeBox.left - navBox.left
+  const activeRight = activeBox.right - navBox.left
+  // Keep the clamp: the pill may grow into the reserved nav padding but must
+  // never leave the nav's box (it is clipped by the goo frame anyway).
+  const left = Math.max(0, activeLeft - INDICATOR_PAD_X)
+  const right = Math.min(navBox.width, activeRight + INDICATOR_PAD_X)
   indicator.value = {
     left,
     width: Math.max(0, right - left),
