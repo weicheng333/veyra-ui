@@ -66,7 +66,7 @@ veyra-design-system/
 - Element Plus is a dependency of the showcase app / peer integration target, not bundled into the theme package.
 - Import order: Element Plus base CSS → theme native CSS → theme Element Plus adapter.
 - Native CSS entry works without Element Plus.
-- The npm organization scope is `@veyra-ui`. Packages: `@veyra-ui/core` (shared tokens) and `@veyra-ui/theme-flat-smoked-glass` (first theme). The root project is versioned `0.2.0`; the GitHub repository name is `veyra-ui`.
+- The npm organization scope is `@veyra-ui`. Packages: `@veyra-ui/core` (shared tokens) and `@veyra-ui/theme-flat-smoked-glass` (first theme). The root project is versioned `0.3.0`; the GitHub repository name is `veyra-ui`.
 - V1 actual adapters: native CSS and Element Plus.
 - React can use native CSS directly; no React-specific adapter is required for basic styling.
 - Figma, SwiftUI, Android Compose and React Native are guidance only in V1; do not claim production adapters exist.
@@ -81,7 +81,7 @@ veyra-design-system/
 - Preserve the seven-layer background ordering in the native CSS adapter.
 
 ## Current status
-- Version 0.2.0, branded as **Veyra Design System** (official website) / **Veyra UI** (component library); npm scope `@veyra-ui`, GitHub repository `veyra-ui`.
+- Version 0.3.0, branded as **Veyra Design System** (official website) / **Veyra UI** (component library); npm scope `@veyra-ui`, GitHub repository `veyra-ui`.
 - V1 repository structure and website source are generated.
 - Official landing page, internal library overview, theme catalog and detail pages are implemented.
 - Platform usage and third-party adapter guides are implemented.

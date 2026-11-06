@@ -1,7 +1,7 @@
 # Agent Instructions — Veyra Design System
 
 ## Project mission
-Build and maintain **Veyra UI**, a framework-agnostic UI design system with multiple independently publishable visual themes. The repository is a pnpm Monorepo. The official website is **Veyra Design System**, a Vue 3 + TypeScript + Vite application. npm scope: `@veyra-ui`; GitHub repository: `veyra-ui`; current version: `0.2.0`.
+Build and maintain **Veyra UI**, a framework-agnostic UI design system with multiple independently publishable visual themes. The repository is a pnpm Monorepo. The official website is **Veyra Design System**, a Vue 3 + TypeScript + Vite application. npm scope: `@veyra-ui`; GitHub repository: `veyra-ui`; current version: `0.3.0`.
 
 ## Current product scope (V1)
 1. A public official landing page at `/` with a full-screen, SpaceX-inspired presentation and an **Explore** entry.

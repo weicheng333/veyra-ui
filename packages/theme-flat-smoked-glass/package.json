@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/theme-flat-smoked-glass",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Veyra UI Flat Smoked Glass V5 theme tokens and framework-agnostic CSS with an optional Element Plus adapter.",
   "license": "UNLICENSED",
   "files": [

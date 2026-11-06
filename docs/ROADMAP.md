@@ -28,6 +28,7 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Landing scroll: native scroll plus content-entry snapping. Snap when the next block has entered the viewport by 100px after at least 100px of movement; group fully visible short blocks; tall sections remain readable; reduced-motion and open-menu safe.
 - [x] Copy cleanup: removed trailing full stops from landing/overview/platforms/roadmap/catalog/detail/component titles and descriptions (zh/en); single-line catalog hero; removed the "一个内核。三层交付。" capability heading.
 - [x] Added Vue DevTools to the development environment via `vite-plugin-vue-devtools` (dev-only; production builds unaffected).
+- [x] Nav active indicator edge fix: `.topnav` reserves 14px side padding (offset by `-14px` margins) so the frosted pill keeps symmetric 14px insets on the first and last tab; `measureActive()` now uses `getBoundingClientRect` floats while keeping the containment clamp. Verified at 320–1440px (`/explore`, `/themes`, `/roadmap` all 14/14).
 - [ ] Verify Element Plus selector compatibility against the installed version.
 
 ## V1.1 — Token and component quality

@@ -1,6 +1,6 @@
 # Veyra Design System
 
-**Version:** 0.2.0 · **Status:** V1 foundation
+**Version:** 0.3.0 · **Status:** V1 foundation
 
 Veyra Design System is the official website and documentation portal for **Veyra UI**, a framework-agnostic UI design system with independently publishable visual themes. The pnpm Monorepo is maintained as `veyra-ui` on GitHub. The showcase site is built with Vue 3, TypeScript, Vite, and Vue Router.
 

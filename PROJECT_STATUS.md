@@ -1,7 +1,7 @@
 # Project Status
 
 - Project: Veyra Design System (official website for Veyra UI)
-- Version: 0.2.0
+- Version: 0.3.0
 - npm packages: `@veyra-ui/core`, `@veyra-ui/theme-flat-smoked-glass`
 - GitHub repository: `veyra-ui` — local git initialized with `main`, `feature/veyra-rebrand`, `feature/components-page-and-turbo`; `origin` configured to `https://github.com/weicheng333/veyra-ui.git` (repo not created/pushed yet; GitHub CLI token needs re-authentication).
 - Repository model: pnpm Monorepo
