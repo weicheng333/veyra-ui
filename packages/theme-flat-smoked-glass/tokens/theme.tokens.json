@@ -272,5 +272,6 @@
       "status": "provisional",
       "description": "Reduce opacity and disable interaction."
     }
-  }
+  },
+  "$schema": "../schemas/theme.tokens.schema.json"
 }

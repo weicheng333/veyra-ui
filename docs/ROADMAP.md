@@ -31,11 +31,12 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [ ] Verify Element Plus selector compatibility against the installed version.
 
 ## V1.1 — Token and component quality
-- [ ] Define JSON Schema for core tokens, theme tokens and component specs.
-- [ ] Complete Button, Input, Select, Card, List Item and Drawer specs.
-- [ ] Define size/density variants and interaction states.
-- [ ] Accessibility review: focus visibility, keyboard behavior, contrast, reduced motion.
-- [ ] Add a component preview state matrix.
+Phase 2 (roadmap page) is complete. Details: `docs/COMPONENT_QUALITY.md`.
+- [x] Define JSON Schema for core tokens, theme tokens and component specs.
+- [x] Complete Button, Input, Select, Card, List Item and Drawer specs.
+- [x] Define size/density variants and interaction states.
+- [x] Accessibility review: focus visibility, keyboard behavior, contrast, reduced motion.
+- [x] Add a component preview state matrix.
 - [ ] Lazy-load internal routes and Element Plus to reduce the landing page JavaScript bundle.
 - [ ] Add a second theme slot so the style showcase can compare more than one visual language.
 

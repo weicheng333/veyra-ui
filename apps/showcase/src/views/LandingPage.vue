@@ -70,7 +70,7 @@
       </div>
     </Transition>
 
-    <main>
+    <main id="main-content" tabindex="-1">
       <section id="top" class="landing-hero">
         <div class="hero-atmosphere" aria-hidden="true">
           <div class="hero-grid"></div>

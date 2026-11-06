@@ -4,11 +4,13 @@
   "description": "Veyra UI core design foundations: style-independent tokens shared by Veyra themes.",
   "files": [
     "tokens/",
-    "css/"
+    "css/",
+    "schemas/"
   ],
   "exports": {
     "./tokens": "./tokens/core.tokens.json",
-    "./css": "./css/index.css"
+    "./css": "./css/index.css",
+    "./schema": "./schemas/core.tokens.schema.json"
   },
   "publishConfig": {
     "access": "public"

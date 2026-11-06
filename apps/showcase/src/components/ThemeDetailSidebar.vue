@@ -5,6 +5,7 @@
         class="td-sidebar-toggle"
         type="button"
         :title="collapsed ? t('samples.expand') : t('samples.collapse')"
+        :aria-label="collapsed ? t('samples.expand') : t('samples.collapse')"
         :aria-expanded="!collapsed"
         @click="toggle"
       >{{ collapsed ? '›' : '‹' }}</button>
@@ -20,6 +21,7 @@
           type="button"
           class="td-side-link"
           :class="{ active: item.id === activeId }"
+          :aria-current="item.id === activeId ? 'true' : undefined"
           @click="$emit('navigate', item.id)"
         >{{ t(item.nameKey) }}</button>
       </div>
@@ -33,6 +35,8 @@
         class="td-side-rail-item"
         :class="{ active: item.id === activeId }"
         :title="t(item.nameKey)"
+        :aria-label="t(item.nameKey)"
+        :aria-current="item.id === activeId ? 'true' : undefined"
         @click="$emit('navigate', item.id)"
       >{{ initial(item.nameKey) }}</button>
     </nav>

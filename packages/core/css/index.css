@@ -23,3 +23,27 @@
   --uds-motion-standard: 180ms;
   --uds-easing-standard: cubic-bezier(0.2, 0, 0, 1);
 }
+
+/* Control sizes, density and interaction states. Themes map these to their material. */
+:root {
+  --uds-control-height-compact: 44px;
+  --uds-control-height-standard: 56px;
+  --uds-control-height-comfortable: 72px;
+  --uds-control-padding-x-compact: 12px;
+  --uds-control-padding-x-standard: 16px;
+  --uds-control-padding-x-comfortable: 17px;
+  --uds-control-gap-compact: 8px;
+  --uds-control-gap-standard: 12px;
+  --uds-control-gap-comfortable: 16px;
+  --uds-field-height-compact: 32px;
+  --uds-field-height-standard: 40px;
+  --uds-field-height-comfortable: 48px;
+
+  --uds-state-hover-overlay: rgba(255, 255, 255, 0.04);
+  --uds-state-pressed-overlay: rgba(0, 0, 0, 0.14);
+  --uds-focus-ring-color: rgba(245, 106, 28, 0.85);
+  --uds-focus-ring-width: 2px;
+  --uds-focus-ring-offset: 3px;
+  --uds-state-disabled-opacity: 0.45;
+  --uds-state-loading-opacity: 0.7;
+}

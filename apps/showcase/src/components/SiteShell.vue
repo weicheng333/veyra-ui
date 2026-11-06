@@ -7,11 +7,11 @@
       </RouterLink>
       <nav class="topnav" ref="navEl">
         <GooIndicator :left="indicator.left" :width="indicator.width" :height="32" :switching="switching" />
-        <RouterLink to="/explore" class="topnav-overview" :class="{ active: route.path === '/explore' }">{{ t('nav.overview') }}</RouterLink>
-        <RouterLink to="/themes" class="topnav-themes" :class="{ active: route.path === '/themes' || route.path.startsWith('/themes/') }">{{ t('nav.themes') }}</RouterLink>
-        <RouterLink to="/guides/platforms" class="topnav-platforms" :class="{ active: route.path.startsWith('/guides/platforms') }">{{ t('nav.platforms') }}</RouterLink>
-        <RouterLink to="/guides/component-adapters" class="topnav-adapters" :class="{ active: route.path.startsWith('/guides/component-adapters') }">{{ t('nav.adapters') }}</RouterLink>
-        <RouterLink v-if="!isProd" to="/roadmap" class="topnav-roadmap" :class="{ active: route.path === '/roadmap' }">{{ t('nav.roadmap') }}</RouterLink>
+        <RouterLink to="/explore" class="topnav-overview" :class="{ active: route.path === '/explore' }" :aria-current="route.path === '/explore' ? 'page' : undefined">{{ t('nav.overview') }}</RouterLink>
+        <RouterLink to="/themes" class="topnav-themes" :class="{ active: route.path === '/themes' || route.path.startsWith('/themes/') }" :aria-current="route.path === '/themes' || route.path.startsWith('/themes/') ? 'page' : undefined">{{ t('nav.themes') }}</RouterLink>
+        <RouterLink to="/guides/platforms" class="topnav-platforms" :class="{ active: route.path.startsWith('/guides/platforms') }" :aria-current="route.path.startsWith('/guides/platforms') ? 'page' : undefined">{{ t('nav.platforms') }}</RouterLink>
+        <RouterLink to="/guides/component-adapters" class="topnav-adapters" :class="{ active: route.path.startsWith('/guides/component-adapters') }" :aria-current="route.path.startsWith('/guides/component-adapters') ? 'page' : undefined">{{ t('nav.adapters') }}</RouterLink>
+        <RouterLink v-if="!isProd" to="/roadmap" class="topnav-roadmap" :class="{ active: route.path === '/roadmap' }" :aria-current="route.path === '/roadmap' ? 'page' : undefined">{{ t('nav.roadmap') }}</RouterLink>
       </nav>
       <div class="topbar-meta">
         <div class="lang-switch" role="group" :aria-label="t('lang.label')">
@@ -29,7 +29,7 @@
     </header>
 
     <div class="layout">
-      <main class="main-content">
+      <main id="main-content" class="main-content" tabindex="-1">
         <RouterView />
         <footer class="site-footer"><span>{{ t('footer.left') }}</span><span>{{ t('footer.right') }}</span></footer>
       </main>

@@ -1,7 +1,7 @@
 <template>
   <div class="code-block">
     <div class="code-head">
-      <span v-if="hasTabs" ref="tabsEl" class="code-tabs">
+      <span v-if="hasTabs" ref="tabsEl" class="code-tabs" role="tablist" :aria-label="t('code.tabs')">
         <GooIndicator
           :left="tabGeo.left"
           :width="tabGeo.width"
@@ -13,12 +13,17 @@
           :key="i"
           type="button"
           class="code-tab"
+          role="tab"
+          :aria-selected="i === activeIndex"
+          :tabindex="i === activeIndex ? 0 : -1"
           :class="{ active: i === activeIndex }"
           @click="selectTab(i)"
+          @keydown="onTabKeydown($event, i)"
         >{{ tab.label }}</button>
       </span>
       <span v-else class="code-title">{{ items[0]?.label }}</span>
-      <button class="code-copy" type="button" @click="copyCode">{{ copied ? t('common.copied') : t('common.copy') }}</button>
+      <button class="code-copy" type="button" :aria-label="t('a11y.copyCode')" @click="copyCode">{{ copied ? t('common.copied') : t('common.copy') }}</button>
+      <span class="sr-only" aria-live="polite">{{ copied ? t('common.copied') : '' }}</span>
     </div>
     <pre><code>{{ activeCode }}</code></pre>
   </div>
@@ -93,6 +98,21 @@ function selectTab(i: number): void {
   nextTick(() => {
     measureTab()
     triggerTabSwitch()
+  })
+}
+
+function onTabKeydown(event: KeyboardEvent, index: number): void {
+  const last = props.tabs.length - 1
+  let next = index
+  if (event.key === 'ArrowRight') next = index === last ? 0 : index + 1
+  else if (event.key === 'ArrowLeft') next = index === 0 ? last : index - 1
+  else if (event.key === 'Home') next = 0
+  else if (event.key === 'End') next = last
+  else return
+  event.preventDefault()
+  selectTab(next)
+  nextTick(() => {
+    tabsEl.value?.querySelectorAll<HTMLButtonElement>('.code-tab')[next]?.focus()
   })
 }
 

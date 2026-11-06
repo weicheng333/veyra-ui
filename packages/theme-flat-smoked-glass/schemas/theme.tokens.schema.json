@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veyra.dev/schemas/theme.tokens.schema.json",
+  "title": "Veyra theme tokens",
+  "description": "Material, palette, layer, state and geometry tokens owned by an independently publishable Veyra theme.",
+  "type": "object",
+  "required": [
+    "meta",
+    "designIntent",
+    "palette",
+    "surfaceLayers",
+    "edgeLayers",
+    "innerRim",
+    "shadows",
+    "geometryDefaults",
+    "states"
+  ],
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "required": ["name", "id", "version", "status", "source", "description"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "status": { "type": "string", "minLength": 1 },
+        "source": { "type": "string" },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "designIntent": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    },
+    "palette": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string" }
+    },
+    "surfaceLayers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/layer" }
+    },
+    "edgeLayers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/layer" }
+    },
+    "innerRim": {
+      "type": "object",
+      "required": ["inset", "borderWidth", "borderColor"],
+      "properties": {
+        "inset": { "$ref": "#/$defs/dimension" },
+        "borderWidth": { "$ref": "#/$defs/dimension" },
+        "borderColor": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "shadows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "value"],
+        "properties": {
+          "name": { "type": "string" },
+          "value": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "geometryDefaults": {
+      "type": "object",
+      "required": ["borderWidth", "shapeRoles"],
+      "properties": {
+        "borderWidth": { "$ref": "#/$defs/dimension" },
+        "shapeRoles": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "required": ["radius", "status"],
+            "properties": {
+              "radius": { "$ref": "#/$defs/dimension" },
+              "status": { "enum": ["reference", "provisional", "deprecated"] }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "states": {
+      "type": "object",
+      "required": ["default", "hover", "focus", "pressed", "disabled"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status", "description"],
+        "properties": {
+          "status": { "enum": ["reference", "provisional", "deprecated"] },
+          "description": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "dimension": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?(px|rem|em|%)$"
+    },
+    "geometry": {
+      "type": "object",
+      "properties": {
+        "shape": { "type": "string" },
+        "width": { "type": "string" },
+        "height": { "type": "string" },
+        "at": { "type": "string" },
+        "angle": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "stop": {
+      "type": "object",
+      "required": ["position", "color"],
+      "properties": {
+        "position": { "type": "string" },
+        "color": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "layer": {
+      "type": "object",
+      "required": ["name", "kind", "geometry", "stops", "clip"],
+      "properties": {
+        "name": { "type": "string" },
+        "kind": { "enum": ["radial-gradient", "linear-gradient"] },
+        "geometry": { "$ref": "#/$defs/geometry" },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": { "$ref": "#/$defs/stop" }
+        },
+        "clip": { "enum": ["padding-box", "border-box", "content-box"] },
+        "tone": { "enum": ["light", "dark"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

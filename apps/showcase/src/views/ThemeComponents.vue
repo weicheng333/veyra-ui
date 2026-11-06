@@ -15,6 +15,7 @@
       <div class="detail-actions">
         <RouterLink class="primary-link" :to="themePath">{{ t('detail.backToTheme') }} <span>↖</span></RouterLink>
         <a class="secondary-link" href="#components">{{ t('detail.liveSamples') }} ↓</a>
+        <a class="secondary-link" href="#states">{{ t('matrix.title') }} ↓</a>
       </div>
     </div>
 
@@ -39,6 +40,8 @@
       </div>
     </div>
 
+    <ComponentStateMatrix />
+
     <el-drawer v-model="drawerVisible" :title="t('detail.nodeInspector')" size="380px" direction="rtl">
       <div class="drawer-demo-content"><div class="drawer-node-icon">⌂</div><h3>{{ t('detail.homeHub') }}</h3><p>{{ t('detail.primaryDevice') }}</p><el-divider/><label class="demo-label">{{ t('detail.nodeName') }}</label><el-input v-model="nodeName"/><label class="demo-label">{{ t('detail.nodeType') }}</label><el-select v-model="nodeType" class="full-width" popper-class="dsg-ep-popper"><el-option :label="t('detail.optContainer')" value="container"/><el-option :label="t('detail.optComponent')" value="component"/><el-option :label="t('detail.optAction')" value="action"/></el-select><div class="drawer-actions"><el-button @click="drawerVisible = false">{{ t('detail.cancel') }}</el-button><el-button type="primary" @click="drawerVisible = false">{{ t('detail.saveChanges') }}</el-button></div></div>
     </el-drawer>
@@ -50,6 +53,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import ThemeDetailSidebar from '../components/ThemeDetailSidebar.vue'
+import ComponentStateMatrix from '../components/ComponentStateMatrix.vue'
 import CodeBlock from '../components/CodeBlock.vue'
 import InlineCodeText from '../components/InlineCodeText.vue'
 import { componentSamples } from '../data/componentSamples'

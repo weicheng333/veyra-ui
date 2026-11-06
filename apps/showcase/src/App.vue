@@ -1,4 +1,5 @@
 <template>
+  <a class="skip-link" href="#main-content">{{ t('a11y.skip') }}</a>
   <el-config-provider :locale="epLocale">
     <RouterView v-if="isLanding" />
     <SiteShell v-else />
@@ -13,7 +14,7 @@ import zhCn from 'element-plus/es/locale/lang/zh-cn'
 import en from 'element-plus/es/locale/lang/en'
 import SiteShell from './components/SiteShell.vue'
 
-const { locale } = useI18n()
+const { locale, t } = useI18n()
 const route = useRoute()
 const epLocale = computed(() => (locale.value === 'zh-CN' ? zhCn : en))
 const isLanding = computed(() => route.meta.layout === 'landing')

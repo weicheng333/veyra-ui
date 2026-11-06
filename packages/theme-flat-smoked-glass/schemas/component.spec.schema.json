@@ -1,0 +1,300 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veyra.dev/schemas/component.spec.schema.json",
+  "title": "Veyra component specification",
+  "description": "A theme-owned component recipe: anatomy, variants, sizes, interaction states, tokens, accessibility contract and examples.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "status",
+    "category",
+    "summary",
+    "anatomy",
+    "variants",
+    "sizes",
+    "states",
+    "tokens",
+    "accessibility",
+    "examples"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status": {
+      "enum": [
+        "implemented",
+        "provisional",
+        "draft"
+      ]
+    },
+    "category": {
+      "enum": [
+        "basic",
+        "form",
+        "data",
+        "feedback"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "anatomy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "part",
+          "description"
+        ],
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "required": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "variants": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "description"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sizes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "height",
+          "paddingX",
+          "fontSize"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "compact",
+              "standard",
+              "comfortable"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "height": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/dimension"
+              },
+              {
+                "const": "auto"
+              }
+            ]
+          },
+          "paddingX": {
+            "$ref": "#/$defs/dimension"
+          },
+          "fontSize": {
+            "$ref": "#/$defs/dimension"
+          },
+          "radius": {
+            "$ref": "#/$defs/dimension"
+          },
+          "class": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "density": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "gap",
+          "paddingY"
+        ],
+        "properties": {
+          "id": {
+            "enum": [
+              "compact",
+              "standard",
+              "comfortable"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "gap": {
+            "$ref": "#/$defs/dimension"
+          },
+          "paddingY": {
+            "$ref": "#/$defs/dimension"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "states": {
+      "type": "object",
+      "required": [
+        "default",
+        "hover",
+        "focusVisible",
+        "pressed",
+        "disabled"
+      ],
+      "properties": {
+        "default": {
+          "$ref": "#/$defs/state"
+        },
+        "hover": {
+          "$ref": "#/$defs/state"
+        },
+        "focusVisible": {
+          "$ref": "#/$defs/state"
+        },
+        "pressed": {
+          "$ref": "#/$defs/state"
+        },
+        "disabled": {
+          "$ref": "#/$defs/state"
+        },
+        "loading": {
+          "$ref": "#/$defs/state"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tokens": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "accessibility": {
+      "type": "object",
+      "required": [
+        "role",
+        "keyboard",
+        "focus",
+        "contrast"
+      ],
+      "properties": {
+        "role": {
+          "type": "string"
+        },
+        "keyboard": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "focus": {
+          "type": "string"
+        },
+        "contrast": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "examples": {
+      "type": "object",
+      "required": [
+        "html"
+      ],
+      "properties": {
+        "html": {
+          "type": "string"
+        },
+        "elementPlus": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "dimension": {
+      "type": "string",
+      "pattern": "^-?[0-9]+(\\.[0-9]+)?(px|rem|em|%)$"
+    },
+    "state": {
+      "type": "object",
+      "required": [
+        "description"
+      ],
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "tokens": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,10 +1,11 @@
 {
-  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "$schema": "../schemas/core.tokens.schema.json",
   "meta": {
     "name": "Veyra Core Foundations",
     "version": "0.2.0",
     "status": "draft",
-    "description": "Style-independent foundations shared by themes. Values marked provisional require product-level review."
+    "description": "Style-independent foundations shared by themes. Values marked provisional require product-level review.",
+    "format": "DTCG-style token extension; schema contract lives in packages/core/schemas."
   },
   "spacing": {
     "space-1": {
@@ -119,6 +120,89 @@
         1
       ],
       "$description": "Provisional easing curve."
+    }
+  },
+  "control": {
+    "height-compact": {
+      "$type": "dimension",
+      "$value": "44px",
+      "$description": "Compact control height."
+    },
+    "height-standard": {
+      "$type": "dimension",
+      "$value": "56px",
+      "$description": "Standard control height."
+    },
+    "height-comfortable": {
+      "$type": "dimension",
+      "$value": "72px",
+      "$description": "Comfortable control height."
+    },
+    "padding-x-compact": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "padding-x-standard": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "padding-x-comfortable": {
+      "$type": "dimension",
+      "$value": "17px"
+    },
+    "gap-compact": {
+      "$type": "dimension",
+      "$value": "8px"
+    },
+    "gap-standard": {
+      "$type": "dimension",
+      "$value": "12px"
+    },
+    "gap-comfortable": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "field-height-compact": {
+      "$type": "dimension",
+      "$value": "32px"
+    },
+    "field-height-standard": {
+      "$type": "dimension",
+      "$value": "40px"
+    },
+    "field-height-comfortable": {
+      "$type": "dimension",
+      "$value": "48px"
+    }
+  },
+  "state": {
+    "hover-overlay": {
+      "$type": "color",
+      "$value": "rgba(255,255,255,0.04)"
+    },
+    "pressed-overlay": {
+      "$type": "color",
+      "$value": "rgba(0,0,0,0.14)"
+    },
+    "focus-ring-color": {
+      "$type": "color",
+      "$value": "rgba(245,106,28,0.85)"
+    },
+    "focus-ring-width": {
+      "$type": "dimension",
+      "$value": "2px"
+    },
+    "focus-ring-offset": {
+      "$type": "dimension",
+      "$value": "3px"
+    },
+    "disabled-opacity": {
+      "$type": "number",
+      "$value": 0.45
+    },
+    "loading-opacity": {
+      "$type": "number",
+      "$value": 0.7
     }
   }
 }

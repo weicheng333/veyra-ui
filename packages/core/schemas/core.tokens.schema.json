@@ -1,0 +1,238 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veyra.dev/schemas/core.tokens.schema.json",
+  "title": "Veyra core tokens",
+  "description": "Style-independent foundations shared by all Veyra themes. Token groups use DTCG-style $type/$value leaves.",
+  "type": "object",
+  "required": [
+    "meta",
+    "spacing",
+    "geometry",
+    "typography",
+    "motion",
+    "control",
+    "state"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "spacing": {
+      "$ref": "#/$defs/tokenGroup"
+    },
+    "geometry": {
+      "$ref": "#/$defs/tokenGroup"
+    },
+    "typography": {
+      "$ref": "#/$defs/tokenGroup"
+    },
+    "motion": {
+      "$ref": "#/$defs/tokenGroup"
+    },
+    "control": {
+      "$ref": "#/$defs/tokenGroup"
+    },
+    "state": {
+      "$ref": "#/$defs/tokenGroup"
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "meta": {
+      "type": "object",
+      "required": [
+        "name",
+        "version",
+        "status",
+        "description"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "provisional",
+            "stable"
+          ]
+        },
+        "description": {
+          "type": "string"
+        },
+        "format": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "tokenGroup": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/token"
+      }
+    },
+    "token": {
+      "type": "object",
+      "required": [
+        "$type",
+        "$value"
+      ],
+      "properties": {
+        "$type": {
+          "enum": [
+            "dimension",
+            "fontFamily",
+            "duration",
+            "cubicBezier",
+            "color",
+            "number"
+          ]
+        },
+        "$value": {},
+        "$description": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "$type": {
+                "const": "dimension"
+              }
+            },
+            "required": [
+              "$type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "$value": {
+                "type": "string",
+                "pattern": "^-?[0-9]+(\\.[0-9]+)?(px|rem|em|%)$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "$type": {
+                "const": "duration"
+              }
+            },
+            "required": [
+              "$type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "$value": {
+                "type": "string",
+                "pattern": "^[0-9]+(\\.[0-9]+)?(ms|s)$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "$type": {
+                "const": "fontFamily"
+              }
+            },
+            "required": [
+              "$type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "$value": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "$type": {
+                "const": "cubicBezier"
+              }
+            },
+            "required": [
+              "$type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "$value": {
+                "type": "array",
+                "minItems": 4,
+                "maxItems": 4,
+                "items": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "$type": {
+                "const": "color"
+              }
+            },
+            "required": [
+              "$type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "$value": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "$type": {
+                "const": "number"
+              }
+            },
+            "required": [
+              "$type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "$value": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

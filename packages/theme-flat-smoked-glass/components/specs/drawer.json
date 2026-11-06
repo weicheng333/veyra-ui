@@ -1,24 +1,124 @@
 {
+  "$schema": "../../schemas/component.spec.schema.json",
   "id": "drawer",
-  "status": "draft",
-  "material": "flat-smoked-glass-v5",
-  "shapeRole": "panel",
-  "content": [
-    "header/title",
-    "close action",
-    "scrollable body",
-    "optional footer/actions"
+  "name": "Drawer",
+  "status": "implemented",
+  "category": "feedback",
+  "summary": "Element Plus drawer themed by the V5 adapter for inspector and contextual editing surfaces.",
+  "anatomy": [
+    {
+      "part": "overlay",
+      "description": "Modal scrim; visually separate from the material.",
+      "required": true
+    },
+    {
+      "part": "panel",
+      "description": "Drawer surface with panel radius and edge lighting.",
+      "required": true
+    },
+    {
+      "part": "header",
+      "description": "Title and close button; close must be keyboard reachable.",
+      "required": true
+    },
+    {
+      "part": "body",
+      "description": "Scrollable content area.",
+      "required": true
+    },
+    {
+      "part": "footer",
+      "description": "Optional action row."
+    }
   ],
-  "states": [
-    "opening",
-    "open",
-    "closing"
+  "variants": [
+    {
+      "id": "rtl",
+      "label": "Right to left",
+      "description": "Inspector pattern; panel enters from the right.",
+      "classes": [
+        "el-drawer",
+        "rtl"
+      ]
+    },
+    {
+      "id": "ltr",
+      "label": "Left to right",
+      "description": "Navigation or filter panel from the left.",
+      "classes": [
+        "el-drawer",
+        "ltr"
+      ]
+    }
   ],
-  "rules": [
-    "Treat the drawer surface and page scrim as separate layers.",
-    "Keep body content scroll independent from the header/footer where appropriate."
+  "sizes": [
+    {
+      "id": "compact",
+      "label": "Compact",
+      "height": "320px",
+      "paddingX": "16px",
+      "fontSize": "14px",
+      "class": "el-drawer--compact"
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "height": "380px",
+      "paddingX": "20px",
+      "fontSize": "14px",
+      "class": "el-drawer"
+    },
+    {
+      "id": "comfortable",
+      "label": "Comfortable",
+      "height": "480px",
+      "paddingX": "24px",
+      "fontSize": "14px",
+      "class": "el-drawer--large"
+    }
   ],
-  "pendingDecisions": [
-    "Define width by breakpoint, side, scrim, motion, nested drawer and responsive behavior."
-  ]
+  "states": {
+    "default": {
+      "description": "Closed; no overlay."
+    },
+    "hover": {
+      "description": "Close button and actions use their own hover states."
+    },
+    "focusVisible": {
+      "description": "Focus moves into the drawer; the close button shows a visible focus ring.",
+      "tokens": {
+        "outline": "2px solid rgba(245, 106, 28, 0.85)"
+      }
+    },
+    "pressed": {
+      "description": "Only internal buttons have pressed states."
+    },
+    "disabled": {
+      "description": "Not applicable; do not render a disabled drawer."
+    }
+  },
+  "tokens": {
+    "surface": "--dsg-glass-background",
+    "overlay": "rgba(0,0,0,.58)",
+    "radius": "22px 0 0 22px",
+    "shadow": "0 18px 50px rgba(0,0,0,.48)"
+  },
+  "accessibility": {
+    "role": "dialog",
+    "keyboard": [
+      "Escape closes",
+      "Tab cycles inside the drawer (Element Plus focus trap)",
+      "Focus returns to the trigger on close"
+    ],
+    "focus": "Initial focus enters the drawer; the close button is always reachable.",
+    "contrast": "Body text #c5c5ca on #29292e exceeds 5:1; title #e7e7e9 exceeds 7:1.",
+    "notes": [
+      "Set a meaningful title.",
+      "Avoid placing another modal inside the drawer."
+    ]
+  },
+  "examples": {
+    "elementPlus": "<el-drawer v-model=\"visible\" title=\"Node inspector\" direction=\"rtl\" size=\"380px\">\n  <el-input v-model=\"name\" />\n</el-drawer>",
+    "html": "<section role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-title\">\n  <h2 id=\"drawer-title\">Node inspector</h2>\n</section>"
+  }
 }

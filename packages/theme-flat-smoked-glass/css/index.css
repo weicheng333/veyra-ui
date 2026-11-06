@@ -96,3 +96,106 @@
 .dsg-glass[aria-disabled="true"], .dsg-glass:disabled { opacity: 0.45; pointer-events: none; }
 
 @media (prefers-reduced-motion: reduce) { .dsg-glass--interactive { transition: none; } }
+
+/* Size and density variants. Keep the default comfortable to preserve the
+   original V5 pill proportions. */
+.dsg-control--compact {
+  --dsg-control-height: var(--uds-control-height-compact);
+  --dsg-control-padding-x: var(--uds-control-padding-x-compact);
+  --dsg-control-gap: var(--uds-control-gap-compact);
+  --dsg-control-font-size: 13px;
+}
+.dsg-control--standard {
+  --dsg-control-height: var(--uds-control-height-standard);
+  --dsg-control-padding-x: var(--uds-control-padding-x-standard);
+  --dsg-control-gap: var(--uds-control-gap-standard);
+  --dsg-control-font-size: 14px;
+}
+.dsg-control--comfortable {
+  --dsg-control-height: var(--uds-control-height-comfortable);
+  --dsg-control-padding-x: var(--uds-control-padding-x-comfortable);
+  --dsg-control-gap: var(--uds-control-gap-comfortable);
+  --dsg-control-font-size: 14px;
+}
+.dsg-button--v5 {
+  min-height: var(--dsg-control-height, var(--uds-control-height-comfortable));
+  padding: 0 var(--dsg-control-padding-x, var(--uds-control-padding-x-comfortable));
+  gap: var(--dsg-control-gap, var(--uds-control-gap-comfortable));
+  font-size: var(--dsg-control-font-size, 14px);
+}
+.dsg-list-item--v1 {
+  min-height: var(--dsg-control-height, var(--uds-control-height-compact));
+  padding: var(--uds-space-4) var(--dsg-control-padding-x, var(--uds-space-4));
+  gap: var(--dsg-control-gap, var(--uds-space-3));
+  font-size: var(--dsg-control-font-size, 14px);
+}
+.dsg-card--v1 { padding: var(--dsg-control-padding-x, var(--uds-space-4)); }
+
+/* Static state classes: used by the documented preview state matrix and by
+   tests; interactive elements still get their states from pseudo-classes. */
+.dsg-glass--interactive.is-hover,
+.dsg-glass--interactive[data-state="hover"] { filter: brightness(1.025); }
+.dsg-glass--interactive.is-pressed,
+.dsg-glass--interactive[data-state="pressed"] { transform: translateY(1px); filter: brightness(0.96); }
+.dsg-glass--interactive.is-focus-visible,
+.dsg-glass--interactive[data-state="focus-visible"] {
+  outline: var(--uds-focus-ring-width, 2px) solid var(--uds-focus-ring-color, rgba(245, 106, 28, 0.85));
+  outline-offset: var(--uds-focus-ring-offset, 3px);
+}
+.dsg-glass--interactive.is-disabled,
+.dsg-glass--interactive[data-state="disabled"],
+.dsg-glass[aria-disabled="true"] {
+  opacity: var(--uds-state-disabled-opacity, 0.45);
+  pointer-events: none;
+}
+
+/* Visible global focus treatment for any theme-owned interactive surface. */
+.dsg-glass--interactive:focus-visible {
+  outline: var(--uds-focus-ring-width, 2px) solid var(--uds-focus-ring-color, rgba(245, 106, 28, 0.85));
+  outline-offset: var(--uds-focus-ring-offset, 3px);
+}
+
+/* Responsive and asynchronous component states. */
+.dsg-glass--loading,
+.dsg-glass[aria-busy="true"] {
+  opacity: var(--uds-state-loading-opacity, 0.7);
+  pointer-events: none;
+}
+.dsg-glass--error {
+  border-color: rgba(224, 106, 106, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(224, 106, 106, 0.35), var(--dsg-shadow-v5);
+}
+.dsg-state-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uds-space-2);
+  min-height: 112px;
+  padding: var(--uds-space-5);
+  color: var(--dsg-text-muted, #85858e);
+  text-align: center;
+}
+.dsg-state-empty strong { color: var(--dsg-text-primary, #e7e7e9); font-size: 14px; }
+.dsg-state-empty small { font-size: 12px; }
+.dsg-state-error-text { color: #f0a0a0; font-size: 12px; }
+.dsg-skeleton-line {
+  display: block;
+  height: 8px;
+  width: 100%;
+  border-radius: var(--dsg-radius-pill, 999px);
+  background: linear-gradient(90deg, rgba(255,255,255,.06), rgba(255,255,255,.13), rgba(255,255,255,.06));
+  background-size: 200% 100%;
+  animation: dsg-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes dsg-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@media (max-width: 560px) {
+  .dsg-list-item--v1 { flex-wrap: wrap; }
+  .dsg-button--v5 { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsg-skeleton-line { animation: none; }
+}

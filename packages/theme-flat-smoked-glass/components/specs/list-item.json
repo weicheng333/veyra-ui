@@ -1,28 +1,51 @@
 {
+  "$schema": "../../schemas/component.spec.schema.json",
   "id": "list-item",
-  "status": "draft",
-  "material": "flat-smoked-glass-v5",
-  "shapeRole": "standard",
-  "content": [
-    "leading icon/avatar",
-    "title",
-    "description",
-    "optional metadata",
-    "trailing action/status"
+  "name": "List Item",
+  "status": "implemented",
+  "category": "data",
+  "summary": "Compact structured row for device, navigation or metadata lists.",
+  "anatomy": [
+    { "part": "root", "description": "Row surface; can be static or an interactive list row.", "required": true },
+    { "part": "leading", "description": "Icon or avatar." },
+    { "part": "copy", "description": "Primary label and supporting metadata.", "required": true },
+    { "part": "trailing", "description": "Status dot, count or action." }
   ],
-  "states": [
-    "default",
-    "hover",
-    "selected",
-    "focused",
-    "disabled",
-    "dragging"
+  "variants": [
+    { "id": "static", "label": "Static row", "description": "Non-interactive device row.", "classes": ["dsg-glass", "dsg-glass--standard", "dsg-list-item--v1"] },
+    { "id": "interactive", "label": "Interactive row", "description": "Row rendered as a button or link with the shared focus ring.", "classes": ["dsg-glass", "dsg-glass--standard", "dsg-list-item--v1", "dsg-glass--interactive"] }
   ],
-  "rules": [
-    "Support dense and comfortable density variants.",
-    "Keep selection state distinct from hover state."
+  "sizes": [
+    { "id": "compact", "label": "Compact", "height": "44px", "paddingX": "12px", "fontSize": "13px", "class": "dsg-control--compact" },
+    { "id": "standard", "label": "Standard", "height": "56px", "paddingX": "16px", "fontSize": "14px", "class": "dsg-control--standard" },
+    { "id": "comfortable", "label": "Comfortable", "height": "64px", "paddingX": "20px", "fontSize": "14px", "class": "dsg-control--comfortable" }
   ],
-  "pendingDecisions": [
-    "Define row heights, divider policy, drag handle and nested list behavior."
-  ]
+  "density": [
+    { "id": "compact", "label": "Compact", "gap": "8px", "paddingY": "8px" },
+    { "id": "standard", "label": "Standard", "gap": "12px", "paddingY": "16px" },
+    { "id": "comfortable", "label": "Comfortable", "gap": "16px", "paddingY": "20px" }
+  ],
+  "states": {
+    "default": { "description": "Static row material." },
+    "hover": { "description": "Only interactive rows brighten slightly.", "tokens": { "filter": "brightness(1.025)" } },
+    "focusVisible": { "description": "Interactive rows use the shared 2px focus ring.", "tokens": { "outline": "2px solid rgba(245, 106, 28, 0.85)" } },
+    "pressed": { "description": "Interactive rows translate down 1px.", "tokens": { "transform": "translateY(1px)" } },
+    "disabled": { "description": "45% opacity and no pointer events for unavailable rows." }
+  },
+  "tokens": {
+    "surface": "--dsg-glass-background",
+    "gap": "--uds-space-3",
+    "padding": "--uds-space-4",
+    "statusSuccess": "--dsg-status-success"
+  },
+  "accessibility": {
+    "role": "listitem inside a list, or button/link when interactive",
+    "keyboard": ["Tab reaches interactive rows only", "Enter/Space activates a button row"],
+    "focus": "Interactive rows use the shared focus ring; static rows are not tabbable.",
+    "contrast": "Primary text #e7e7e9 exceeds 7:1; metadata #85858e exceeds 4.5:1.",
+    "notes": ["Use a semantic list for grouped rows.", "Do not make only the trailing action clickable while the row looks clickable."]
+  },
+  "examples": {
+    "html": "<div role=\"list\">\n  <div role=\"listitem\" class=\"dsg-glass dsg-glass--standard dsg-list-item--v1\">\n    <span aria-hidden=\"true\">⌂</span>\n    <span>Home hub · Primary device EL-0401</span>\n  </div>\n</div>"
+  }
 }

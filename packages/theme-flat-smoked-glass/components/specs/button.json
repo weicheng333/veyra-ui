@@ -1,34 +1,58 @@
 {
+  "$schema": "../../schemas/component.spec.schema.json",
   "id": "button",
-  "status": "draft",
-  "material": "flat-smoked-glass-v5",
-  "shapeRole": "pill",
-  "referenceSize": {
-    "height": "72px",
-    "horizontalPadding": "17px",
-    "contentGap": "12px"
+  "name": "Button",
+  "status": "implemented",
+  "category": "basic",
+  "summary": "Pill-shaped action control built on the V5 glass surface. Supports native CSS and an Element Plus adapter.",
+  "anatomy": [
+    { "part": "root", "description": "Interactive glass pill; owns radius, surface and focus ring.", "required": true },
+    { "part": "icon", "description": "Optional leading glyph or brand mark; decorative when the label is present." },
+    { "part": "label", "description": "Short action verb; the accessible name.", "required": true }
+  ],
+  "variants": [
+    { "id": "pill-solid", "label": "Pill / solid", "description": "Default V5 smoked-glass pill with light top-left and bottom-right edges.", "classes": ["dsg-glass", "dsg-glass--pill", "dsg-button--v5", "dsg-glass--interactive"] },
+    { "id": "pill-secondary", "label": "Pill / secondary", "description": "Lower-emphasis action using the same surface with muted label and a success dot.", "classes": ["dsg-glass", "dsg-glass--pill", "dsg-button--v5", "dsg-glass--interactive"] },
+    { "id": "element-plus", "label": "Element Plus", "description": "Element Plus button themed by the optional adapter; semantic types remain Element Plus types.", "classes": ["el-button", "el-button--primary"] }
+  ],
+  "sizes": [
+    { "id": "compact", "label": "Compact", "height": "44px", "paddingX": "12px", "fontSize": "13px", "radius": "999px", "class": "dsg-control--compact" },
+    { "id": "standard", "label": "Standard", "height": "56px", "paddingX": "16px", "fontSize": "14px", "radius": "999px", "class": "dsg-control--standard" },
+    { "id": "comfortable", "label": "Comfortable", "height": "72px", "paddingX": "17px", "fontSize": "14px", "radius": "999px", "class": "dsg-control--comfortable" }
+  ],
+  "density": [
+    { "id": "compact", "label": "Compact", "gap": "8px", "paddingY": "6px" },
+    { "id": "standard", "label": "Standard", "gap": "12px", "paddingY": "10px" },
+    { "id": "comfortable", "label": "Comfortable", "gap": "16px", "paddingY": "14px" }
+  ],
+  "states": {
+    "default": { "description": "Static V5 material; no brightness change." },
+    "hover": { "description": "Small brightness increase and slightly stronger edge visibility; corner-light direction must not change.", "tokens": { "filter": "brightness(1.025)" } },
+    "focusVisible": { "description": "2px accent ring outside the control, independent of the glass edge.", "tokens": { "outline": "2px solid rgba(245, 106, 28, 0.85)", "outlineOffset": "3px" } },
+    "pressed": { "description": "1px downward translation; no surface-color flash.", "tokens": { "transform": "translateY(1px)" } },
+    "disabled": { "description": "45% opacity, pointer events disabled; use aria-disabled for custom controls.", "tokens": { "opacity": "0.45" } },
+    "loading": { "description": "Reserved state; show a progress indicator and keep the button width stable.", "tokens": { "ariaBusy": "true" } }
   },
-  "content": [
-    "optional leading icon",
-    "label",
-    "optional trailing icon"
-  ],
-  "states": [
-    "default",
-    "hover",
-    "focus-visible",
-    "pressed",
-    "disabled",
-    "loading"
-  ],
-  "rules": [
-    "Use the approved V5 material without changing its gradient layer order.",
-    "Keep text and icon above material pseudo-elements.",
-    "Do not add a broad convex highlight."
-  ],
-  "pendingDecisions": [
-    "Define compact/standard sizes.",
-    "Define icon-only and destructive variants.",
-    "Validate keyboard focus treatment."
-  ]
+  "tokens": {
+    "surface": "--dsg-glass-background",
+    "shadow": "--dsg-shadow-v5",
+    "radius": "--dsg-radius-pill",
+    "heightCompact": "--uds-control-height-compact",
+    "heightStandard": "--uds-control-height-standard",
+    "heightComfortable": "--uds-control-height-comfortable",
+    "focusRing": "--uds-focus-ring-color",
+    "disabledOpacity": "--uds-state-disabled-opacity"
+  },
+  "accessibility": {
+    "role": "button",
+    "keyboard": ["Enter activates", "Space activates on keyup", "Tab moves focus"],
+    "focus": "Visible 2px accent focus ring with 3px offset; never rely on the glass edge alone.",
+    "contrast": "Label uses --dsg-text-primary (#e7e7e9) on a #29292e–#2e2e33 surface; measured contrast is above 7:1.",
+    "notes": ["Icon-only buttons require an aria-label.", "Do not use a div as a button."]
+  },
+  "examples": {
+    "html": "<button class=\"dsg-glass dsg-glass--pill dsg-button--v5 dsg-glass--interactive\">Connect to Alexa</button>",
+    "elementPlus": "<el-button type=\"primary\">Connect</el-button>",
+    "notes": "Add dsg-control--compact or dsg-control--comfortable for alternate heights."
+  }
 }
