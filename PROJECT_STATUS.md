@@ -3,7 +3,7 @@
 - Project: Veyra Design System (official website for Veyra UI)
 - Version: 0.3.0
 - npm packages: `@veyra-ui/core`, `@veyra-ui/theme-flat-smoked-glass`
-- GitHub repository: `veyra-ui` — local git initialized with `main`, `feature/veyra-rebrand`, `feature/components-page-and-turbo`; `origin` configured to `https://github.com/weicheng333/veyra-ui.git` (repo not created/pushed yet; GitHub CLI token needs re-authentication).
+- GitHub repository: `veyra-ui` — pushed to `git@github.com:weicheng333/veyra-ui.git` (private). Default branch `main` at `v0.3.0`; tags `v0.2.0` and `v0.3.0` pushed. Feature branches `feature/veyra-rebrand` and `feature/components-page-and-turbo` remain local only.
 - Repository model: pnpm Monorepo
 - Official site: Vue 3 + TypeScript + Vite + Vue Router
 - Current theme package: Flat Smoked Glass V5
