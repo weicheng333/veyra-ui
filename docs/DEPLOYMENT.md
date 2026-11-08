@@ -94,6 +94,13 @@ DEPLOY_SHA=$(git rev-parse --short HEAD) \
 bash scripts/ci-publish.sh
 ```
 
+更新服务器上的发布器（改完仓库里的 `scripts/deploy.sh` 之后必须同步，否则两侧行为会分叉）：
+
+```bash
+scp scripts/deploy.sh ecs-veyra:/var/www/veyra/deploy.sh
+ssh ecs-veyra 'chown root:root /var/www/veyra/deploy.sh && chmod 755 /var/www/veyra/deploy.sh && bash -n /var/www/veyra/deploy.sh'
+```
+
 ### 4.3 deploy.sh 子命令
 
 ```bash
