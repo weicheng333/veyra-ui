@@ -95,8 +95,9 @@ Parked as an optional item; it depends on real demand. Safe boundary: hue, lumin
 - [x] Confirm the Region-site build cluster type: VPC-hosted (recommended option chosen).
 - [x] Add organization egress IPs `47.94.144.69/32` and `39.107.96.88/32` to the ECS security group for TCP 22; if builds reach the ECS over the VPC network, narrow the rule to the VPC CIDR instead.
 - [x] Serve `index.html` with no-cache and hashed assets with long cache lifetimes.
-- [ ] Complete the Alibaba Cloud ICP filing for `cursortrial.top` (decision A, 2026-11-09; the Hong Kong migration plan was dropped on cost). Precondition: the Beijing ECS must be prepaid with ≥3 months remaining — pay-as-you-go instances do not qualify.
+- [ ] Complete the Alibaba Cloud ICP filing for `cursortrial.top` (decision A, 2026-11-09; the Hong Kong migration plan was dropped on cost). Precondition (official wording, 2026-11): China-mainland node, **prepaid**, **cumulative purchase duration > 3 months** — explicitly independent of the remaining term, so a nearly-expiring instance still qualifies while a pay-as-you-go one does not — plus public bandwidth purchased. Each ECS grants 5 free filing codes, one domain per code. Full runbook: `docs/ICP_FILING.md`.
 - [ ] Show the ICP filing number in the site footer with a link to the MIIT query system once the filing is granted.
+- [ ] Complete the public-security (公安联网) filing on the national security platform within 30 days after the ICP filing is granted — a separate obligation from the ICP filing.
 - [ ] Create the VPC-hosted build cluster in the Beijing Region (prerequisite for running the Yunxiao pipelines).
 - [x] Publish and roll back by hand through the real release contract (`scripts/ci-publish.sh` → `scripts/deploy.sh`: atomic symlink swap, health-checked, auto-rollback on failure, 5 releases retained). See `docs/DEPLOYMENT.md`.
 - [ ] Verify the first pipeline-driven deployment end to end (needs the VPC build cluster) and the Cloudflare cache invalidation after a release.

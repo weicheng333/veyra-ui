@@ -185,7 +185,7 @@ ssh ... 'bash /var/www/veyra/deploy.sh prod rollback 9ca68a1'
 
 | 项 | 阻塞 | 影响 |
 |---|---|---|
-| ICP 备案 `cursortrial.top` | 需用户在阿里云提交（主体已备案，走「新增网站」） | 只挡外部 443；通过后零改动 |
+| ICP 备案 `cursortrial.top` | 需用户在阿里云提交（主体已备案，走「新增网站」）；逐步手册见 `docs/ICP_FILING.md` | 只挡外部 443；通过后零改动 |
 | VPC 托管构建集群 | 需用户在北京地域创建（VPC + 交换机 + 安全组 + 出公网） | 只挡云效跑流水线；`ci-publish.sh` 已本机实测 |
 | Cloudflare 切 Full (strict) | 可选 | 现在本来就 525，切了也不中断 |
 | JS/CSS 拆包 | — | 首屏 1.27 MB，性能优化项 |
