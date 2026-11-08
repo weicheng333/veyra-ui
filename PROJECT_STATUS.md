@@ -16,7 +16,8 @@
 - Build system: Turborepo (`turbo run build` / `turbo run typecheck`), local cache verified; no Turborepo key required locally
 - Official landing: SpaceX-inspired full-screen homepage with a direct **Explore** entry into the internal platform
 - Local build verification: `pnpm typecheck` and `pnpm build` pass; production preview checked on all routes (desktop 1440px and mobile 390px).
-- Remote deployment: Not configured; user plans to deploy later.
+- Remote deployment: **live at the origin** (ECS `123.56.12.78`, nginx + releases/symlink contract). `scripts/ci-publish.sh` (CI side) → `scripts/deploy.sh` (server side, `/var/www/veyra/deploy.sh`) does atomic switching, a four-probe health check, automatic rollback and keeps the 5 newest releases. prod and staging both serve commit `9ca68a1`; all routes verified in-place. Public HTTPS is still blocked by the missing ICP filing for `cursortrial.top` (SNI interception → Cloudflare 525) — see `docs/DEPLOYMENT.md`.
+- Pipelines: `.workflow/staging.yml` (develop push) and `.workflow/prod.yml` (main, manual) for Yunxiao Flow; still need the VPC build cluster ID + Codeup service connection ID before they can run.
 - Local migration: Repository is self-contained; clone/extract and run the commands in `docs/LOCAL_DEVELOPMENT.md`.
 - Deferred: new-style creation workflow and image-to-code reconstruction history.
 

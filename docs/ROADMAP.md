@@ -89,10 +89,14 @@ Parked as an optional item; it depends on real demand. Safe boundary: hue, lumin
 - [x] `pnpm typecheck` succeeds.
 - [x] `pnpm build` succeeds.
 - [x] `apps/showcase/dist` is generated.
-- [ ] Static host is configured with SPA history fallback.
-- [ ] Check root and nested routes on the deployed domain.
+- [x] Static host is configured with SPA history fallback (`try_files $uri $uri/ /index.html` on both server blocks).
+- [x] Check root and nested routes on the deployed domain — verified on the origin with `curl -k --resolve <host>:443:127.0.0.1`; public access still needs the ICP filing.
 - [x] Decide the staging hostname (`test.cursortrial.top`) and the code repository host (Yunxiao Codeup `veyraui`).
 - [x] Confirm the Region-site build cluster type: VPC-hosted (recommended option chosen).
-- [ ] Add organization egress IPs `47.94.144.69/32` and `39.107.96.88/32` to the ECS security group for TCP 22; if builds reach the ECS over the VPC network, narrow the rule to the VPC CIDR instead.
-- [ ] Serve `index.html` with no-cache and hashed assets with long cache lifetimes.
-- [ ] Verify the first pipeline deployment, cache invalidation and a rollback rehearsal.
+- [x] Add organization egress IPs `47.94.144.69/32` and `39.107.96.88/32` to the ECS security group for TCP 22; if builds reach the ECS over the VPC network, narrow the rule to the VPC CIDR instead.
+- [x] Serve `index.html` with no-cache and hashed assets with long cache lifetimes.
+- [ ] Complete the Alibaba Cloud ICP filing for `cursortrial.top` (decision A, 2026-11-09; the Hong Kong migration plan was dropped on cost). Precondition: the Beijing ECS must be prepaid with ≥3 months remaining — pay-as-you-go instances do not qualify.
+- [ ] Show the ICP filing number in the site footer with a link to the MIIT query system once the filing is granted.
+- [ ] Create the VPC-hosted build cluster in the Beijing Region (prerequisite for running the Yunxiao pipelines).
+- [x] Publish and roll back by hand through the real release contract (`scripts/ci-publish.sh` → `scripts/deploy.sh`: atomic symlink swap, health-checked, auto-rollback on failure, 5 releases retained). See `docs/DEPLOYMENT.md`.
+- [ ] Verify the first pipeline-driven deployment end to end (needs the VPC build cluster) and the Cloudflare cache invalidation after a release.

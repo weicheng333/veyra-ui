@@ -18,7 +18,7 @@
 | CI/CD | 阿里云云效 Flow，**地域组织（Region 站）** `veyraxplus-cn-beijing`（北京） |
 | 代码仓库 | 云效 Codeup `veyraui`，SSH 克隆地址 `veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git` |
 | 部署通道 | SSH + rsync |
-| ECS | CentOS Stream 9 64 位 UEFI；SSH 端口 22；允许密钥登录；22 入站当前仅放行一个本地 IP |
+| ECS | 阿里云 ECS 北京（CentOS Stream 9 64 位 UEFI；SSH 22；密钥登录；22 入站白名单：本地 IP + 云效出口）。HTTPS 待 ICP 备案（决策 A，2026-11-09，见约束 8） |
 | 生产域名 | `www.cursortrial.top`（根域 `cursortrial.top` 服务同一站点） |
 | 预发域名 | `test.cursortrial.top`（一级子域） |
 | 触发方式 | 预发：Codeup 合并请求；生产：手动运行 |
@@ -51,6 +51,7 @@
 5. **rsync 必须两侧都存在。** 在 ECS 上安装（`dnf install -y rsync`），并在 Flow 构建步骤中确保可用；默认构建镜像不一定自带。
 6. **Codeup 是流水线源**，预发触发直接使用 Codeup 合并请求；无需外部服务连接或 webhook。接线第 5 步时在 Flow 触发设置中确认合并请求触发。
 7. **仓库身份已统一。** `AGENTS.md` 与 `docs/PROJECT_CONTEXT.md` 现在记录双仓库：Codeup `veyraui` 为主仓库（remote `codeup`），GitHub `weicheng333/veyra-ui` 作为镜像（remote `origin`）持续同步。
+8. **`cursortrial.top` 无 ICP 备案，触发 SNI 拦截（2026-11-09 确认）。** 北京实例 443 上携带 `cursortrial.top` SNI 的 TLS ClientHello 被重置：ECS 本机测试 200 正常、Mac 直连以 IP 作 SNI 握手完整、Cloudflare 回源采样 6/6 全部 525。这是大陆服务器对未备案域名的强制行为，不是配置错误。注意区分：这台 ECS 的备案服务码状态显示「已备案」（冀ICP备2025124587号-1，2025-07-30），但站长工具查询确认 `cursortrial.top` 本身查无备案——该备案号下的网站域名并不是它。出路（决策 A）：对已有主体走「新增网站」流程把 `cursortrial.top` 加入备案，需先申请一个新的备案服务码绑定本台 ECS（一个服务码只能授权一个网站）。不得尝试用非标端口等方式规避拦截。
 
 ### 已确认决策（2026-11-08 / 11-09）
 - **预发域名：** `test.cursortrial.top`（一级子域；无需 Advanced Certificate Manager）。
@@ -157,8 +158,55 @@ curl -I http://www.cursortrial.top
 ### 凭据清单（只列名字，绝不进仓库）
 每个环境一对专用 ed25519 部署密钥；公钥写入部署用户的 `authorized_keys`，私钥 Base64 编码后存入 Flow 加密变量，仅在部署阶段解码为 `chmod 600` 的临时文件，用后删除。Origin CA 私钥、Cloudflare Token、云 AccessKey 或 SSH 私钥绝不进入仓库，也不传给构建阶段。
 
+### ICP 备案计划（决策 A，2026-11-09；香港迁移已废弃）
+- 主体已有备案号 `冀ICP备2025124587号-1`（2025-07-30），但其网站域名不是 `cursortrial.top`；站长工具查询确认该域名查无备案。
+- 路径：阿里云备案控制台 → **新增网站**（主体不变，只加域名）→ 先申请一个新的备案服务码绑定本台 ECS（一个服务码只能授权一个网站）→ 阿里云初审 → 管局审核 → 下发新备案号。主体已备案，新增网站通常比全新备案快（约 1-2 周）。
+- 备案期间可推进：任务 4（构建约定）、任务 5（云效流水线，22 端口部署通道不受拦截）、VPC 托管构建集群、`docs/DEPLOYMENT.md`；预发产物可以先部署到 `staging/current`，备案通过后域名即用。
+- 备案通过后：服务器零改动，直接验证 https；需在官网页脚展示备案号并链接至工信部查询系统（见 ROADMAP）。
+- 历史方案（香港迁移）已废弃：用户评估后认为为一个静态站再购一台服务器不划算。
+
 ### 停止点
 第 2 步完成的标志是：TLS 链路可以通过占位页验证。**不要**手工上传 `apps/showcase/dist`。第 3 步创建部署用户与密钥；第 5 步把占位 `current` symlink 替换为真实发布。
+
+注意：Codeup 对 `ssh -T` 探测请求一律返回 `Permission denied (publickey)`，只有真正的 git 操作（fetch/push）才做认证——探测结果不能说明公钥登记失败，用 `git ls-remote codeup` 或直接 push 验证。
+
+### 第 3 步操作手册 —— 部署用户、密钥与防火墙
+
+1. 在 ECS 创建两个部署用户，并把发布目录分别划给它们（预发流水线因此写不到生产目录）。
+```bash
+sudo useradd -m -s /bin/bash deploy-staging
+sudo useradd -m -s /bin/bash deploy-prod
+sudo chown -R deploy-staging:deploy-staging /var/www/veyra/staging
+sudo chown -R deploy-prod:deploy-prod /var/www/veyra/prod
+```
+
+2. 在本机（Mac）生成每环境一对部署密钥，无密码。
+```bash
+ssh-keygen -t ed25519 -f ~/.ssh/veyra_deploy_staging -N "" -C "veyra-deploy-staging"
+ssh-keygen -t ed25519 -f ~/.ssh/veyra_deploy_prod    -N "" -C "veyra-deploy-prod"
+```
+
+3. 把两个公钥分别装进对应部署用户的 `authorized_keys`（在 ECS 上执行，公钥内容从本机读取后粘贴）。
+```bash
+sudo mkdir -p /home/deploy-staging/.ssh /home/deploy-prod/.ssh
+# 将 veyra_deploy_staging.pub 的内容追加进 /home/deploy-staging/.ssh/authorized_keys
+# 将 veyra_deploy_prod.pub    的内容追加进 /home/deploy-prod/.ssh/authorized_keys
+sudo chmod 700 /home/deploy-staging/.ssh /home/deploy-prod/.ssh
+sudo chmod 600 /home/deploy-staging/.ssh/authorized_keys /home/deploy-prod/.ssh/authorized_keys
+sudo chown -R deploy-staging:deploy-staging /home/deploy-staging/.ssh
+sudo chown -R deploy-prod:deploy-prod /home/deploy-prod/.ssh
+```
+本机验证：`ssh -i ~/.ssh/veyra_deploy_prod deploy-prod@ECS_PUBLIC_IP 'echo ok'` 应输出 ok。
+
+4. ECS 安全组 TCP 22 追加两条 `/32` 白名单：`47.94.144.69`、`39.107.96.88`（云效组织出口 IP），保留现有本地 IP 规则。
+
+5. 私钥以 Base64 存入云效 Flow 加密变量（本机执行，内容只进云效变量，不进仓库、不进聊天）。
+```bash
+base64 -i ~/.ssh/veyra_deploy_staging | tr -d '\n' | pbcopy   # 粘贴为变量 DEPLOY_STAGING_KEY_B64（勾选加密）
+base64 -i ~/.ssh/veyra_deploy_prod    | tr -d '\n' | pbcopy   # 粘贴为变量 DEPLOY_PROD_KEY_B64（勾选加密）
+```
+
+6. 在云效控制台创建 VPC 托管构建集群：需要 VPC、交换机、安全组，并确保 VPC 具备出公网能力（NAT 网关 + EIP/SNAT），否则 Flow 无法下发调度指令。
 
 ## 稍后发布主题包
 发布前：
