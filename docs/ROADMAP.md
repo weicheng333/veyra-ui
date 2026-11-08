@@ -19,8 +19,8 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Browser review at 1440px, 390px and 320px, Explore navigation, back/forward, mobile menu, locale switch and overflow.
 - [x] Showcase navigation/layout revamp: left sidebar removed (full-width content), topbar nav right-aligned, gooey V5-glass active indicator, and roadmap hidden in production builds (`import.meta.env.PROD` hides the entry and a `beforeEnter` guard redirects `/roadmap` → `/`). Verified with Playwright across 1440/390/320px; gooey stretch, reduced-motion fallback and production hiding all pass.
 - [x] Theme detail documentation: transparent-at-rest gooey indicator (reusable `GooIndicator`), collapsible component-index sidebar (basic/form/data/feedback, scroll-spy + `localStorage`), single-column component sections, per-sample usage notes with inline code, and Native/Element Plus code tabs reusing the gooey indicator. Verified with Playwright at 1440/390/320px: all 7 sidebar targets, scroll-spy and bottom fallback, no initial indicator flash, code tab switching/fade, reduced motion and production roadmap hiding pass.
-- [x] Veyra rebrand: brand **Veyra**, component library **Veyra UI**, official website **Veyra Design System**, GitHub repository **veyra-ui**, npm scope **@veyra-ui** (`@veyra-ui/core` + `@veyra-ui/theme-flat-smoked-glass`), version **0.2.0**. Git initialized with `main` and `feature/veyra-rebrand`.
-- [x] Component gallery split into a dedicated page (`/themes/flat-smoked-glass-v5/components`); the theme detail page keeps material/specs/install and the **Explore components** button now navigates to the gallery.
+- [x] Veyra rebrand: brand **Veyra**, component library **Veyra UI**, official website **Veyra Design System**, GitHub repository **veyra-ui**, npm scope **@veyra-ui** (`@veyra-ui/core` + `@veyra-ui/theme-flat-glass`), version **0.2.0**. Git initialized with `main` and `feature/veyra-rebrand`.
+- [x] Component gallery split into a dedicated page (`/themes/flat-glass/components`); the theme detail page keeps material/specs/install and the **Explore components** button now navigates to the gallery.
 - [x] Route changes reset scroll to the top instantly (router `{ top: 0 }`, global smooth scrolling removed; in-page sidebar anchors remain smooth).
 - [x] Turborepo build pipeline (`turbo run build` / `turbo run typecheck`), local cache verified with `FULL TURBO`; no Turborepo key required locally, remote cache optional.
 - [x] Contained and trimmed the gooey active-tab liquid: inset 2px on every side, within a `.goo-clip` frame using `clip-path: inset(0 round 999px)` (the goo filter's blur escapes `overflow: hidden`), removing the orange layer's vertical overflow while preserving the horizontal goo stretch.
@@ -29,6 +29,10 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Copy cleanup: removed trailing full stops from landing/overview/platforms/roadmap/catalog/detail/component titles and descriptions (zh/en); single-line catalog hero; removed the "一个内核。三层交付。" capability heading.
 - [x] Added Vue DevTools to the development environment via `vite-plugin-vue-devtools` (dev-only; production builds unaffected).
 - [x] Nav active indicator edge fix: `.topnav` reserves 14px side padding (offset by `-14px` margins) so the frosted pill keeps symmetric 14px insets on the first and last tab; `measureActive()` now uses `getBoundingClientRect` floats while keeping the containment clamp. Verified at 320–1440px (`/explore`, `/themes`, `/roadmap` all 14/14).
+- [x] Theme class API: added single-class `.fg-button` / `.fg-card` / `.fg-list-item` / `.fg-panel` recipes; `.fg-glass` alone still renders the material on a bare element. Updated the theme README, button spec and component samples.
+- [x] Code-tab indicator fix: `.goo-surface` gets a uniform 1px hairline so the small capsule keeps a complete rounded outline (the top-right edge no longer disappears); `.code-head button:not(.code-tab)` keeps the copy accent without tinting the tab labels.
+- [x] Component gallery usage-mode split: a top-level Native CSS / Element Plus switch filters the sample grid, each sample's single code template and the sidebar; empty categories are hidden. Samples are numbered card 01 → status-dot 02 → button 03 → … → drawer 08, with a per-sample "为<组件>添加 <class> 类" hint; card 01 is a bare `fg-card`. Status dots are their own sample (`.fg-dot` + `fg-dot--danger / --success / --warning`) placed above the button; the button sample is extracted into `ButtonShowcase.vue` with its state buttons spread across the row, and the default button height uses the standard control height (56px). Button hover/active states were strengthened (live hover `brightness(1.15)`, active `scale(0.98)` + `brightness(0.88)`); the static `.is-hover` / `.is-pressed` demo classes are stronger (`brightness(1.3)` / `scale(0.95)` + `brightness(0.78)`) so the demo is more obvious than the live transition. Added the generic optional `.fg-laser` class (a white diagonal sheen sweeping across any material element once on hover in 0.55s, reduced-motion aware); the card sample and a sixth button specimen demonstrate it. Focus uses a soft `--fg-focus-glow` shadow. Added `.fg-scan` (looping amber scan) and `.fg-skeleton-dot`; the skeleton is a plain `fg-card` + padding composed of dot/line placeholders (no dedicated class). Removed the component state matrix and the async/empty/error block; the empty state is kept as a sample. Added the **Flat Surface** layer (`.fg-surface` + `--spec`/`--note`/`--stat`) as the quiet page-level surface, documented the **Flat Glass** family (one palette, two material layers + effects), and migrated the material page's reason cards to `.fg-surface`. The material page is dev-only (production redirects to the theme detail and hides its entry link). The glass background was refactored to compose from palette variables, and an experimental Rose palette is switchable from the components page's 配色 tab (smoked / rose). Added a first **内容与元素** sample (dots + `fg-text-muted` + `fg-device-icon`) and a **水平扫描** Visa-card sample (`.fg-scan--horizontal`); removed the standalone status-dot sample and the skeleton scan. Sidebar collapse got an elastic width transition, and the theme detail page got a suitable-app-types section. The gallery sidebar is now grouped by layer (Elements / Components / Effects / Compositions); the grid repeats those layer headings so the content order matches the sidebar; effects (`fg-laser`, `fg-scan`, `fg-scan--horizontal`) are their own group; the 扫描 sample shows both the vertical scan (device status card) and the horizontal scan (Visa card). Removed the list-item, empty-state and composition samples, flattened the components hero title, and added a dev material page at `/themes/flat-glass/material` (naming rationale + material layers) while deleting the theme-detail spec-overview; the landing page no longer has the #material / #themes sections. Docs-hero titles flow on one line and a title convention was recorded (no `<br />`; short titles nowrap with a mobile fallback), the footer lost the Vue suffix, the explore page dropped its live showcase stage, and the material page uses a single styled paragraph instead of the spec list and composites show a card + elements + scan.
+- [x] Add 极地薰衣草紫 / Polar Lavender as the third **peer color palette** of Flat Glass (alongside `smoked` and `rose`): exact 110deg three-stop gradient, palette geometry hooks, a complete smoked reset scope, design-intent JSON token + schema, Element Plus palette-hook refactor, three-way gallery switch and bilingual docs. Color palettes stay peers — no dedicated component sample, showcase component or page.
 - [ ] Verify Element Plus selector compatibility against the installed version.
 
 ## V1.1 — Token and component quality
@@ -47,9 +51,33 @@ Phase 2 (roadmap page) is complete. Details: `docs/COMPONENT_QUALITY.md`.
 - [ ] Add generated-file consistency checks.
 - [ ] Add Changesets or equivalent independent package versioning.
 - [ ] Add GitHub Actions for typecheck/build/package validation.
+- [ ] Website deployment pipeline on Alibaba Cloud Yunxiao Flow (staging by merge request, production by manual trigger) over SSH + rsync; baseline in the remote deployment section of `docs/LOCAL_DEVELOPMENT.md`.
 - [ ] Prepare npm publishing for the `@veyra-ui` scope (secrets only in CI settings).
 
+- [x] Rename the class prefix `dsg` → `fg` and the user-facing theme name to 「平面玻璃」/「Flat Glass」.
+- [x] Rename the package to `@veyra-ui/theme-flat-glass`.
+- [x] Add a dev-only architecture tree page (theme / sub-theme / content / plugin).
+- [x] Simplify the theme detail page (remove install band and standalone app-fit section; hero shows app-fit cards).
+- [x] Neutral smoked hover glow with a subtle layered lift.
+- [x] Explicit `smoked` palette scope so the default palette can be nested inside another palette.
+- [x] Show the available palettes in the gallery and annotate every sample snippet with its `data-palette` (only for palette-driven material elements; Element Plus samples use a `<section data-palette>` wrapper).
+- [x] Neutral smoked focus ring (`--fg-focus-light` / `--fg-focus-halo`).
+- [x] Apply the glass material and inner rim to more Element Plus surfaces (card, dialog, drawer, message, notification, popper).
+- [x] Rename the theme route to `/themes/flat-glass` and the internal material ids to `flat-glass`.
+- [x] Quick start stays below the hero on the theme detail page and now has its own three usage tabs: per-mode install command, entry import order and first component snippet (Native CSS / Element Plus / Arco Design Vue), plus one shared block for the three peer color palettes. The selected mode is mirrored into the detail page's own `?mode=` but is **not** propagated to the component gallery (its usage tab is independent page-local state; only the gallery's own `?mode=` deep link seeds it).
+- [x] Map Element Plus `--el-*` variables to the palette hooks so scoped palettes repaint third-party widgets.
+- [x] Document Rose palette usage (import → scope class → mixed palettes on the material page).
+
+## Optional — Theme editor
+Parked as an optional item; it depends on real demand. Safe boundary: hue, luminance, edge-light alpha and radius are editable; layer order, light direction and the no-blur rule stay locked.
+- [x] Compose the glass background per component so multiple palettes can coexist (scoped palette classes).
+- [ ] Parametric CSS-variable generation (hue / luminance / edge alpha / radius).
+- [ ] Live preview plus CSS / JSON export.
+- [ ] Save, name and share palette presets.
+
 ## V1.3 — Additional adapters
+- [x] Arco Design Vue CSS adapter (`@arco-design/web-vue >=2.50.0 <3`): Button / Divider / Table / Skeleton, semantic token mapping, Vue-specific fixed colors, overlay tokens and three peer color palettes.
+- [ ] Evaluate an Arco Design React adapter separately — `@arco-design/web-react` renders different DOM (Skeleton / Divider / popups), so the Vue adapter cannot be reused.
 - [ ] Evaluate Ant Design adapter.
 - [ ] Evaluate Naive UI adapter.
 - [ ] Validate React usage with the native CSS entry.
@@ -63,3 +91,8 @@ Phase 2 (roadmap page) is complete. Details: `docs/COMPONENT_QUALITY.md`.
 - [x] `apps/showcase/dist` is generated.
 - [ ] Static host is configured with SPA history fallback.
 - [ ] Check root and nested routes on the deployed domain.
+- [x] Decide the staging hostname (`test.cursortrial.top`) and the code repository host (Yunxiao Codeup `veyraui`).
+- [x] Confirm the Region-site build cluster type: VPC-hosted (recommended option chosen).
+- [ ] Add organization egress IPs `47.94.144.69/32` and `39.107.96.88/32` to the ECS security group for TCP 22; if builds reach the ECS over the VPC network, narrow the rule to the VPC CIDR instead.
+- [ ] Serve `index.html` with no-cache and hashed assets with long cache lifetimes.
+- [ ] Verify the first pipeline deployment, cache invalidation and a rollback rehearsal.

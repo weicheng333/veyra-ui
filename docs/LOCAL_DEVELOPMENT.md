@@ -1,29 +1,170 @@
-# Local development and remote deployment
+# 本地开发与远程部署
 
-## Move this repository to a local machine
-1. Extract or clone the repository.
-2. Install Node.js 20+.
-3. Enable Corepack and activate the pinned pnpm version: `corepack enable` then `corepack prepare pnpm@9.15.4 --activate` (or install pnpm 9.15+ using your preferred method).
-4. Run `pnpm install` from the repository root (this also installs Turborepo).
-5. Run `pnpm dev` to start the official website.
-6. Run `pnpm typecheck` and `pnpm build` before committing. Both root scripts run through Turborepo (`turbo run …`); no global turbo install or key is required. Remote caching is optional and requires Vercel Remote Cache credentials (`TURBO_TOKEN`, `TURBO_TEAM`).
+## 将仓库迁移到本地机器
+1. 解压或克隆仓库。
+2. 安装 Node.js 20+。
+3. 启用 Corepack 并激活锁定的 pnpm 版本：`corepack enable`，然后 `corepack prepare pnpm@9.15.4 --activate`（或用你偏好的方式安装 pnpm 9.15+）。
+4. 在仓库根目录运行 `pnpm install`（同时会安装 Turborepo）。
+5. 运行 `pnpm dev` 启动官方网站。
+6. 提交前运行 `pnpm typecheck` 和 `pnpm build`。两个根脚本都通过 Turborepo 执行（`turbo run …`），无需全局安装 turbo 或配置 key。远程缓存是可选的，需要 Vercel Remote Cache 凭据（`TURBO_TOKEN`、`TURBO_TEAM`）。
 
-## Deploy the official site later
-The showcase is a Vite single-page application. Build output:
+## 远程部署基线
 
+远程主机已选定：Cloudflare 后面的阿里云 ECS（CentOS Stream 9 x86_64 UEFI），CI/CD 使用**阿里云云效（Flow）**。这是六步计划的基线；第 1 步的三项决策已于 2026-11-08 确认。此处内容尚未应用到服务器。部署检查清单见 `docs/ROADMAP.md`。
+
+### 已确认环境
+| 项目 | 内容 |
+| --- | --- |
+| CI/CD | 阿里云云效 Flow，**地域组织（Region 站）** `veyraxplus-cn-beijing`（北京） |
+| 代码仓库 | 云效 Codeup `veyraui`，SSH 克隆地址 `veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git` |
+| 部署通道 | SSH + rsync |
+| ECS | CentOS Stream 9 64 位 UEFI；SSH 端口 22；允许密钥登录；22 入站当前仅放行一个本地 IP |
+| 生产域名 | `www.cursortrial.top`（根域 `cursortrial.top` 服务同一站点） |
+| 预发域名 | `test.cursortrial.top`（一级子域） |
+| 触发方式 | 预发：Codeup 合并请求；生产：手动运行 |
+| 构建产物 | `apps/showcase/dist`（Vite SPA，`createWebHistory`） |
+
+### 边界
+永不进入流水线：Origin CA 私钥、Cloudflare DNS 记录与 SSL 模式、ECS 安全组、Nginx TLS `server` 块。它们是一次性基础设施，需人工修改并经过 `nginx -t` 检查。
+
+只属于流水线：`pnpm build` -> `dist` -> `rsync` 到 `releases/<sha>` -> 原子切换 `current` symlink -> 健康检查 -> Cloudflare 缓存处理 -> 失败回滚。
+
+两半的唯一交汇点：Nginx `root` 指向固定的 `current` symlink。当 TLS 链路可以通过占位 `index.html` 验证后，手工工作即停止；`dist` 绝不手工上传。
+
+### 发布契约
 ```text
-apps/showcase/dist/
+/var/www/veyra/
+├── prod/
+│   ├── releases/<sha>/        # 不可变构建
+│   └── current -> releases/<sha>
+└── staging/
+    ├── releases/<sha>/
+    └── current -> releases/<sha>
+```
+一台 ECS 承载两个环境：两个 Nginx `server` 块监听 :443，按 `server_name` 分流，共用一张 Origin CA 证书。预发与生产使用不同的系统用户，避免预发流水线写入生产目录。由于路由使用 history 模式，每个 `server` 块都需要 `try_files $uri $uri/ /index.html;`；`/explore`、`/themes/...`（含 `/themes/flat-glass/components`）、`/guides/...` 和 `/` 都解析到同一个 `index.html`。
+
+### 第 1 步发现的约束
+1. **Universal SSL 只覆盖根域与一级子域。** `www.cursortrial.top` 被覆盖；`www.test.cursortrial.top` 是二级子域，免费套餐拿不到有效的边缘证书。要么把预发扁平化成一级子域（如 `test.cursortrial.top` 或 `staging.cursortrial.top`），要么购买 Advanced Certificate Manager / 上传自定义证书。扁平化免费，是推荐做法。
+2. **Origin CA 通配符只允许单级。** `*.*.example.com` 会被拒绝，但不同层级的多个通配符可以共存于同一张证书（`*.example.com` 加 `*.test.example.com`）。如果预发扁平化为一级，一张含 `cursortrial.top` 与 `*.cursortrial.top` 的证书即可覆盖两个环境。
+3. **该组织是地域组织（Region 站），没有公共构建集群。** 克隆主机 `veyraxplus-cn-beijing.devops.aliyuncs.com` 符合地域组织域名模式 `组织标识-地域标识.devops.aliyuncs.com`。地域组织不提供默认公共构建集群（北京 / 杭州 / 香港），必须先创建 VPC 托管构建集群或私有构建集群。因此文档里公共杭州集群的出口 IP（`47.96.173.226`、`116.62.173.28`）**不适用**。请从云效控制台组织详情页读取真实出口 IP，并以 `/32` 加入 TCP 22 白名单，保留现有本地 IP 规则。如果 VPC 托管集群通过内网访问 ECS，22 规则可以收窄为 VPC 网段。VPC 托管集群还要求 VPC 具备出公网能力（NAT 网关 + EIP/SNAT），否则 Flow 无法下发任务。这只影响第 3-5 步；第 2 步需要的是 TCP 443，不是 22。
+4. **`index.html` 必须以 `Cache-Control: no-cache` 提供**，带 hash 的静态资源则用长 `immutable` 缓存。否则 Cloudflare 会持续返回旧的 `index.html`，其引用的 hash 文件已被删除，部署成功也会白屏。
+5. **rsync 必须两侧都存在。** 在 ECS 上安装（`dnf install -y rsync`），并在 Flow 构建步骤中确保可用；默认构建镜像不一定自带。
+6. **Codeup 是流水线源**，预发触发直接使用 Codeup 合并请求；无需外部服务连接或 webhook。接线第 5 步时在 Flow 触发设置中确认合并请求触发。
+7. **仓库身份已统一。** `AGENTS.md` 与 `docs/PROJECT_CONTEXT.md` 现在记录双仓库：Codeup `veyraui` 为主仓库（remote `codeup`），GitHub `weicheng333/veyra-ui` 作为镜像（remote `origin`）持续同步。
+
+### 已确认决策（2026-11-08 / 11-09）
+- **预发域名：** `test.cursortrial.top`（一级子域；无需 Advanced Certificate Manager）。
+- **仓库：** 北京地域组织的云效 Codeup `veyraui`；SSH 克隆地址 `veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git`。默认分支 `main`；测试分支 `develop`（已定）。Git 远程：`origin` = GitHub 镜像 `weicheng333/veyra-ui`（保持同步用于公开推送），`codeup` = 主 Codeup 仓库。分支流向：feature 分支 -> 合并请求进 `develop`（通过合并请求触发部署预发）-> 合并请求进 `main`（手动触发生产）。注意：截至 2026-11-09，本机在旧、新两个地址上探测 Codeup SSH 均返回 `Permission denied (publickey)`；请核对 Codeup 个人设置里登记的公钥指纹是否与本机一致。
+- **构建集群：** VPC 托管（地域站没有公共集群）。组织详情页出口 IP：`47.94.144.69`、`39.107.96.88`。
+- **TCP 22：** 加入 `47.94.144.69/32` 与 `39.107.96.88/32`，并保留现有本地 IP 规则。如果 VPC 托管集群经内网访问 ECS，可把规则收窄为 VPC 网段，公网条目作为兜底。
+
+### DNS 与证书范围
+| 类型 | 名称 | 内容 | 代理 |
+| --- | --- | --- | --- |
+| A | `@` | ECS 公网 IPv4 | Proxied |
+| CNAME | `www` | `cursortrial.top` | Proxied |
+| CNAME | `test` | `cursortrial.top` | Proxied |
+
+一张 Origin CA 证书覆盖所有主机名：`cursortrial.top` 与 `*.cursortrial.top`（RSA 2048，PEM）。在 SSL/TLS → Overview 设为 **Full (strict)**，并开启 **Always Use HTTPS**。不要在 Nginx 里加 HTTP→HTTPS 跳转。
+
+### 第 2 步操作手册 —— 一次性 HTTPS 配置
+以下命令在 ECS 上以具备 sudo 权限的用户执行。任何证书或私钥内容都不应进入仓库或聊天记录。
+
+1. 在 **ECS 安全组**和主机防火墙放行 TCP 443；TCP 22 暂时保持限制。
+```bash
+sudo dnf install -y nginx rsync
+sudo firewall-cmd --permanent --add-service=https && sudo firewall-cmd --reload
+```
+若配置的软件源里没有 `nginx`，先启用 EPEL。若 firewalld 未运行，跳过 firewalld 两行。
+
+2. 安装 Origin CA 证书。
+```bash
+sudo mkdir -p /etc/nginx/ssl && sudo chmod 700 /etc/nginx/ssl
+# 将 Origin 证书粘贴进 /etc/nginx/ssl/origin.pem
+# 将私钥粘贴进   /etc/nginx/ssl/origin.key
+sudo chown root:root /etc/nginx/ssl/origin.pem /etc/nginx/ssl/origin.key
+sudo chmod 644 /etc/nginx/ssl/origin.pem
+sudo chmod 600 /etc/nginx/ssl/origin.key
 ```
 
-Upload this directory to the chosen static host. Configure fallback/rewrite so requests for `/explore`, `/themes/...` (including `/themes/flat-smoked-glass-v5/components`), `/guides/...` and `/roadmap` return `/index.html`; otherwise direct navigation to nested Vue Router routes may return 404. The landing page at `/` is served by the same `index.html`.
+3. 创建发布契约与占位页，让最终目录形态从第一天就存在。
+```bash
+sudo mkdir -p /var/www/veyra/prod/releases/placeholder /var/www/veyra/staging/releases/placeholder
+printf 'OK prod\n'    | sudo tee /var/www/veyra/prod/releases/placeholder/index.html
+printf 'OK staging\n' | sudo tee /var/www/veyra/staging/releases/placeholder/index.html
+sudo ln -sfn /var/www/veyra/prod/releases/placeholder    /var/www/veyra/prod/current
+sudo ln -sfn /var/www/veyra/staging/releases/placeholder /var/www/veyra/staging/current
+```
 
-No hosting provider or deployment credentials are assumed in this V1. Add the provider-specific workflow only after the remote host is chosen.
+4. 写入 `/etc/nginx/conf.d/veyra.conf`。两个环境共用一张证书和一个 :443 监听，按 `server_name` 分流。
+```nginx
+server {
+    listen 443 ssl;
+    server_name cursortrial.top www.cursortrial.top;
+    root /var/www/veyra/prod/current;
 
-## Publish theme packages later
-Before publishing:
-- Publish `@veyra-ui/core` before `@veyra-ui/theme-flat-smoked-glass`, because the theme package declares the core package as a dependency.
-- Confirm npm organization access to the `@veyra-ui` scope and run `npm login` locally (never commit tokens).
-- Decide public vs private package access.
-- Add package versioning (recommended: Changesets).
-- Configure npm token as a repository secret, never commit it.
-- Run package validation and test install from a clean sample app.
+    ssl_certificate /etc/nginx/ssl/origin.pem;
+    ssl_certificate_key /etc/nginx/ssl/origin.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location = /index.html { add_header Cache-Control "no-cache, no-store, must-revalidate"; }
+    location /assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+    location / { try_files $uri $uri/ /index.html; }
+}
+
+server {
+    listen 443 ssl;
+    server_name test.cursortrial.top;
+    root /var/www/veyra/staging/current;
+
+    ssl_certificate /etc/nginx/ssl/origin.pem;
+    ssl_certificate_key /etc/nginx/ssl/origin.key;
+    ssl_protocols TLSv1.2 TLSv1.3;
+
+    location = /index.html { add_header Cache-Control "no-cache, no-store, must-revalidate"; }
+    location /assets/ { add_header Cache-Control "public, max-age=31536000, immutable"; }
+    location / { try_files $uri $uri/ /index.html; }
+}
+
+server {
+    listen 443 ssl default_server;
+    server_name _;
+    ssl_certificate /etc/nginx/ssl/origin.pem;
+    ssl_certificate_key /etc/nginx/ssl/origin.key;
+    return 444;
+}
+```
+
+5. 先校验再重载，然后确认监听。
+```bash
+sudo nginx -t && sudo systemctl enable --now nginx
+sudo nginx -t && sudo systemctl reload nginx
+sudo ss -tlnp | grep ':443'
+```
+
+6. 在 Cloudflare：SSL/TLS → Overview = **Full (strict)**；Edge Certificates = Universal SSL 为 Active，并开启 **Always Use HTTPS**。
+
+7. 只验证 TLS 链路，不验证站点内容。在 ECS 本机用 `127.0.0.1`；从其他机器测试时用 `ECS_PUBLIC_IP`。
+```bash
+curl -k -I --resolve www.cursortrial.top:443:127.0.0.1 https://www.cursortrial.top
+curl -k -I --resolve test.cursortrial.top:443:127.0.0.1 https://test.cursortrial.top
+curl -I https://www.cursortrial.top
+curl -I https://test.cursortrial.top
+curl -I http://www.cursortrial.top
+```
+预期：两个源站探测返回 200 且为占位页；两个 Cloudflare 地址返回 200 且无证书警告；HTTP 返回重定向。`-k` 仅用于源站直连探测，因为浏览器不信任 Origin CA 证书。
+
+### 凭据清单（只列名字，绝不进仓库）
+每个环境一对专用 ed25519 部署密钥；公钥写入部署用户的 `authorized_keys`，私钥 Base64 编码后存入 Flow 加密变量，仅在部署阶段解码为 `chmod 600` 的临时文件，用后删除。Origin CA 私钥、Cloudflare Token、云 AccessKey 或 SSH 私钥绝不进入仓库，也不传给构建阶段。
+
+### 停止点
+第 2 步完成的标志是：TLS 链路可以通过占位页验证。**不要**手工上传 `apps/showcase/dist`。第 3 步创建部署用户与密钥；第 5 步把占位 `current` symlink 替换为真实发布。
+
+## 稍后发布主题包
+发布前：
+- 先发布 `@veyra-ui/core`，再发布 `@veyra-ui/theme-flat-glass`，因为主题包声明了对核心包的依赖。
+- 确认 npm 组织对 `@veyra-ui` scope 的访问权限，并在本地 `npm login`（绝不提交 token）。
+- 决定包是公开还是私有。
+- 添加包版本管理（推荐 Changesets）。
+- 将 npm token 配置为仓库 secret，绝不提交。
+- 运行包校验，并从一个干净的示例应用测试安装。

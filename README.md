@@ -17,9 +17,9 @@ veyra-design-system/
 │   └── showcase/                       # Official Vue website
 ├── packages/
 │   ├── core/                           # Shared style-independent tokens (@veyra-ui/core)
-│   └── theme-flat-smoked-glass/        # First publishable theme
-│       ├── tokens/
-│       ├── css/                        # Framework-agnostic CSS
+│   └── theme-flat-glass/               # First publishable theme
+│       ├── tokens/ + schemas/           # Material + color palette design intent
+│       ├── css/ + css/palettes/        # Framework-agnostic CSS + color palettes
 │       ├── adapters/element-plus/      # Optional Element Plus adapter
 │       └── components/specs/           # Component specifications (drafts)
 ├── docs/
@@ -46,10 +46,10 @@ The showcase site runs on the Vite development server (normally `http://localhos
 | Route | Purpose |
 | --- | --- |
 | `/` | Public landing page. Full-screen hero, material showcase, capabilities, theme preview, and the primary **Explore** entry. |
-| `/explore` | Internal library overview: product positioning, core capabilities, style showcase, Element Plus adapter, and Vue usage. |
+| `/explore` | Internal library overview: product positioning and core capabilities. |
 | `/themes` | Theme catalog inside the documentation shell. |
-| `/themes/flat-smoked-glass-v5` | Flat Smoked Glass V5 detail page (material, specs, install). |
-| `/themes/flat-smoked-glass-v5/components` | Component gallery for the theme: index sidebar, live samples, usage notes and Native/Element Plus code tabs. |
+| `/themes/flat-glass` | Flat Glass detail page (material, specs, app-fit guidance, tabbed quick start). |
+| `/themes/flat-glass/components` | Component gallery for the theme: index sidebar, live samples, usage notes, three usage tabs and mode-specific code snippets. |
 | `/guides/platforms` | Platform usage guidance. |
 | `/guides/component-adapters` | Third-party component-library adapter guidance. |
 | `/roadmap` | Project roadmap (hidden in production builds). |
@@ -70,24 +70,47 @@ The static website output is `apps/showcase/dist`. It can be deployed to any sta
 ## Install the first theme in another project
 
 ```bash
-pnpm add @veyra-ui/theme-flat-smoked-glass
+pnpm add @veyra-ui/theme-flat-glass
 ```
 
 Import the CSS after the component library's default stylesheet:
 
 ```ts
 import 'element-plus/dist/index.css'
-import '@veyra-ui/theme-flat-smoked-glass/css'
-import '@veyra-ui/theme-flat-smoked-glass/element-plus'
+import '@veyra-ui/theme-flat-glass/css'
+import '@veyra-ui/theme-flat-glass/element-plus'
 ```
 
 The theme package does **not** install or bundle Element Plus. Install `element-plus` separately in the consuming application. The Element Plus adapter is an optional stylesheet integration.
 
-> npm packages: `@veyra-ui/core` (shared tokens) and `@veyra-ui/theme-flat-smoked-glass` (first theme). The scope `@veyra-ui` is the public npm organization scope for Veyra UI.
+> npm packages: `@veyra-ui/core` (shared tokens) and `@veyra-ui/theme-flat-glass` (first theme). The scope `@veyra-ui` is the public npm organization scope for Veyra UI.
+
+## Sub-theme palettes
+
+Palettes are optional stylesheets inside the theme package — no extra package to install. Import them **after** the theme CSS (and the Element Plus adapter):
+
+```ts
+import '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'
+```
+
+```html
+<section data-palette="polar-lavender">…</section>
+```
+
+| id | Look | Notes |
+| --- | --- | --- |
+| `smoked` | dark | V5 default, built into `css/index.css` (no import needed) |
+| `rose` | dark | experimental |
+| `polar-lavender` | light | 极地薰衣草紫 — `linear-gradient(110deg, #E8EDF7 0%, #BCC8E6 55%, #9299C9 100%)`, replacing only the flat-surface layer of the seven-layer V5 stack |
+
+Use `data-palette` on `<html>` for a whole page, on a container for a group, or on one material element; a nested `data-palette="smoked"` switches back to the default. The Element Plus adapter reads the same `--fg-*` hooks, so third-party widgets follow the palette. Full contract, token and nesting rules: `packages/theme-flat-glass/README.md`.
 
 ## V1 implementation status
 
 - Implemented: SpaceX-inspired official landing page, internal library overview, theme catalog/detail pages, platform guide, third-party adapter guide, roadmap page, native CSS theme entry, Element Plus CSS adapter.
+- Implemented color palettes: Smoked (V5 default), Rose and Polar Lavender (light, exact 110deg gradient) are three peer color themes of `theme-flat-glass`, switched with `data-palette`; none is a separate theme, component or page.
+- Implemented third-party CSS adapters: Element Plus (Vue, live demo in the showcase) and Arco Design Vue (`@arco-design/web-vue >=2.50.0 <3`: Button / Divider / Table / Skeleton + overlay tokens). Neither library is bundled in the theme package; Arco's React package renders different DOM and is not covered by this adapter.
+- Component gallery has three usage tabs (Native CSS / Element Plus / Arco Design Vue); the Arco tab previews adapter-compatible Arco DOM without installing Arco in the showcase. The theme detail page carries a tabbed quick start with per-mode install commands and import order (native CSS, Element Plus, Arco Design Vue), plus a single shared block for the three peer color palettes.
 - Verified locally: `pnpm typecheck`, `pnpm build`, production preview, all routes, explore-to-internal navigation, browser back/forward, mobile menu, locale switch, and responsive widths at 1440px, 390px and 320px.
 - Typography: Smiley Sans (self-hosted display), Inter (self-hosted UI/body), DM Mono (self-hosted metadata/code); rebalanced type scale with larger small text and smaller display headings.
 - Draft: many component specifications; component samples are illustrative and still require design review.

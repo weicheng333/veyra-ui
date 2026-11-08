@@ -7,14 +7,16 @@ Status: **completed** for the four items shown on the roadmap page.
 | Contract | File | Consumer |
 | --- | --- | --- |
 | Core tokens | `packages/core/schemas/core.tokens.schema.json` | `packages/core/tokens/core.tokens.json` (`$schema: ../schemas/core.tokens.schema.json`) |
-| Theme tokens | `packages/theme-flat-smoked-glass/schemas/theme.tokens.schema.json` | `packages/theme-flat-smoked-glass/tokens/theme.tokens.json` (`$schema: ../schemas/theme.tokens.schema.json`) |
-| Component specs | `packages/theme-flat-smoked-glass/schemas/component.spec.schema.json` | Every implemented spec in `components/specs/*.json` (`$schema: ../../schemas/component.spec.schema.json`) |
+| Theme tokens | `packages/theme-flat-glass/schemas/theme.tokens.schema.json` | `packages/theme-flat-glass/tokens/theme.tokens.json` (`$schema: ../schemas/theme.tokens.schema.json`) |
+| Component specs | `packages/theme-flat-glass/schemas/component.spec.schema.json` | Every implemented spec in `components/specs/*.json` (`$schema: ../../schemas/component.spec.schema.json`) |
+| Color palette tokens | `packages/theme-flat-glass/schemas/palette.tokens.schema.json` | `packages/theme-flat-glass/tokens/palettes/polar-lavender.tokens.json` (`$schema: ../../schemas/palette.tokens.schema.json`) |
 
 The schemas use JSON Schema 2020-12. They describe the DTCG-style `$type` / `$value` token leaves, theme material layers, and the component-spec contract (anatomy, variants, sizes, density, states, tokens, accessibility and examples). Schemas are exported from the packages:
 
 - `@veyra-ui/core/schema`
-- `@veyra-ui/theme-flat-smoked-glass/schema/theme`
-- `@veyra-ui/theme-flat-smoked-glass/schema/component`
+- `@veyra-ui/theme-flat-glass/schema/theme`
+- `@veyra-ui/theme-flat-glass/schema/component`
+- `@veyra-ui/theme-flat-glass/schema/palette`
 
 Validation execution is intentionally deferred to Phase 3 (build and release automation).
 
@@ -31,13 +33,13 @@ Six specs are implemented and verified:
 | List Item | `components/specs/list-item.json` | data | static, interactive | compact 44 / standard 56 / comfortable 64 |
 | Drawer | `components/specs/drawer.json` | feedback | rtl, ltr | compact / standard / comfortable width |
 
-All six define `default`, `hover`, `focusVisible`, `pressed` and `disabled` states; Button also defines `loading`. The visual state matrix lives at `/themes/flat-smoked-glass-v5/components#states`.
+All six define `default`, `hover`, `focusVisible`, `pressed` and `disabled` states; Button also defines `loading`. The visual state matrix lives at `/themes/flat-glass/components#states`.
 
 ## 3. Dimensions, density and accessibility
 
 ### Size tokens
 
-Core tokens add `control.height-compact|standard|comfortable`, `control.padding-x-*`, `control.gap-*` and `field-height-*`. Core CSS exposes them as `--uds-control-*` / `--uds-field-*`; the theme maps them through `.dsg-control--compact|standard|comfortable` and keeps the original V5 button at comfortable (72px).
+Core tokens add `control.height-compact|standard|comfortable`, `control.padding-x-*`, `control.gap-*` and `field-height-*`. Core CSS exposes them as `--uds-control-*` / `--uds-field-*`; the theme maps them through `.fg-control--compact|standard|comfortable` and keeps the original V5 button at comfortable (72px).
 
 ### Density
 
@@ -62,7 +64,7 @@ Known contrast note: decorative corner labels and codes remain intentionally low
 - Component state matrix scrolls horizontally below 880px; at 320/390px the page itself does not overflow.
 - Forms, selects, cards and list rows fill available width on narrow screens; list rows wrap at ≤560px.
 - Button loading state is defined by spec (`aria-busy`, stable width).
-- Theme-level async states: `.dsg-glass--loading`, `.dsg-glass--error`, `.dsg-state-empty`, `.dsg-state-error-text`, `.dsg-skeleton-line`.
+- Theme-level async states: `.fg-glass--loading`, `.fg-glass--error`, `.fg-state-empty`, `.fg-state-error-text`, `.fg-skeleton-line`.
 - Matrix previews include loading skeleton card/list, empty card, and an error input with retry action.
 - Reduced motion disables the skeleton shimmer.
 
