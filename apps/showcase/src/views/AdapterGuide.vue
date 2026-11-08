@@ -9,14 +9,9 @@
     <section class="docs-section">
       <div class="caution-card"><span class="notice-icon">!</span><div><strong>{{ t('adapters.cautionTitle') }}</strong><p>{{ t('adapters.cautionBody') }}</p></div></div>
 
-      <!-- The two hard rules of the caution card, explained: declared version
-           ranges, and visual testing incl. teleported popups. -->
+      <!-- The visual-testing rule of the caution card, explained. Version
+           ranges are documented in the theme detail quick-start instead. -->
       <div class="adapter-rules">
-        <article class="fg-card platform-card">
-          <h3>{{ t('adapters.ruleVersionTitle') }}</h3>
-          <p>{{ t('adapters.ruleVersionBody') }}</p>
-          <CodeBlock :title="t('adapters.ruleVersionCodeTitle')" :code="peerRangeCode" />
-        </article>
         <article class="fg-card platform-card">
           <h3>{{ t('adapters.ruleVisualTitle') }}</h3>
           <p>{{ t('adapters.ruleVisualBody') }}</p>
@@ -28,17 +23,6 @@
 </template>
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import CodeBlock from '../components/CodeBlock.vue'
 
 const { t } = useI18n()
-
-const peerRangeCode = `// packages/theme-flat-glass/package.json — declare a range, never a pin
-"peerDependencies": {
-  "element-plus": ">=2.8.0 <3",
-  "@arco-design/web-vue": ">=2.50.0 <3"
-},
-"peerDependenciesMeta": {
-  "element-plus": { "optional": true },
-  "@arco-design/web-vue": { "optional": true }
-}`
 </script>

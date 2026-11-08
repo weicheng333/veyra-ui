@@ -109,7 +109,10 @@ import '@veyra-ui/theme-flat-glass/css'
 <div class="fg-surface fg-surface--spec">…</div>`,
   },
   'element-plus': {
-    install: `pnpm add element-plus @veyra-ui/theme-flat-glass`,
+    // State the adapted version right in the third-party component's own
+    // quick-start block: verified version + declared supported range.
+    install: `// element-plus adapter — verified on 2.9.x, supported range >=2.8.0 <3
+pnpm add element-plus @veyra-ui/theme-flat-glass`,
     imports: `// main.ts — order matters: library CSS → theme CSS → adapter
 import { createApp } from 'vue'
 import ElementPlus from 'element-plus'
@@ -124,7 +127,9 @@ createApp(App).use(ElementPlus).mount('#app')`,
 <el-table :data="rows" />`,
   },
   'arco-vue': {
-    install: `pnpm add @arco-design/web-vue @veyra-ui/theme-flat-glass`,
+    // Same rule: the adapted version is stated in the Arco quick-start block.
+    install: `// @arco-design/web-vue adapter — verified on 2.59.0, supported range >=2.50.0 <3
+pnpm add @arco-design/web-vue @veyra-ui/theme-flat-glass`,
     imports: `// main.ts — order matters: Arco CSS → theme CSS → adapter
 import { createApp } from 'vue'
 import ArcoVue from '@arco-design/web-vue'
