@@ -1,0 +1,244 @@
+/*
+ * Optional Arco Design Vue adapter for Flat Glass.
+ *
+ * Supported / tested range: @arco-design/web-vue >=2.50.0 <3
+ * (class names and tokens verified against the official 2.59.0 stylesheet).
+ * Peer requirement: vue >=3.2.0 (Arco Design Vue quick start).
+ *
+ * Import order (Arco CSS first, then theme, optional palettes, then this file):
+ *   import '@arco-design/web-vue/dist/arco.css'
+ *   import '@veyra-ui/theme-flat-glass/css'
+ *   import '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'
+ *   import '@veyra-ui/theme-flat-glass/arco-design'
+ *
+ * This file only styles Arco DOM. It does not bundle Arco Design or Vue.
+ * Every color resolves through a --fg-* palette hook, so the three peer color
+ * palettes (smoked / rose / polar-lavender) repaint Arco too.
+ *
+ * NOTE: this is the Vue package (@arco-design/web-vue). The React package
+ * (@arco-design/web-react) renders different DOM for Divider, Table, Skeleton
+ * and teleported popups, so that adapter's component rules are NOT reusable.
+ */
+
+/* ── 1. Token mapping ───────────────────────────────────────────────
+   Arco Vue declares its semantic tokens on `body` and re-declares them in
+   `body[arco-theme='dark']`. Re-declaring on both (after Arco CSS) makes the
+   Flat Glass palette win regardless of Arco's own dark theme. The
+   `[data-palette]` selector re-declares the mapping inside a scoped palette
+   so nested Arco trees repaint locally.
+   --primary-N are consumed as rgb(var(--primary-N)) / rgba(var(--primary-N), a),
+   so they must stay comma-separated RGB triplets (see --fg-accent-rgb*). */
+body,
+body[arco-theme='dark'],
+[data-palette] {
+  --color-bg-1: var(--fg-canvas, #171719);
+  --color-bg-2: var(--fg-surface-base, #29292e);
+  --color-bg-3: var(--fg-surface-mid, #2b2b30);
+  --color-bg-4: var(--fg-fill-light, #303036);
+  --color-bg-5: var(--fg-surface-deep, #202024);
+  --color-bg-white: var(--fg-canvas, #171719);
+  --color-bg-popup: var(--fg-surface-base, #29292e);
+
+  --color-text-1: var(--fg-text-primary, #e7e7e9);
+  --color-text-2: var(--fg-text-regular, #c5c5ca);
+  --color-text-3: var(--fg-text-secondary, #9999a2);
+  --color-text-4: var(--fg-text-muted, #85858e);
+
+  --color-border: var(--fg-border-strong, #4a4a52);
+  --color-border-1: var(--fg-border-soft, #3b3b42);
+  --color-border-2: var(--fg-border-strong, #4a4a52);
+  --color-border-3: var(--fg-border-strong, #4a4a52);
+  --color-border-4: var(--fg-text-muted, #85858e);
+
+  --color-fill-1: var(--fg-fill-light, #303036);
+  --color-fill-2: var(--fg-fill-lighter, #35353b);
+  --color-fill-3: var(--fg-border-soft, #3b3b42);
+  --color-fill-4: var(--fg-border-strong, #4a4a52);
+
+  /* Arco Vue uses --color-neutral-3 for dividers, table borders and message
+     outlines. These are plain color values, never rgb(var(--color-*)). */
+  --color-neutral-1: var(--fg-fill-light, #303036);
+  --color-neutral-2: var(--fg-fill-lighter, #35353b);
+  --color-neutral-3: var(--fg-border-strong, #4a4a52);
+  --color-neutral-4: var(--fg-border-strong, #4a4a52);
+
+  /* Arco Vue ships several fixed light-mode colors that do not reference the
+     semantic tokens above (tooltip, spin layer, menu). Re-map them here so a
+     light color palette never leaves white slabs behind. */
+  --color-tooltip-bg: var(--fg-surface-base, #29292e);
+  --color-spin-layer-bg: var(--fg-overlay-mask, rgba(0, 0, 0, 0.58));
+  --color-menu-light-bg: var(--fg-surface-base, #29292e);
+  --color-menu-dark-bg: var(--fg-canvas, #171719);
+  --color-mask-bg: var(--fg-overlay-mask, rgba(0, 0, 0, 0.58));
+
+  /* The secondary surface is used by secondary buttons, tags and menus. */
+  --color-secondary: var(--color-fill-2);
+  --color-secondary-hover: var(--color-fill-3);
+  --color-secondary-active: var(--color-fill-4);
+  --color-secondary-disabled: var(--color-fill-1);
+
+  --primary-1: var(--fg-accent-rgb-soft, 252, 208, 186);
+  --primary-2: var(--fg-accent-rgb-soft, 252, 208, 186);
+  --primary-3: var(--fg-accent-rgb-soft, 252, 208, 186);
+  --primary-4: var(--fg-accent-rgb-hover, 248, 145, 85);
+  --primary-5: var(--fg-accent-rgb-hover, 248, 145, 85);
+  --primary-6: var(--fg-accent-rgb, 245, 106, 28);
+  --primary-7: var(--fg-accent-rgb-active, 217, 84, 13);
+  --primary-8: var(--fg-accent-rgb-active, 217, 84, 13);
+}
+
+/* ── 2. Button ─────────────────────────────────────────────────────
+   Default / secondary buttons become the seven-layer glass; primary keeps
+   the palette accent. Vue's shape-* classes use two-class selectors, so they
+   are overridden at equal specificity (this stylesheet loads later).
+   Status buttons keep Arco's own higher-specificity semantic colors. */
+.arco-btn {
+  border: 1px solid transparent;
+  border-radius: var(--fg-radius-pill, 999px);
+  background: var(--fg-glass-background);
+  color: var(--fg-text-primary, #e7e7e9);
+  box-shadow: var(--fg-shadow-v5);
+  transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.arco-btn.arco-btn-shape-circle { border-radius: 50%; }
+.arco-btn.arco-btn-shape-round { border-radius: var(--fg-radius-standard, 22px); }
+.arco-btn.arco-btn-secondary,
+.arco-btn.arco-btn-dashed,
+.arco-btn.arco-btn-outline:not(.arco-btn-disabled) {
+  background: var(--fg-glass-background);
+  color: var(--fg-text-primary, #e7e7e9);
+  border-color: transparent;
+}
+.arco-btn.arco-btn-dashed {
+  border-style: dashed;
+  border-color: var(--fg-border-strong, #4a4a52);
+  background: transparent;
+}
+.arco-btn.arco-btn-outline:not(.arco-btn-disabled) {
+  border-color: var(--fg-focus-light, rgba(212, 214, 224, .6));
+  background: transparent;
+}
+.arco-btn.arco-btn-text:not(.arco-btn-disabled) {
+  background: transparent;
+  color: var(--fg-accent-primary, #f56a1c);
+  border-color: transparent;
+  box-shadow: none;
+}
+.arco-btn.arco-btn-primary:not(.arco-btn-disabled) {
+  background: var(--fg-accent-gradient, linear-gradient(135deg, #f56a1c, #d9540d));
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 5px 14px var(--fg-accent-shadow, rgba(217, 84, 13, .25)),
+    inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.arco-btn:not(.arco-btn-disabled):not(.arco-btn-loading):not(.arco-btn-status-danger):not(.arco-btn-status-warning):not(.arco-btn-status-success):hover {
+  filter: brightness(1.08);
+  box-shadow: var(--fg-hover-glow);
+}
+.arco-btn:not(.arco-btn-disabled):not(.arco-btn-loading):active {
+  transform: translateY(1px);
+  filter: brightness(0.92);
+}
+.arco-btn:focus-visible { outline: none; box-shadow: var(--fg-focus-glow); }
+.arco-btn.arco-btn-disabled { background: var(--fg-glass-background); opacity: 0.45; filter: none; }
+.arco-btn.arco-btn-loading { opacity: 0.7; }
+/* Vue paints the loading veil with a hard-coded white ::before. */
+.arco-btn-loading::before { background: var(--fg-surface-base, #29292e); }
+/* Arco's dark theme has a 0,3,0 selector for a disabled primary button. */
+body[arco-theme='dark'] .arco-btn.arco-btn-primary.arco-btn-disabled {
+  background: var(--fg-glass-background);
+  color: var(--fg-text-primary, #e7e7e9);
+}
+
+/* ── 3. Divider ────────────────────────────────────────────────────
+   Vue draws the line on the horizontal element itself (no ::before/::after
+   rails); the text is an absolutely positioned overlay with its own
+   background, which must match the canvas. */
+.arco-divider-horizontal { border-bottom-color: var(--fg-border-strong, #4a4a52); }
+.arco-divider-vertical { border-left-color: var(--fg-border-strong, #4a4a52); }
+.arco-divider-text {
+  color: var(--fg-text-primary, #e7e7e9);
+  background: var(--fg-canvas, #171719);
+}
+
+/* ── 4. Table ──────────────────────────────────────────────────────
+   Vue hard-codes `color: rgb(var(--gray-10))` on th/td and builds the
+   bordered wrapper with .arco-table-border .arco-table-container. The row
+   hover is restated below with the shared --fg-table-row-hover hook. */
+.arco-table { color: var(--fg-text-primary, #e7e7e9); background: transparent; }
+.arco-table-th {
+  color: var(--fg-text-regular, #c5c5ca);
+  background-color: var(--fg-fill-light, #303036);
+  border-bottom-color: var(--fg-border-strong, #4a4a52);
+}
+.arco-table-td {
+  color: var(--fg-text-primary, #e7e7e9);
+  background-color: var(--fg-surface-base, #29292e);
+  border-bottom-color: var(--fg-border-soft, #3b3b42);
+}
+/* Arco's own stylesheet paints hovered rows with --color-fill-*. Restate the
+   hover here with --fg-table-row-hover (the same hook the Element Plus adapter
+   uses) so every color palette gets a visible highlight. This also fixes
+   consumers that only load the adapter: without Arco's base stylesheet there
+   would be no row hover at all. A background-image layer is used instead of
+   background-color so the cell keeps its opaque palette surface underneath. */
+.arco-table .arco-table-tr:hover > .arco-table-td {
+  background-image: linear-gradient(
+    var(--fg-table-row-hover, rgba(255, 255, 255, .055)),
+    var(--fg-table-row-hover, rgba(255, 255, 255, .055))
+  );
+}
+.arco-table-th.arco-table-col-sorted,
+.arco-table-td.arco-table-col-sorted { background-color: var(--fg-fill-lighter, #35353b); }
+.arco-table-border .arco-table-container,
+.arco-table-border .arco-table-tr .arco-table-th,
+.arco-table-border-cell .arco-table-th,
+.arco-table-border-cell .arco-table-td:not(.arco-table-tr-expand) {
+  border-color: var(--fg-border-strong, #4a4a52);
+}
+.arco-table-footer { color: var(--fg-text-secondary, #9999a2); background-color: transparent; }
+
+/* ── 5. Skeleton ───────────────────────────────────────────────────
+   Vue uses .arco-skeleton-line-row / .arco-skeleton-shape / .arco-skeleton-animation;
+   the React-only .arco-skeleton-text / .arco-skeleton-image do not exist here. */
+.arco-skeleton-shape { background-color: var(--fg-skeleton-dot, rgba(255, 255, 255, .08)); }
+.arco-skeleton-line-row { background-color: var(--fg-skeleton-start, rgba(255, 255, 255, .06)); }
+.arco-skeleton-animation .arco-skeleton-shape,
+.arco-skeleton-animation .arco-skeleton-line-row {
+  background: linear-gradient(
+    90deg,
+    var(--fg-skeleton-start, rgba(255, 255, 255, .06)) 25%,
+    var(--fg-skeleton-mid, rgba(255, 255, 255, .13)) 37%,
+    var(--fg-skeleton-end, rgba(255, 255, 255, .06)) 63%
+  );
+  background-size: 400% 100%;
+}
+
+/* ── 6. Teleported overlays ────────────────────────────────────────
+   Arco Vue mounts these under <body>, outside the local component subtree.
+   The selectors are intentionally global (never scoped to [data-palette]);
+   in a scoped palette their colors still come from the body-level mapping.
+   With a page-wide palette on <html> they also receive the glass material. */
+.arco-message,
+.arco-notification,
+.arco-modal,
+.arco-drawer,
+.arco-popover-popup-content,
+.arco-tooltip-content,
+.arco-select-popup,
+.arco-autocomplete-popup .arco-select-popup {
+  background: var(--fg-glass-background);
+  color: var(--fg-text-primary, #e7e7e9);
+  border: 1px solid transparent;
+  box-shadow: var(--fg-shadow-v5);
+}
+/* Vue hard-codes white text on tooltips — unreadable on the light palette. */
+.arco-tooltip-content { color: var(--fg-text-primary, #e7e7e9); }
+.arco-modal,
+.arco-drawer { box-shadow: var(--fg-overlay-shadow, 0 18px 50px rgba(0, 0, 0, .48)); }
+
+@media (prefers-reduced-motion: reduce) {
+  .arco-btn { transition: none; }
+  .arco-skeleton-animation .arco-skeleton-shape,
+  .arco-skeleton-animation .arco-skeleton-line-row { animation: none; }
+}

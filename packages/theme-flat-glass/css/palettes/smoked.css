@@ -1,0 +1,96 @@
+/* Smoked — the default V5 palette, written as an explicit scope so it can be
+   re-applied *inside* another palette, e.g. polar-lavender > smoked.
+
+   Every value here matches the :root defaults in css/index.css. The full hook
+   list is intentional: a nested scope must reset geometry, shadows, accents,
+   surfaces and third-party hooks so nothing leaks in from the outer palette.
+   Both rose.css and polar-lavender.css import this file. */
+[data-palette="smoked"],
+.fg-palette--smoked {
+  --fg-canvas: #171719;
+  --fg-surface-base: #29292e;
+  --fg-surface-mid: #2b2b30;
+  --fg-surface-lower-right: #2e2e33;
+  --fg-surface-angle: 135deg;
+  --fg-surface-mid-stop: 62%;
+  --fg-border-angle: 135deg;
+
+  --fg-glow-strong: rgba(132, 132, 140, 0.10);
+  --fg-glow-soft: rgba(132, 132, 140, 0.025);
+  --fg-border-start: #55555c;
+  --fg-border-end: #3c3c42;
+
+  --fg-edge-top-left: rgba(190, 191, 198, 0.82);
+  --fg-edge-top-left-mid: rgba(115, 116, 123, 0.42);
+  --fg-edge-bottom-right: rgba(185, 186, 193, 0.76);
+  --fg-edge-bottom-right-mid: rgba(115, 116, 123, 0.38);
+  --fg-edge-top-right: rgba(30, 30, 35, 0.98);
+  --fg-edge-top-right-mid: rgba(43, 43, 49, 0.65);
+  --fg-edge-bottom-left: rgba(30, 30, 35, 0.98);
+  --fg-edge-bottom-left-mid: rgba(43, 43, 49, 0.65);
+  --fg-edge-inner: rgba(255, 255, 255, 0.035);
+
+  --fg-shadow-v5:
+    0 6px 13px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(0, 0, 0, 0.25),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+
+  --fg-text-primary: #e7e7e9;
+  --fg-text-muted: #85858e;
+  --fg-muted-color: #85858e;
+  --fg-text-regular: #c5c5ca;
+  --fg-text-secondary: #9999a2;
+  --fg-device-icon-color: #c5c5ca;
+  --fg-device-icon-border: rgba(255, 255, 255, 0.13);
+
+  --fg-surface-deep: #202024;
+  --fg-border-strong: #4a4a52;
+  --fg-border-soft: #3b3b42;
+  --fg-fill-light: #303036;
+  --fg-fill-lighter: #35353b;
+  --fg-surface-border: rgba(255, 255, 255, 0.09);
+  --fg-surface-tint-start: rgba(255, 255, 255, 0.03);
+  --fg-surface-tint-end: rgba(255, 255, 255, 0.01);
+  --fg-surface-note-border: rgba(233, 167, 124, 0.18);
+  --fg-surface-note-bg: rgba(233, 167, 124, 0.045);
+
+  --fg-hover-light: rgba(196, 198, 208, 0.30);
+  --fg-focus-light: rgba(212, 214, 224, 0.60);
+  --fg-focus-halo: rgba(212, 214, 224, 0.24);
+
+  --fg-accent-cyan: #32bcd5;
+  --fg-status-success: #35d4a0;
+  --fg-accent-primary: #f56a1c;
+  --fg-accent-light-3: #f89155;
+  --fg-accent-light-5: #fab18a;
+  --fg-accent-light-7: #fcd0ba;
+  --fg-accent-light-8: #fde0d0;
+  --fg-accent-light-9: #fff0e7;
+  --fg-accent-dark-2: #d9540d;
+  --fg-accent-gradient: linear-gradient(135deg, #f56a1c, #d9540d);
+  --fg-accent-soft: rgba(245, 106, 28, 0.10);
+  --fg-accent-shadow: rgba(217, 84, 13, 0.25);
+  --fg-accent-rgb: 245, 106, 28;
+  --fg-accent-rgb-hover: 248, 145, 85;
+  --fg-accent-rgb-active: 217, 84, 13;
+  --fg-accent-rgb-soft: 252, 208, 186;
+  --fg-button-hover-text: #fff;
+  --fg-button-hover-border: rgba(190, 191, 198, 0.38);
+  --fg-placeholder: #85858e;
+  --fg-table-text: #d9d9de;
+  --fg-table-head-text: #a9a9b1;
+  --fg-table-border: rgba(255, 255, 255, 0.09);
+  --fg-table-header-bg: rgba(255, 255, 255, 0.035);
+  --fg-table-row-hover: rgba(255, 255, 255, 0.055);
+  --fg-divider: rgba(255, 255, 255, 0.08);
+  --fg-popper-hover-bg: rgba(255, 255, 255, 0.07);
+  --fg-switch-off: #45454d;
+  --fg-switch-off-border: #65656e;
+  --fg-overlay-mask: rgba(0, 0, 0, 0.58);
+  --fg-overlay-shadow: 0 18px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --fg-popper-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --fg-skeleton-start: rgba(255, 255, 255, 0.06);
+  --fg-skeleton-mid: rgba(255, 255, 255, 0.13);
+  --fg-skeleton-end: rgba(255, 255, 255, 0.06);
+  --fg-skeleton-dot: rgba(255, 255, 255, 0.08);
+}

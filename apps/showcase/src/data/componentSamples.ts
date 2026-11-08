@@ -1,4 +1,4 @@
-export type SampleCategory = 'basic' | 'form' | 'data' | 'feedback'
+export type SampleCategory = 'surfaces' | 'elements' | 'components' | 'effects'
 
 export interface ComponentSample {
   id: string
@@ -7,34 +7,69 @@ export interface ComponentSample {
   usageKey: string
   nativeCode?: string
   epCode?: string
+  /** Copy-paste snippet for the Arco Design Vue usage mode. */
+  arcoCode?: string
 }
 
 /** Category display order for the theme-detail sidebar. */
-export const SAMPLE_CATEGORIES: SampleCategory[] = ['basic', 'form', 'data', 'feedback']
+export const SAMPLE_CATEGORIES: SampleCategory[] = ['surfaces', 'elements', 'components', 'effects']
 
 export const componentSamples: ComponentSample[] = [
+  // ── 内容表面 Flat surfaces ────────────────────────────────────
   {
-    id: 'button',
-    category: 'basic',
-    nameKey: 'samples.name.button',
-    usageKey: 'samples.usage.button',
+    id: 'surface',
+    category: 'surfaces',
+    nameKey: 'samples.name.surface',
+    usageKey: 'samples.usage.surface',
     nativeCode:
-      '<button class="dsg-glass dsg-glass--pill dsg-button--v5 dsg-glass--interactive" type="button">\n  Connect to Alexa\n</button>',
-    epCode: '<el-button>Default</el-button>\n<el-button type="primary">Primary</el-button>',
+      '<div class="fg-surface fg-surface--spec">\n  <strong>Spec title</strong>\n  <p>Supporting copy</p>\n</div>\n\n<div class="fg-surface fg-surface--note">\n  <strong>Note</strong>\n  <p>Supporting copy</p>\n</div>',
   },
+
+  // ── 内容与元素 Content & elements ─────────────────────────────
+  {
+    id: 'elements',
+    category: 'elements',
+    nameKey: 'samples.name.elements',
+    usageKey: 'samples.usage.elements',
+    nativeCode:
+      '<span class="fg-dot fg-dot--success"></span>\n<span class="fg-text-muted">主设备 · EL-0401</span>\n<span class="fg-device-icon">⌂</span>',
+  },
+
+  // ── 组件 Components ───────────────────────────────────────────
   {
     id: 'card',
-    category: 'basic',
+    category: 'components',
     nameKey: 'samples.name.card',
     usageKey: 'samples.usage.card',
     nativeCode:
-      '<div class="dsg-glass dsg-glass--card dsg-card--v1">\n  <strong>Living room</strong>\n  <small>4 devices · Last synced just now</small>\n</div>',
+      '<div class="fg-card" style="width:360px;height:104px"></div>',
     epCode:
       '<el-card>\n  <template #header>Connected</template>\n  Living room · 4 devices\n</el-card>',
   },
   {
+    id: 'button',
+    category: 'components',
+    nameKey: 'samples.name.button',
+    usageKey: 'samples.usage.button',
+    nativeCode:
+      '<button class="fg-button">按钮</button>\n<button class="fg-button is-hover">按钮</button>\n<button class="fg-button is-pressed">按钮</button>\n<button class="fg-button is-focus-visible">按钮</button>\n<button class="fg-button is-disabled">按钮</button>',
+    epCode: '<el-button>Default</el-button>\n<el-button type="primary">Primary</el-button>',
+    arcoCode:
+      '<a-button type="primary">Save</a-button>\n<a-button>Default</a-button>\n<a-button type="outline">Outline</a-button>\n<a-button type="dashed">Dashed</a-button>\n<a-button type="text">Text</a-button>',
+  },
+  {
+    id: 'skeleton',
+    category: 'components',
+    nameKey: 'samples.name.skeleton',
+    usageKey: 'samples.usage.skeleton',
+    nativeCode:
+      '<div class="fg-card" style="display:flex;flex-direction:column;gap:9px">\n  <span class="fg-skeleton-line" style="width:42%"></span>\n  <span class="fg-skeleton-line"></span>\n  <span class="fg-skeleton-line" style="width:70%"></span>\n</div>\n<div class="fg-card" style="display:flex;align-items:center;gap:10px">\n  <span class="fg-skeleton-dot"></span>\n  <span class="fg-skeleton-line" style="width:72%"></span>\n</div>',
+    arcoCode:
+      '<a-skeleton animation>\n  <a-skeleton-shape />\n  <a-skeleton-line :rows="3" />\n</a-skeleton>',
+  },
+  {
     id: 'input',
-    category: 'form',
+    category: 'components',
     nameKey: 'samples.name.input',
     usageKey: 'samples.usage.input',
     epCode:
@@ -42,35 +77,55 @@ export const componentSamples: ComponentSample[] = [
   },
   {
     id: 'select',
-    category: 'form',
+    category: 'components',
     nameKey: 'samples.name.select',
     usageKey: 'samples.usage.select',
     epCode:
-      '<el-select v-model="device" popper-class="dsg-ep-popper">\n  <el-option label="Living room" value="living" />\n  <el-option label="Bedroom" value="bedroom" />\n</el-select>',
-  },
-  {
-    id: 'list-item',
-    category: 'data',
-    nameKey: 'samples.name.listItem',
-    usageKey: 'samples.usage.listItem',
-    nativeCode:
-      '<div class="dsg-glass dsg-glass--standard dsg-list-item--v1">\n  <span>⌂</span>\n  <span>Home hub · Primary device EL-0401</span>\n</div>',
+      '<el-select v-model="device" popper-class="fg-ep-popper">\n  <el-option label="Living room" value="living" />\n  <el-option label="Bedroom" value="bedroom" />\n</el-select>',
   },
   {
     id: 'table',
-    category: 'data',
+    category: 'components',
     nameKey: 'samples.name.table',
     usageKey: 'samples.usage.table',
     epCode:
       '<el-table :data="rows" size="small">\n  <el-table-column prop="name" label="Device" />\n  <el-table-column prop="type" label="Type" />\n  <el-table-column prop="status" label="Status" />\n</el-table>',
+    arcoCode:
+      '<a-table :columns="columns" :data="rows" />\n\n<script setup>\nconst columns = [\n  { title: \'Device\', dataIndex: \'name\' },\n  { title: \'Type\', dataIndex: \'type\' },\n  { title: \'Status\', dataIndex: \'status\' },\n]\n</script>',
+  },
+  {
+    id: 'divider',
+    category: 'components',
+    nameKey: 'samples.name.divider',
+    usageKey: 'samples.usageArco.divider',
+    arcoCode:
+      '<a-divider>Flat Glass</a-divider>\n<a-divider orientation="left">Spec</a-divider>\n<a-divider orientation="right">Status</a-divider>',
   },
   {
     id: 'drawer',
-    category: 'feedback',
+    category: 'components',
     nameKey: 'samples.name.drawer',
     usageKey: 'samples.usage.drawer',
     epCode:
       '<el-drawer v-model="visible" title="Node inspector" direction="rtl" size="380px">\n  <el-input v-model="name" />\n</el-drawer>',
+  },
+
+  // ── 附加效果 Add-on effects ───────────────────────────────────
+  {
+    id: 'scan',
+    category: 'effects',
+    nameKey: 'samples.name.scan',
+    usageKey: 'samples.usage.scan',
+    nativeCode:
+      '<div class="fg-card fg-scan">\n  <!-- vertical scan: line sweeps down -->\n</div>\n\n<div class="fg-card fg-scan fg-scan--horizontal">\n  <!-- horizontal scan: line sweeps right -->\n</div>',
+  },
+  {
+    id: 'laser',
+    category: 'effects',
+    nameKey: 'samples.name.laser',
+    usageKey: 'samples.usage.laser',
+    nativeCode:
+      '<div class="fg-card fg-laser" style="width:360px;height:180px">\n  <span class="fg-device-icon">⌂</span>\n  <span class="fg-text-muted">主设备 · EL-0401</span>\n</div>',
   },
 ]
 

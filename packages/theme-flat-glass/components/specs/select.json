@@ -1,0 +1,123 @@
+{
+  "$schema": "../../schemas/component.spec.schema.json",
+  "id": "select",
+  "name": "Select",
+  "status": "implemented",
+  "category": "form",
+  "summary": "Element Plus single-select with a teleported popper styled by the V5 adapter.",
+  "anatomy": [
+    {
+      "part": "wrapper",
+      "description": "Element Plus select wrapper and selected-value display.",
+      "required": true
+    },
+    {
+      "part": "popper",
+      "description": "Teleported dropdown surface; must be targeted with popper-class.",
+      "required": true
+    },
+    {
+      "part": "option",
+      "description": "Selectable row with hover, focus and selected states.",
+      "required": true
+    },
+    {
+      "part": "arrow",
+      "description": "Disclosure indicator; decorative."
+    }
+  ],
+  "variants": [
+    {
+      "id": "single",
+      "label": "Single select",
+      "description": "One value from a bounded option list.",
+      "classes": [
+        "el-select"
+      ]
+    },
+    {
+      "id": "themed-popper",
+      "label": "Themed popper",
+      "description": "Dropdown teleported to body and styled through fg-ep-popper.",
+      "classes": [
+        "el-select",
+        "fg-ep-popper"
+      ]
+    }
+  ],
+  "sizes": [
+    {
+      "id": "compact",
+      "label": "Compact",
+      "height": "32px",
+      "paddingX": "10px",
+      "fontSize": "13px",
+      "class": "el-select--small"
+    },
+    {
+      "id": "standard",
+      "label": "Standard",
+      "height": "40px",
+      "paddingX": "12px",
+      "fontSize": "14px",
+      "class": "el-select"
+    },
+    {
+      "id": "comfortable",
+      "label": "Comfortable",
+      "height": "48px",
+      "paddingX": "14px",
+      "fontSize": "14px",
+      "class": "el-select--large"
+    }
+  ],
+  "states": {
+    "default": {
+      "description": "Inset wrapper with a neutral border."
+    },
+    "hover": {
+      "description": "Wrapper border lightens; popper is closed."
+    },
+    "focusVisible": {
+      "description": "Accent border on the wrapper and visible focus on the active option.",
+      "tokens": {
+        "boxShadow": "0 0 0 1px #f56a1c"
+      }
+    },
+    "pressed": {
+      "description": "Popper open; active option uses a subtle light overlay.",
+      "tokens": {
+        "optionBackground": "rgba(255,255,255,.07)"
+      }
+    },
+    "disabled": {
+      "description": "Reduced opacity wrapper; popper cannot open."
+    }
+  },
+  "tokens": {
+    "surface": "#29292e",
+    "popperSurface": "--fg-glass-background",
+    "selectedText": "#f89155",
+    "focus": "#f56a1c",
+    "radius": "--el-border-radius-base"
+  },
+  "accessibility": {
+    "role": "combobox",
+    "keyboard": [
+      "Enter/Space opens",
+      "ArrowUp/ArrowDown moves the active option",
+      "Enter selects",
+      "Escape closes and returns focus"
+    ],
+    "focus": "Wrapper focus ring plus option highlight; selected state is not communicated by color alone (Element Plus sets aria-selected).",
+    "contrast": "Option text #d9d9de on #29292e exceeds 7:1; selected orange #f89155 exceeds 4.5:1.",
+    "notes": [
+      "Pass popper-class so the teleported dropdown receives the theme.",
+      "Provide a label; placeholder is not a label."
+    ]
+  },
+  "examples": {
+    "elementPlus": "<el-select v-model=\"device\" popper-class=\"fg-ep-popper\">\n  <el-option label=\"Living room\" value=\"living\" />\n</el-select>",
+    "html": "<label class=\"demo-label\" for=\"device\">Device</label>\n<select id=\"device\" class=\"fg-select\">\n  <option>Living room</option>\n</select>"
+  }
+}

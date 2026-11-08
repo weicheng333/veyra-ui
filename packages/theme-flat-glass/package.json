@@ -1,0 +1,44 @@
+{
+  "name": "@veyra-ui/theme-flat-glass",
+  "version": "0.3.0",
+  "description": "Veyra UI Flat Glass theme tokens and framework-agnostic CSS with optional Element Plus and Arco Design Vue adapters.",
+  "license": "UNLICENSED",
+  "files": [
+    "tokens/",
+    "css/",
+    "adapters/",
+    "components/",
+    "schemas/",
+    "README.md"
+  ],
+  "exports": {
+    "./css": "./css/index.css",
+    "./css/palettes/*.css": "./css/palettes/*.css",
+    "./element-plus": "./adapters/element-plus/index.css",
+    "./arco-design": "./adapters/arco-design/index.css",
+    "./tokens": "./tokens/theme.tokens.json",
+    "./tokens/palettes/*.json": "./tokens/palettes/*.json",
+    "./components/*": "./components/specs/*.json",
+    "./schema/theme": "./schemas/theme.tokens.schema.json",
+    "./schema/component": "./schemas/component.spec.schema.json",
+    "./schema/palette": "./schemas/palette.tokens.schema.json"
+  },
+  "peerDependencies": {
+    "element-plus": ">=2.8.0 <3",
+    "@arco-design/web-vue": ">=2.50.0 <3"
+  },
+  "peerDependenciesMeta": {
+    "element-plus": {
+      "optional": true
+    },
+    "@arco-design/web-vue": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@veyra-ui/core": "workspace:*"
+  }
+}

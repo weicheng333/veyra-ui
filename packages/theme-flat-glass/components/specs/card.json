@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/component.spec.schema.json",
+  "id": "card",
+  "name": "Card",
+  "status": "implemented",
+  "category": "basic",
+  "summary": "Non-interactive content surface using the V5 material and a card shape role.",
+  "anatomy": [
+    { "part": "surface", "description": "Glass card surface with card radius and inner rim.", "required": true },
+    { "part": "header", "description": "Optional status or title row." },
+    { "part": "content", "description": "Primary content block.", "required": true },
+    { "part": "footer", "description": "Optional actions or metadata." }
+  ],
+  "variants": [
+    { "id": "standard", "label": "Standard", "description": "Default card recipe.", "classes": ["fg-glass", "fg-glass--card", "fg-card--v1"] },
+    { "id": "panel", "label": "Panel", "description": "Larger panel radius for inspector-style surfaces.", "classes": ["fg-glass", "fg-glass--panel", "fg-panel--v1"] },
+    { "id": "element-plus", "label": "Element Plus card", "description": "ElCard themed by the adapter.", "classes": ["el-card"] }
+  ],
+  "sizes": [
+    { "id": "compact", "label": "Compact", "height": "auto", "paddingX": "12px", "fontSize": "13px", "radius": "16px", "class": "fg-control--compact" },
+    { "id": "standard", "label": "Standard", "height": "auto", "paddingX": "16px", "fontSize": "14px", "radius": "24px", "class": "fg-control--standard" },
+    { "id": "comfortable", "label": "Comfortable", "height": "auto", "paddingX": "24px", "fontSize": "14px", "radius": "30px", "class": "fg-control--comfortable" }
+  ],
+  "states": {
+    "default": { "description": "Static material; cards are not interactive by default." },
+    "hover": { "description": "No hover change unless the whole card is a link/button." },
+    "focusVisible": { "description": "If interactive, the card receives the shared focus ring.", "tokens": { "outline": "2px solid rgba(245, 106, 28, 0.85)" } },
+    "pressed": { "description": "No pressed state for static cards." },
+    "disabled": { "description": "Static cards do not have a disabled state; use aria-disabled on interactive wrappers." }
+  },
+  "tokens": {
+    "surface": "--fg-glass-background",
+    "shadow": "--fg-shadow-v5",
+    "radius": "--fg-radius-card",
+    "padding": "--uds-space-4",
+    "innerRim": "--fg-edge-inner"
+  },
+  "accessibility": {
+    "role": "article or region when labelled",
+    "keyboard": ["No tab stop for a static card", "Interactive cards must use a real link or button"],
+    "focus": "Only interactive cards receive focus; use the shared focus ring.",
+    "contrast": "Text #e7e7e9 on the V5 surface exceeds 7:1; muted text #85858e exceeds 4.5:1.",
+    "notes": ["Do not put a nested button inside a clickable card without resolving nested interactive semantics."]
+  },
+  "examples": {
+    "html": "<article class=\"fg-glass fg-glass--card fg-card--v1\">\n  <strong>Living room</strong>\n  <small>4 devices · Last synced just now</small>\n</article>",
+    "elementPlus": "<el-card><template #header>Connected</template>Living room</el-card>"
+  }
+}

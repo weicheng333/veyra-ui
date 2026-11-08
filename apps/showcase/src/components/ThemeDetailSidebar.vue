@@ -13,7 +13,7 @@
     </div>
 
     <nav v-if="!collapsed" class="td-sidebar-nav" :aria-label="t('samples.sidebarTitle')">
-      <div v-for="category in SAMPLE_CATEGORIES" :key="category" class="td-side-group">
+      <div v-for="category in visibleCategories" :key="category" class="td-side-group">
         <div class="td-side-label">{{ t('samples.category.' + category) }}</div>
         <button
           v-for="item in grouped[category]"
@@ -40,11 +40,26 @@
         @click="$emit('navigate', item.id)"
       >{{ initial(item.nameKey) }}</button>
     </nav>
+
+    <!-- The sidebar is sticky, so a back-to-top control at its bottom (last
+         child of the aside, i.e. `#components > aside > button`) stays
+         reachable while scrolling through the long component gallery. -->
+    <button
+      v-show="showBackToTop"
+      class="td-side-top"
+      type="button"
+      :title="t('samples.backToTop')"
+      :aria-label="t('samples.backToTop')"
+      @click="scrollToTop"
+    >
+      <span class="td-side-top-icon" aria-hidden="true">↑</span>
+      <span v-if="!collapsed" class="td-side-top-label">{{ t('samples.backToTop') }}</span>
+    </button>
   </aside>
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { SAMPLE_CATEGORIES, type ComponentSample, type SampleCategory } from '../data/componentSamples'
 
@@ -59,7 +74,7 @@ defineEmits<{
 
 const { t } = useI18n()
 
-const STORAGE_KEY = 'dsg.theme-detail.sidebar-collapsed'
+const STORAGE_KEY = 'pg.theme-detail.sidebar-collapsed'
 
 const collapsed = ref(false)
 try {
@@ -77,12 +92,26 @@ function toggle(): void {
   }
 }
 
+const BACK_TO_TOP_OFFSET = 240
+const showBackToTop = ref(false)
+function onScroll(): void {
+  showBackToTop.value = window.scrollY > BACK_TO_TOP_OFFSET
+}
+function scrollToTop(): void {
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+onMounted(() => {
+  window.addEventListener('scroll', onScroll, { passive: true })
+  onScroll()
+})
+onBeforeUnmount(() => window.removeEventListener('scroll', onScroll))
+
 const grouped = computed<Record<SampleCategory, ComponentSample[]>>(() => {
   const result: Record<SampleCategory, ComponentSample[]> = {
-    basic: [],
-    form: [],
-    data: [],
-    feedback: [],
+    surfaces: [],
+    elements: [],
+    components: [],
+    effects: [],
   }
   for (const item of props.items) {
     result[item.category].push(item)
@@ -91,6 +120,10 @@ const grouped = computed<Record<SampleCategory, ComponentSample[]>>(() => {
 })
 
 const flatItems = computed(() => props.items)
+
+const visibleCategories = computed(() =>
+  SAMPLE_CATEGORIES.filter((category) => grouped.value[category].length > 0),
+)
 
 function initial(key: string): string {
   const label = t(key)

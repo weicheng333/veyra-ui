@@ -1,0 +1,26 @@
+{
+  "id": "table",
+  "status": "draft",
+  "material": "flat-glass",
+  "shapeRole": "standard",
+  "content": [
+    "header",
+    "rows",
+    "cells",
+    "optional selection and actions"
+  ],
+  "states": [
+    "default",
+    "hover-row",
+    "selected-row",
+    "sorted",
+    "loading",
+    "empty"
+  ],
+  "rules": [
+    "Use glass material for the table container or header selectively; avoid giving every cell a heavy glass card treatment."
+  ],
+  "pendingDecisions": [
+    "Define density, separators, sticky header, responsive overflow and sorting affordances."
+  ]
+}

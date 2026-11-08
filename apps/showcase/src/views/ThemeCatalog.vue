@@ -34,7 +34,7 @@
           <h3>{{ t('catalog.themeTitle') }}</h3>
           <p>{{ t('catalog.themeDesc') }}</p>
           <div class="theme-tags"><span>{{ t('catalog.tagFlat') }}</span><span>{{ t('catalog.tagDiagonal') }}</span><span>{{ t('catalog.tagDark') }}</span></div>
-          <RouterLink class="text-link" to="/themes/flat-smoked-glass-v5">{{ t('common.explore') }} <span>↗</span></RouterLink>
+          <RouterLink class="text-link" to="/themes/flat-glass">{{ t('common.explore') }} <span>↗</span></RouterLink>
         </div>
       </article>
       <article class="theme-card coming-card">

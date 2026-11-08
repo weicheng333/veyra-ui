@@ -1,0 +1,56 @@
+{
+  "$schema": "../../schemas/component.spec.schema.json",
+  "id": "input",
+  "name": "Input",
+  "status": "implemented",
+  "category": "form",
+  "summary": "Single-line and textarea input styled through the Element Plus adapter while preserving Element Plus behavior.",
+  "anatomy": [
+    { "part": "wrapper", "description": "Element Plus input wrapper; owns the inset surface and focus ring.", "required": true },
+    { "part": "control", "description": "Native input or textarea; owns text entry and the accessible name.", "required": true },
+    { "part": "placeholder", "description": "Optional hint text; must not replace a persistent label." },
+    { "part": "suffix", "description": "Optional icon, clear or count affordance." }
+  ],
+  "variants": [
+    { "id": "single-line", "label": "Single-line", "description": "Standard text input for short values.", "classes": ["el-input"] },
+    { "id": "textarea", "label": "Textarea", "description": "Multi-line input with a fixed visible row count.", "classes": ["el-input", "el-textarea"] },
+    { "id": "with-label", "label": "Labeled field", "description": "External visible label connected to the input; recommended default.", "classes": ["demo-label"] }
+  ],
+  "sizes": [
+    { "id": "compact", "label": "Compact", "height": "32px", "paddingX": "10px", "fontSize": "13px", "class": "fg-control--compact" },
+    { "id": "standard", "label": "Standard", "height": "40px", "paddingX": "12px", "fontSize": "14px", "class": "fg-control--standard" },
+    { "id": "comfortable", "label": "Comfortable", "height": "48px", "paddingX": "14px", "fontSize": "14px", "class": "fg-control--comfortable" }
+  ],
+  "density": [
+    { "id": "compact", "label": "Compact", "gap": "6px", "paddingY": "8px" },
+    { "id": "standard", "label": "Standard", "gap": "8px", "paddingY": "12px" },
+    { "id": "comfortable", "label": "Comfortable", "gap": "10px", "paddingY": "16px" }
+  ],
+  "states": {
+    "default": { "description": "Inset graphite surface with 1px neutral border." },
+    "hover": { "description": "Border lightens slightly; surface stays flat.", "tokens": { "borderColor": "#5a5a63" } },
+    "focusVisible": { "description": "Element Plus focus class plus a 1px accent border; visible without color alone.", "tokens": { "boxShadow": "0 0 0 1px #f56a1c" } },
+    "pressed": { "description": "No pressed surface state; the caret indicates edit mode.", "tokens": { "backgroundColor": "#29292e" } },
+    "disabled": { "description": "Element Plus disabled state with reduced opacity and no pointer interaction.", "tokens": { "opacity": "0.5" } },
+    "loading": { "description": "Not applicable; use a disabled input plus a separate progress indicator." }
+  },
+  "tokens": {
+    "surface": "#29292e",
+    "border": "#4a4a52",
+    "focus": "#f56a1c",
+    "placeholder": "#85858e",
+    "radius": "--el-border-radius-base"
+  },
+  "accessibility": {
+    "role": "textbox",
+    "keyboard": ["Tab enters and leaves the field", "Escape clears a teleported picker, not text input", "Enter submits only inside a form"],
+    "focus": "Element Plus focus class and 1px accent border; use a persistent label in addition to color.",
+    "contrast": "Text #e7e7e9 on #29292e exceeds 7:1; placeholder #85858e is supporting text, not a label replacement.",
+    "notes": ["Always pair the field with a visible label or aria-label.", "Use aria-describedby for validation text."]
+  },
+  "examples": {
+    "html": "<label class=\"demo-label\" for=\"workspace\">Workspace name</label>\n<input id=\"workspace\" class=\"fg-input\" placeholder=\"Enter a name\" />",
+    "elementPlus": "<el-input v-model=\"name\" placeholder=\"Enter a name\" />",
+    "notes": "The implemented production sample uses the Element Plus adapter."
+  }
+}

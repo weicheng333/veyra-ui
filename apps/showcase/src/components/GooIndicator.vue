@@ -24,7 +24,7 @@
         <span class="goo-blob goo-blob--tail" :style="blobStyle"></span>
       </span>
     </span>
-    <span class="goo-surface dsg-glass" :style="geoStyle"></span>
+    <span class="goo-surface fg-glass" :style="geoStyle"></span>
   </span>
 </template>
 

@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veyra.dev/schemas/palette.tokens.schema.json",
+  "title": "Veyra color palette tokens",
+  "description": "Design intent for one independently importable palette of a Veyra theme: identity, signature surface gradient, semantic colors and the material constraints it must preserve.",
+  "type": "object",
+  "required": ["meta", "surfaceGradient", "semantic", "constraints"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "meta": {
+      "type": "object",
+      "required": ["id", "name", "family", "kind", "status", "stylesheet", "attribute", "class", "description"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "family": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["color-palette", "theme"] },
+        "status": { "enum": ["implemented", "experimental", "planned"] },
+        "stylesheet": { "type": "string", "minLength": 1 },
+        "attribute": { "type": "string", "minLength": 1 },
+        "class": { "type": "string", "minLength": 1 },
+        "description": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "surfaceGradient": {
+      "type": "object",
+      "required": ["kind", "angle", "layer", "clip", "stops"],
+      "properties": {
+        "kind": { "enum": ["linear-gradient", "radial-gradient"] },
+        "angle": { "type": "string", "pattern": "^[0-9.]+(deg|rad|turn)$" },
+        "layer": { "type": "string", "minLength": 1 },
+        "clip": { "enum": ["padding-box", "border-box", "content-box"] },
+        "stops": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "required": ["position", "color"],
+            "properties": {
+              "position": { "type": "string", "pattern": "^[0-9.]+%$" },
+              "color": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "semantic": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": { "type": "string", "minLength": 1 }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["layerOrder", "lightDirection", "backdropFilter"],
+      "properties": {
+        "layerOrder": { "type": "string" },
+        "lightDirection": { "type": "string" },
+        "innerRim": { "type": "boolean" },
+        "backdropFilter": { "type": "boolean" },
+        "note": { "type": "string" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

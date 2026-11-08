@@ -11,6 +11,7 @@
         <RouterLink to="/themes" class="topnav-themes" :class="{ active: route.path === '/themes' || route.path.startsWith('/themes/') }" :aria-current="route.path === '/themes' || route.path.startsWith('/themes/') ? 'page' : undefined">{{ t('nav.themes') }}</RouterLink>
         <RouterLink to="/guides/platforms" class="topnav-platforms" :class="{ active: route.path.startsWith('/guides/platforms') }" :aria-current="route.path.startsWith('/guides/platforms') ? 'page' : undefined">{{ t('nav.platforms') }}</RouterLink>
         <RouterLink to="/guides/component-adapters" class="topnav-adapters" :class="{ active: route.path.startsWith('/guides/component-adapters') }" :aria-current="route.path.startsWith('/guides/component-adapters') ? 'page' : undefined">{{ t('nav.adapters') }}</RouterLink>
+        <RouterLink v-if="!isProd" to="/architecture" class="topnav-architecture" :class="{ active: route.path === '/architecture' }" :aria-current="route.path === '/architecture' ? 'page' : undefined">{{ t('nav.architecture') }}</RouterLink>
         <RouterLink v-if="!isProd" to="/roadmap" class="topnav-roadmap" :class="{ active: route.path === '/roadmap' }" :aria-current="route.path === '/roadmap' ? 'page' : undefined">{{ t('nav.roadmap') }}</RouterLink>
       </nav>
       <div class="topbar-meta">

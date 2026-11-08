@@ -1,0 +1,23 @@
+{
+  "id": "textarea",
+  "status": "draft",
+  "material": "flat-glass",
+  "shapeRole": "standard",
+  "content": [
+    "label",
+    "multiline value",
+    "placeholder",
+    "helper/error text",
+    "optional resize affordance"
+  ],
+  "states": [
+    "default",
+    "focus",
+    "disabled",
+    "readonly",
+    "error"
+  ],
+  "pendingDecisions": [
+    "Define minimum height, padding, resize behavior and character counter."
+  ]
+}

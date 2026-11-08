@@ -1,0 +1,529 @@
+@import "@veyra-ui/core/css";
+
+/* Flat Smoked Glass V5 — framework-agnostic material adapter.
+   Keep the seven background layers in this exact order. */
+:root {
+  --fg-canvas: #171719;
+  --fg-surface-base: #29292e;
+  --fg-surface-mid: #2b2b30;
+  --fg-surface-lower-right: #2e2e33;
+
+  /* Surface gradient geometry. Palettes may change the angle / middle stop
+     (see polar-lavender.css); the defaults keep the approved V5 geometry. */
+  --fg-surface-angle: 135deg;
+  --fg-surface-mid-stop: 62%;
+  --fg-border-angle: 135deg;
+
+  /* Palette hooks: the glass background below composes only these variables,
+     so a palette can be swapped by overriding them (see css/palettes/). */
+  --fg-glow-strong: rgba(132, 132, 140, 0.10);
+  --fg-glow-soft: rgba(132, 132, 140, 0.025);
+  --fg-border-start: #55555c;
+  --fg-border-end: #3c3c42;
+  /* Element Plus adapter neutral hooks — kept identical to the adapter's
+     original values so the default palette does not shift. */
+  --fg-surface-deep: #202024;
+  --fg-text-regular: #c5c5ca;
+  --fg-text-secondary: #9999a2;
+  --fg-border-strong: #4a4a52;
+  --fg-border-soft: #3b3b42;
+  --fg-fill-light: #303036;
+  --fg-fill-lighter: #35353b;
+
+  /* Hover light: a neutral smoked-grey glow that lifts the surface without
+     introducing a warm tint, so hover still reads as the same material. */
+  --fg-hover-light: rgba(196, 198, 208, 0.30);
+  --fg-hover-glow:
+    var(--fg-shadow-v5),
+    0 0 0 1px var(--fg-hover-light),
+    0 8px 18px -10px var(--fg-hover-light);
+
+  --fg-edge-top-left: rgba(190, 191, 198, 0.82);
+  --fg-edge-top-left-mid: rgba(115, 116, 123, 0.42);
+  --fg-edge-bottom-right: rgba(185, 186, 193, 0.76);
+  --fg-edge-bottom-right-mid: rgba(115, 116, 123, 0.38);
+  --fg-edge-top-right: rgba(30, 30, 35, 0.98);
+  --fg-edge-top-right-mid: rgba(43, 43, 49, 0.65);
+  --fg-edge-bottom-left: rgba(30, 30, 35, 0.98);
+  --fg-edge-bottom-left-mid: rgba(43, 43, 49, 0.65);
+
+  --fg-edge-inner: rgba(255, 255, 255, 0.035);
+  --fg-text-primary: #e7e7e9;
+  --fg-text-muted: #85858e;
+  --fg-muted-color: #85858e;
+  --fg-device-icon-color: #c5c5ca;
+  --fg-device-icon-border: rgba(255, 255, 255, 0.13);
+  --fg-surface-border: rgba(255, 255, 255, 0.09);
+  --fg-surface-tint-start: rgba(255, 255, 255, 0.03);
+  --fg-surface-tint-end: rgba(255, 255, 255, 0.01);
+  --fg-surface-note-border: rgba(233, 167, 124, 0.18);
+  --fg-surface-note-bg: rgba(233, 167, 124, 0.045);
+  --fg-accent-cyan: #32bcd5;
+  --fg-status-success: #35d4a0;
+  --fg-accent-primary: #f56a1c;
+
+  /* Accent / third-party hooks. Every value below equals the Element Plus
+     adapter's original hard-coded color, so the default (V5) rendering is
+     unchanged; a palette can override them to repaint third-party widgets. */
+  --fg-accent-light-3: #f89155;
+  --fg-accent-light-5: #fab18a;
+  --fg-accent-light-7: #fcd0ba;
+  --fg-accent-light-8: #fde0d0;
+  --fg-accent-light-9: #fff0e7;
+  --fg-accent-dark-2: #d9540d;
+  --fg-accent-gradient: linear-gradient(135deg, #f56a1c, #d9540d);
+  --fg-accent-soft: rgba(245, 106, 28, 0.10);
+  --fg-accent-shadow: rgba(217, 84, 13, 0.25);
+  /* RGB triplets for libraries that compose colors as rgb(var(--token))
+     (Arco Design uses --primary-5/6/7 this way). */
+  --fg-accent-rgb: 245, 106, 28;
+  --fg-accent-rgb-hover: 248, 145, 85;
+  --fg-accent-rgb-active: 217, 84, 13;
+  --fg-accent-rgb-soft: 252, 208, 186;
+  --fg-button-hover-text: #fff;
+  --fg-button-hover-border: rgba(190, 191, 198, 0.38);
+  --fg-placeholder: #85858e;
+  --fg-table-text: #d9d9de;
+  --fg-table-head-text: #a9a9b1;
+  --fg-table-border: rgba(255, 255, 255, 0.09);
+  --fg-table-header-bg: rgba(255, 255, 255, 0.035);
+  --fg-table-row-hover: rgba(255, 255, 255, 0.055);
+  --fg-divider: rgba(255, 255, 255, 0.08);
+  --fg-popper-hover-bg: rgba(255, 255, 255, 0.07);
+  --fg-switch-off: #45454d;
+  --fg-switch-off-border: #65656e;
+  --fg-overlay-mask: rgba(0, 0, 0, 0.58);
+  --fg-overlay-shadow: 0 18px 50px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.035);
+  --fg-popper-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --fg-skeleton-start: rgba(255, 255, 255, 0.06);
+  --fg-skeleton-mid: rgba(255, 255, 255, 0.13);
+  --fg-skeleton-end: rgba(255, 255, 255, 0.06);
+  --fg-skeleton-dot: rgba(255, 255, 255, 0.08);
+
+  --fg-radius-compact: var(--uds-radius-compact);
+  --fg-radius-standard: var(--uds-radius-standard);
+  --fg-radius-card: var(--uds-radius-card);
+  --fg-radius-panel: var(--uds-radius-panel);
+  --fg-radius-pill: var(--uds-radius-pill);
+
+  --fg-shadow-v5:
+    0 6px 13px rgba(0, 0, 0, 0.36),
+    inset 0 1px 0 rgba(0, 0, 0, 0.25),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.07);
+
+  /* Focus glow: a neutral smoked-grey ring plus a soft halo. The colour stays
+     close to the material's own edge light instead of introducing a warm accent,
+     while the 1px ring and the wider glow keep focus clearly above hover. */
+  --fg-focus-light: rgba(212, 214, 224, 0.60);
+  --fg-focus-halo: rgba(212, 214, 224, 0.24);
+  --fg-focus-glow:
+    var(--fg-shadow-v5),
+    0 0 0 1px var(--fg-focus-light),
+    0 0 6px var(--fg-focus-halo),
+    0 10px 16px -4px var(--fg-focus-halo),
+    0 22px 30px -6px var(--fg-focus-halo);
+
+}
+
+/* The seven-layer glass composition is declared here — not on :root — so each
+   material element resolves it against the color variables in its own scope.
+   A palette class on any ancestor (`.fg-palette--rose`) therefore repaints only
+   that subtree, letting two palettes coexist on one page. Keep this exact order. */
+/* `:root` provides the default composition for anything that reads the variable
+   without being a material element (e.g. the Element Plus adapter), and
+   `[data-palette]` re-declares it inside a palette scope so those consumers
+   follow the scoped palette too. */
+:root,
+[data-palette],
+.fg-glass,
+.fg-button,
+.fg-card,
+.fg-list-item,
+.fg-panel {
+  --fg-glass-background:
+    radial-gradient(ellipse 18% 22% at 100% 100%, var(--fg-glow-strong) 0%, var(--fg-glow-soft) 55%, transparent 100%) padding-box,
+    linear-gradient(var(--fg-surface-angle, 135deg), var(--fg-surface-base) 0%, var(--fg-surface-mid) var(--fg-surface-mid-stop, 62%), var(--fg-surface-lower-right) 100%) padding-box,
+    radial-gradient(ellipse 42% 90% at 0% 0%, var(--fg-edge-top-left) 0%, var(--fg-edge-top-left-mid) 48%, transparent 100%) border-box,
+    radial-gradient(ellipse 42% 90% at 100% 100%, var(--fg-edge-bottom-right) 0%, var(--fg-edge-bottom-right-mid) 48%, transparent 100%) border-box,
+    radial-gradient(ellipse 42% 90% at 100% 0%, var(--fg-edge-top-right) 0%, var(--fg-edge-top-right-mid) 48%, transparent 100%) border-box,
+    radial-gradient(ellipse 42% 90% at 0% 100%, var(--fg-edge-bottom-left) 0%, var(--fg-edge-bottom-left-mid) 48%, transparent 100%) border-box,
+    linear-gradient(var(--fg-border-angle, 135deg), var(--fg-border-start) 0%, var(--fg-border-end) 100%) border-box;
+}
+
+.fg-glass,
+.fg-button,
+.fg-card,
+.fg-list-item,
+.fg-panel {
+  --fg-instance-radius: var(--fg-radius-standard);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid transparent;
+  border-radius: var(--fg-instance-radius);
+  background: var(--fg-glass-background);
+  box-shadow: var(--fg-shadow-v5);
+  color: var(--fg-text-primary);
+}
+
+.fg-glass::before,
+.fg-button::before,
+.fg-card::before,
+.fg-list-item::before,
+.fg-panel::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 1.5px;
+  border: 1px solid var(--fg-edge-inner);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.fg-glass > *,
+.fg-button > *,
+.fg-card > *,
+.fg-list-item > *,
+.fg-panel > * { position: relative; z-index: 1; }
+.fg-glass--compact { --fg-instance-radius: var(--fg-radius-compact); }
+.fg-glass--standard { --fg-instance-radius: var(--fg-radius-standard); }
+.fg-glass--card { --fg-instance-radius: var(--fg-radius-card); }
+.fg-glass--panel { --fg-instance-radius: var(--fg-radius-panel); }
+.fg-glass--pill { --fg-instance-radius: var(--fg-radius-pill); }
+
+.fg-button--v5 {
+  min-height: 72px;
+  padding: 0 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  font: inherit;
+  cursor: pointer;
+}
+.fg-list-item--v1 { display: flex; align-items: center; gap: var(--uds-space-3); padding: var(--uds-space-4); }
+.fg-card--v1 { padding: var(--uds-space-4); }
+.fg-panel--v1 { padding: var(--uds-space-6); }
+
+.fg-glass--interactive { transition: filter var(--uds-motion-standard) var(--uds-easing-standard), transform var(--uds-motion-standard) var(--uds-easing-standard); }
+.fg-glass--interactive:hover { filter: brightness(1.04); box-shadow: var(--fg-hover-glow); }
+.fg-glass--interactive:active { transform: translateY(1px); }
+.fg-glass--interactive:focus-visible { outline: none; box-shadow: var(--fg-focus-glow); }
+.fg-glass[aria-disabled="true"], .fg-glass:disabled { opacity: 0.45; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) { .fg-glass--interactive { transition: none; } }
+
+/* Size and density variants. Keep the default comfortable to preserve the
+   original V5 pill proportions. */
+.fg-control--compact {
+  --fg-control-height: var(--uds-control-height-compact);
+  --fg-control-padding-x: var(--uds-control-padding-x-compact);
+  --fg-control-gap: var(--uds-control-gap-compact);
+  --fg-control-font-size: 13px;
+}
+.fg-control--standard {
+  --fg-control-height: var(--uds-control-height-standard);
+  --fg-control-padding-x: var(--uds-control-padding-x-standard);
+  --fg-control-gap: var(--uds-control-gap-standard);
+  --fg-control-font-size: 14px;
+}
+.fg-control--comfortable {
+  --fg-control-height: var(--uds-control-height-comfortable);
+  --fg-control-padding-x: var(--uds-control-padding-x-comfortable);
+  --fg-control-gap: var(--uds-control-gap-comfortable);
+  --fg-control-font-size: 14px;
+}
+.fg-button--v5 {
+  min-height: var(--fg-control-height, var(--uds-control-height-comfortable));
+  padding: 0 var(--fg-control-padding-x, var(--uds-control-padding-x-comfortable));
+  gap: var(--fg-control-gap, var(--uds-control-gap-comfortable));
+  font-size: var(--fg-control-font-size, 14px);
+}
+.fg-list-item--v1 {
+  min-height: var(--fg-control-height, var(--uds-control-height-compact));
+  padding: var(--uds-space-4) var(--fg-control-padding-x, var(--uds-space-4));
+  gap: var(--fg-control-gap, var(--uds-space-3));
+  font-size: var(--fg-control-font-size, 14px);
+}
+.fg-card--v1 { padding: var(--fg-control-padding-x, var(--uds-space-4)); }
+
+/* Single-class convenience recipes: one class per component, material included.
+   The material classes above stay available for fully custom compositions. */
+.fg-button {
+  --fg-instance-radius: var(--fg-radius-pill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: var(--fg-control-height, var(--uds-control-height-standard));
+  padding: 0 var(--fg-control-padding-x, var(--uds-control-padding-x-standard));
+  gap: var(--fg-control-gap, var(--uds-control-gap-standard));
+  font: inherit;
+  font-size: var(--fg-control-font-size, 14px);
+  cursor: pointer;
+  transition: filter var(--uds-motion-standard) var(--uds-easing-standard),
+    transform var(--uds-motion-standard) var(--uds-easing-standard);
+}
+.fg-button:hover { filter: brightness(1.08); box-shadow: var(--fg-hover-glow); }
+.fg-button:active { transform: translateY(1px) scale(0.98); filter: brightness(0.88); }
+.fg-button:focus-visible { outline: none; box-shadow: var(--fg-focus-glow); }
+.fg-button:disabled,
+.fg-button[aria-disabled="true"] {
+  opacity: var(--uds-state-disabled-opacity, 0.45);
+  pointer-events: none;
+}
+
+/* Static state classes (for documentation matrices and screenshots). They are
+   intentionally stronger than the live :hover/:active so the state demo reads
+   clearly even without an interaction transition. */
+.fg-button.is-hover { filter: brightness(1.16); box-shadow: var(--fg-hover-glow); }
+.fg-button.is-pressed { transform: translateY(1px) scale(0.95); filter: brightness(0.78); }
+.fg-button.is-focus-visible { outline: none; box-shadow: var(--fg-focus-glow); }
+.fg-button.is-disabled {
+  opacity: var(--uds-state-disabled-opacity, 0.45);
+  pointer-events: none;
+}
+
+/* Status dot: a small semantic indicator (success / danger / warning).
+   Reusable form of the showcase `.green-dot`; muted shades for the dark canvas. */
+.fg-dot {
+  display: inline-block;
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--fg-dot-color, var(--fg-muted-color, #85858e));
+  box-shadow: 0 0 8px var(--fg-dot-glow, rgba(133, 133, 142, 0.45));
+}
+.fg-dot--success { --fg-dot-color: #35d4a0; --fg-dot-glow: rgba(53, 212, 160, 0.55); }
+.fg-dot--danger { --fg-dot-color: #e06a6a; --fg-dot-glow: rgba(224, 106, 106, 0.55); }
+.fg-dot--warning { --fg-dot-color: #d6a850; --fg-dot-glow: rgba(214, 168, 80, 0.55); }
+
+/* Content & element primitives shared by list rows and cards. */
+.fg-text-muted { color: var(--fg-text-muted, var(--fg-muted-color, #85858e)); }
+.fg-device-icon {
+  width: 31px;
+  height: 31px;
+  flex: none;
+  border: 1px solid var(--fg-device-icon-border, rgba(255, 255, 255, 0.13));
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  color: var(--fg-device-icon-color, #c5c5ca);
+}
+
+/* Optional hover laser sheen. Add `.fg-laser` to ANY material element
+   (`.fg-glass` / `.fg-button` / `.fg-card` / `.fg-list-item` / `.fg-panel`)
+   to opt in; a narrow white band sweeps across it once on hover. */
+.fg-laser::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 45%;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.10),
+    rgba(255, 255, 255, 0.68),
+    rgba(255, 255, 255, 0.10),
+    transparent
+  );
+  transform: translateX(-180%) skewX(-18deg);
+  opacity: 0;
+}
+.fg-laser:hover::after,
+.fg-laser:focus-visible::after {
+  animation: fg-laser-sweep 0.55s ease-out;
+}
+@keyframes fg-laser-sweep {
+  0% { opacity: 0; transform: translateX(-180%) skewX(-18deg); }
+  18% { opacity: 0.95; }
+  82% { opacity: 0.95; }
+  100% { opacity: 0; transform: translateX(380%) skewX(-18deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-laser:hover::after,
+  .fg-laser:focus-visible::after { animation: none; }
+}
+
+/* Optional laser scan: a thin amber line that sweeps down the surface on a loop
+   (same language as the landing-page card scan). Add `.fg-scan` to any material
+   element; it auto-plays, so it is NOT the hover-only white `.fg-laser` sheen.
+   `.fg-laser` and `.fg-scan` both use ::after and are mutually exclusive. */
+.fg-scan::after {
+  content: "";
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 0;
+  height: 1px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(233, 167, 124, 0.7), transparent);
+  box-shadow: 0 0 6px rgba(233, 167, 124, 0.5);
+  opacity: 0;
+  animation: fg-scan-sweep 3.4s ease-in-out infinite;
+}
+@keyframes fg-scan-sweep {
+  0% { top: 0; opacity: 0; }
+  12% { opacity: 0.9; }
+  72% { opacity: 0.55; }
+  88% { top: 100%; opacity: 0; }
+  100% { top: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-scan::after { animation: none; opacity: 0; }
+}
+
+/* Horizontal variant: a vertical line sweeps left -> right across the surface. */
+.fg-scan--horizontal::after {
+  top: 6%;
+  bottom: 6%;
+  left: 0;
+  right: auto;
+  width: 1px;
+  height: auto;
+  background: linear-gradient(180deg, transparent, rgba(233, 167, 124, 0.7), transparent);
+  animation: fg-scan-horizontal 3.4s ease-in-out infinite;
+}
+@keyframes fg-scan-horizontal {
+  0% { left: 0; opacity: 0; }
+  12% { opacity: 0.9; }
+  72% { opacity: 0.55; }
+  88% { left: 100%; opacity: 0; }
+  100% { left: 100%; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-scan--horizontal::after { animation: none; opacity: 0; }
+}
+
+/* ── Flat Surface ────────────────────────────────────────────────
+   The quiet, page-level surface layer of the Flat Glass family. It keeps the
+   same dark palette as the Smoked Glass components but drops the diagonal edge
+   lighting, the inner rim and the shadows, so it sits *behind* controls instead
+   of competing with them. Use it for spec cards, notes and stat blocks. */
+.fg-surface {
+  --fg-instance-radius: var(--fg-radius-card);
+  position: relative;
+  box-sizing: border-box;
+  border: 1px solid var(--fg-surface-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--fg-instance-radius);
+  background: linear-gradient(145deg, var(--fg-surface-tint-start, rgba(255, 255, 255, 0.03)), var(--fg-surface-tint-end, rgba(255, 255, 255, 0.01)));
+  color: var(--fg-text-primary);
+  padding: var(--uds-space-5);
+}
+.fg-surface--compact { --fg-instance-radius: var(--fg-radius-standard); padding: var(--uds-space-4); }
+.fg-surface--spec { --fg-instance-radius: var(--uds-radius-compact, 14px); padding: var(--uds-space-5); }
+.fg-surface--note {
+  border-color: var(--fg-surface-note-border, rgba(233, 167, 124, 0.18));
+  background: var(--fg-surface-note-bg, rgba(233, 167, 124, 0.045));
+}
+.fg-surface--stat { display: flex; flex-direction: column; gap: var(--uds-space-2); }
+.fg-surface > strong { display: block; font-size: 15px; }
+.fg-surface > p {
+  margin: var(--uds-space-2) 0 0;
+  color: var(--fg-text-muted, #85858e);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.fg-card {
+  --fg-instance-radius: var(--fg-radius-card);
+  padding: var(--fg-control-padding-x, var(--uds-space-4));
+}
+
+.fg-list-item {
+  --fg-instance-radius: var(--fg-radius-standard);
+  display: flex;
+  align-items: center;
+  gap: var(--fg-control-gap, var(--uds-space-3));
+  min-height: var(--fg-control-height, var(--uds-control-height-compact));
+  padding: var(--uds-space-4) var(--fg-control-padding-x, var(--uds-space-4));
+  font-size: var(--fg-control-font-size, 14px);
+}
+
+.fg-panel {
+  --fg-instance-radius: var(--fg-radius-panel);
+  padding: var(--uds-space-6);
+}
+
+/* Static state classes: used by the documented preview state matrix and by
+   tests; interactive elements still get their states from pseudo-classes. */
+.fg-glass--interactive.is-hover,
+.fg-glass--interactive[data-state="hover"] { filter: brightness(1.04); box-shadow: var(--fg-hover-glow); }
+.fg-glass--interactive.is-pressed,
+.fg-glass--interactive[data-state="pressed"] { transform: translateY(1px); filter: brightness(0.96); }
+.fg-glass--interactive.is-focus-visible,
+.fg-glass--interactive[data-state="focus-visible"] {
+  outline: none;
+  box-shadow: var(--fg-focus-glow);
+}
+.fg-glass--interactive.is-disabled,
+.fg-glass--interactive[data-state="disabled"],
+.fg-glass[aria-disabled="true"] {
+  opacity: var(--uds-state-disabled-opacity, 0.45);
+  pointer-events: none;
+}
+
+/* Visible global focus treatment for any theme-owned interactive surface. */
+.fg-glass--interactive:focus-visible {
+  outline: none;
+  box-shadow: var(--fg-focus-glow);
+}
+
+/* Responsive and asynchronous component states. */
+.fg-glass--loading,
+.fg-glass[aria-busy="true"] {
+  opacity: var(--uds-state-loading-opacity, 0.7);
+  pointer-events: none;
+}
+.fg-glass--error {
+  border-color: rgba(224, 106, 106, 0.65);
+  box-shadow: inset 0 0 0 1px rgba(224, 106, 106, 0.35), var(--fg-shadow-v5);
+}
+.fg-state-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uds-space-2);
+  min-height: 112px;
+  padding: var(--uds-space-5);
+  color: var(--fg-text-muted, #85858e);
+  text-align: center;
+}
+.fg-state-empty strong { color: var(--fg-text-primary, #e7e7e9); font-size: 14px; }
+.fg-state-empty small { font-size: 12px; }
+.fg-state-error-text { color: #f0a0a0; font-size: 12px; }
+.fg-skeleton-line {
+  display: block;
+  height: 8px;
+  width: 100%;
+  border-radius: var(--fg-radius-pill, 999px);
+  background: linear-gradient(90deg, var(--fg-skeleton-start, rgba(255,255,255,.06)), var(--fg-skeleton-mid, rgba(255,255,255,.13)), var(--fg-skeleton-end, rgba(255,255,255,.06)));
+  background-size: 200% 100%;
+  animation: fg-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes fg-shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+.fg-skeleton-dot {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--uds-radius-compact, 8px);
+  background: var(--fg-skeleton-dot, rgba(255, 255, 255, 0.08));
+}
+@media (max-width: 560px) {
+  .fg-list-item--v1 { flex-wrap: wrap; }
+  .fg-button--v5 { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fg-skeleton-line { animation: none; }
+}

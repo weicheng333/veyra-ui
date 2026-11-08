@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/palette.tokens.schema.json",
+  "meta": {
+    "id": "polar-lavender",
+    "name": {
+      "zh-CN": "极地薰衣草紫",
+      "en-US": "Polar Lavender"
+    },
+    "family": "flat-glass",
+    "kind": "color-palette",
+    "status": "implemented",
+    "stylesheet": "@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css",
+    "attribute": "data-palette=\"polar-lavender\"",
+    "class": "fg-palette--polar-lavender",
+    "description": "A peer color palette of Flat Glass (alongside smoked and rose): the signature 110deg three-stop gradient replaces only the flat-surface layer of the V5 seven-layer stack."
+  },
+  "surfaceGradient": {
+    "kind": "linear-gradient",
+    "angle": "110deg",
+    "layer": "flat-smoked-surface",
+    "clip": "padding-box",
+    "stops": [
+      { "position": "0%", "color": "#E8EDF7" },
+      { "position": "55%", "color": "#BCC8E6" },
+      { "position": "100%", "color": "#9299C9" }
+    ]
+  },
+  "semantic": {
+    "canvas": "#E9EEF9",
+    "textPrimary": "#1B2140",
+    "textRegular": "#333B63",
+    "textMuted": "#5A6291",
+    "borderStrong": "#AAB4DB",
+    "borderSoft": "#C6CDE9",
+    "accentPrimary": "#5B5F9E",
+    "focusLight": "rgba(64,70,138,0.72)",
+    "hoverLight": "rgba(74,82,150,0.30)"
+  },
+  "constraints": {
+    "layerOrder": "V5 seven-layer order unchanged",
+    "lightDirection": "top-left and bottom-right light; top-right and bottom-left dark",
+    "innerRim": true,
+    "backdropFilter": false,
+    "note": "CSS is a hand-maintained adapter; JSON-to-CSS generation is not implemented yet. Keep both files in sync manually."
+  }
+}

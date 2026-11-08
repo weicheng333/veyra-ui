@@ -1,0 +1,22 @@
+{
+  "id": "navigation",
+  "status": "draft",
+  "material": "flat-glass",
+  "shapeRole": "pill",
+  "content": [
+    "navigation items",
+    "icons",
+    "labels",
+    "active indicator"
+  ],
+  "states": [
+    "default",
+    "hover",
+    "active",
+    "focus",
+    "disabled"
+  ],
+  "pendingDecisions": [
+    "Define top/side/bottom navigation layouts and responsive collapse."
+  ]
+}

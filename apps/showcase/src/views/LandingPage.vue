@@ -13,9 +13,7 @@
 
       <nav class="landing-nav-links" :aria-label="t('landing.menu')">
         <a href="#mission" @click.prevent="scrollTo('mission')">{{ t('landing.navMission') }}</a>
-        <a href="#material" @click.prevent="scrollTo('material')">{{ t('landing.navMaterial') }}</a>
         <a href="#capabilities" @click.prevent="scrollTo('capabilities')">{{ t('landing.navCapabilities') }}</a>
-        <a href="#themes" @click.prevent="scrollTo('themes')">{{ t('landing.navThemes') }}</a>
       </nav>
 
       <div class="landing-nav-actions">
@@ -49,10 +47,8 @@
       <div v-if="menuOpen" id="landing-mobile-menu" class="landing-mobile-menu">
         <nav :aria-label="t('landing.menu')">
           <a href="#mission" @click.prevent="scrollTo('mission')"><span>01</span>{{ t('landing.navMission') }}</a>
-          <a href="#material" @click.prevent="scrollTo('material')"><span>02</span>{{ t('landing.navMaterial') }}</a>
-          <a href="#capabilities" @click.prevent="scrollTo('capabilities')"><span>03</span>{{ t('landing.navCapabilities') }}</a>
-          <a href="#themes" @click.prevent="scrollTo('themes')"><span>04</span>{{ t('landing.navThemes') }}</a>
-          <RouterLink to="/explore" @click="menuOpen = false"><span>05</span>{{ t('landing.explore') }} <i>↗</i></RouterLink>
+          <a href="#capabilities" @click.prevent="scrollTo('capabilities')"><span>02</span>{{ t('landing.navCapabilities') }}</a>
+          <RouterLink to="/explore" @click="menuOpen = false"><span>03</span>{{ t('landing.explore') }} <i>↗</i></RouterLink>
         </nav>
         <div class="landing-mobile-menu-foot">
           <div class="lang-switch" role="group" :aria-label="t('lang.label')">
@@ -118,8 +114,8 @@
             <div class="hero-visual-ring hero-visual-ring--outer"></div>
             <div class="hero-visual-ring hero-visual-ring--inner"></div>
             <div class="hero-panel">
-              <div class="hero-panel-ghost dsg-glass dsg-glass--panel"></div>
-              <div class="hero-panel-surface dsg-glass dsg-glass--panel">
+              <div class="hero-panel-ghost fg-glass fg-glass--panel"></div>
+              <div class="hero-panel-surface fg-glass fg-glass--panel">
                 <div class="hero-panel-top">
                   <span>{{ t('landing.panelCode') }}</span>
                   <span class="hero-panel-live"><i></i>{{ t('landing.panelLabel') }}</span>
@@ -162,58 +158,12 @@
           <div class="stat-row" data-reveal>
             <div class="stat-cell"><strong>01</strong><span>{{ t('landing.statThemes') }}</span></div>
             <div class="stat-cell"><strong>02</strong><span>{{ t('landing.statAdapters') }}</span></div>
-            <div class="stat-cell"><strong>06</strong><span>{{ t('landing.statPlatforms') }}</span></div>
+            <div class="stat-cell"><strong>03</strong><span>{{ t('landing.statPlatforms') }}</span></div>
             <div class="stat-cell"><strong>V1</strong><span>{{ t('landing.statVersion') }}</span></div>
           </div>
         </div>
       </section>
 
-      <section id="material" class="landing-section material-section">
-        <div class="landing-shell material-grid">
-          <div class="material-stage" data-reveal>
-            <div class="material-rings" aria-hidden="true">
-              <i></i><i></i><i></i>
-            </div>
-            <div class="material-stack">
-              <div class="material-card material-card--back dsg-glass dsg-glass--panel" aria-hidden="true"></div>
-              <div class="material-card material-card--front dsg-glass dsg-glass--panel">
-                <div class="material-card-top">
-                  <span>FSG / 05</span>
-                  <span class="material-card-live"><i></i>MATERIAL</span>
-                </div>
-                <div class="material-card-glyph" aria-hidden="true">◈</div>
-                <div class="material-card-bottom">
-                  <strong>Flat Smoked Glass</strong>
-                  <span>V5 · 2026</span>
-                </div>
-              </div>
-              <div class="material-pill dsg-glass dsg-glass--pill">
-                <i class="green-dot"></i>
-                <b>alexa</b>
-                <span>{{ t('landing.materialChip') }}</span>
-              </div>
-            </div>
-            <span class="material-callout material-callout--tl">{{ t('landing.materialCalloutTL') }}</span>
-            <span class="material-callout material-callout--br">{{ t('landing.materialCalloutBR') }}</span>
-            <span class="material-callout material-callout--blur">{{ t('landing.materialCalloutBlur') }}</span>
-          </div>
-
-          <div class="material-copy" data-reveal>
-            <p class="section-label">{{ t('landing.materialIndex') }}</p>
-            <h2 class="display">
-              {{ t('landing.materialTitleA') }}<br />
-              <span class="display-dim">{{ t('landing.materialTitleB') }}</span>
-            </h2>
-            <p class="section-body">{{ t('landing.materialBody') }}</p>
-            <dl class="material-specs">
-              <div><dt>01 / {{ t('landing.materialSpec1') }}</dt><dd>{{ t('landing.materialSpec1Body') }}</dd></div>
-              <div><dt>02 / {{ t('landing.materialSpec2') }}</dt><dd>{{ t('landing.materialSpec2Body') }}</dd></div>
-              <div><dt>03 / {{ t('landing.materialSpec3') }}</dt><dd>{{ t('landing.materialSpec3Body') }}</dd></div>
-            </dl>
-            <RouterLink class="text-arrow" to="/themes/flat-smoked-glass-v5">{{ t('landing.materialLink') }} <span aria-hidden="true">↗</span></RouterLink>
-          </div>
-        </div>
-      </section>
 
       <section id="capabilities" class="landing-section capabilities-section">
         <div class="landing-shell">
@@ -238,8 +188,8 @@
 
             <article class="pillar" data-reveal>
               <div class="pillar-visual pillar-visual--theme" aria-hidden="true">
-                <div class="theme-mini theme-mini--back dsg-glass"></div>
-                <div class="theme-mini theme-mini--front dsg-glass">
+                <div class="theme-mini theme-mini--back fg-glass"></div>
+                <div class="theme-mini theme-mini--front fg-glass">
                   <span></span><span></span><span></span>
                 </div>
               </div>
@@ -279,54 +229,6 @@
         </div>
       </section>
 
-      <section id="themes" class="landing-section themes-section">
-        <div class="landing-shell">
-          <div class="section-heading" data-reveal>
-            <p class="section-label">{{ t('landing.themesIndex') }}</p>
-            <div class="section-heading-row">
-              <h2 class="display">{{ t('landing.themesTitle') }}</h2>
-              <p class="section-body">{{ t('landing.themesBody') }}</p>
-            </div>
-          </div>
-
-          <div class="theme-showcase">
-            <RouterLink class="theme-feature" to="/themes/flat-smoked-glass-v5" data-reveal>
-              <div class="theme-feature-visual">
-                <span class="theme-feature-meta">{{ t('landing.themeMeta') }}</span>
-                <div class="theme-feature-object">
-                  <div class="theme-feature-card dsg-glass dsg-glass--card">
-                    <div class="theme-feature-card-top"><i class="green-dot"></i><span>{{ t('catalog.connected') }}</span></div>
-                    <strong>{{ t('catalog.livingRoom') }}</strong>
-                    <small>{{ t('detail.cardSub') }}</small>
-                  </div>
-                  <div class="theme-feature-pill dsg-glass dsg-glass--pill"><b>alexa</b><span>{{ t('catalog.alexaAction') }}</span></div>
-                </div>
-                <span class="theme-feature-arrow" aria-hidden="true">↗</span>
-              </div>
-              <div class="theme-feature-body">
-                <h3>{{ t('landing.themeName') }}</h3>
-                <p>{{ t('landing.themeBody') }}</p>
-                <div class="theme-tags">
-                  <span>{{ t('landing.themeTag1') }}</span>
-                  <span>{{ t('landing.themeTag2') }}</span>
-                  <span>{{ t('landing.themeTag3') }}</span>
-                </div>
-                <span class="theme-feature-link">{{ t('landing.themesCta') }} <i aria-hidden="true">→</i></span>
-              </div>
-            </RouterLink>
-
-            <div class="theme-coming" data-reveal>
-              <div class="theme-coming-top">
-                <span>{{ t('landing.comingLabel') }}</span>
-                <span class="theme-coming-status">{{ t('landing.comingStatus') }}</span>
-              </div>
-              <div class="theme-coming-mark" aria-hidden="true">＋</div>
-              <h3>{{ t('catalog.comingTitle') }}</h3>
-              <p>{{ t('landing.comingBody') }}</p>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <section id="access" class="landing-access">
         <div class="access-horizon" aria-hidden="true"></div>
@@ -363,7 +265,7 @@
           <span>{{ t('landing.footerLibrary') }}</span>
           <RouterLink to="/explore">{{ t('landing.footerOverview') }}</RouterLink>
           <RouterLink to="/themes">{{ t('landing.footerThemes') }}</RouterLink>
-          <RouterLink to="/themes/flat-smoked-glass-v5">{{ t('landing.footerMaterial') }}</RouterLink>
+          <RouterLink to="/themes/flat-glass">{{ t('landing.footerMaterial') }}</RouterLink>
         </div>
         <div class="footer-col">
           <span>{{ t('landing.footerDocs') }}</span>

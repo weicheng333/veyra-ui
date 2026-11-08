@@ -1,0 +1,176 @@
+/*
+ * Optional Element Plus adapter for Flat Glass V5.
+ * Import Element Plus base CSS first, then this file.
+ * Supported peer range: element-plus >=2.8.0 <3.
+ * This file styles Element Plus DOM; it does not bundle Element Plus.
+ *
+ * Palette-driven colors: every color below resolves through a --fg-* hook
+ * declared in css/index.css. The defaults equal the original V5 adapter
+ * values, so the smoked palette renders exactly as before, while a light
+ * palette (e.g. polar-lavender) can repaint Element Plus by overriding hooks.
+ */
+/* Element Plus reads its colours from --el-* variables. Mapping them to the
+   theme's palette hooks means a palette applied to :root *or* to any
+   [data-palette] ancestor repaints Element Plus together with the native
+   components, instead of leaving third-party widgets in the default palette.
+   `:root:root` outranks Element Plus's own `html.dark` variable block (0,1,1),
+   and `[data-palette]` re-declares the same mapping inside a palette scope. */
+:root:root,
+[data-palette] {
+  --el-color-primary: var(--fg-accent-primary, #f56a1c);
+  --el-color-primary-light-3: var(--fg-accent-light-3, #f89155);
+  --el-color-primary-light-5: var(--fg-accent-light-5, #fab18a);
+  --el-color-primary-light-7: var(--fg-accent-light-7, #fcd0ba);
+  --el-color-primary-light-8: var(--fg-accent-light-8, #fde0d0);
+  --el-color-primary-light-9: var(--fg-accent-light-9, #fff0e7);
+  --el-color-primary-dark-2: var(--fg-accent-dark-2, #d9540d);
+  --el-bg-color: var(--fg-surface-deep, #202024);
+  --el-bg-color-page: var(--fg-canvas, #171719);
+  --el-bg-color-overlay: var(--fg-surface-base, #29292e);
+  --el-text-color-primary: var(--fg-text-primary, #e7e7e9);
+  --el-text-color-regular: var(--fg-text-regular, #c5c5ca);
+  --el-text-color-secondary: var(--fg-text-secondary, #9999a2);
+  --el-border-color: var(--fg-border-strong, #4a4a52);
+  --el-border-color-light: var(--fg-border-soft, #3b3b42);
+  --el-fill-color: var(--fg-surface-base, #29292e);
+  --el-fill-color-light: var(--fg-fill-light, #303036);
+  --el-fill-color-lighter: var(--fg-fill-lighter, #35353b);
+  --el-mask-color: var(--fg-overlay-mask, rgba(0, 0, 0, 0.58));
+  --el-border-radius-base: 10px;
+  --el-border-radius-round: 999px;
+}
+
+/* Buttons */
+.el-button:not(.is-text):not(.is-link) {
+  border: 1px solid transparent;
+  background: var(--fg-glass-background, linear-gradient(135deg, var(--fg-surface-base, #29292e), var(--fg-surface-lower-right, #2e2e33)));
+  color: var(--fg-text-primary, #e7e7e9);
+  box-shadow: var(--fg-shadow-v5, 0 6px 13px rgba(0,0,0,.28), inset 0 1px 0 rgba(0,0,0,.2));
+  transition: filter 180ms ease, transform 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+.el-button:not(.is-text):not(.is-link):hover {
+  color: var(--fg-button-hover-text, #fff);
+  border-color: var(--fg-button-hover-border, rgba(190, 191, 198, 0.38));
+  background: var(--fg-glass-background);
+  filter: brightness(1.08);
+  box-shadow: var(--fg-hover-glow);
+}
+.el-button:not(.is-text):not(.is-link):active { transform: translateY(1px); filter: brightness(.96); }
+.el-button--primary:not(.is-text):not(.is-link) {
+  color: #fff;
+  background: var(--fg-accent-gradient, linear-gradient(135deg, #f56a1c, #d9540d));
+  border-color: rgba(255,255,255,.12);
+  box-shadow: 0 5px 14px var(--fg-accent-shadow, rgba(217,84,13,.25)), inset 0 1px 0 rgba(255,255,255,.22);
+}
+.el-button:not(.is-text):not(.is-link):focus-visible {
+  outline: none;
+  box-shadow: var(--fg-focus-glow);
+}
+.el-button.is-disabled, .el-button.is-disabled:hover { opacity: .45; }
+
+/* Inputs and textareas */
+.el-input__wrapper, .el-select__wrapper {
+  background: var(--fg-surface-base, #29292e) !important;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.24), inset 0 -1px 0 rgba(255,255,255,.055), 0 0 0 1px var(--fg-border-strong, #4a4a52) !important;
+  border-radius: 10px;
+}
+.el-input__wrapper.is-focus, .el-select__wrapper.is-focused {
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.24), 0 0 0 1px var(--fg-focus-light, #d4d6e0), 0 0 6px var(--fg-focus-halo, rgba(212,214,224,.2)) !important;
+}
+.el-input__inner, .el-textarea__inner { color: var(--fg-text-primary, #e7e7e9); }
+.el-input__inner::placeholder, .el-textarea__inner::placeholder { color: var(--fg-placeholder, #85858e); }
+.el-textarea__inner {
+  background: var(--fg-surface-base, #29292e);
+  border: 1px solid var(--fg-border-strong, #4a4a52);
+  border-radius: 10px;
+  box-shadow: inset 0 1px 0 rgba(0,0,0,.24);
+}
+.el-textarea__inner:focus { border-color: var(--fg-focus-light, #d4d6e0); box-shadow: inset 0 1px 0 rgba(0,0,0,.24), 0 0 6px var(--fg-focus-halo, rgba(212,214,224,.2)); }
+
+/* Cards, tags and switches */
+.el-card {
+  --el-card-bg-color: var(--fg-surface-base, #29292e);
+  background: var(--fg-glass-background);
+  border: 1px solid transparent;
+  color: var(--fg-text-primary, #e7e7e9);
+  box-shadow: var(--fg-shadow-v5);
+}
+.el-card__header { border-bottom-color: var(--fg-divider, rgba(255,255,255,.08)); }
+.el-tag { border-color: var(--fg-border-soft, #3b3b42); }
+.el-switch__core { background: var(--fg-switch-off, #45454d); border-color: var(--fg-switch-off-border, #65656e); }
+.el-switch.is-checked .el-switch__core { background: var(--fg-accent-primary, #f56a1c); border-color: var(--fg-accent-primary, #f56a1c); }
+
+/* Tables */
+.el-table, .el-table tr, .el-table th.el-table__cell, .el-table td.el-table__cell {
+  background: transparent;
+  color: var(--fg-table-text, #d9d9de);
+}
+.el-table {
+  --el-table-border-color: var(--fg-table-border, rgba(255,255,255,.09));
+  --el-table-header-bg-color: var(--fg-table-header-bg, rgba(255,255,255,.035));
+  --el-table-row-hover-bg-color: var(--fg-table-row-hover, rgba(255,255,255,.055));
+  --el-table-current-row-bg-color: var(--fg-accent-soft, rgba(245,106,28,.10));
+}
+.el-table__inner-wrapper::before { background-color: var(--fg-table-border, rgba(255,255,255,.10)); }
+.el-table th.el-table__cell { color: var(--fg-table-head-text, #a9a9b1); font-weight: 600; }
+
+/* Dialog and drawer surfaces. Overlay is kept separate from the material. */
+.el-overlay { background-color: var(--fg-overlay-mask, rgba(0,0,0,.58)); }
+.el-dialog, .el-drawer {
+  background: var(--fg-glass-background, linear-gradient(135deg, var(--fg-surface-base, #29292e), var(--fg-surface-lower-right, #2e2e33)));
+  color: var(--fg-text-primary, #e7e7e9);
+  border: 1px solid transparent;
+  box-shadow: var(--fg-overlay-shadow, 0 18px 50px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.035));
+}
+.el-dialog { border-radius: 22px; }
+.el-drawer { border-radius: 22px 0 0 22px; }
+.el-dialog__header, .el-drawer__header { color: var(--fg-text-primary, #e7e7e9); border-bottom: 1px solid var(--fg-divider, rgba(255,255,255,.07)); }
+.el-dialog__body, .el-drawer__body { color: var(--fg-text-regular, #c5c5ca); }
+
+/* Popper content can be teleported to body. This selector is intentionally global. */
+.fg-ep-popper.el-popper, .el-select__popper.el-popper, .el-picker__popper.el-popper {
+  background: var(--fg-glass-background, linear-gradient(135deg, var(--fg-surface-base, #29292e), var(--fg-surface-lower-right, #2e2e33)));
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--fg-text-primary, #e7e7e9);
+  box-shadow: var(--fg-popper-shadow, 0 12px 30px rgba(0,0,0,.42));
+}
+.fg-ep-popper .el-select-dropdown__item { color: var(--fg-table-text, #d9d9de); }
+.fg-ep-popper .el-select-dropdown__item.hover, .fg-ep-popper .el-select-dropdown__item:hover { background: var(--fg-popper-hover-bg, rgba(255,255,255,.07)); }
+.fg-ep-popper .el-select-dropdown__item.selected { color: var(--fg-accent-light-3, #f89155); }
+
+/* Inner rim on Element Plus material surfaces, matching the native ::before rim.
+   Only `.el-card` is static by default; the other surfaces are already positioned
+   (drawer uses absolute for its slide-in, poppers absolute, toasts fixed) and
+   overriding their position would break their animation and placement. */
+.el-card { position: relative; }
+.el-card::before,
+.el-dialog::before,
+.el-drawer::before,
+.el-message::before,
+.el-notification::before,
+.fg-ep-popper.el-popper::before,
+.el-select__popper.el-popper::before,
+.el-picker__popper.el-popper::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border: 1px solid var(--fg-edge-inner, rgba(255,255,255,.035));
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Messages and notifications are overlays, so they take the glass material. */
+.el-message,
+.el-notification {
+  background: var(--fg-glass-background, linear-gradient(135deg, var(--fg-surface-base, #29292e), var(--fg-surface-lower-right, #2e2e33)));
+  border: 1px solid transparent;
+  color: var(--fg-text-primary, #e7e7e9);
+  box-shadow: var(--fg-shadow-v5, 0 6px 13px rgba(0,0,0,.28));
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .el-button { transition: none !important; }
+}

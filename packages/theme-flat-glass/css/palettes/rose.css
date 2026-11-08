@@ -1,0 +1,45 @@
+@import "./smoked.css";
+
+/* Rose — experimental palette for the Flat Glass family.
+   Same V5 structure (seven layers, top-left / bottom-right light, no blur);
+   only the color variables change. Apply with `class="fg-palette--rose"` or
+   `data-palette="rose"` on any ancestor, then the existing `.fg-*` classes
+   immediately render in rose. The shared smoked scope above makes nesting
+   `rose > smoked` work without duplicating the default values here. */
+.fg-palette--rose,
+[data-palette="rose"] {
+  --fg-canvas: #1c1218;
+  --fg-surface-base: #3a2330;
+  --fg-surface-mid: #412836;
+  --fg-surface-lower-right: #4a2e3e;
+
+  --fg-glow-strong: rgba(235, 150, 190, 0.16);
+  --fg-glow-soft: rgba(235, 150, 190, 0.04);
+  --fg-border-start: #7d4a60;
+  --fg-border-end: #5a3444;
+
+  --fg-edge-top-left: rgba(255, 180, 210, 0.90);
+  --fg-edge-top-left-mid: rgba(190, 120, 150, 0.48);
+  --fg-edge-bottom-right: rgba(250, 170, 200, 0.85);
+  --fg-edge-bottom-right-mid: rgba(185, 115, 145, 0.44);
+  --fg-edge-top-right: rgba(48, 24, 35, 0.98);
+  --fg-edge-top-right-mid: rgba(64, 36, 50, 0.68);
+  --fg-edge-bottom-left: rgba(48, 24, 35, 0.98);
+  --fg-edge-bottom-left-mid: rgba(64, 36, 50, 0.68);
+
+  --fg-surface-deep: #2a1c24;
+  --fg-text-regular: #d8bcc6;
+  --fg-text-secondary: #b59aa5;
+  --fg-border-strong: #6a4655;
+  --fg-border-soft: #553646;
+  --fg-fill-light: #432a37;
+  --fg-fill-lighter: #4d3140;
+
+  --fg-hover-light: rgba(255, 186, 214, 0.30);
+  --fg-focus-light: rgba(255, 190, 215, 0.62);
+  --fg-focus-halo: rgba(255, 190, 215, 0.24);
+
+  --fg-edge-inner: rgba(255, 220, 238, 0.06);
+  --fg-text-primary: #f6e8ee;
+  --fg-text-muted: #b59aa5;
+}

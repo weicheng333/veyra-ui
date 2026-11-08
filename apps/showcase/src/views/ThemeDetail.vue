@@ -2,28 +2,160 @@
   <div class="page-wrap theme-detail-page">
     <div class="breadcrumb"><RouterLink to="/themes">{{ t('detail.breadcrumbThemes') }}</RouterLink> <span>/</span> {{ t('detail.breadcrumbName') }}</div>
     <section class="detail-hero">
-      <div><div class="eyebrow"><span class="eyebrow-line"></span> {{ t('detail.eyebrow') }}</div><h1>{{ t('detail.titleA') }}<br /><em>{{ t('detail.titleB') }}</em></h1><p class="lead">{{ t('detail.lead') }}</p><div class="detail-actions"><RouterLink class="primary-link" to="/themes/flat-smoked-glass-v5/components">{{ t('detail.exploreComponents') }} <span>↗</span></RouterLink><RouterLink class="secondary-link" to="/guides/component-adapters">{{ t('detail.integrationGuide') }} ↗</RouterLink></div></div>
-      <div class="detail-preview"><div class="preview-kicker">{{ t('detail.previewKicker') }} <span>V5.1</span></div><div class="dsg-glass dsg-glass--pill dsg-button--v5 preview-button"><b class="mini-alexa">alexa</b><span>{{ t('catalog.alexaAction') }}</span></div><div class="preview-foot"><span>{{ t('detail.previewFootTL') }}</span><span>{{ t('detail.previewFootBR') }}</span></div></div>
+      <div><div class="eyebrow"><span class="eyebrow-line"></span> {{ t('detail.eyebrow') }}</div><h1>{{ t('detail.titleA') }} <em>{{ t('detail.titleB') }}</em></h1><p class="lead">{{ t('detail.lead') }}</p><div class="detail-actions"><RouterLink class="primary-link" to="/themes/flat-glass/components">{{ t('detail.exploreComponents') }} <span>↗</span></RouterLink><RouterLink v-if="isDev" class="secondary-link" to="/themes/flat-glass/material">{{ t('material.breadcrumb') }} ↗</RouterLink><RouterLink class="secondary-link" to="/guides/component-adapters">{{ t('detail.integrationGuide') }} ↗</RouterLink></div></div>
+      <div class="detail-apps">
+        <div class="eyebrow"><span class="eyebrow-line"></span> {{ t('detail.appFitEyebrow') }}</div>
+        <div class="app-fit-card"><span class="app-fit-icon">⌂</span><strong>{{ t('detail.appFit1Title') }}</strong><p>{{ t('detail.appFit1Body') }}</p></div>
+        <div class="app-fit-card"><span class="app-fit-icon">◈</span><strong>{{ t('detail.appFit2Title') }}</strong><p>{{ t('detail.appFit2Body') }}</p></div>
+        <div class="app-fit-card"><span class="app-fit-icon">◎</span><strong>{{ t('detail.appFit3Title') }}</strong><p>{{ t('detail.appFit3Body') }}</p></div>
+      </div>
     </section>
 
-    <section class="spec-overview">
-      <div class="spec-intro"><div class="eyebrow">{{ t('detail.materialDna') }}</div><h2>{{ t('detail.specTitleA') }}<br /><em>{{ t('detail.specTitleB') }}</em></h2><p>{{ t('detail.specLead') }}</p></div>
-      <div class="spec-list"><div><span class="spec-index">01</span><div><strong>{{ t('detail.spec1Title') }}</strong><p>{{ t('detail.spec1Body') }}</p></div><code>135°</code></div><div><span class="spec-index">02</span><div><strong>{{ t('detail.spec2Title') }}</strong><p>{{ t('detail.spec2Body') }}</p></div><code>4 RADIALS</code></div><div><span class="spec-index">03</span><div><strong>{{ t('detail.spec3Title') }}</strong><p>{{ t('detail.spec3Body') }}</p></div><code>NO BLUR</code></div></div>
-    </section>
+    <!-- Quick start lives below the hero on the theme detail page. Its own
+         three tabs choose the integration mode; color palettes stay a separate,
+         mode-independent axis documented in one shared block. -->
+    <section class="quick-start-section">
+      <div class="section-head">
+        <div>
+          <div class="eyebrow">{{ t('quick.eyebrow') }}</div>
+          <h2 class="title-nowrap">{{ t('quick.title') }}</h2>
+          <p>{{ t('quick.lead') }}</p>
+        </div>
+        <span class="quick-mode-tag">{{ t('quick.modeTag') }} · {{ modeLabel }}</span>
+      </div>
 
-    <section class="install-band"><div><div class="eyebrow">{{ t('detail.installTheme') }}</div><h2>{{ t('detail.installTitle') }}</h2><p>{{ t('detail.installBody') }}</p></div><div class="install-command"><code>pnpm add @veyra-ui/theme-flat-smoked-glass</code><button @click="copyInstall">{{ copied ? t('common.copied') : t('common.copy') }}</button></div></section>
+      <div class="usage-toggle quick-tabs" role="tablist" :aria-label="t('samples.usageMode')">
+        <button
+          v-for="value in QUICK_MODES"
+          :key="value"
+          type="button"
+          role="tab"
+          :aria-selected="quickMode === value"
+          :class="{ active: quickMode === value }"
+          @click="setQuickMode(value)"
+        >{{ t(MODE_KEYS[value]) }}</button>
+      </div>
+
+      <div class="quick-code-grid">
+        <CodeBlock :title="t('quick.install')" :code="quickInstallCode" />
+        <CodeBlock :title="t('quick.importOrder')" :code="quickImportCode" />
+      </div>
+      <CodeBlock :title="t('quick.use')" :code="quickUseCode" />
+      <p class="quick-note">{{ t('quick.paletteNote') }}</p>
+      <CodeBlock :title="t('quick.palette')" :code="quickPaletteCode" />
+    </section>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import CodeBlock from '../components/CodeBlock.vue'
 
 const { t } = useI18n()
-const copied = ref(false)
+const isDev = import.meta.env.DEV
 
-async function copyInstall() {
-  try { await navigator.clipboard.writeText('pnpm add @veyra-ui/theme-flat-smoked-glass'); copied.value = true; window.setTimeout(() => copied.value = false, 1400) } catch { copied.value = false }
+// The quick-start tabs mirror the three usage modes of the component gallery,
+// but the two selections are INDEPENDENT page-local state: picking Arco here
+// must not make the gallery open in Arco. The hero link therefore stays
+// mode-neutral; only the gallery's own `?mode=` query selects its tab.
+type QuickMode = 'native' | 'element-plus' | 'arco-vue'
+const QUICK_MODES: QuickMode[] = ['native', 'element-plus', 'arco-vue']
+const MODE_KEYS: Record<QuickMode, string> = {
+  native: 'code.native',
+  'element-plus': 'code.elementPlus',
+  'arco-vue': 'code.arcoVue',
 }
+const isQuickMode = (value: string | null): value is QuickMode =>
+  value !== null && QUICK_MODES.includes(value as QuickMode)
+
+const quickMode = ref<QuickMode>('native')
+try {
+  const fromUrl = new URLSearchParams(window.location.search).get('mode')
+  if (isQuickMode(fromUrl)) quickMode.value = fromUrl
+} catch {
+  /* ignore */
+}
+const modeLabel = computed(() => t(MODE_KEYS[quickMode.value]))
+
+function setQuickMode(next: QuickMode): void {
+  quickMode.value = next
+  // Mirror the selection into THIS page's URL only (deep link to a quick-start
+  // tab). It is deliberately never propagated to the component gallery.
+  try {
+    const url = new URL(window.location.href)
+    if (next === 'native') url.searchParams.delete('mode')
+    else url.searchParams.set('mode', next)
+    window.history.replaceState(null, '', url)
+  } catch {
+    /* ignore */
+  }
+}
+
+// Each integration mode documents its own dependencies and import order.
+// Native CSS only needs the theme package; every adapter additionally needs
+// its component library imported first and the adapter imported last.
+const QUICK_START: Record<QuickMode, { install: string; imports: string; use: string }> = {
+  native: {
+    install: `pnpm add @veyra-ui/theme-flat-glass`,
+    imports: `// main.ts — framework-agnostic, works in any stack
+import '@veyra-ui/theme-flat-glass/css'
+
+// no adapter needed: .fg-* classes work in any framework
+// optional color palettes are imported in the shared block below`,
+    use: `<button class="fg-button">Connect</button>
+<article class="fg-card">…</article>
+<div class="fg-surface fg-surface--spec">…</div>`,
+  },
+  'element-plus': {
+    install: `pnpm add element-plus @veyra-ui/theme-flat-glass`,
+    imports: `// main.ts — order matters: library CSS → theme CSS → adapter
+import { createApp } from 'vue'
+import ElementPlus from 'element-plus'
+import App from './App.vue'
+import 'element-plus/dist/index.css'
+import '@veyra-ui/theme-flat-glass/css'
+import '@veyra-ui/theme-flat-glass/element-plus'
+
+createApp(App).use(ElementPlus).mount('#app')`,
+    use: `<el-button type="primary">Save</el-button>
+<el-input v-model="name" />
+<el-table :data="rows" />`,
+  },
+  'arco-vue': {
+    install: `pnpm add @arco-design/web-vue @veyra-ui/theme-flat-glass`,
+    imports: `// main.ts — order matters: Arco CSS → theme CSS → adapter
+import { createApp } from 'vue'
+import ArcoVue from '@arco-design/web-vue'
+import App from './App.vue'
+import '@arco-design/web-vue/dist/arco.css'
+import '@veyra-ui/theme-flat-glass/css'
+import '@veyra-ui/theme-flat-glass/arco-design'
+
+createApp(App).use(ArcoVue).mount('#app')`,
+    use: `<a-button type="primary">Save</a-button>
+<a-divider>Flat Glass</a-divider>
+<a-table :columns="columns" :data="rows" />`,
+  },
+}
+const quickInstallCode = computed(() => QUICK_START[quickMode.value].install)
+const quickImportCode = computed(() => QUICK_START[quickMode.value].imports)
+const quickUseCode = computed(() => QUICK_START[quickMode.value].use)
+
+// Color palettes are a separate, independent axis: the same three peer
+// palettes work with every usage mode, so this block never switches.
+const quickPaletteCode = `// three peer color palettes: smoked (V5 default) / rose / polar-lavender
+// import after the theme CSS; the same three work in every usage mode
+import '@veyra-ui/theme-flat-glass/css/palettes/rose.css'
+import '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'
+
+// whole page
+<html data-palette="polar-lavender">
+
+// or scope one to a section (palettes can coexist)
+<section data-palette="rose">
+  <div class="fg-card">rose</div>
+  <div class="fg-card" data-palette="smoked">smoked</div>
+</section>`
 </script>
