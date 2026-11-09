@@ -51,7 +51,7 @@ Phase 2 (roadmap page) is complete. Details: `docs/COMPONENT_QUALITY.md`.
 - [ ] Add generated-file consistency checks.
 - [ ] Add Changesets or equivalent independent package versioning.
 - [ ] Add GitHub Actions for typecheck/build/package validation.
-- [ ] Website deployment pipeline on Alibaba Cloud Yunxiao Flow (staging by merge request, production by manual trigger) over SSH + rsync; baseline in the remote deployment section of `docs/LOCAL_DEVELOPMENT.md`.
+- [ ] Website deployment pipeline on Alibaba Cloud Yunxiao Flow (staging by push on develop, production by merge request merged into main) over SSH + rsync; baseline in the remote deployment section of `docs/LOCAL_DEVELOPMENT.md`.
 - [ ] Prepare npm publishing for the `@veyra-ui` scope (secrets only in CI settings).
 
 - [x] Rename the class prefix `dsg` → `fg` and the user-facing theme name to 「平面玻璃」/「Flat Glass」.
@@ -92,12 +92,12 @@ Parked as an optional item; it depends on real demand. Safe boundary: hue, lumin
 - [x] Static host is configured with SPA history fallback (`try_files $uri $uri/ /index.html` on both server blocks).
 - [x] Check root and nested routes on the deployed domain — verified on the origin with `curl -k --resolve <host>:443:127.0.0.1`; public access still needs the ICP filing.
 - [x] Decide the staging hostname (`test.cursortrial.top`) and the code repository host (Yunxiao Codeup `veyraui`).
-- [x] Confirm the Region-site build cluster type: VPC-hosted (recommended option chosen).
+- [x] Confirm the build cluster (revised 2026-11-09 after a console check): the organization **does** have Yunxiao public build clusters — Beijing / Hangzhou / Hong Kong, China — so the pipelines use `public/cn-beijing`; the earlier "Region site has no public cluster" assumption was wrong and no VPC-hosted cluster is needed. Beijing cluster egress IPs shown in the console: `47.93.89.246`, `47.94.150.17` (add `/32` to TCP 22; keep the older VPC-plan IPs as fallback).
 - [x] Add organization egress IPs `47.94.144.69/32` and `39.107.96.88/32` to the ECS security group for TCP 22; if builds reach the ECS over the VPC network, narrow the rule to the VPC CIDR instead.
 - [x] Serve `index.html` with no-cache and hashed assets with long cache lifetimes.
 - [ ] Complete the Alibaba Cloud ICP filing for `cursortrial.top` (decision A, 2026-11-09; the Hong Kong migration plan was dropped on cost). Precondition (official wording, 2026-11): China-mainland node, **prepaid**, **cumulative purchase duration > 3 months** — explicitly independent of the remaining term, so a nearly-expiring instance still qualifies while a pay-as-you-go one does not — plus public bandwidth purchased. Each ECS grants 5 free filing codes, one domain per code. Full runbook: `docs/ICP_FILING.md`.
 - [ ] Show the ICP filing number in the site footer with a link to the MIIT query system once the filing is granted.
 - [ ] Complete the public-security (公安联网) filing on the national security platform within 30 days after the ICP filing is granted — a separate obligation from the ICP filing.
-- [ ] Create the VPC-hosted build cluster in the Beijing Region (prerequisite for running the Yunxiao pipelines).
+- [ ] Create the `veyra-staging` and `veyra-prod` YAML pipelines in Flow (paste `.workflow/*.yml`) and configure their four variables each, with `DEPLOY_KEY_B64` encrypted. Resource IDs are already filled in the YAML (region-site Codeup service connection `kd14niw97xy6mhfy`, Beijing public cluster `public/cn-beijing`).
 - [x] Publish and roll back by hand through the real release contract (`scripts/ci-publish.sh` → `scripts/deploy.sh`: atomic symlink swap, health-checked, auto-rollback on failure, 5 releases retained). See `docs/DEPLOYMENT.md`.
-- [ ] Verify the first pipeline-driven deployment end to end (needs the VPC build cluster) and the Cloudflare cache invalidation after a release.
+- [ ] Verify the first pipeline-driven deployment end to end (needs the two Flow pipelines and their variables) and the Cloudflare cache invalidation after a release.

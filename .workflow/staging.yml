@@ -2,15 +2,33 @@
 # Veyra UI — 预发发布流水线（develop 分支，push 触发）
 #
 # 在云效 Flow 用「YAML 化编排 → 空模板」创建流水线，把本文件内容粘贴进编辑器。
-# 需要替换的占位符：
-#   <SERVICE_CONNECTION_ID>  Codeup 服务连接 ID（全局设置 → 服务连接管理）
-#   <VPC_BUILD_CLUSTER_ID>   VPC 托管构建集群 ID（流水线设置 → 构建集群）
+#
+# 资源 ID 已于 2026-11-09 在云效控制台核对，无需再填占位符：
+#   endpoint = https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git
+#     必须是 Codeup 仓库页「克隆/下载 → HTTPS」给出的地址。云效 Flow 的 codeup
+#     代码源不接受 SSH 地址，填 veyraxplus@...:codeup/veyraui.git 会校验报
+#     「codeup代码源不支持ssh地址，请使用http协议」+「endpoint地址格式不正确」。
+#     SSH 形式只用于本机 git remote，不能写进 Flow YAML。
+#   serviceConnection = kd14niw97xy6mhfy
+#     地域站（veyraxplus-cn-beijing.devops.aliyuncs.com）→ 全局设置 → 服务连接管理
+#     →「主账号的云效Codeup服务连接」。注意：旧版 devops.aliyun.com 控制台里
+#     还有一个同名连接 jckcpna99mgsqhs3m，属于另一套组织，不能用。
+#   runsOn.group = public/cn-beijing
+#     云效北京公共构建集群。该组织可直接用公共集群，不必自建 VPC 托管集群。
+#
 # 需要预先配置的流水线变量（变量与缓存 → 流水线变量）：
 #   DEPLOY_ENV=staging  DEPLOY_HOST=123.56.12.78  DEPLOY_USER=deploy-staging
 #   DEPLOY_KEY_B64=<deploy-staging 私钥的 base64>（加密变量）
 #
 # 构建与发布放在同一个 job 的两个 step：同 job 才能共享工作空间，
 # 跨 job 传 dist 需要走制品上传/下载，这里没必要引入。
+#
+# runsOn 写法依据云效官方文档「流水线任务 jobs」：指定容器环境下
+# group / container 是 runsOn 的子字段（container 值为镜像地址字符串），
+# 不是 job 级的 container.image。组织创建于 2025-04-01 之后，默认环境已不可用。
+# 若 node:22-bookworm 拉取失败，改用云效官方镜像
+# build-steps-public-registry.cn-beijing.cr.aliyuncs.com/build-steps/alinux3:latest
+# 并在 build step 里自行准备 Node 22。
 # ============================================================================
 name: veyra-staging
 
@@ -18,13 +36,13 @@ sources:
   repo:
     type: codeup
     name: veyraxplus/veyraui
-    endpoint: git@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git
+    endpoint: https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git
     branch: develop
     triggerEvents:
       - push
     certificate:
       type: serviceConnection
-      serviceConnection: <SERVICE_CONNECTION_ID>
+      serviceConnection: kd14niw97xy6mhfy
 
 defaultWorkspace: repo
 
@@ -34,12 +52,13 @@ stages:
     jobs:
       publish_job:
         name: build + rsync + deploy.sh
-        runsOn: <VPC_BUILD_CLUSTER_ID>
-        container:
-          image: node:22-bookworm
+        runsOn:
+          group: public/cn-beijing
+          container: node:22-bookworm
         steps:
           # install 与 build 必须同一步：corepack 生成的 pnpm shim 在同一容器内才连续可用，
           # turbo 需要真实 pnpm 可执行文件（缺 shim 会报 cannot find binary path）。
+          # 北京公共集群拉 registry.npmjs.org 易超时，改用国内镜像源。
           build:
             step: Command
             name: pnpm install + build
@@ -48,6 +67,7 @@ stages:
                 set -euo pipefail
                 corepack enable
                 corepack prepare pnpm@9.15.4 --activate
+                pnpm config set registry https://registry.npmmirror.com
                 pnpm install --frozen-lockfile
                 pnpm build
                 test -s apps/showcase/dist/index.html

@@ -139,14 +139,27 @@ ssh ... 'bash /var/www/veyra/deploy.sh prod rollback 9ca68a1'
 
 ## 6. 云效流水线
 
-`.workflow/staging.yml`（develop push 触发）与 `.workflow/prod.yml`（main，无 triggerEvents = 手动）。
+`.workflow/staging.yml`（develop，`push` 触发）与 `.workflow/prod.yml`（main，`mergeRequestMerged` 触发）。
 
-需要替换的占位符：
+触发策略（2026-11-09 用户定）：预发是 develop 上任何推送都自动发；生产是 MR 合并进 main 时自动发，直接 `git push main` 不触发，手动点「运行」依然可用。**生产已不再「纯手动」**——合并即上线；若需要上线前的人工确认，在云效流水线设置里加「人工卡点」审批，或给 `publish_job` 配 `driven: manual`。
 
-| 占位符 | 取值来源 |
-|---|---|
-| `<SERVICE_CONNECTION_ID>` | 全局设置 → 服务连接管理 → Codeup 服务连接 ID |
-| `<VPC_BUILD_CLUSTER_ID>` | 流水线设置 → 构建集群（北京地域自建 VPC 托管集群） |
+**控制台是地域站**：`https://veyraxplus-cn-beijing.devops.aliyuncs.com/workbench`（Flow 在 `/flow`）。旧版 `devops.aliyun.com` / `flow.aliyun.com` 是另一套组织，资源 ID 不通用，别在那里取值。
+
+资源 ID 已于 2026-11-09 在地域站控制台核对，两个 yml 已填好，无需再替换占位符：
+
+| 项 | 值 | 来源 |
+|---|---|---|
+| `endpoint` | `https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git` | Codeup 仓库页 → 克隆/下载 → **HTTPS**。云效 Flow 的 codeup 源**不接受 SSH 地址**（会报「codeup代码源不支持ssh地址，请使用http协议」）；SSH 形式只用于本机 git remote |
+| `serviceConnection` | `kd14niw97xy6mhfy` | 全局设置 → 服务连接管理 →「主账号的云效Codeup服务连接」（2026-11-09 组织初始化时自动创建） |
+| `runsOn.group` | `public/cn-beijing` | 全局设置 → 构建集群管理 → 云效北京公共构建集群（地域站同样可用） |
+
+⚠️ 旧版控制台里另有一个云效Codeup 连接 `jckcpna99mgsqhs3m`，**不属于本组织**，不要用它。
+
+**不再需要 VPC 托管构建集群**：该组织可直接用云效公共集群（北京），ECS 也在北京，走公网 rsync 即可。云效控制台「构建集群管理」页同时列出了北京、杭州、中国香港公共集群，以及托管 VPC / 私有集群；后两者本方案不需要。
+
+ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页显示的出口 IP 为
+`47.93.89.246`、`47.94.150.17`；此前按 VPC 方案登记的 `47.94.144.69`、`39.107.96.88`
+建议保留作为兜底，不要删已有规则。以控制台「构建集群管理」页当前显示为准。
 
 流水线变量（变量与缓存 → 流水线变量）：
 
@@ -155,14 +168,17 @@ ssh ... 'bash /var/www/veyra/deploy.sh prod rollback 9ca68a1'
 | `DEPLOY_ENV` | `staging` | `prod` |
 | `DEPLOY_HOST` | `123.56.12.78` | `123.56.12.78` |
 | `DEPLOY_USER` | `deploy-staging` | `deploy-prod` |
-| `DEPLOY_KEY_B64` | staging 私钥 base64（**加密**） | prod 私钥 base64（**加密**） |
+| `DEPLOY_KEY_B64` | staging 私钥 base64（**私密模式**） | prod 私钥 base64（**私密模式**） |
+
+2026-11-09 已在地域站 Flow 建好两条 YAML 流水线并通过校验：`veyra-staging`（ID `1408574`）、`veyra-prod`（ID `1408575`）；以上 4 个变量均已配置，`DEPLOY_KEY_B64` 勾选「私密模式」。私钥明文只进云效变量，不进仓库。
 
 构建与发布放在同一个 job 的两个 step：跨 job 不共享工作空间，传 `dist` 就得走制品上传/下载，这里没必要。
 
-镜像用 `node:22-bookworm`。两个注意点：
+指定容器环境用 `runsOn.container: node:22-bookworm`。注意：镜像地址是 `runsOn` 的子字段，不是 job 级 `container.image`；本组织创建于 2025-04-01 之后，云效已废弃「默认环境」，必须用这种对象写法。三个注意点：
 
 1. **必须 `corepack enable` 后在同一 step 里执行 `pnpm build`** —— turbo 需要真实 pnpm 可执行文件，否则报 `cannot find binary path`（本机踩过）。
 2. 发布 step 需先 `apt-get install rsync openssh-client`（基础镜像不含）。嫌慢可自建预装镜像。
+3. 北京公共集群拉 `registry.npmjs.org` 易超时，build step 已切 `registry.npmmirror.com`；若官方镜像拉取失败，可换云效官方镜像 `build-steps-public-registry.cn-beijing.cr.aliyuncs.com/build-steps/alinux3:latest` 并自行准备 Node 22。
 
 `DEPLOY_SHA` 不配时自动取 `CI_COMMIT_SHA`。
 
@@ -179,6 +195,7 @@ ssh ... 'bash /var/www/veyra/deploy.sh prod rollback 9ca68a1'
 | `deploy.sh` 报「无权发布」 | 用错了用户（如 staging 用户发 prod） | 用对应环境的 `DEPLOY_USER` |
 | CI 报 `cannot find binary path` | 缺 pnpm shim | 确认 `corepack enable` 与 `pnpm build` 在同一个 step |
 | CI 报 `unrecognized option --mkpath` | 老版本 rsync | 脚本已改为先 `ssh mkdir -p` 再 rsync |
+| YAML 校验报「codeup代码源不支持ssh地址」 | `endpoint` 填了 SSH 克隆串 | 换成 Codeup 页「HTTPS」地址 `https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git` |
 | 磁盘满 | 历史版本堆积 | `KEEP_RELEASES=5` 自动清理；`du -sh /var/www/veyra/*/releases/*` 抽查 |
 
 ## 8. 已知未完成项
@@ -186,7 +203,8 @@ ssh ... 'bash /var/www/veyra/deploy.sh prod rollback 9ca68a1'
 | 项 | 阻塞 | 影响 |
 |---|---|---|
 | ICP 备案 `cursortrial.top` | 需用户在阿里云提交（主体已备案，走「新增网站」）；逐步手册见 `docs/ICP_FILING.md` | 只挡外部 443；通过后零改动 |
-| VPC 托管构建集群 | 需用户在北京地域创建（VPC + 交换机 + 安全组 + 出公网） | 只挡云效跑流水线；`ci-publish.sh` 已本机实测 |
+| 首次运行验证 | 需往 develop 推一次提交（或手动点「运行」） | 验证构建 → rsync → deploy.sh 全链路 |
+| 安全组放行构建集群出口 | 见 §6，TCP 22 加入北京公共集群出口 IP | 挡构建机连 ECS |
 | Cloudflare 切 Full (strict) | 可选 | 现在本来就 525，切了也不中断 |
 | JS/CSS 拆包 | — | 首屏 1.27 MB，性能优化项 |
 | 页脚备案号 | 依赖备案通过 | 见 `docs/ROADMAP.md` |

@@ -46,18 +46,18 @@
 ### 第 1 步发现的约束
 1. **Universal SSL 只覆盖根域与一级子域。** `www.cursortrial.top` 被覆盖；`www.test.cursortrial.top` 是二级子域，免费套餐拿不到有效的边缘证书。要么把预发扁平化成一级子域（如 `test.cursortrial.top` 或 `staging.cursortrial.top`），要么购买 Advanced Certificate Manager / 上传自定义证书。扁平化免费，是推荐做法。
 2. **Origin CA 通配符只允许单级。** `*.*.example.com` 会被拒绝，但不同层级的多个通配符可以共存于同一张证书（`*.example.com` 加 `*.test.example.com`）。如果预发扁平化为一级，一张含 `cursortrial.top` 与 `*.cursortrial.top` 的证书即可覆盖两个环境。
-3. **该组织是地域组织（Region 站），没有公共构建集群。** 克隆主机 `veyraxplus-cn-beijing.devops.aliyuncs.com` 符合地域组织域名模式 `组织标识-地域标识.devops.aliyuncs.com`。地域组织不提供默认公共构建集群（北京 / 杭州 / 香港），必须先创建 VPC 托管构建集群或私有构建集群。因此文档里公共杭州集群的出口 IP（`47.96.173.226`、`116.62.173.28`）**不适用**。请从云效控制台组织详情页读取真实出口 IP，并以 `/32` 加入 TCP 22 白名单，保留现有本地 IP 规则。如果 VPC 托管集群通过内网访问 ECS，22 规则可以收窄为 VPC 网段。VPC 托管集群还要求 VPC 具备出公网能力（NAT 网关 + EIP/SNAT），否则 Flow 无法下发任务。这只影响第 3-5 步；第 2 步需要的是 TCP 443，不是 22。
+3. **地域组织（Region 站）与构建集群（2026-11-09 控制台复核，早期结论已推翻）。** 克隆主机 `veyraxplus-cn-beijing.devops.aliyuncs.com` 符合地域组织域名模式 `组织标识-地域标识.devops.aliyuncs.com`。早期据此判断「地域组织没有公共构建集群」，但在 Flow「全局设置 → 构建集群管理」实测看到该组织可用**云效北京 / 杭州 / 中国香港公共构建集群**，因此本方案直接用 `public/cn-beijing`，**不必自建 VPC 托管或私有集群**。北京集群页显示公网出口 IP `47.93.89.246`、`47.94.150.17`；按 VPC 方案早期登记的 `47.94.144.69`、`39.107.96.88` 保留作兜底，不要删。更早引用的杭州集群出口 IP（`47.96.173.226`、`116.62.173.28`）不适用。出口 IP 一律以云效控制台当前显示为准，按 `/32` 加入 TCP 22 白名单并保留现有本地 IP 规则。这只影响第 3-5 步；第 2 步需要的是 TCP 443，不是 22。
 4. **`index.html` 必须以 `Cache-Control: no-cache` 提供**，带 hash 的静态资源则用长 `immutable` 缓存。否则 Cloudflare 会持续返回旧的 `index.html`，其引用的 hash 文件已被删除，部署成功也会白屏。
 5. **rsync 必须两侧都存在。** 在 ECS 上安装（`dnf install -y rsync`），并在 Flow 构建步骤中确保可用；默认构建镜像不一定自带。
-6. **Codeup 是流水线源**，预发触发直接使用 Codeup 合并请求；无需外部服务连接或 webhook。接线第 5 步时在 Flow 触发设置中确认合并请求触发。
+6. **Codeup 是流水线源**，触发方式由 YAML 的 `triggerEvents` 决定（2026-11-09 用户定）：`develop` 用 `push`、`main` 用 `mergeRequestMerged`。无需外部 webhook；服务连接只用于克隆授权。
 7. **仓库身份已统一。** `AGENTS.md` 与 `docs/PROJECT_CONTEXT.md` 现在记录双仓库：Codeup `veyraui` 为主仓库（remote `codeup`），GitHub `weicheng333/veyra-ui` 作为镜像（remote `origin`）持续同步。
 8. **`cursortrial.top` 无 ICP 备案，触发 SNI 拦截（2026-11-09 确认）。** 北京实例 443 上携带 `cursortrial.top` SNI 的 TLS ClientHello 被重置：ECS 本机测试 200 正常、Mac 直连以 IP 作 SNI 握手完整、Cloudflare 回源采样 6/6 全部 525。这是大陆服务器对未备案域名的强制行为，不是配置错误。注意区分：这台 ECS 的备案服务码状态显示「已备案」（冀ICP备2025124587号-1，2025-07-30），但站长工具查询确认 `cursortrial.top` 本身查无备案——该备案号下的网站域名并不是它。出路（决策 A）：对已有主体走「新增网站」流程把 `cursortrial.top` 加入备案，需先申请一个新的备案服务码绑定本台 ECS（一个服务码只能授权一个网站）。不得尝试用非标端口等方式规避拦截。
 
 ### 已确认决策（2026-11-08 / 11-09）
 - **预发域名：** `test.cursortrial.top`（一级子域；无需 Advanced Certificate Manager）。
-- **仓库：** 北京地域组织的云效 Codeup `veyraui`；SSH 克隆地址 `veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git`。默认分支 `main`；测试分支 `develop`（已定）。Git 远程：`origin` = GitHub 镜像 `weicheng333/veyra-ui`（保持同步用于公开推送），`codeup` = 主 Codeup 仓库。分支流向：feature 分支 -> 合并请求进 `develop`（通过合并请求触发部署预发）-> 合并请求进 `main`（手动触发生产）。注意：截至 2026-11-09，本机在旧、新两个地址上探测 Codeup SSH 均返回 `Permission denied (publickey)`；请核对 Codeup 个人设置里登记的公钥指纹是否与本机一致。
-- **构建集群：** VPC 托管（地域站没有公共集群）。组织详情页出口 IP：`47.94.144.69`、`39.107.96.88`。
-- **TCP 22：** 加入 `47.94.144.69/32` 与 `39.107.96.88/32`，并保留现有本地 IP 规则。如果 VPC 托管集群经内网访问 ECS，可把规则收窄为 VPC 网段，公网条目作为兜底。
+- **仓库：** 北京地域组织的云效 Codeup `veyraui`；SSH 克隆地址 `veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git`。默认分支 `main`；测试分支 `develop`（已定）。Git 远程：`origin` = GitHub 镜像 `weicheng333/veyra-ui`（保持同步用于公开推送），`codeup` = 主 Codeup 仓库。分支流向：feature 分支 -> `develop`（push 触发部署预发）-> `main`（合并请求完成后 `mergeRequestMerged` 触发部署生产；直接 push main 不触发，手动点「运行」仍可用）。生产已不是纯手动，如需上线前人工确认请在 Flow 加「人工卡点」。注意：截至 2026-11-09，本机在旧、新两个地址上探测 Codeup SSH 均返回 `Permission denied (publickey)`；请核对 Codeup 个人设置里登记的公钥指纹是否与本机一致。
+- **构建集群（2026-11-09 控制台复核，结论已更新）：** 使用**云效北京公共构建集群** `public/cn-beijing`，不必自建 VPC 托管集群——该组织在「全局设置 → 构建集群管理」中可直接看到北京/杭州/中国香港公共集群。北京集群页显示公网出口 IP `47.93.89.246`、`47.94.150.17`。
+- **TCP 22：** 放行北京公共集群出口 `47.93.89.246/32`、`47.94.150.17/32`，并保留现有本地 IP 规则。此前按 VPC 方案登记的 `47.94.144.69/32`、`39.107.96.88/32` 继续保留作兜底，不要删已有规则。以云效「构建集群管理」页当前显示为准。
 
 ### DNS 与证书范围
 | 类型 | 名称 | 内容 | 代理 |
@@ -161,7 +161,7 @@ curl -I http://www.cursortrial.top
 ### ICP 备案计划（决策 A，2026-11-09；香港迁移已废弃）
 - 主体已有备案号 `冀ICP备2025124587号-1`（2025-07-30），但其网站域名不是 `cursortrial.top`；站长工具查询确认该域名查无备案。
 - 路径：阿里云备案控制台 → **新增网站**（主体不变，只加域名）→ 先申请一个新的备案服务码绑定本台 ECS（一个服务码只能授权一个网站）→ 阿里云初审 → 管局审核 → 下发新备案号。主体已备案，新增网站通常比全新备案快（约 1-2 周）。
-- 备案期间可推进：任务 4（构建约定）、任务 5（云效流水线，22 端口部署通道不受拦截）、VPC 托管构建集群、`docs/DEPLOYMENT.md`；预发产物可以先部署到 `staging/current`，备案通过后域名即用。
+- 备案期间可推进：任务 4（构建约定）、任务 5（云效流水线：创建两条 YAML 流水线、配加密变量、放行北京公共集群出口 IP）、`docs/DEPLOYMENT.md`；预发产物可以先部署到 `staging/current`，备案通过后域名即用。
 - 备案通过后：服务器零改动，直接验证 https；需在官网页脚展示备案号并链接至工信部查询系统（见 ROADMAP）。
 - 服务码前置条件（官方口径，2026-11 核对）：中国内地节点 + 包年包月 + **累计购买时长 > 3 个月**（官方明确与剩余期限无关）+ 已购公网带宽。每台 ECS 5 个免费服务码，一个码只能备案一个网站。
 - **完整操作手册见 `docs/ICP_FILING.md`**：前置核对、服务码申请、表单逐字段、材料与核验、驳回原因、通过后动作（https 验证 / Full (strict) / 页脚备案号 / 公安联网备案）。
@@ -200,15 +200,15 @@ sudo chown -R deploy-prod:deploy-prod /home/deploy-prod/.ssh
 ```
 本机验证：`ssh -i ~/.ssh/veyra_deploy_prod deploy-prod@ECS_PUBLIC_IP 'echo ok'` 应输出 ok。
 
-4. ECS 安全组 TCP 22 追加两条 `/32` 白名单：`47.94.144.69`、`39.107.96.88`（云效组织出口 IP），保留现有本地 IP 规则。
+4. ECS 安全组 TCP 22 追加北京公共构建集群出口 `47.93.89.246/32`、`47.94.150.17/32`，保留现有本地 IP 规则与已登记的两条 VPC 方案 IP（兜底，不要删）。出口 IP 以云效「全局设置 → 构建集群管理」页当前显示为准。
 
-5. 私钥以 Base64 存入云效 Flow 加密变量（本机执行，内容只进云效变量，不进仓库、不进聊天）。
+5. 私钥以 Base64 存入云效 Flow 加密变量（本机执行，内容只进云效变量，不进仓库、不进聊天）。**两条流水线各配一个同名变量 `DEPLOY_KEY_B64`**，值分别是 staging / prod 的私钥；`ci-publish.sh` 只认 `DEPLOY_KEY_B64` 这个名字。
 ```bash
-base64 -i ~/.ssh/veyra_deploy_staging | tr -d '\n' | pbcopy   # 粘贴为变量 DEPLOY_STAGING_KEY_B64（勾选加密）
-base64 -i ~/.ssh/veyra_deploy_prod    | tr -d '\n' | pbcopy   # 粘贴为变量 DEPLOY_PROD_KEY_B64（勾选加密）
+base64 -i ~/.ssh/veyra_deploy_staging | tr -d '\n' | pbcopy   # 粘贴到 veyra-staging 的 DEPLOY_KEY_B64（勾选加密）
+base64 -i ~/.ssh/veyra_deploy_prod    | tr -d '\n' | pbcopy   # 粘贴到 veyra-prod 的 DEPLOY_KEY_B64（勾选加密）
 ```
 
-6. 在云效控制台创建 VPC 托管构建集群：需要 VPC、交换机、安全组，并确保 VPC 具备出公网能力（NAT 网关 + EIP/SNAT），否则 Flow 无法下发调度指令。
+6. **不需要创建 VPC 托管构建集群**：Flow「全局设置 → 构建集群管理」已提供北京公共集群 `public/cn-beijing`，两条 YAML 直接引用它。用「YAML 化编排 → 空模板」创建 `veyra-staging` / `veyra-prod` 两条流水线并粘贴 `.workflow/*.yml` 即可。
 
 ## 稍后发布主题包
 发布前：

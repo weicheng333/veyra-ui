@@ -1,10 +1,23 @@
 # ============================================================================
-# Veyra UI — 生产发布流水线（main 分支，手动触发）
+# Veyra UI — 生产发布流水线（main 分支，合并请求触发）
 #
-# 与 staging 的唯一差别：不配置 triggerEvents，只在人工点「运行」时执行。
-# 生产不自动发：合并进 main 只代表代码就绪，上线由人决定。
+# 触发策略（2026-11-09 用户定）：
+#   staging（develop）= push：任何推送都自动发预发
+#   prod（main）= mergeRequestMerged：MR 合并进 main 自动发生产，
+#     直接 git push main 不会触发；手动点「运行」依然可用。
+# 注意：生产已不再「纯手动」，合并即上线。若想保留上线前的人工确认，
+# 可在云效流水线设置里加「人工卡点」审批，或给 publish_job 配 driven: manual。
 #
-# 占位符与变量同 staging.yml，但：
+# 资源 ID 与 staging.yml 相同，已于 2026-11-09 在云效控制台核对：
+#   endpoint = https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git
+#     Flow 的 codeup 源只接受 HTTPS 克隆地址，SSH 形式会在校验时报错；
+#     SSH 地址仅供本机 git remote 使用。详见 staging.yml 顶部注释。
+#   serviceConnection = kd14niw97xy6mhfy（地域站云效Codeup 连接；旧版控制台的
+#     jckcpna99mgsqhs3m 属于另一套组织，不能用）
+#   runsOn.group = public/cn-beijing（云效北京公共构建集群，无需自建 VPC 集群）
+# runsOn 的 group/container 写法见 staging.yml 顶部注释与云效「流水线任务 jobs」文档。
+#
+# 流水线变量同 staging.yml，但：
 #   DEPLOY_ENV=prod  DEPLOY_USER=deploy-prod
 #   DEPLOY_KEY_B64=<deploy-prod 私钥的 base64>（加密变量，与预发分开）
 # 建议为生产变量配置「人工卡点」审批人（流水线设置 → 通知与卡点）。
@@ -15,11 +28,13 @@ sources:
   repo:
     type: codeup
     name: veyraxplus/veyraui
-    endpoint: git@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git
+    endpoint: https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git
     branch: main
+    triggerEvents:
+      - mergeRequestMerged
     certificate:
       type: serviceConnection
-      serviceConnection: <SERVICE_CONNECTION_ID>
+      serviceConnection: kd14niw97xy6mhfy
 
 defaultWorkspace: repo
 
@@ -29,9 +44,9 @@ stages:
     jobs:
       publish_job:
         name: build + rsync + deploy.sh
-        runsOn: <VPC_BUILD_CLUSTER_ID>
-        container:
-          image: node:22-bookworm
+        runsOn:
+          group: public/cn-beijing
+          container: node:22-bookworm
         steps:
           build:
             step: Command
@@ -41,6 +56,7 @@ stages:
                 set -euo pipefail
                 corepack enable
                 corepack prepare pnpm@9.15.4 --activate
+                pnpm config set registry https://registry.npmmirror.com
                 pnpm install --frozen-lockfile
                 pnpm build
                 test -s apps/showcase/dist/index.html
