@@ -185,6 +185,8 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 
 > 2026-11-11 首次全链路成功（#9）：`veyra-staging` 由 `develop` push 自动触发，1 分 26 秒跑完 build → rsync → `deploy.sh`。修好镜像后 #8 暴露出 `ERR_PNPM_OUTDATED_LOCKFILE`（`theme-flat-glass` 新增 `@arco-design/web-vue` peer 未同步 lockfile），重生成 `pnpm-lock.yaml` 并推送 `34d0fca` 后 #9 成功。ECS `staging/current` → `releases/34d0fca9f87e1b5b57ea3833e3c3c94558691467`，目录属主 `deploy-staging`，回环健康检查 200。
 
+> 2026-11-11 prod 首次通过流水线发布（#2）：手动跑 `veyra-prod` 时报同一个 `ERR_PNPM_OUTDATED_LOCKFILE`，根因不是配置而是**分支**——lockfile 修复只在 `develop`，而 prod 构建 `main`，`main` 还停在 `be22d97`。`main` 是 `develop` 的严格祖先（无分叉、无合并冲突），因此开 MR `develop → main`（#1）并用 **Fast-forward-only** 合并，`mergeRequestMerged` 自动触发 `veyra-prod` #2，1 分 44 秒成功：日志出现 `Lockfile is up to date, resolution step is skipped`，ECS `prod/current` → `releases/9852df58…`、属主 `deploy-prod`，`/`、主 JS、`/themes/flat-glass`、`/explore` 均 200。**直推 `main` 会被保护分支拒绝**（`PermissionDenied: You are not allowed to push this branch`），只能走 MR。
+
 `DEPLOY_SHA` 不配时自动取 `CI_COMMIT_SHA`。
 
 ## 7. 排障表
@@ -202,7 +204,8 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 | CI 报 `unrecognized option --mkpath` | 老版本 rsync | 脚本已改为先 `ssh mkdir -p` 再 rsync |
 | YAML 校验报「codeup代码源不支持ssh地址」 | `endpoint` 填了 SSH 克隆串 | 换成 Codeup 页「HTTPS」地址 `https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git` |
 | YAML 校验「未填写[customNodeVersion]字段」 | `SetupNode` 用了 `versionType: custom` 却写 `nodeVersion`，编辑器会连带标红整个 `with` 块 | 改用 `customNodeVersion`；`nodeVersion` 只在 `predefined` 模式下使用 |
-| CI 报 `ERR_PNPM_OUTDATED_LOCKFILE` | 改了 `package.json` 依赖（含 `peerDependencies`）但没重生成 lockfile | `CI=true pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile`，提交并推送 `pnpm-lock.yaml` |
+| CI 报 `ERR_PNPM_OUTDATED_LOCKFILE` | ① 改了 `package.json` 依赖（含 `peerDependencies`）但没重生成 lockfile；② **`develop` 已修好、跑 `main` 的 prod 仍报同一错误** → 说明修复没进 `main` | ① `CI=true pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile`，提交并推送 `pnpm-lock.yaml`；② 不要重复改 lockfile，改为对比 `git log codeup/main..codeup/develop`，用 MR 把 `develop` 合进 `main` |
+| `git push main` 被拒 `PermissionDenied` | `main` 是保护分支（允许推送「无」） | 走 MR：`develop → main`，Fast-forward-only 合并；合并事件本身会触发 `veyra-prod` |
 | 磁盘满 | 历史版本堆积 | `KEEP_RELEASES=5` 自动清理；`du -sh /var/www/veyra/*/releases/*` 抽查 |
 
 ## 8. 已知未完成项
@@ -210,7 +213,7 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 | 项 | 阻塞 | 影响 |
 |---|---|---|
 | ICP 备案 `cursortrial.top` | 域名实名认证已完成，目前在**通信管理局审核中**；逐步手册见 `docs/ICP_FILING.md` | 只挡外部 443；通过后零改动 |
-| 首次流水线端到端验证 | ✅ 已完成（2026-11-11 `veyra-staging` #9）：`develop` push 自动触发，1 分 26 秒跑通 build → rsync → `deploy.sh`；ECS `staging/current` 切到 `34d0fca9…`、属主 `deploy-staging`，四路健康检查通过 | 流水线已可用；`veyra-prod` 控制台 YAML 仍待同步（不影响 staging） |
+| 首次流水线端到端验证 | ✅ 已完成（2026-11-11）：staging `#9`（`develop` push 自动触发，1m26s）与 prod `#2`（MR `develop → main` 合并触发，1m44s）都跑通 build → rsync → `deploy.sh`；两个环境 `current` 均切到 `9852df58…`、属主分别是 `deploy-staging` / `deploy-prod`，健康检查全 200 | 流水线双环境可用 |
 | 安全组放行构建集群出口 | ✅ 已完成：`sg-2ze068w6mzc6von81gbu` 入方向新增 `47.93.89.246/32`、`47.94.150.17/32` → TCP 22 (SSH)，规则数 8 → 9；旧规则保留 | — |
 | Cloudflare 切 Full (strict) | 可选 | 现在本来就 525，切了也不中断 |
 | JS/CSS 拆包 | — | 首屏 1.27 MB，性能优化项 |
