@@ -178,7 +178,7 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 
 1. **必须 `corepack enable` 后在同一 step 里执行 `pnpm build`** —— turbo 需要真实 pnpm 可执行文件，否则报 `cannot find binary path`（本机踩过）。alinux3 不含 Node 22，用官方 `SetupNode` 步骤安装（`versionType: custom` + **`customNodeVersion: "22.22.2"`**），不要再手动下载 Node tarball。注意 `nodeVersion` 只在 `versionType: predefined` 下使用；写成 `custom` + `nodeVersion` 会触发编辑器校验「未填写[customNodeVersion]字段」并连带标红整个 `with` 块。
 2. **改动任何 `package.json` 依赖（含新增 `peerDependencies`）后，必须 `CI=true pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile` 重生成 `pnpm-lock.yaml` 并随代码一起推送**。项目 `.npmrc` 开了 `auto-install-peers=true`，peer 依赖会写进 lockfile importer；漏了会让 CI 的 `pnpm install --frozen-lockfile` 报 `ERR_PNPM_OUTDATED_LOCKFILE`（#8 实测）。该命令在非交互 shell 下会卡在「modules directories will be removed…」确认提示，故需 `CI=true`。
-3. 发布 step 需先 `dnf install -y -q rsync openssh-clients`（alinux3 镜像不含）。YAML 里保留 dnf/yum/apt-get 三分支以兼容其他基础镜像。
+3. 发布 step 需先装 rsync 与 ssh 客户端（alinux3 镜像不含）：`dnf install -y -q rsync openssh-clients || yum install -y -q rsync openssh-clients`。容器已固定为 alinux3，不再保留 apt-get 分支。
 4. 北京公共集群拉 `registry.npmjs.org` 易超时，build step 显式 `pnpm config set registry https://registry.npmmirror.com`。**不要添加官方模板里的 `SetupNpmrc` 步骤**：它会把 `.npmrc` 指向云效私有 npm 代理，导致 `npm install` 报 404（可视化编排示例流水线 #2 就是这个错误）。
 
 > 2026-11-11 更正（二次）：早期用 `node:22-bookworm` 等自定义镜像从 Docker Hub 拉取，导致「申请运行环境」卡 31 分钟超时；曾据此误判「地域站没有公共构建集群」。后来把「YAML #6 `request runtime success.`」当成「`China-Build-Node22` 镜像可用」也是错的——#6 只申请到调度资源、12 秒就被手动取消，根本没走到拉镜像。2026-11-11 `veyra-staging` #7 用 `China-Build-Node22` 实跑，卡「申请运行环境」17 分钟、日志为空，已取消。**结论：地域站有公共集群 `public/cn-beijing`，但 YAML 的 container 必须用官方文档给出的完整镜像地址。** 可视化编排能跑通是因为 UI 下拉自动填了真实地址。

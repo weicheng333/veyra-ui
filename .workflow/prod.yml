@@ -83,11 +83,6 @@ stages:
             with:
               run: |
                 set -euo pipefail
-                if command -v dnf >/dev/null 2>&1; then
-                  dnf install -y -q rsync openssh-clients
-                elif command -v yum >/dev/null 2>&1; then
-                  yum install -y -q rsync openssh-clients
-                elif command -v apt-get >/dev/null 2>&1; then
-                  apt-get update -qq && apt-get install -y -qq --no-install-recommends rsync openssh-client >/dev/null
-                fi
+                # 容器固定为 alinux3，装 rsync/ssh 用 dnf，yum 兜底
+                dnf install -y -q rsync openssh-clients || yum install -y -q rsync openssh-clients
                 bash scripts/ci-publish.sh
