@@ -10,7 +10,9 @@
     "dev": "pnpm --filter @veyra-ui/showcase dev",
     "build": "turbo run build",
     "typecheck": "turbo run typecheck",
-    "preview": "pnpm --filter @veyra-ui/showcase preview"
+    "preview": "pnpm --filter @veyra-ui/showcase preview",
+    "deploy:prod": "bash scripts/deploy-local.sh prod",
+    "deploy:staging": "bash scripts/deploy-local.sh staging"
   },
   "devDependencies": {
     "turbo": "^2.11.10"
