@@ -174,13 +174,16 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 
 构建与发布放在同一个 job 的两个 step：跨 job 不共享工作空间，传 `dist` 就得走制品上传/下载，这里没必要。
 
-指定容器环境用**完整镜像地址** `runsOn.container: build-steps-public-registry.cn-beijing.cr.aliyuncs.com/build-steps/alinux3:latest`（云效官方镜像，alinux3 = Alibaba Cloud Linux 3，包管理器为 `dnf`/`yum`）。依据官方文档「流水线任务 jobs」：container 必须是「公网可直接访问的 public 镜像地址」；**不能写可视化编排下拉里的镜像显示名**（如 `China-Build-Node22`），那是 UI 别名，YAML 里拉不到镜像，会卡在「申请运行环境」且日志为空。镜像地址是 `runsOn` 的子字段，不是 job 级 `container.image`。三个注意点：
+指定容器环境用**完整镜像地址** `runsOn.container: build-steps-public-registry.cn-beijing.cr.aliyuncs.com/build-steps/alinux3:latest`（云效官方镜像，alinux3 = Alibaba Cloud Linux 3，包管理器为 `dnf`/`yum`）。依据官方文档「流水线任务 jobs」：container 必须是「公网可直接访问的 public 镜像地址」；**不能写可视化编排下拉里的镜像显示名**（如 `China-Build-Node22`），那是 UI 别名，YAML 里拉不到镜像，会卡在「申请运行环境」且日志为空。镜像地址是 `runsOn` 的子字段，不是 job 级 `container.image`。四个注意点：
 
-1. **必须 `corepack enable` 后在同一 step 里执行 `pnpm build`** —— turbo 需要真实 pnpm 可执行文件，否则报 `cannot find binary path`（本机踩过）。alinux3 不含 Node 22，用官方 `SetupNode` 步骤安装（`versionType: custom` + `nodeVersion: "22.22.2"`），不要再手动下载 Node tarball。
-2. 发布 step 需先 `dnf install -y -q rsync openssh-clients`（alinux3 镜像不含）。YAML 里保留 dnf/yum/apt-get 三分支以兼容其他基础镜像。
-3. 北京公共集群拉 `registry.npmjs.org` 易超时，build step 显式 `pnpm config set registry https://registry.npmmirror.com`。**不要添加官方模板里的 `SetupNpmrc` 步骤**：它会把 `.npmrc` 指向云效私有 npm 代理，导致 `npm install` 报 404（可视化编排示例流水线 #2 就是这个错误）。
+1. **必须 `corepack enable` 后在同一 step 里执行 `pnpm build`** —— turbo 需要真实 pnpm 可执行文件，否则报 `cannot find binary path`（本机踩过）。alinux3 不含 Node 22，用官方 `SetupNode` 步骤安装（`versionType: custom` + **`customNodeVersion: "22.22.2"`**），不要再手动下载 Node tarball。注意 `nodeVersion` 只在 `versionType: predefined` 下使用；写成 `custom` + `nodeVersion` 会触发编辑器校验「未填写[customNodeVersion]字段」并连带标红整个 `with` 块。
+2. **改动任何 `package.json` 依赖（含新增 `peerDependencies`）后，必须 `CI=true pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile` 重生成 `pnpm-lock.yaml` 并随代码一起推送**。项目 `.npmrc` 开了 `auto-install-peers=true`，peer 依赖会写进 lockfile importer；漏了会让 CI 的 `pnpm install --frozen-lockfile` 报 `ERR_PNPM_OUTDATED_LOCKFILE`（#8 实测）。该命令在非交互 shell 下会卡在「modules directories will be removed…」确认提示，故需 `CI=true`。
+3. 发布 step 需先 `dnf install -y -q rsync openssh-clients`（alinux3 镜像不含）。YAML 里保留 dnf/yum/apt-get 三分支以兼容其他基础镜像。
+4. 北京公共集群拉 `registry.npmjs.org` 易超时，build step 显式 `pnpm config set registry https://registry.npmmirror.com`。**不要添加官方模板里的 `SetupNpmrc` 步骤**：它会把 `.npmrc` 指向云效私有 npm 代理，导致 `npm install` 报 404（可视化编排示例流水线 #2 就是这个错误）。
 
 > 2026-11-11 更正（二次）：早期用 `node:22-bookworm` 等自定义镜像从 Docker Hub 拉取，导致「申请运行环境」卡 31 分钟超时；曾据此误判「地域站没有公共构建集群」。后来把「YAML #6 `request runtime success.`」当成「`China-Build-Node22` 镜像可用」也是错的——#6 只申请到调度资源、12 秒就被手动取消，根本没走到拉镜像。2026-11-11 `veyra-staging` #7 用 `China-Build-Node22` 实跑，卡「申请运行环境」17 分钟、日志为空，已取消。**结论：地域站有公共集群 `public/cn-beijing`，但 YAML 的 container 必须用官方文档给出的完整镜像地址。** 可视化编排能跑通是因为 UI 下拉自动填了真实地址。
+
+> 2026-11-11 首次全链路成功（#9）：`veyra-staging` 由 `develop` push 自动触发，1 分 26 秒跑完 build → rsync → `deploy.sh`。修好镜像后 #8 暴露出 `ERR_PNPM_OUTDATED_LOCKFILE`（`theme-flat-glass` 新增 `@arco-design/web-vue` peer 未同步 lockfile），重生成 `pnpm-lock.yaml` 并推送 `34d0fca` 后 #9 成功。ECS `staging/current` → `releases/34d0fca9f87e1b5b57ea3833e3c3c94558691467`，目录属主 `deploy-staging`，回环健康检查 200。
 
 `DEPLOY_SHA` 不配时自动取 `CI_COMMIT_SHA`。
 
@@ -198,14 +201,16 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 | CI 报 `cannot find binary path` | 缺 pnpm shim | 确认 `corepack enable` 与 `pnpm build` 在同一个 step |
 | CI 报 `unrecognized option --mkpath` | 老版本 rsync | 脚本已改为先 `ssh mkdir -p` 再 rsync |
 | YAML 校验报「codeup代码源不支持ssh地址」 | `endpoint` 填了 SSH 克隆串 | 换成 Codeup 页「HTTPS」地址 `https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git` |
+| YAML 校验「未填写[customNodeVersion]字段」 | `SetupNode` 用了 `versionType: custom` 却写 `nodeVersion`，编辑器会连带标红整个 `with` 块 | 改用 `customNodeVersion`；`nodeVersion` 只在 `predefined` 模式下使用 |
+| CI 报 `ERR_PNPM_OUTDATED_LOCKFILE` | 改了 `package.json` 依赖（含 `peerDependencies`）但没重生成 lockfile | `CI=true pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile`，提交并推送 `pnpm-lock.yaml` |
 | 磁盘满 | 历史版本堆积 | `KEEP_RELEASES=5` 自动清理；`du -sh /var/www/veyra/*/releases/*` 抽查 |
 
 ## 8. 已知未完成项
 
 | 项 | 阻塞 | 影响 |
 |---|---|---|
-| ICP 备案 `cursortrial.top` | 需用户在阿里云提交（主体已备案，走「新增网站」）；逐步手册见 `docs/ICP_FILING.md` | 只挡外部 443；通过后零改动 |
-| 首次运行验证 | ⚠️ 未通过（2026-11-11）：#6 只到 `request runtime success.` 即被手动取消；#7 用 `container: China-Build-Node22` 实跑，卡「申请运行环境」17 分钟、日志为空，已取消。根因是 YAML 的 container 写了 UI 显示名而非完整镜像地址。已按官方文档 + 示例模板重构 `.workflow/*.yml`（`container: build-steps-public-registry.cn-beijing.cr.aliyuncs.com/build-steps/alinux3:latest` + `SetupNode` 步骤），**仍需把新 YAML 粘贴进 Flow 控制台并跑一次完整 build → rsync → deploy.sh** | 全链路实测待补；不影响已部署站点 |
+| ICP 备案 `cursortrial.top` | 域名实名认证已完成，目前在**通信管理局审核中**；逐步手册见 `docs/ICP_FILING.md` | 只挡外部 443；通过后零改动 |
+| 首次流水线端到端验证 | ✅ 已完成（2026-11-11 `veyra-staging` #9）：`develop` push 自动触发，1 分 26 秒跑通 build → rsync → `deploy.sh`；ECS `staging/current` 切到 `34d0fca9…`、属主 `deploy-staging`，四路健康检查通过 | 流水线已可用；`veyra-prod` 控制台 YAML 仍待同步（不影响 staging） |
 | 安全组放行构建集群出口 | ✅ 已完成：`sg-2ze068w6mzc6von81gbu` 入方向新增 `47.93.89.246/32`、`47.94.150.17/32` → TCP 22 (SSH)，规则数 8 → 9；旧规则保留 | — |
 | Cloudflare 切 Full (strict) | 可选 | 现在本来就 525，切了也不中断 |
 | JS/CSS 拆包 | — | 首屏 1.27 MB，性能优化项 |
