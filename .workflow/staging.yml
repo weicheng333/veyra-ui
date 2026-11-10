@@ -13,8 +13,10 @@
 #     地域站（veyraxplus-cn-beijing.devops.aliyuncs.com）→ 全局设置 → 服务连接管理
 #     →「主账号的云效Codeup服务连接」。注意：旧版 devops.aliyun.com 控制台里
 #     还有一个同名连接 jckcpna99mgsqhs3m，属于另一套组织，不能用。
-#   runsOn.group = public/cn-beijing
-#     云效北京公共构建集群。该组织可直接用公共集群，不必自建 VPC 托管集群。
+#   runsOn.group = public/cn-beijing（不指定 container，用集群默认环境）
+#     2026-11-10 诊断：此前两条线都卡「申请运行环境」超时。官方文档称地域版不提供
+#     公共构建集群，且自定义容器镜像拉取失败也会致申请环境失败。先去掉自定义镜像，
+#     用默认环境跑一次，定位是「集群本身不可用」还是「镜像拉取失败」。
 #
 # 需要预先配置的流水线变量（变量与缓存 → 流水线变量）：
 #   DEPLOY_ENV=staging  DEPLOY_HOST=123.56.12.78  DEPLOY_USER=deploy-staging
@@ -23,12 +25,10 @@
 # 构建与发布放在同一个 job 的两个 step：同 job 才能共享工作空间，
 # 跨 job 传 dist 需要走制品上传/下载，这里没必要引入。
 #
-# runsOn 写法依据云效官方文档「流水线任务 jobs」：指定容器环境下
-# group / container 是 runsOn 的子字段（container 值为镜像地址字符串），
-# 不是 job 级的 container.image。组织创建于 2025-04-01 之后，默认环境已不可用。
-# 若 node:22-bookworm 拉取失败，改用云效官方镜像
-# build-steps-public-registry.cn-beijing.cr.aliyuncs.com/build-steps/alinux3:latest
-# 并在 build step 里自行准备 Node 22。
+# runsOn 写法依据云效官方文档「流水线任务 jobs」：group 是 runsOn 的子字段。
+# 此处不再指定 container，使用集群默认环境（默认环境不受自定义镜像拉取影响）。
+# 默认环境发行版未知，故 build/publish step 内自动识别包管理器（dnf/yum/apt-get）装依赖：
+# Node 22 仍从国内镜像 registry.npmmirror.com 拉 tarball 安装；rsync/openssh 按发行版装。
 # ============================================================================
 name: veyra-staging
 
@@ -53,8 +53,12 @@ stages:
       publish_job:
         name: build + rsync + deploy.sh
         runsOn:
-          group: public/cn-beijing
-          container: node:22-bookworm
+          # 地域站（Region 版）没有默认/公共构建集群，public/cn-beijing 在地域站不存在，
+          # 这就是两条线卡「申请运行环境」的根因。必须改为本组织在地域站自建的集群：
+          #   - 云效托管 VPC 构建集群：group = <vpc 集群ID>（VPC 需绑 NAT+EIP+SNAT 出公网）
+          #   - 或私有构建集群：group = private/<集群ID>（需高级版，可用现有 ECS 作节点）
+          # 集群 ID 在「构建集群管理」页查看；建好后再替换下面这行。
+          group: public/cn-beijing  # TODO: 替换为地域站自建集群 ID
         steps:
           # install 与 build 必须同一步：corepack 生成的 pnpm shim 在同一容器内才连续可用，
           # turbo 需要真实 pnpm 可执行文件（缺 shim 会报 cannot find binary path）。
@@ -65,6 +69,15 @@ stages:
             with:
               run: |
                 set -euo pipefail
+                # alinux3 基础镜像不含 Node；从国内镜像装 Node 22（避免 Docker Hub 拉取超时）
+                if ! command -v curl >/dev/null 2>&1; then
+                  if command -v dnf >/dev/null 2>&1; then dnf install -y -q curl
+                  elif command -v apt-get >/dev/null 2>&1; then apt-get update -q && apt-get install -y -q curl
+                  fi
+                fi
+                curl -fsSL https://registry.npmmirror.com/-/binary/node/v22.22.2/node-v22.22.2-linux-x64.tar.xz -o /tmp/node.tar.xz
+                tar -xf /tmp/node.tar.xz -C /usr/local --strip-components=1
+                node -v && npm -v
                 corepack enable
                 corepack prepare pnpm@9.15.4 --activate
                 pnpm config set registry https://registry.npmmirror.com
@@ -78,9 +91,14 @@ stages:
             step: Command
             name: 发布到预发
             with:
-              # 基础镜像不含 rsync / ssh，发布前补装（或改用预装了这两个工具的自建镜像）
+              # 默认环境发行版未知：自动识别包管理器装 rsync + ssh 客户端
               run: |
                 set -euo pipefail
-                apt-get update -qq
-                apt-get install -y -qq --no-install-recommends rsync openssh-client >/dev/null
+                if command -v dnf >/dev/null 2>&1; then
+                  dnf install -y -q rsync openssh-clients
+                elif command -v yum >/dev/null 2>&1; then
+                  yum install -y -q rsync openssh-clients
+                elif command -v apt-get >/dev/null 2>&1; then
+                  apt-get update -q && apt-get install -y -q rsync openssh-client
+                fi
                 bash scripts/ci-publish.sh
