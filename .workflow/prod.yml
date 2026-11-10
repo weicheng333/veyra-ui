@@ -1,26 +1,30 @@
 # ============================================================================
 # Veyra UI — 生产发布流水线（main 分支，合并请求触发）
+# YAML 化编排 → 空模板。字段依据与 staging.yml 相同，详见该文件顶部注释。
 #
 # 触发策略（2026-11-09 用户定）：
 #   staging（develop）= push：任何推送都自动发预发
 #   prod（main）= mergeRequestMerged：MR 合并进 main 自动发生产，
 #     直接 git push main 不会触发；手动点「运行」依然可用。
-# 注意：生产已不再「纯手动」，合并即上线。若想保留上线前的人工确认，
-# 可在云效流水线设置里加「人工卡点」审批，或给 publish_job 配 driven: manual。
+#   生产已不是纯手动；若要上线前人工确认，加「人工卡点」或 driven: manual。
 #
-# 资源 ID 与 staging.yml 相同，已于 2026-11-09 在云效控制台核对：
-#   endpoint = https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git
-#     Flow 的 codeup 源只接受 HTTPS 克隆地址，SSH 形式会在校验时报错；
-#     SSH 地址仅供本机 git remote 使用。详见 staging.yml 顶部注释。
-#   serviceConnection = kd14niw97xy6mhfy（地域站云效Codeup 连接；旧版控制台的
-#     jckcpna99mgsqhs3m 属于另一套组织，不能用）
-#   runsOn.group = public/cn-beijing（不指定 container，用集群默认环境，验证是否镜像拉取致申请环境失败）
-# runsOn 的 group/container 写法见 staging.yml 顶部注释与云效「流水线任务 jobs」文档。
+# 关键字段（依据官方文档「流水线任务 jobs」）：
+#   runsOn.group     = public/cn-beijing（云效北京公共构建集群，默认值）
+#   runsOn.container = 公网可直接访问的完整镜像地址，不能写镜像显示名。
+#   2025-04-01 后创建的组织必须用「指定容器环境」。
 #
-# 流水线变量同 staging.yml，但：
-#   DEPLOY_ENV=prod  DEPLOY_USER=deploy-prod
-#   DEPLOY_KEY_B64=<deploy-prod 私钥的 base64>（加密变量，与预发分开）
-# 建议为生产变量配置「人工卡点」审批人（流水线设置 → 通知与卡点）。
+# SetupNode 的 versionType=custom 时必填 customNodeVersion（不是 nodeVersion，
+# 后者只用于 predefined 模式）；写错会报「未填写[customNodeVersion]字段」。
+#
+# 不添加 SetupNpmrc（会把 .npmrc 指向云效私有 npm 代理导致 404），
+# 由 build 步骤显式 set registry 到 npmmirror。详见 staging.yml。
+#
+# 流水线变量：
+#   DEPLOY_ENV=prod  DEPLOY_HOST=123.56.12.78  DEPLOY_USER=deploy-prod
+#   DEPLOY_KEY_B64=<deploy-prod 私钥的 base64>（私密模式/加密变量，与预发分开）
+#
+# 发布契约同 staging.yml：CI 只做构建 + 传产物 + 调 /var/www/veyra/deploy.sh，
+# 发布逻辑只有服务器侧一份，禁止写进 YAML。
 # ============================================================================
 name: veyra-prod
 
@@ -45,27 +49,24 @@ stages:
       publish_job:
         name: build + rsync + deploy.sh
         runsOn:
-          # 地域站（Region 版）没有默认/公共构建集群，public/cn-beijing 在地域站不存在，
-          # 这就是两条线卡「申请运行环境」的根因。必须改为本组织在地域站自建的集群：
-          #   - 云效托管 VPC 构建集群：group = <vpc 集群ID>（VPC 需绑 NAT+EIP+SNAT 出公网）
-          #   - 或私有构建集群：group = private/<集群ID>（需高级版，可用现有 ECS 作节点）
-          # 集群 ID 在「构建集群管理」页查看；建好后再替换下面这行。
-          group: public/cn-beijing  # TODO: 替换为地域站自建集群 ID
+          group: public/cn-beijing
+          container: build-steps-public-registry.cn-beijing.cr.aliyuncs.com/build-steps/alinux3:latest
+        timeoutMinutes: 60
         steps:
-          build:
-            step: Command
+          setup_node_step:
+            name: 安装 Node
+            step: SetupNode
+            with:
+              versionType: custom
+              customNodeVersion: "22.22.2"
+              npmType: npm
+
+          build_step:
             name: pnpm install + build
+            step: Command
             with:
               run: |
                 set -euo pipefail
-                # alinux3 基础镜像不含 Node；从国内镜像装 Node 22（避免 Docker Hub 拉取超时）
-                if ! command -v curl >/dev/null 2>&1; then
-                  if command -v dnf >/dev/null 2>&1; then dnf install -y -q curl
-                  elif command -v apt-get >/dev/null 2>&1; then apt-get update -q && apt-get install -y -q curl
-                  fi
-                fi
-                curl -fsSL https://registry.npmmirror.com/-/binary/node/v22.22.2/node-v22.22.2-linux-x64.tar.xz -o /tmp/node.tar.xz
-                tar -xf /tmp/node.tar.xz -C /usr/local --strip-components=1
                 node -v && npm -v
                 corepack enable
                 corepack prepare pnpm@9.15.4 --activate
@@ -76,18 +77,17 @@ stages:
                 test -d apps/showcase/dist/assets
                 du -sh apps/showcase/dist
 
-          publish:
-            step: Command
+          publish_step:
             name: 发布到生产
+            step: Command
             with:
               run: |
                 set -euo pipefail
-                # 默认环境发行版未知：自动识别包管理器装 rsync + ssh 客户端
                 if command -v dnf >/dev/null 2>&1; then
                   dnf install -y -q rsync openssh-clients
                 elif command -v yum >/dev/null 2>&1; then
                   yum install -y -q rsync openssh-clients
                 elif command -v apt-get >/dev/null 2>&1; then
-                  apt-get update -q && apt-get install -y -q rsync openssh-client
+                  apt-get update -qq && apt-get install -y -qq --no-install-recommends rsync openssh-client >/dev/null
                 fi
                 bash scripts/ci-publish.sh
