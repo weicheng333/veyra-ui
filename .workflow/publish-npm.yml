@@ -1,0 +1,81 @@
+# ============================================================================
+# Veyra UI — npm 包发布流水线（main 分支，push 触发）
+# YAML 化编排 → 空模板，把本文件内容粘贴进云效 Flow 编辑器。
+#
+# 与 staging.yml / prod.yml（部署 showcase 到 ECS）无关；本流水线只把
+# @veyra-ui/core 与 @veyra-ui/theme-flat-glass 发布到地域站组织的
+# 云效 npm 制品仓库（veyra-ui）。
+#
+# 字段依据与 staging.yml 相同（详见该文件顶部注释）：
+#   runsOn.group      = public/cn-beijing（云效北京公共构建集群）
+#   runsOn.container  = 公网可直接访问的完整镜像地址（不能用镜像显示名）
+#   SetupNode.customNodeVersion = "22.22.2"（不是 nodeVersion）
+#   不添加 SetupNpmrc（会指向云效私有 npm 代理导致 404）
+#
+# 资源 ID（地域站控制台核对）：
+#   endpoint = https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git
+#   serviceConnection = kd14niw97xy6mhfy
+#
+# 流水线变量（控制台「变量」里配置，私密/加密模式）：
+#   NPM_AUTH_TOKEN = 云效制品仓库的 _authToken
+#     取仓库「指南 → NPM 配置」页下载的 .npmrc 中的 _authToken 值。
+#   说明：脚本 scripts/publish-npm.sh 读取该变量写入临时 .npmrc 完成认证；
+#         变量缺失时脚本会直接报错退出。
+#
+# 幂等性：脚本会先 `npm view` 检查版本是否已存在，已存在则跳过，
+#         因此 main 每次推送都不会因重复发布而失败。
+# ============================================================================
+name: veyra-publish-npm
+
+sources:
+  repo:
+    type: codeup
+    name: veyraxplus/veyraui
+    endpoint: https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git
+    branch: main
+    triggerEvents:
+      - push
+    certificate:
+      type: serviceConnection
+      serviceConnection: kd14niw97xy6mhfy
+
+defaultWorkspace: repo
+
+stages:
+  publish:
+    name: 发布 npm 包到云效制品仓库
+    jobs:
+      publish_job:
+        name: install + publish npm
+        runsOn:
+          group: public/cn-beijing
+          container: build-steps-public-registry.cn-beijing.cr.aliyuncs.com/build-steps/alinux3:latest
+        timeoutMinutes: 30
+        steps:
+          setup_node_step:
+            name: 安装 Node
+            step: SetupNode
+            with:
+              versionType: custom
+              customNodeVersion: "22.22.2"
+              npmType: npm
+
+          install_step:
+            name: pnpm install
+            step: Command
+            with:
+              run: |
+                set -euo pipefail
+                node -v && npm -v
+                corepack enable
+                corepack prepare pnpm@9.15.4 --activate
+                pnpm config set registry https://registry.npmmirror.com
+                pnpm install --frozen-lockfile
+
+          publish_step:
+            name: 发布 @veyra-ui/* 到云效 npm 仓库
+            step: Command
+            with:
+              run: |
+                set -euo pipefail
+                bash scripts/publish-npm.sh
