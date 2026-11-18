@@ -30,6 +30,10 @@
 # ============================================================================
 set -Eeuo pipefail
 
+# 兜底清理：任何退出路径（含子 shell 中 publish 失败）都删掉临时凭证文件。
+# publish_to 内的普通 rm 只在成功时执行；trap 保证失败也不残留 token。
+trap 'rm -f "$(pwd)/.npmrc.publish.tmp"' EXIT ERR INT TERM
+
 YUNXIAO_REG="${NPM_REGISTRY:-https://veyraxplus-cn-beijing.devops.aliyuncs.com/packages/api/protocol/npm/veyra-ui/}"
 NPMJS_REG="${NPM_PUBLIC_REGISTRY:-https://registry.npmjs.org/}"
 
