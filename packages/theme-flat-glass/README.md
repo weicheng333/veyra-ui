@@ -62,6 +62,8 @@ The theme CSS is layered, so you can pick the level of control you need.
   </div>
   <div class="fg-surface fg-surface--note">…</div>
   ```
+- **Navigation & switching** — `.fg-segmented` + `.fg-segmented-item` (mutually exclusive options; mark the active one with `aria-selected="true"`), and `.fg-sidebar` (`.fg-sidebar-head`, `.fg-sidebar-title`, `.fg-sidebar-nav`, `.fg-sidebar-label`, `.fg-sidebar-link.is-active`). Both repaint from `--fg-*` hooks, so every palette keeps them legible.
+- **Layout & page rhythm — `.fg-container` / `.fg-page` / `.fg-section` / `.fg-stack` / `.fg-row` / `.fg-grid--2|3|4|auto|sidebar`, plus `.fg-eyebrow`, `.fg-page-title`, `.fg-section-title`, `.fg-lead`, `.fg-stat-row`.** Components do not compose themselves; this layer carries the container width, 54px section rhythm and display type scale that make a composed page read like the official site. It is geometry only (rhythm tokens `--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`), so all palettes share one layout. Nest material classes on leaf nodes only — never on the grid or wrapper, whose `overflow: hidden` would clip the glass radius. Full skeleton and agent rules: `docs/AI_COMPOSITION.md`.
 
 ## Family, layers and palettes
 

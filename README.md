@@ -107,6 +107,25 @@ import '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'
 
 Use `data-palette` on `<html>` for a whole page, on a container for a group, or on one material element; a nested `data-palette="smoked"` switches back to the default. The Element Plus adapter reads the same `--fg-*` hooks, so third-party widgets follow the palette. Full contract, token and nesting rules: `packages/theme-flat-glass/README.md`.
 
+## Composing a page (layout rhythm)
+
+Components do not compose themselves. The theme also ships the outer skeleton — container width, section rhythm, stack/row/grid and the display type scale — so a composed page reads like the official site instead of a pile of parts:
+
+```html
+<div class="fg-container"><div class="fg-page">
+  <div class="fg-section">
+    <p class="fg-eyebrow"><span class="fg-eyebrow-line"></span>Product</p>
+    <h1 class="fg-page-title">Ship the <em>glass</em>, keep the skeleton.</h1>
+    <p class="fg-lead">One rhythm for all three palettes.</p>
+  </div>
+  <div class="fg-section">
+    <div class="fg-grid fg-grid--3">…cards…</div>
+  </div>
+</div></div>
+```
+
+Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) are geometry only, so every palette shares one layout. Rules, the full page skeleton and a copy-paste prompt for coding agents: `docs/AI_COMPOSITION.md`.
+
 ## V1 implementation status
 
 - Implemented: SpaceX-inspired official landing page, internal library overview, theme catalog/detail pages, platform guide, third-party adapter guide, roadmap page, native CSS theme entry, Element Plus CSS adapter.
