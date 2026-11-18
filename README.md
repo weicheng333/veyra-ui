@@ -69,6 +69,8 @@ The static website output is `apps/showcase/dist`. It can be deployed to any sta
 
 ## Install the first theme in another project
 
+The packages are published on the public npm registry, so no custom registry or token is needed:
+
 ```bash
 pnpm add @veyra-ui/theme-flat-glass
 ```

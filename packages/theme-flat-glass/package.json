@@ -2,7 +2,7 @@
   "name": "@veyra-ui/theme-flat-glass",
   "version": "0.3.0",
   "description": "Veyra UI Flat Glass theme tokens and framework-agnostic CSS with optional Element Plus and Arco Design Vue adapters.",
-  "license": "UNLICENSED",
+  "license": "MIT",
   "files": [
     "tokens/",
     "css/",

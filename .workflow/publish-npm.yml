@@ -3,8 +3,10 @@
 # YAML 化编排 → 空模板，把本文件内容粘贴进云效 Flow 编辑器。
 #
 # 与 staging.yml / prod.yml（部署 showcase 到 ECS）无关；本流水线只把
-# @veyra-ui/core 与 @veyra-ui/theme-flat-glass 发布到地域站组织的
-# 云效 npm 制品仓库（veyra-ui）。
+# @veyra-ui/core 与 @veyra-ui/theme-flat-glass 双发布到：
+#   1) 地域站云效 npm 制品仓库（veyra-ui，组织内使用）
+#   2) 公共 npmjs（registry.npmjs.org，外部人员零配置安装）
+# 脚本对每个 registry 独立认证、逐个检查版本，已存在则跳过。
 #
 # 字段依据与 staging.yml 相同（详见该文件顶部注释）：
 #   runsOn.group      = public/cn-beijing（云效北京公共构建集群）
@@ -17,10 +19,11 @@
 #   serviceConnection = kd14niw97xy6mhfy
 #
 # 流水线变量（控制台「变量」里配置，私密/加密模式）：
-#   NPM_AUTH_TOKEN = 云效制品仓库的 _authToken
-#     取仓库「指南 → NPM 配置」页下载的 .npmrc 中的 _authToken 值。
-#   说明：脚本 scripts/publish-npm.sh 读取该变量写入临时 .npmrc 完成认证；
-#         变量缺失时脚本会直接报错退出。
+#   NPM_AUTH_TOKEN   = 云效制品仓库的 _authToken
+#                      取仓库「指南 → NPM 配置」页下载的 .npmrc 中的值。
+#   NPM_PUBLIC_TOKEN = npmjs Automation token（发布用，需 2FA 关闭或 automation 类型）
+#                      https://www.npmjs.com/settings/<用户名>/tokens
+#   两者各自独立；缺哪个就跳过哪个渠道，两个都缺时脚本报错退出。
 #
 # 幂等性：脚本会先 `npm view` 检查版本是否已存在，已存在则跳过，
 #         因此 main 每次推送都不会因重复发布而失败。
@@ -43,7 +46,7 @@ defaultWorkspace: repo
 
 stages:
   publish:
-    name: 发布 npm 包到云效制品仓库
+    name: 发布 npm 包到云效与 npmjs
     jobs:
       publish_job:
         name: install + publish npm
@@ -73,7 +76,7 @@ stages:
                 pnpm install --frozen-lockfile
 
           publish_step:
-            name: 发布 @veyra-ui/* 到云效 npm 仓库
+            name: 发布 @veyra-ui/* 到云效与 npmjs
             step: Command
             with:
               run: |

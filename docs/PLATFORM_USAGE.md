@@ -1,5 +1,7 @@
 # Platform usage
 
+Packages are published on the public npm registry. No custom registry or token is needed for installation.
+
 ## Implemented now
 
 ### Native CSS (framework-agnostic)

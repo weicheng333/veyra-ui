@@ -1,5 +1,7 @@
 # Third-party component-library adapters
 
+`@veyra-ui/*` packages are installed from the public npm registry (no custom registry or token required).
+
 ## Principle
 The design system does not bundle a component library. The consuming app installs its preferred component library and the theme package supplies a separate adapter stylesheet.
 

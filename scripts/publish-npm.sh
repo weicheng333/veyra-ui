@@ -1,59 +1,86 @@
 #!/usr/bin/env bash
 # ============================================================================
-# Veyra UI — npm 包发布脚本（在云效构建集群里执行）
+# Veyra UI — npm 包发布脚本（在云效构建集群或本地执行）
 #
-# 把 monorepo 里的 @veyra-ui/core 与 @veyra-ui/theme-flat-glass 发布到
-# 地域站组织的云效 npm 制品仓库（veyra-ui）。
+# 把 monorepo 里的 @veyra-ui/core 与 @veyra-ui/theme-flat-glass 发布到：
+#   1) 地域站云效 npm 制品仓库（veyra-ui）—— 可选，默认开启
+#   2) 公共 npmjs registry（registry.npmjs.org）—— 可选，需显式给 token
 #
 # 与 ci-publish.sh（部署 showcase 到 ECS）不同，本脚本只做 npm 发布。
 #
-# 必需环境变量：
-#   NPM_AUTH_TOKEN  云效制品仓库的 _authToken（云效加密变量，私密模式）
-#                   在云效控制台 → Packages → Veyra-UI → 指南 → NPM 配置
-#                   下载的 .npmrc 中可见，形如 _authToken=xxxx-xxxx-...
-# 可选环境变量：
-#   NPM_REGISTRY  目标 registry，默认地域站 veyra-ui 仓库：
-#     https://veyraxplus-cn-beijing.devops.aliyuncs.com/packages/api/protocol/npm/veyra-ui/
+# 环境变量：
+#   NPM_AUTH_TOKEN    云效制品仓库的 _authToken（私密加密变量）
+#                     云效控制台 → Packages → Veyra-UI → 指南 → NPM 配置
+#   NPM_PUBLIC_TOKEN  npmjs 的 Automation token（私密加密变量）
+#                     https://www.npmjs.com/settings/<user>/tokens
+#   NPM_REGISTRY      云效 registry，默认：
+#                     https://veyraxplus-cn-beijing.devops.aliyuncs.com/packages/api/protocol/npm/veyra-ui/
+#   NPM_PUBLIC_REGISTRY 公共 registry，默认 https://registry.npmjs.org/
+#   SKIP_YUNXIAO=1    只发 npmjs，跳过云效
+#   SKIP_NPMJS=1      只发云效，跳过 npmjs
 #
 # 说明：
 #   - 必须用 pnpm publish（不是 npm publish）：pnpm 会自动把
-#     theme-flat-glass 里的 @veyra-ui/core: workspace:* 替换成具体版本，
-#     npm publish 不会替换，会留下坏依赖。
+#     theme-flat-glass 里的 @veyra-ui/core: workspace:* 替换成具体版本。
+#   - publishConfig.access=public 已写进两个 package.json，pnpm publish
+#     会自动使用，不需要额外传 --access。
 #   - 发布顺序：core 先（被 theme 依赖），theme 后。
-#   - 已存在于仓库的版本会被跳过，因此流水线在 main 每次推送时幂等、
-#     不会因重复发布而失败。
-#   - 凭证仅写入临时 .npmrc（本仓库发布期间生效，结束即删），不污染
-#     用户级 ~/.npmrc，也不写入项目仓库（脚本本身不落盘密钥）。
+#   - 已存在的版本会跳过，因此重复执行幂等。
+#   - 凭证仅写入临时 .npmrc（结束即删），不污染 ~/.npmrc、不进仓库。
 # ============================================================================
 set -Eeuo pipefail
 
-REG="${NPM_REGISTRY:-https://veyraxplus-cn-beijing.devops.aliyuncs.com/packages/api/protocol/npm/veyra-ui/}"
-: "${NPM_AUTH_TOKEN:?缺少 NPM_AUTH_TOKEN（云效 _authToken，云效加密变量）}"
+YUNXIAO_REG="${NPM_REGISTRY:-https://veyraxplus-cn-beijing.devops.aliyuncs.com/packages/api/protocol/npm/veyra-ui/}"
+NPMJS_REG="${NPM_PUBLIC_REGISTRY:-https://registry.npmjs.org/}"
 
-# 从 registry URL 取出 host+path 作为 .npmrc 的 _authToken 键
-AUTH_KEY="$(printf '%s' "$REG" | sed -E 's#^https?://##; s#/+$##')"
+publish_to () {
+  local reg="$1" token="$2" label="$3"
+  local auth_key npmrc pkg dir version
 
-# 临时 .npmrc（仅本仓库发布期间生效，结束即删）
-NPMRC="$(pwd)/.npmrc.publish.tmp"
-printf '//%s/:_authToken=%s\n//%s/:always-auth=true\n' "$AUTH_KEY" "$NPM_AUTH_TOKEN" "$AUTH_KEY" >"$NPMRC"
-trap 'rm -f "$NPMRC"' EXIT
+  auth_key="$(printf '%s' "$reg" | sed -E 's#^https?://##; s#/+$##')"
+  npmrc="$(pwd)/.npmrc.publish.tmp"
+  printf '//%s/:_authToken=%s\n//%s/:always-auth=true\n' "$auth_key" "$token" "$auth_key" >"$npmrc"
 
-export NPM_CONFIG_USERCONFIG="$NPMRC"
+  (
+    export NPM_CONFIG_USERCONFIG="$npmrc"
+    echo "==> [$label] registry: $reg"
 
-publish_pkg () {
-  local dir="$1" pkg="$2" version
-  version="$(node -p "require('./$dir/package.json').version" 2>/dev/null || true)"
-  [ -n "$version" ] || { echo "无法读取 $dir 的版本号" >&2; exit 1; }
+    for spec in "packages/core:@veyra-ui/core" "packages/theme-flat-glass:@veyra-ui/theme-flat-glass"; do
+      dir="${spec%%:*}"
+      pkg="${spec#*:}"
+      version="$(node -p "require('./$dir/package.json').version")"
 
-  if npm view "$pkg@$version" version --registry="$REG" >/dev/null 2>&1; then
-    echo "==> 跳过 $pkg@$version（已存在于仓库）"
-  else
-    echo "==> 发布 $pkg@$version"
-    pnpm --filter "$pkg" publish --no-git-checks --registry="$REG"
-  fi
+      if npm view "$pkg@$version" version --registry="$reg" >/dev/null 2>&1; then
+        echo "==> [$label] 跳过 $pkg@$version（已存在）"
+      else
+        echo "==> [$label] 发布 $pkg@$version"
+        pnpm --filter "$pkg" publish --no-git-checks --registry="$reg"
+      fi
+    done
+  )
+
+  rm -f "$npmrc"
 }
 
-echo "==> 目标 registry: $REG"
-publish_pkg "packages/core" "@veyra-ui/core"
-publish_pkg "packages/theme-flat-glass" "@veyra-ui/theme-flat-glass"
-echo "==> 发布完成：$REG"
+published=0
+
+if [ "${SKIP_YUNXIAO:-0}" != "1" ] && [ -n "${NPM_AUTH_TOKEN:-}" ]; then
+  publish_to "$YUNXIAO_REG" "$NPM_AUTH_TOKEN" "云效"
+  published=1
+elif [ "${SKIP_YUNXIAO:-0}" != "1" ]; then
+  echo "==> 跳过云效：未设置 NPM_AUTH_TOKEN"
+fi
+
+if [ "${SKIP_NPMJS:-0}" != "1" ] && [ -n "${NPM_PUBLIC_TOKEN:-}" ]; then
+  publish_to "$NPMJS_REG" "$NPM_PUBLIC_TOKEN" "npmjs"
+  published=1
+elif [ "${SKIP_NPMJS:-0}" != "1" ]; then
+  echo "==> 跳过 npmjs：未设置 NPM_PUBLIC_TOKEN"
+fi
+
+if [ "$published" -eq 0 ]; then
+  echo "错误：没有任何可用的发布凭证（NPM_AUTH_TOKEN / NPM_PUBLIC_TOKEN 均未设置）" >&2
+  exit 1
+fi
+
+echo "==> 全部发布流程结束"
