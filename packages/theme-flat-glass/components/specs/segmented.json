@@ -1,0 +1,46 @@
+{
+  "$schema": "../../schemas/component.spec.schema.json",
+  "id": "segmented",
+  "name": "Segmented Control",
+  "status": "implemented",
+  "category": "basic",
+  "summary": "Pill-shaped group of mutually exclusive options for switching view modes or color palettes. Tray sits at surface level; the selected segment lifts to the accent.",
+  "anatomy": [
+    { "part": "root", "description": "Pill tray with a 1px surface border and a quiet tinted background.", "required": true },
+    { "part": "item", "description": "Option button; exactly one is selected at a time.", "required": true },
+    { "part": "selected", "description": "Raised accent fill with canvas-colored label.", "required": true }
+  ],
+  "variants": [
+    { "id": "default", "label": "Default", "description": "Full-width text segments.", "classes": ["fg-segmented", "fg-segmented-item"] },
+    { "id": "compact", "label": "Compact", "description": "Shorter horizontal padding for dense toolbars.", "classes": ["fg-segmented", "fg-segmented-item"] }
+  ],
+  "states": {
+    "default": { "description": "Muted label on a transparent segment; tray owns the surface.", "tokens": { "color": "--fg-text-muted" } },
+    "hover": { "description": "Label brightens without changing the tray.", "tokens": { "color": "--fg-text-primary" } },
+    "selected": { "description": "Accent fill with canvas-colored text; remaps with the active palette.", "tokens": { "background": "--fg-accent-light-3", "color": "--fg-canvas" } },
+    "focusVisible": { "description": "2px light ring inset from the segment edge." },
+    "disabled": { "description": "45% opacity and no pointer events." }
+  },
+  "tokens": {
+    "trayBorder": "--fg-surface-border",
+    "trayBackground": "--fg-surface-tint-start",
+    "labelMuted": "--fg-text-muted",
+    "labelActive": "--fg-text-primary",
+    "selectedFill": "--fg-accent-light-3",
+    "selectedText": "--fg-canvas",
+    "radius": "--fg-radius-pill"
+  },
+  "accessibility": {
+    "role": "tablist on the container, tab on each item",
+    "keyboard": ["Tab moves focus", "Enter/Space selects", "Arrow keys move between tabs"],
+    "focus": "Visible 2px focus ring on the focused segment.",
+    "notes": [
+      "Use aria-selected on the active item; the .is-active class is only the visual hook.",
+      "Keep the label short; the segmented control is not a navigation menu."
+    ]
+  },
+  "examples": {
+    "html": "<div class=\"fg-segmented\" role=\"tablist\">\n  <button class=\"fg-segmented-item\" role=\"tab\" aria-selected=\"true\">原生 CSS</button>\n  <button class=\"fg-segmented-item\" role=\"tab\" aria-selected=\"false\">Element Plus</button>\n  <button class=\"fg-segmented-item\" role=\"tab\" aria-selected=\"false\">Arco Design Vue</button>\n</div>",
+    "notes": "Every color resolves through --fg-* hooks, so the selected segment repaints with data-palette instead of staying orange."
+  }
+}

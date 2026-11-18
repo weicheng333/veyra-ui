@@ -520,9 +520,127 @@
   border-radius: var(--uds-radius-compact, 8px);
   background: var(--fg-skeleton-dot, rgba(255, 255, 255, 0.08));
 }
+/* ── Segmented control ───────────────────────────────────────────────────────
+   A pill-shaped group of mutually exclusive options (usage-mode switch, color
+   palette switch, view filters). The tray is a quiet .fg-surface-level layer;
+   the selected segment lifts to the accent. Every color comes from --fg-* hooks,
+   so the control repaints with the active palette instead of hard-coded orange. */
+.fg-segmented {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--uds-space-1, 4px);
+  padding: var(--uds-space-1, 4px);
+  border: 1px solid var(--fg-surface-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--fg-radius-pill, 999px);
+  background: var(--fg-surface-tint-start, rgba(255, 255, 255, 0.03));
+}
+.fg-segmented-item {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--fg-text-muted, #85858e);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.2;
+  padding: 8px 18px;
+  border-radius: var(--fg-radius-pill, 999px);
+  cursor: pointer;
+  transition: color var(--uds-motion-standard, 180ms) var(--uds-easing-standard),
+    background var(--uds-motion-standard, 180ms) var(--uds-easing-standard),
+    box-shadow var(--uds-motion-standard, 180ms) var(--uds-easing-standard);
+}
+.fg-segmented-item:hover { color: var(--fg-text-primary, #e7e7e9); }
+.fg-segmented-item[aria-selected="true"],
+.fg-segmented-item.is-active {
+  color: var(--fg-canvas, #171719);
+  background: var(--fg-accent-light-3, #f89155);
+}
+.fg-segmented-item:focus-visible {
+  outline: 2px solid var(--fg-focus-light, rgba(212, 214, 224, 0.6));
+  outline-offset: 2px;
+}
+.fg-segmented-item:disabled,
+.fg-segmented-item[aria-disabled="true"] {
+  opacity: var(--uds-state-disabled-opacity, 0.45);
+  pointer-events: none;
+}
+
+/* ── Sidebar navigation ─────────────────────────────────────────────────────
+   A sticky, grouped vertical nav for documentation and galleries. The panel is
+   .fg-surface-level (no diagonal edge lighting) so it sits quietly beside the
+   content; the active link uses the accent-soft fill and accent text. */
+.fg-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uds-space-3, 12px);
+  width: 216px;
+  padding: 14px;
+  border: 1px solid var(--fg-surface-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--fg-radius-standard, 16px);
+  background: linear-gradient(
+    160deg,
+    var(--fg-surface-tint-start, rgba(255, 255, 255, 0.03)),
+    var(--fg-surface-tint-end, rgba(255, 255, 255, 0.01))
+  );
+}
+.fg-sidebar.is-collapsed { width: 48px; padding: 10px; }
+.fg-sidebar-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.fg-sidebar-title {
+  color: var(--fg-text-regular, #c5c5ca);
+  font-size: 14px;
+  letter-spacing: 1.2px;
+}
+.fg-sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uds-space-4, 16px);
+}
+.fg-sidebar-label {
+  margin: 0 0 8px 6px;
+  color: var(--fg-text-muted, #85858e);
+  font-size: 12px;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+}
+.fg-sidebar-link {
+  display: block;
+  width: 100%;
+  padding: 7px 9px;
+  border: 0;
+  border-radius: var(--uds-radius-compact, 10px);
+  background: none;
+  color: var(--fg-text-muted, #85858e);
+  font: inherit;
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+  transition: background var(--uds-motion-standard, 180ms) var(--uds-easing-standard),
+    color var(--uds-motion-standard, 180ms) var(--uds-easing-standard);
+}
+.fg-sidebar-link:hover {
+  background: var(--fg-fill-light, #303036);
+  color: var(--fg-text-primary, #e7e7e9);
+}
+.fg-sidebar-link.is-active,
+.fg-sidebar-link[aria-current="true"] {
+  color: var(--fg-accent-light-5, #fab18a);
+  background: var(--fg-accent-soft, rgba(245, 106, 28, 0.10));
+}
+.fg-sidebar-link:focus-visible {
+  outline: 2px solid var(--fg-focus-light, rgba(212, 214, 224, 0.6));
+  outline-offset: 2px;
+}
+
 @media (max-width: 560px) {
   .fg-list-item--v1 { flex-wrap: wrap; }
   .fg-button--v5 { max-width: 100%; }
+  .fg-sidebar { width: 100%; }
+  .fg-segmented { max-width: 100%; overflow-x: auto; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fg-skeleton-line { animation: none; }

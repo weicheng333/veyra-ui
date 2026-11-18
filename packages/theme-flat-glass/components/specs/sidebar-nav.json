@@ -1,0 +1,49 @@
+{
+  "$schema": "../../schemas/component.spec.schema.json",
+  "id": "sidebar-nav",
+  "name": "Sidebar Navigation",
+  "status": "implemented",
+  "category": "navigation",
+  "summary": "Sticky, grouped vertical navigation for documentation and galleries. The panel stays at surface level so it never competes with the glass content beside it.",
+  "anatomy": [
+    { "part": "root", "description": "Tinted surface panel with a 1px border and standard radius.", "required": true },
+    { "part": "head", "description": "Optional title row with a collapse control." },
+    { "part": "group", "description": "A labelled cluster of links." },
+    { "part": "label", "description": "Uppercase, muted group caption." },
+    { "part": "link", "description": "Navigation item; supports hover, active and focus.", "required": true }
+  ],
+  "variants": [
+    { "id": "expanded", "label": "Expanded", "description": "Full labels with grouped captions.", "classes": ["fg-sidebar", "fg-sidebar-link"] },
+    { "id": "collapsed", "label": "Collapsed", "description": "Icon/initial rail at 48px for narrow layouts.", "classes": ["fg-sidebar", "is-collapsed"] }
+  ],
+  "states": {
+    "default": { "description": "Muted link label on a transparent row.", "tokens": { "color": "--fg-text-muted" } },
+    "hover": { "description": "Row picks up the light fill and brightens its label.", "tokens": { "background": "--fg-fill-light", "color": "--fg-text-primary" } },
+    "active": { "description": "Accent-soft background with accent-light text; marks the current section.", "tokens": { "background": "--fg-accent-soft", "color": "--fg-accent-light-5" } },
+    "focusVisible": { "description": "2px light ring on the focused link." }
+  },
+  "tokens": {
+    "panelBorder": "--fg-surface-border",
+    "panelTintStart": "--fg-surface-tint-start",
+    "panelTintEnd": "--fg-surface-tint-end",
+    "labelMuted": "--fg-text-muted",
+    "linkHoverFill": "--fg-fill-light",
+    "activeFill": "--fg-accent-soft",
+    "activeText": "--fg-accent-light-5",
+    "radiusPanel": "--fg-radius-standard",
+    "radiusLink": "--uds-radius-compact"
+  },
+  "accessibility": {
+    "role": "navigation on the container; each link is a button or anchor",
+    "keyboard": ["Tab moves through links", "Enter/Space activates"],
+    "focus": "Every link shows a visible 2px focus ring.",
+    "notes": [
+      "Mark the current item with aria-current=\"true\"; .is-active is the visual hook only.",
+      "Keep the panel at surface level (no diagonal edge lighting) so it does not compete with glass content."
+    ]
+  },
+  "examples": {
+    "html": "<aside class=\"fg-sidebar\">\n  <div class=\"fg-sidebar-head\"><span class=\"fg-sidebar-title\">组件索引</span></div>\n  <nav class=\"fg-sidebar-nav\">\n    <div>\n      <div class=\"fg-sidebar-label\">内容表面</div>\n      <button class=\"fg-sidebar-link is-active\" aria-current=\"true\">内容表面</button>\n      <button class=\"fg-sidebar-link\">内容与元素</button>\n    </div>\n  </nav>\n</aside>",
+    "notes": "Wrap links in semantic <nav> and mark the current one with aria-current. The palette drives every color, so the sidebar follows data-palette."
+  }
+}
