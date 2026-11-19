@@ -161,7 +161,13 @@ import SurfaceShowcase from '../components/SurfaceShowcase.vue'
 import ScanShowcase from '../components/ScanShowcase.vue'
 import LaserCardShowcase from '../components/LaserCardShowcase.vue'
 import { componentSamples, type SampleCategory } from '../data/componentSamples'
-import { useThemeCanvas } from '../composables/useThemeCanvas'
+import {
+  applyThemePalette,
+  isThemePalette,
+  PALETTE_STORAGE_KEY,
+  useThemeCanvas,
+  type ThemePalette,
+} from '../composables/useThemeCanvas'
 
 const { t, locale } = useI18n()
 
@@ -185,17 +191,14 @@ const tableData = computed(() => [
   { name: t('detail.rowAirSensor'), type: t('detail.rowSensor'), status: t('detail.rowStandby') },
 ])
 
-// The three peer color palettes of Flat Glass. `smoked` is the V5 default and
-// is applied by removing the attribute; every other value becomes <html data-palette>.
-type Palette = 'smoked' | 'rose' | 'polar-lavender'
-const PALETTES: Palette[] = ['smoked', 'rose', 'polar-lavender']
-const PALETTE_LABEL_KEYS: Record<Palette, string> = {
+// The three peer color palettes of Flat Glass live in the theme-context
+// composable together with the apply/reset rules: the palette is applied on
+// <html> while this page is open and reset to the default on the way out.
+const PALETTE_LABEL_KEYS: Record<ThemePalette, string> = {
   smoked: 'palette.smoked',
   rose: 'palette.rose',
   'polar-lavender': 'palette.polarLavender',
 }
-const isPalette = (value: string | null): value is Palette =>
-  value !== null && PALETTES.includes(value as Palette)
 
 // Three usage modes: the native CSS material, Element Plus, and Arco Design Vue.
 // All three render the SAME color palettes; only the component library changes.
@@ -371,20 +374,19 @@ function setMode(next: UsageMode): void {
   }
 }
 
-const PALETTE_KEY = 'veyra:palette'
-const palette = ref<Palette>('smoked')
+const palette = ref<ThemePalette>('smoked')
 try {
   const fromUrl = new URLSearchParams(window.location.search).get('palette')
-  const stored = localStorage.getItem(PALETTE_KEY)
-  if (isPalette(fromUrl)) palette.value = fromUrl
-  else if (isPalette(stored)) palette.value = stored
+  const stored = localStorage.getItem(PALETTE_STORAGE_KEY)
+  if (isThemePalette(fromUrl)) palette.value = fromUrl
+  else if (isThemePalette(stored)) palette.value = stored
 } catch {
   /* ignore */
 }
-function setPalette(next: Palette): void {
+function setPalette(next: ThemePalette): void {
   palette.value = next
   try {
-    localStorage.setItem(PALETTE_KEY, next)
+    localStorage.setItem(PALETTE_STORAGE_KEY, next)
   } catch {
     /* ignore */
   }
@@ -392,15 +394,7 @@ function setPalette(next: Palette): void {
 
 // The glass background is composed from the color variables on :root, so the
 // palette must be applied on <html> (not a subtree) for the layers to re-resolve.
-watch(
-  palette,
-  (value) => {
-    const root = document.documentElement
-    if (value === 'smoked') delete root.dataset.palette
-    else root.dataset.palette = value
-  },
-  { immediate: true },
-)
+watch(palette, (value) => applyThemePalette(value), { immediate: true })
 
 const activeId = ref(visibleSamples.value[0]?.id ?? componentSamples[0]?.id ?? '')
 
@@ -447,7 +441,8 @@ onMounted(() => {
 
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  delete document.documentElement.dataset.palette
+  // The palette attribute and the stored selection are reset by
+  // useThemeCanvas() when the theme context unmounts; do not duplicate it here.
 })
 
 watch(locale, () => {
