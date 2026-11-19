@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/component.spec.schema.json",
+  "id": "page-shell",
+  "name": "Page shell (canvas & code)",
+  "status": "implemented",
+  "category": "layout",
+  "materialTier": "B-surface",
+  "summary": "A theme owns the whole page, not just its widgets. The page shell repaints the backdrop wash and the code slabs so a themed page does not stop at the component boundary. Applied while a theme route is active and removed when leaving it.",
+  "anatomy": [
+    {
+      "part": "canvas",
+      "class": ".fg-canvas",
+      "description": "Page backdrop: palette canvas colour plus the corner wash. Put it on <html>/<body> or a full-height wrapper.",
+      "required": true
+    },
+    {
+      "part": "code block",
+      "class": ".fg-code",
+      "description": "Themed code surface with border, radius and surface colour from the palette.",
+      "required": true
+    },
+    {
+      "part": "code head",
+      "class": ".fg-code-head",
+      "description": "Title row with tabs and copy action; separate background token."
+    },
+    {
+      "part": "code body",
+      "class": ".fg-code pre",
+      "description": "Monospace body with the palette's code text colour."
+    }
+  ],
+  "tokens": [
+    "--fg-canvas",
+    "--fg-canvas-glow",
+    "--fg-code-bg",
+    "--fg-code-border",
+    "--fg-code-head-bg",
+    "--fg-code-text",
+    "--fg-code-head-text",
+    "--fg-code-tab-active"
+  ],
+  "rules": [
+    "The canvas wash is a page-level decision, not a component one: apply it on <html> and <body> together so scrolling never reveals an unpainted strip.",
+    "A light palette must flip the code slab to a light surface; leaving a dark slab on a light page is the clearest sign that the theme stopped at the widgets.",
+    "Remove the canvas class on route leave so the site's own chrome returns untouched.",
+    "Never hard-code a code-block background in an app stylesheet; override --fg-code-bg per palette instead."
+  ],
+  "example": "<html class=\"fg-canvas\" data-palette=\"rose\">\n  <body class=\"fg-canvas\">\n    <pre class=\"fg-code\"><code>pnpm add @veyra-ui/theme-flat-glass</code></pre>\n  </body>\n</html>",
+  "a11y": [
+    "Contrast for code text is provided per palette (--fg-code-text on --fg-code-bg); verify each palette exceeds 4.5:1.",
+    "The canvas wash is decorative; it must never be the only cue for state or hierarchy."
+  ]
+}

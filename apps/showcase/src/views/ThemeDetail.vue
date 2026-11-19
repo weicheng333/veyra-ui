@@ -52,9 +52,14 @@ import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import CodeBlock from '../components/CodeBlock.vue'
+import { useThemeCanvas } from '../composables/useThemeCanvas'
 
 const { t } = useI18n()
 const isDev = import.meta.env.DEV
+
+// A theme owns its whole page: while this route is mounted the backdrop and
+// code slabs are painted from the theme package, not from the site stylesheet.
+useThemeCanvas()
 
 // The quick-start tabs mirror the three usage modes of the component gallery,
 // but the two selections are INDEPENDENT page-local state: picking Arco here

@@ -8,6 +8,17 @@
   --fg-surface-mid: #2b2b30;
   --fg-surface-lower-right: #2e2e33;
 
+  /* Page shell: the canvas wash and the code surface. A theme owns its whole
+     page, not just its widgets — entering a theme page repaints the backdrop
+     and the code blocks too, leaving the theme returns the site chrome. */
+  --fg-canvas-glow: rgba(91, 72, 60, 0.16);
+  --fg-code-bg: #111113;
+  --fg-code-border: rgba(255, 255, 255, 0.09);
+  --fg-code-head-bg: rgba(255, 255, 255, 0.02);
+  --fg-code-text: #d5d5da;
+  --fg-code-head-text: #777780;
+  --fg-code-tab-active: #f0f0f2;
+
   /* Surface gradient geometry. Palettes may change the angle / middle stop
      (see polar-lavender.css); the defaults keep the approved V5 geometry. */
   --fg-surface-angle: 135deg;
@@ -984,6 +995,92 @@
   font-style: italic;
   letter-spacing: 1px;
   color: var(--fg-text-primary, #e7e7e9);
+}
+
+/* ── Page shell: canvas + code ──────────────────────────────────────────────
+   A theme owns the whole page it is applied to, not only its components.
+   Put `.fg-canvas` on <html>/<body> (or a full-height wrapper) and the page
+   backdrop, including its corner wash, comes from the active palette. Put
+   `.fg-code` on code samples so they are themed as well — a dark code slab on
+   a light lavender page is the most obvious "the theme stops here" tell.
+   Both are pure token consumers; no palette needs extra selectors. */
+html.fg-canvas,
+body.fg-canvas,
+.fg-canvas {
+  background-color: var(--fg-canvas);
+  background-image: radial-gradient(
+    ellipse at 78% -10%,
+    var(--fg-canvas-glow, rgba(91, 72, 60, 0.16)),
+    transparent 36%
+  );
+  background-attachment: fixed;
+}
+html.fg-canvas { background-image: none; }
+
+.fg-code {
+  border: 1px solid var(--fg-code-border, rgba(255, 255, 255, 0.09));
+  border-radius: var(--uds-radius-standard, 12px);
+  overflow: hidden;
+  background: var(--fg-code-bg, #111113);
+  margin: var(--fg-space-3, 12px) 0;
+}
+.fg-code-head {
+  height: 35px;
+  padding: 0 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fg-space-3, 12px);
+  border-bottom: 1px solid var(--fg-code-border, rgba(255, 255, 255, 0.09));
+  background: var(--fg-code-head-bg, rgba(255, 255, 255, 0.02));
+  color: var(--fg-code-head-text, #777780);
+  font-size: 14px;
+}
+.fg-code pre {
+  margin: 0;
+  padding: var(--fg-space-4, 16px);
+  overflow: auto;
+  color: var(--fg-code-text, #d5d5da);
+  font-family: var(--font-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  font-size: 14px;
+  line-height: 1.8;
+}
+.fg-code code {
+  font-family: inherit;
+  color: inherit;
+}
+.fg-code-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--fg-space-4, 16px);
+  height: 100%;
+}
+.fg-code-tab,
+.fg-code-copy {
+  appearance: none;
+  -webkit-appearance: none;
+  background: none;
+  border: 0;
+  color: var(--fg-code-head-text, #777780);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  padding: 4px 0;
+  position: relative;
+  z-index: 2;
+  transition: color var(--uds-motion-standard, 180ms) var(--uds-easing-standard);
+}
+.fg-code-tab:hover,
+.fg-code-tab.active,
+.fg-code-tab[aria-selected="true"],
+.fg-code-copy:hover {
+  color: var(--fg-code-tab-active, #f0f0f2);
+}
+.fg-code-title {
+  color: var(--fg-code-head-text, #777780);
+  font-size: 14px;
 }
 
 @media (max-width: 820px) {

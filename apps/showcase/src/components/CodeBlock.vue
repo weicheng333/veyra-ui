@@ -1,7 +1,7 @@
 <template>
-  <div class="code-block">
-    <div class="code-head">
-      <span v-if="hasTabs" ref="tabsEl" class="code-tabs" role="tablist" :aria-label="t('code.tabs')">
+  <div class="fg-code">
+    <div class="fg-code-head">
+      <span v-if="hasTabs" ref="tabsEl" class="fg-code-tabs" role="tablist" :aria-label="t('code.tabs')">
         <GooIndicator
           :left="tabGeo.left"
           :width="tabGeo.width"
@@ -12,7 +12,7 @@
           v-for="(tab, i) in tabs"
           :key="i"
           type="button"
-          class="code-tab"
+          class="fg-code-tab"
           role="tab"
           :aria-selected="i === activeIndex"
           :tabindex="i === activeIndex ? 0 : -1"
@@ -21,8 +21,8 @@
           @keydown="onTabKeydown($event, i)"
         >{{ tab.label }}</button>
       </span>
-      <span v-else class="code-title">{{ items[0]?.label }}</span>
-      <button class="code-copy" type="button" :aria-label="t('a11y.copyCode')" @click="copyCode">{{ copied ? t('common.copied') : t('common.copy') }}</button>
+      <span v-else class="fg-code-title">{{ items[0]?.label }}</span>
+      <button class="fg-code-copy" type="button" :aria-label="t('a11y.copyCode')" @click="copyCode">{{ copied ? t('common.copied') : t('common.copy') }}</button>
       <span class="sr-only" aria-live="polite">{{ copied ? t('common.copied') : '' }}</span>
     </div>
     <pre><code>{{ activeCode }}</code></pre>

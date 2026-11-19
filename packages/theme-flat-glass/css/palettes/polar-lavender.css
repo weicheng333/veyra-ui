@@ -118,4 +118,14 @@
   --fg-card-chip-face: linear-gradient(135deg, #cdd4e8, #8d97bd);
   --fg-card-chip-edge: rgba(255, 255, 255, 0.7);
   --fg-card-chip-line: rgba(52, 60, 110, 0.32);
+
+  /* Page shell: cool wash, and the code slab flips to a light panel — a dark
+     code block is the clearest sign that a light theme stopped at the widgets. */
+  --fg-canvas-glow: rgba(146, 153, 201, 0.28);
+  --fg-code-bg: #eef1f9;
+  --fg-code-border: rgba(70, 80, 140, 0.16);
+  --fg-code-head-bg: rgba(70, 80, 140, 0.05);
+  --fg-code-text: #35405f;
+  --fg-code-head-text: #6b7596;
+  --fg-code-tab-active: #262f4d;
 }

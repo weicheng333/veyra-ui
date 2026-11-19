@@ -161,8 +161,13 @@ import SurfaceShowcase from '../components/SurfaceShowcase.vue'
 import ScanShowcase from '../components/ScanShowcase.vue'
 import LaserCardShowcase from '../components/LaserCardShowcase.vue'
 import { componentSamples, type SampleCategory } from '../data/componentSamples'
+import { useThemeCanvas } from '../composables/useThemeCanvas'
 
 const { t, locale } = useI18n()
+
+// Entering a theme route repaints the whole page shell (backdrop + code slabs)
+// from the theme package; leaving restores the site's own chrome.
+useThemeCanvas()
 
 const themePath = '/themes/flat-glass'
 

@@ -51,4 +51,14 @@
   --fg-card-chip-face: linear-gradient(135deg, #edb9a6, #b9705c);
   --fg-card-chip-edge: rgba(255, 236, 228, 0.45);
   --fg-card-chip-line: rgba(96, 40, 32, 0.4);
+
+  /* Page shell: rose wash, and a code slab tinted with the canvas instead of
+     neutral black so it reads as part of the same room. */
+  --fg-canvas-glow: rgba(122, 58, 78, 0.20);
+  --fg-code-bg: #170f14;
+  --fg-code-border: rgba(255, 220, 238, 0.10);
+  --fg-code-head-bg: rgba(255, 220, 238, 0.03);
+  --fg-code-text: #e6d3dc;
+  --fg-code-head-text: #b08c9a;
+  --fg-code-tab-active: #f6e8ee;
 }
