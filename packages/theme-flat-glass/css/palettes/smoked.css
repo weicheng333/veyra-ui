@@ -60,6 +60,8 @@
 
   --fg-accent-cyan: #32bcd5;
   --fg-status-success: #35d4a0;
+  --fg-status-danger: #ff6b6b;
+  --fg-status-warning: #f5b942;
   --fg-accent-primary: #f56a1c;
   --fg-accent-light-3: #f89155;
   --fg-accent-light-5: #fab18a;

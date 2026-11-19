@@ -71,6 +71,9 @@
   --fg-surface-note-bg: rgba(233, 167, 124, 0.045);
   --fg-accent-cyan: #32bcd5;
   --fg-status-success: #35d4a0;
+  /* Loss/danger. Chinese market convention: up is red, down is green. */
+  --fg-status-danger: #ff6b6b;
+  --fg-status-warning: #f5b942;
   --fg-accent-primary: #f56a1c;
 
   /* Accent / third-party hooks. Every value below equals the Element Plus

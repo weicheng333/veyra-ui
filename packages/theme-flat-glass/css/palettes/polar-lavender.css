@@ -77,6 +77,8 @@
   /* ── Accent and Element Plus hooks ────────────────────────────── */
   --fg-accent-cyan: #2F8FB5;
   --fg-status-success: #228A68;
+  --fg-status-danger: #C0392B;
+  --fg-status-warning: #B7791F;
   --fg-accent-primary: #5B5F9E;
   --fg-accent-light-3: #8186C0;
   --fg-accent-light-5: #A3A8D6;

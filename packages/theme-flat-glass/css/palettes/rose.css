@@ -47,6 +47,8 @@
   /* Scan sweep follows the rose accent. */
   --fg-scan-line: rgba(240, 147, 177, 0.72);
   --fg-scan-glow: rgba(240, 147, 177, 0.5);
+  --fg-status-danger: #ff8095;
+  --fg-status-warning: #f0b45c;
 
   /* Rose gold chip. */
   --fg-card-chip-face: linear-gradient(135deg, #edb9a6, #b9705c);
