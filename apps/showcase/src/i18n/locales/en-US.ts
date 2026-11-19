@@ -14,6 +14,15 @@ const enUS: DeepStringify<typeof zhCN> = {
   lang: {
     label: 'Language',
   },
+  scene: {
+    entry: 'Full scenes',
+    eyebrow: 'Scenes · composition check',
+    skinLabel: 'Switch skin',
+    filtersLabel: 'Filter media type',
+    navLabel: 'Scene side navigation',
+    searchLabel: 'Search',
+    provesLabel: 'This screen proves',
+  },
   nav: {
     overview: 'Overview',
     themes: 'Themes',

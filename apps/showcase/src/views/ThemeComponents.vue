@@ -32,6 +32,7 @@
             <button type="button" role="tab" class="fg-segmented-item" :aria-selected="palette === 'rose'" @click="setPalette('rose')">{{ t('palette.rose') }}</button>
             <button type="button" role="tab" class="fg-segmented-item" :aria-selected="palette === 'polar-lavender'" @click="setPalette('polar-lavender')">{{ t('palette.polarLavender') }}</button>
           </div>
+          <RouterLink class="secondary-link gallery-scene-link" to="/themes/flat-glass/scenes">{{ t('scene.entry') }} ↗</RouterLink>
         </div>
         <div class="sample-grid">
           <h2 class="sample-group-title" v-if="categoryHas('surfaces')">{{ t('samples.category.surfaces') }}</h2>

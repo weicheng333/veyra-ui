@@ -97,6 +97,12 @@
 }
 .el-card__header { border-bottom-color: var(--fg-divider, rgba(255,255,255,.08)); }
 .el-tag { border-color: var(--fg-border-soft, #3b3b42); }
+
+/* Dividers. Element Plus reads --el-border-color (mapped above), but that maps
+   to the strong border used on inputs; a divider must sit at the quiet weight
+   instead, otherwise every section break reads as a form field edge. */
+.el-divider { border-color: var(--fg-divider) !important; }
+.el-divider__text { background: var(--fg-surface-base); color: var(--fg-text-secondary); }
 .el-switch__core { background: var(--fg-switch-off, #45454d); border-color: var(--fg-switch-off-border, #65656e); }
 .el-switch.is-checked .el-switch__core { background: var(--fg-accent-primary, #f56a1c); border-color: var(--fg-accent-primary, #f56a1c); }
 

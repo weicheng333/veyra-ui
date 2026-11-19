@@ -454,6 +454,7 @@ button:focus-visible,
 /* Gallery controls: usage-mode + palette tabs side by side. */
 .gallery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
 .gallery-controls .fg-segmented { margin: 0; }
+.gallery-controls .gallery-scene-link { margin-left: auto; }
 /* Three palettes need a little more room on narrow screens. */
 @media (max-width: 560px) {
   .fg-segmented.palette-toggle { flex-wrap: wrap; }

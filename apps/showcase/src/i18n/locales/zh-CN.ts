@@ -8,6 +8,15 @@ export default {
   lang: {
     label: '语言',
   },
+  scene: {
+    entry: '全景场景',
+    eyebrow: '场景 · 组合验证',
+    skinLabel: '切换皮肤',
+    filtersLabel: '筛选媒体类型',
+    navLabel: '场景侧边导航',
+    searchLabel: '搜索',
+    provesLabel: '这一屏证明',
+  },
   nav: {
     overview: '概览',
     themes: '主题',

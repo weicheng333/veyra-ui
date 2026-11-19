@@ -4,6 +4,7 @@ import LibraryOverview from '../views/LibraryOverview.vue'
 import ThemeCatalog from '../views/ThemeCatalog.vue'
 import ThemeDetail from '../views/ThemeDetail.vue'
 import ThemeComponents from '../views/ThemeComponents.vue'
+import ThemeScenes from '../views/ThemeScenes.vue'
 import ThemeMaterial from '../views/ThemeMaterial.vue'
 import PlatformGuide from '../views/PlatformGuide.vue'
 import AdapterGuide from '../views/AdapterGuide.vue'
@@ -18,6 +19,7 @@ export const router = createRouter({
     { path: '/themes', name: 'themes', component: ThemeCatalog },
     { path: '/themes/flat-glass', name: 'theme-detail', component: ThemeDetail },
     { path: '/themes/flat-glass/components', name: 'theme-components', component: ThemeComponents },
+    { path: '/themes/flat-glass/scenes', name: 'theme-scenes', component: ThemeScenes },
     {
       path: '/themes/flat-glass/material',
       name: 'theme-material',
