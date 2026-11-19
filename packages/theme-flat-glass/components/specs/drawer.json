@@ -120,5 +120,6 @@
   "examples": {
     "elementPlus": "<el-drawer v-model=\"visible\" title=\"Node inspector\" direction=\"rtl\" size=\"380px\">\n  <el-input v-model=\"name\" />\n</el-drawer>",
     "html": "<section role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-title\">\n  <h2 id=\"drawer-title\">Node inspector</h2>\n</section>"
-  }
+  },
+  "materialTier": "A-glass"
 }

@@ -109,4 +109,13 @@
   --fg-skeleton-mid: rgba(70, 80, 140, 0.18);
   --fg-skeleton-end: rgba(70, 80, 140, 0.08);
   --fg-skeleton-dot: rgba(70, 80, 140, 0.10);
+
+  /* Scan sweep stays cool on the light canvas. */
+  --fg-scan-line: rgba(106, 116, 190, 0.62);
+  --fg-scan-glow: rgba(106, 116, 190, 0.4);
+
+  /* Brushed silver chip for the light lavender canvas. */
+  --fg-card-chip-face: linear-gradient(135deg, #cdd4e8, #8d97bd);
+  --fg-card-chip-edge: rgba(255, 255, 255, 0.7);
+  --fg-card-chip-line: rgba(52, 60, 110, 0.32);
 }

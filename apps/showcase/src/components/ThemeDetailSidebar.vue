@@ -1,42 +1,40 @@
 <template>
-  <aside class="td-sidebar" :class="{ 'is-collapsed': collapsed }">
-    <div class="td-sidebar-head">
+  <aside class="fg-sidebar" :class="{ 'is-collapsed': collapsed }">
+    <div class="fg-sidebar-head">
       <button
-        class="td-sidebar-toggle"
+        class="fg-sidebar-toggle"
         type="button"
         :title="collapsed ? t('samples.expand') : t('samples.collapse')"
         :aria-label="collapsed ? t('samples.expand') : t('samples.collapse')"
         :aria-expanded="!collapsed"
         @click="toggle"
       >{{ collapsed ? '›' : '‹' }}</button>
-      <span v-if="!collapsed" class="td-sidebar-title">{{ t('samples.sidebarTitle') }}</span>
+      <span v-if="!collapsed" class="fg-sidebar-title">{{ t('samples.sidebarTitle') }}</span>
     </div>
 
-    <nav v-if="!collapsed" class="td-sidebar-nav" :aria-label="t('samples.sidebarTitle')">
-      <div v-for="category in visibleCategories" :key="category" class="td-side-group">
-        <div class="td-side-label">{{ t('samples.category.' + category) }}</div>
+    <nav v-if="!collapsed" class="fg-sidebar-nav" :aria-label="t('samples.sidebarTitle')">
+      <div v-for="category in visibleCategories" :key="category" class="fg-side-group">
+        <div class="fg-sidebar-label">{{ t('samples.category.' + category) }}</div>
         <button
           v-for="item in grouped[category]"
           :key="item.id"
           type="button"
-          class="td-side-link"
-          :class="{ active: item.id === activeId }"
+          class="fg-sidebar-link"
           :aria-current="item.id === activeId ? 'true' : undefined"
           @click="$emit('navigate', item.id)"
         >{{ t(item.nameKey) }}</button>
       </div>
     </nav>
 
-    <nav v-else class="td-side-rail" :aria-label="t('samples.sidebarTitle')">
+    <nav v-else class="fg-side-rail" :aria-label="t('samples.sidebarTitle')">
       <button
         v-for="item in flatItems"
         :key="item.id"
         type="button"
-        class="td-side-rail-item"
-        :class="{ active: item.id === activeId }"
+        class="fg-side-rail-item"
+        :aria-current="item.id === activeId ? 'true' : undefined"
         :title="t(item.nameKey)"
         :aria-label="t(item.nameKey)"
-        :aria-current="item.id === activeId ? 'true' : undefined"
         @click="$emit('navigate', item.id)"
       >{{ initial(item.nameKey) }}</button>
     </nav>
@@ -46,14 +44,14 @@
          reachable while scrolling through the long component gallery. -->
     <button
       v-show="showBackToTop"
-      class="td-side-top"
+      class="fg-side-top"
       type="button"
       :title="t('samples.backToTop')"
       :aria-label="t('samples.backToTop')"
       @click="scrollToTop"
     >
-      <span class="td-side-top-icon" aria-hidden="true">↑</span>
-      <span v-if="!collapsed" class="td-side-top-label">{{ t('samples.backToTop') }}</span>
+      <span class="fg-side-top-icon" aria-hidden="true">↑</span>
+      <span v-if="!collapsed" class="fg-side-top-label">{{ t('samples.backToTop') }}</span>
     </button>
   </aside>
 </template>

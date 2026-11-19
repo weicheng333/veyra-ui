@@ -19,5 +19,6 @@
   ],
   "pendingDecisions": [
     "Define minimum height, padding, resize behavior and character counter."
-  ]
+  ],
+  "materialTier": "C-inset"
 }

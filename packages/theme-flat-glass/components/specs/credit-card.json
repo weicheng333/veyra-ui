@@ -1,0 +1,64 @@
+{
+  "$schema": "../../schemas/component.spec.schema.json",
+  "id": "credit-card",
+  "name": "Credit card",
+  "status": "implemented",
+  "category": "basic",
+  "materialTier": "A-glass",
+  "summary": "The flagship object for the glass material: a bounded physical card where the seven-layer surface reads as a real object. Real-card aspect ratio 1.586:1. The chip uses its own metal tokens and stays material under every palette.",
+  "anatomy": [
+    { "part": "card", "class": ".fg-credit-card", "description": "Glass surface with card radius, inner rim and real-card ratio; leaf material node.", "required": true },
+    { "part": "top row", "class": ".fg-credit-card-top", "description": "Chip on the left, contactless mark on the right." },
+    { "part": "chip", "class": ".fg-credit-card-chip", "description": "Metal chip; colour from --fg-card-chip-*, NOT the accent.", "required": true },
+    { "part": "contactless", "class": ".fg-credit-card-contactless", "description": "Decorative contactless glyph." },
+    { "part": "number", "class": ".fg-credit-card-number", "description": "Monospace PAN with wide letter spacing.", "required": true },
+    { "part": "bottom row", "class": ".fg-credit-card-bottom", "description": "Holder / valid-thru fields and brand mark." },
+    { "part": "field", "class": ".fg-credit-card-field", "description": "Label + value pair, uppercase micro label." },
+    { "part": "brand", "class": ".fg-credit-card-brand", "description": "Network logo, pushed to the right." }
+  ],
+  "variants": [
+    { "id": "plain", "label": "Plain card", "description": "Glass surface only.", "classes": ["fg-credit-card"] },
+    { "id": "scanned", "label": "Scanning card", "description": "Adds the horizontal laser sweep.", "classes": ["fg-credit-card", "fg-scan--horizontal"] }
+  ],
+  "sizes": [
+    { "id": "standard", "label": "Standard", "width": "360px", "aspectRatio": "85.6 / 53.98", "minWidth": "260px" }
+  ],
+  "states": {
+    "default": { "description": "Seven-layer glass with inner rim." },
+    "scanned": { "description": "--fg-scan-line sweep across the surface via .fg-scan--horizontal." },
+    "disabled": { "description": "Not applicable — the card is a display object, not interactive." }
+  },
+  "tokens": {
+    "surface": "--fg-glass-background",
+    "shadow": "--fg-shadow-v5",
+    "innerRim": "--fg-edge-inner",
+    "chipFace": "--fg-card-chip-face",
+    "chipEdge": "--fg-card-chip-edge",
+    "chipLine": "--fg-card-chip-line",
+    "scanLine": "--fg-scan-line",
+    "scanGlow": "--fg-scan-glow",
+    "text": "--fg-text-primary",
+    "label": "--fg-text-muted"
+  },
+  "paletteValues": {
+    "smoked": { "chip": "gold", "scan": "amber" },
+    "rose": { "chip": "rose gold", "scan": "pink" },
+    "polar-lavender": { "chip": "brushed silver", "scan": "cool blue" }
+  },
+  "rules": [
+    "The card is a leaf material node: content lives in child elements so the material's overflow:hidden and ::after scan layer never clip the text.",
+    "The chip is a physical metal colour with its own tokens; it must NOT follow the palette accent.",
+    "Demo card numbers must be fictional test numbers (e.g. 4242…); never render a real PAN."
+  ],
+  "accessibility": {
+    "role": "img",
+    "notes": [
+      "A decorative card demo should use aria-hidden=\"true\".",
+      "If the card conveys real data, expose holder and expiry as text, not only as a visual card.",
+      "Contrast follows the palette's --fg-text-primary / --fg-text-muted hooks."
+    ]
+  },
+  "examples": {
+    "html": "<div class=\"fg-credit-card fg-scan--horizontal\">\n  <div class=\"fg-credit-card-top\">\n    <span class=\"fg-credit-card-chip\"></span>\n    <span class=\"fg-credit-card-contactless\">)))</span>\n  </div>\n  <div class=\"fg-credit-card-number\">4242 4242 4242 4242</div>\n  <div class=\"fg-credit-card-bottom\">\n    <div class=\"fg-credit-card-field\"><small>CARD HOLDER</small><strong>ALEX MORGAN</strong></div>\n    <div class=\"fg-credit-card-field\"><small>VALID THRU</small><strong>08/29</strong></div>\n    <span class=\"fg-credit-card-brand\">VISA</span>\n  </div>\n</div>"
+  }
+}

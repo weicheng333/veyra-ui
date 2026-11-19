@@ -113,11 +113,15 @@
     "contrast": "Option text #d9d9de on #29292e exceeds 7:1; selected orange #f89155 exceeds 4.5:1.",
     "notes": [
       "Pass popper-class so the teleported dropdown receives the theme.",
-      "Provide a label; placeholder is not a label."
+      "Provide a label; placeholder is not a label.",
+      "Use one accent only: the selected option is highlighted; do not also paint the trigger with the glass material.",
+      "The closed trigger is an inset slot (C tier); only the open popper takes the glass material (A tier)."
     ]
   },
   "examples": {
     "elementPlus": "<el-select v-model=\"device\" popper-class=\"fg-ep-popper\">\n  <el-option label=\"Living room\" value=\"living\" />\n</el-select>",
     "html": "<label class=\"demo-label\" for=\"device\">Device</label>\n<select id=\"device\" class=\"fg-select\">\n  <option>Living room</option>\n</select>"
-  }
+  },
+  "materialTier": "C-inset-closed/A-glass-popper",
+  "paletteScopeWarning": "The popper is teleported to <body>, outside any local [data-palette] ancestor. If a palette is applied to a sub-tree, the open dropdown falls back to the default smoked palette. Apply data-palette to <html>/<body> for a page-wide palette, or sync the attribute onto the teleport target."
 }

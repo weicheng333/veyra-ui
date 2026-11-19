@@ -24,14 +24,14 @@
         <span class="quick-mode-tag">{{ t('quick.modeTag') }} · {{ modeLabel }}</span>
       </div>
 
-      <div class="usage-toggle quick-tabs" role="tablist" :aria-label="t('samples.usageMode')">
+      <div class="fg-segmented quick-tabs" role="tablist" :aria-label="t('samples.usageMode')">
         <button
           v-for="value in QUICK_MODES"
           :key="value"
           type="button"
           role="tab"
+          class="fg-segmented-item"
           :aria-selected="quickMode === value"
-          :class="{ active: quickMode === value }"
           @click="setQuickMode(value)"
         >{{ t(MODE_KEYS[value]) }}</button>
       </div>

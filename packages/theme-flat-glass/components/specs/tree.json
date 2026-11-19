@@ -23,5 +23,6 @@
   ],
   "pendingDecisions": [
     "Define indentation, connectors, drag/drop, virtual scrolling and node actions."
-  ]
+  ],
+  "materialTier": "C-flat"
 }

@@ -97,5 +97,6 @@
     "Keep exactly one h1 (.fg-page-title) per page and step down to h2 (.fg-section-title) for blocks.",
     "Repeated sections must keep the same heading level so screen-reader navigation stays predictable.",
     "The lead measure of 510px exists to keep line length readable; do not widen it for long copy."
-  ]
+  ],
+  "materialTier": "B-surface"
 }

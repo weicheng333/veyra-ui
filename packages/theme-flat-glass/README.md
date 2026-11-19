@@ -64,6 +64,7 @@ The theme CSS is layered, so you can pick the level of control you need.
   ```
 - **Navigation & switching** — `.fg-segmented` + `.fg-segmented-item` (mutually exclusive options; mark the active one with `aria-selected="true"`), and `.fg-sidebar` (`.fg-sidebar-head`, `.fg-sidebar-title`, `.fg-sidebar-nav`, `.fg-sidebar-label`, `.fg-sidebar-link.is-active`). Both repaint from `--fg-*` hooks, so every palette keeps them legible.
 - **Layout & page rhythm — `.fg-container` / `.fg-page` / `.fg-section` / `.fg-stack` / `.fg-row` / `.fg-grid--2|3|4|auto|sidebar`, plus `.fg-eyebrow`, `.fg-page-title`, `.fg-section-title`, `.fg-lead`, `.fg-stat-row`.** Components do not compose themselves; this layer carries the container width, 54px section rhythm and display type scale that make a composed page read like the official site. It is geometry only (rhythm tokens `--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`), so all palettes share one layout. Nest material classes on leaf nodes only — never on the grid or wrapper, whose `overflow: hidden` would clip the glass radius. Full skeleton and agent rules: `docs/AI_COMPOSITION.md`.
+- **Credit card — `.fg-credit-card`** (with `.fg-credit-card-chip`, `-number`, `-field`, `-brand`): the flagship glass object at the real 1.586:1 card ratio. The chip uses its own metal tokens (`--fg-card-chip-*`) so it stays metal in every palette; add `.fg-scan--horizontal` for the sweep. See `components/specs/credit-card.json`.
 
 ## Family, layers and palettes
 
@@ -189,4 +190,4 @@ All three palettes use the same import, scope and nesting rules shown above.
 
 The theme exposes `.fg-control--compact|standard|comfortable` for height/padding/gap variants and static state classes (`.is-hover`, `.is-focus-visible`, `.is-pressed`, `.is-disabled`) for documentation matrices and tests. `.fg-glass--loading`, `.fg-glass--error`, `.fg-state-empty` and `.fg-skeleton-line` cover async/empty/error states.
 
-See `docs/COMPONENT_QUALITY.md` at the repository root for the full Phase 2 report.
+See `docs/COMPONENT_QUALITY.md` at the repository root for the full Phase 2 report. For which components take the glass material and which deliberately do not, see `docs/MATERIAL_TIERS.md`; every spec carries a `materialTier` field (A-glass / B-surface / C-inset / C-flat).

@@ -100,6 +100,18 @@
   --fg-skeleton-end: rgba(255, 255, 255, 0.06);
   --fg-skeleton-dot: rgba(255, 255, 255, 0.08);
 
+  /* Scan/sheen sweep colour. Previously hard-coded amber, which only worked
+     on smoked; each palette overrides it so the light theme stays legible. */
+  --fg-scan-line: rgba(233, 167, 124, 0.7);
+  --fg-scan-glow: rgba(233, 167, 124, 0.5);
+
+  /* Card chip metal. A physical material colour, deliberately NOT tied to the
+     accent (a rose card still has a metal chip, not a pink one). Each palette
+     picks the metal that suits its canvas. */
+  --fg-card-chip-face: linear-gradient(135deg, #d9c07a, #a8873f);
+  --fg-card-chip-edge: rgba(255, 255, 255, 0.4);
+  --fg-card-chip-line: rgba(90, 66, 20, 0.42);
+
   --fg-radius-compact: var(--uds-radius-compact);
   --fg-radius-standard: var(--uds-radius-standard);
   --fg-radius-card: var(--uds-radius-card);
@@ -393,8 +405,8 @@
   height: 1px;
   z-index: 2;
   pointer-events: none;
-  background: linear-gradient(90deg, transparent, rgba(233, 167, 124, 0.7), transparent);
-  box-shadow: 0 0 6px rgba(233, 167, 124, 0.5);
+  background: linear-gradient(90deg, transparent, var(--fg-scan-line, rgba(233, 167, 124, 0.7)), transparent);
+  box-shadow: 0 0 6px var(--fg-scan-glow, rgba(233, 167, 124, 0.5));
   opacity: 0;
   animation: fg-scan-sweep 3.4s ease-in-out infinite;
 }
@@ -417,7 +429,7 @@
   right: auto;
   width: 1px;
   height: auto;
-  background: linear-gradient(180deg, transparent, rgba(233, 167, 124, 0.7), transparent);
+  background: linear-gradient(180deg, transparent, var(--fg-scan-line, rgba(233, 167, 124, 0.7)), transparent);
   animation: fg-scan-horizontal 3.4s ease-in-out infinite;
 }
 @keyframes fg-scan-horizontal {
@@ -665,6 +677,96 @@
   outline: 2px solid var(--fg-focus-light, rgba(212, 214, 224, 0.6));
   outline-offset: 2px;
 }
+.fg-sidebar-toggle {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--fg-surface-border, rgba(255, 255, 255, 0.09));
+  background: var(--fg-surface-tint-start, rgba(255, 255, 255, 0.03));
+  color: var(--fg-text-regular, #c5c5ca);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--uds-radius-compact, 10px);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font: inherit;
+  font-size: 14px;
+  flex: none;
+}
+.fg-sidebar-toggle:hover {
+  color: var(--fg-text-primary, #e7e7e9);
+  border-color: var(--fg-accent-light-3, #f89155);
+}
+.fg-side-group { margin-bottom: 18px; }
+.fg-side-rail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--uds-space-1, 6px);
+  align-items: center;
+}
+.fg-side-rail-item {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--uds-radius-compact, 10px);
+  border: 1px solid var(--fg-surface-border, rgba(255, 255, 255, 0.09));
+  background: none;
+  color: var(--fg-text-muted, #85858e);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.fg-side-rail-item:hover { color: var(--fg-text-primary, #e7e7e9); }
+.fg-side-rail-item.is-active,
+.fg-side-rail-item[aria-current="true"] {
+  color: var(--fg-accent-light-5, #fab18a);
+  background: var(--fg-accent-soft, rgba(245, 106, 28, 0.10));
+  border-color: var(--fg-accent-light-3, #f89155);
+}
+.fg-side-top {
+  display: flex;
+  align-items: center;
+  gap: var(--uds-space-2, 9px);
+  width: 100%;
+  margin-top: var(--uds-space-3, 12px);
+  padding: 8px 9px;
+  border: 1px solid var(--fg-accent-soft, rgba(245, 106, 28, 0.10));
+  border-radius: var(--uds-radius-compact, 10px);
+  background: var(--fg-accent-soft, rgba(245, 106, 28, 0.10));
+  color: var(--fg-accent-light-5, #fab18a);
+  font: inherit;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+  cursor: pointer;
+  transition: background var(--uds-motion-standard, 180ms) var(--uds-easing-standard),
+    border-color var(--uds-motion-standard, 180ms) var(--uds-easing-standard),
+    color var(--uds-motion-standard, 180ms) var(--uds-easing-standard),
+    transform var(--uds-motion-standard, 180ms) var(--uds-easing-standard);
+}
+.fg-side-top:hover {
+  background: var(--fg-accent-soft-hover, rgba(245, 106, 28, 0.17));
+  border-color: var(--fg-accent-light-3, #f89155);
+  color: var(--fg-accent-light-7, #fcd0ba);
+  transform: translateY(-1px);
+}
+.fg-side-top:focus-visible {
+  outline: 2px solid var(--fg-focus-light, rgba(212, 214, 224, 0.6));
+  outline-offset: 2px;
+}
+.fg-side-top-icon {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border-radius: var(--uds-radius-compact, 10px);
+  background: var(--fg-accent-soft, rgba(245, 106, 28, 0.10));
+  font-size: 14px;
+  line-height: 1;
+}
+.fg-sidebar.is-collapsed .fg-side-top { justify-content: center; padding: 8px 0; }
+.fg-sidebar.is-collapsed .fg-side-top-icon { width: 26px; height: 26px; }
 
 /* ── Page rhythm & layout primitives ────────────────────────────────────────
    Components alone never compose into a page: what made the official site look
@@ -782,6 +884,106 @@
   font-size: 22px;
   font-weight: 500;
   letter-spacing: -0.01em;
+}
+
+/* ── Credit card ────────────────────────────────────────────────────────────
+   The flagship "object" for this material: a bounded, physical card where the
+   seven-layer glass reads as a real object rather than noise. Real-card ratio
+   85.6 : 53.98 (~1.586). The chip is a material colour (its own tokens), not
+   the accent — it stays metal under every palette. The card itself is a leaf
+   material node; its content sits in children so the ::after scan/rim layers
+   never clip the numbers. */
+.fg-credit-card {
+  --fg-instance-radius: var(--fg-radius-card, 18px);
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  aspect-ratio: 85.6 / 53.98;
+  width: 360px;
+  max-width: 100%;
+  min-width: 260px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid transparent;
+  border-radius: var(--fg-instance-radius);
+  background: var(--fg-glass-background);
+  box-shadow: var(--fg-shadow-v5);
+  color: var(--fg-text-primary);
+  overflow: hidden;
+}
+.fg-credit-card::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 1.5px;
+  border: 1px solid var(--fg-edge-inner, rgba(255, 255, 255, 0.035));
+  border-radius: inherit;
+  pointer-events: none;
+}
+.fg-credit-card > * { position: relative; z-index: 1; }
+.fg-credit-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fg-credit-card-chip {
+  width: 40px;
+  height: 30px;
+  border-radius: 6px;
+  background: var(--fg-card-chip-face, linear-gradient(135deg, #d9c07a, #a8873f));
+  box-shadow: inset 0 1px 0 var(--fg-card-chip-edge, rgba(255, 255, 255, 0.4));
+  position: relative;
+  overflow: hidden;
+}
+.fg-credit-card-chip::after {
+  content: "";
+  position: absolute;
+  inset: 5px 8px;
+  border: 1px solid var(--fg-card-chip-line, rgba(90, 66, 20, 0.42));
+  border-radius: 3px;
+}
+.fg-credit-card-contactless {
+  color: var(--fg-text-secondary, #9999a2);
+  font-size: 17px;
+  letter-spacing: 3px;
+}
+.fg-credit-card-number {
+  font-family: var(--font-mono, ui-monospace, monospace);
+  font-size: 19px;
+  letter-spacing: 2px;
+  color: var(--fg-text-primary, #e7e7e9);
+}
+.fg-credit-card-bottom {
+  display: flex;
+  align-items: flex-end;
+  gap: 22px;
+}
+.fg-credit-card-field {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.fg-credit-card-field small {
+  color: var(--fg-text-muted, #85858e);
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.fg-credit-card-field strong {
+  color: var(--fg-text-primary, #e7e7e9);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+.fg-credit-card-brand {
+  margin-left: auto;
+  font-size: 22px;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 1px;
+  color: var(--fg-text-primary, #e7e7e9);
 }
 
 @media (max-width: 820px) {

@@ -67,28 +67,10 @@ button { font:inherit; }
 .theme-components-page .components-hero { padding-bottom:28px; }
 .theme-components-page .components-body { margin-top:8px; scroll-margin-top:96px; }
 .detail-content { flex:1; min-width:0; }
-.td-sidebar { flex:none; width:216px; position:sticky; top:96px; max-height:calc(100vh - 112px); overflow:auto; border:1px solid rgba(255,255,255,.08); border-radius:12px; background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,.008)); padding:14px; }
-.td-sidebar.is-collapsed { width:48px; padding:10px; }
-.td-sidebar-head { display:flex; align-items:center; gap:10px; margin-bottom:14px; }
-.td-sidebar-title { color:#c5c5ca; font:14px var(--font-display); letter-spacing:1.2px; }
-.td-sidebar-toggle { appearance:none; -webkit-appearance:none; border:1px solid rgba(255,255,255,.14); background:rgba(255,255,255,.04); color:#c5c5ca; width:26px; height:26px; border-radius:7px; cursor:pointer; display:grid; place-items:center; font:14px var(--font-display); flex:none; }
-.td-sidebar-toggle:hover { color:#f0f0f2; border-color:rgba(233,167,124,.4); }
-/* Back-to-top control at the bottom of the sticky sidebar (last child of the
-   aside). Fixed light colors: this panel does not change with the palettes. */
-.td-side-top { display:flex; align-items:center; gap:9px; width:100%; margin-top:12px; padding:8px 9px; border:1px solid rgba(233,167,124,.3); border-radius:9px; background:rgba(233,167,124,.08); color:#e9a77c; font:13px var(--font-display); letter-spacing:.3px; cursor:pointer; transition:background .18s, border-color .18s, color .18s, transform .18s; }
-.td-side-top:hover { background:rgba(233,167,124,.17); border-color:rgba(233,167,124,.6); color:#f8cfae; transform:translateY(-1px); }
-.td-side-top:focus-visible { outline:2px solid rgba(233,167,124,.7); outline-offset:2px; }
-.td-side-top-icon { display:grid; place-items:center; width:22px; height:22px; flex:none; border-radius:7px; background:rgba(233,167,124,.16); font:14px/1 var(--font-display); }
-.td-sidebar.is-collapsed .td-side-top { justify-content:center; padding:8px 0; }
-.td-sidebar.is-collapsed .td-side-top-icon { width:26px; height:26px; }
-.td-side-group { margin-bottom:18px; }
-.td-side-label { color:#66666f; font:14px var(--font-display); letter-spacing:1.1px; margin:0 0 8px 6px; text-transform:uppercase; }
-.td-side-link { display:block; width:100%; text-align:left; background:none; border:0; color:#898991; font-size:14px; padding:7px 9px; border-radius:7px; cursor:pointer; transition:.18s; }
-.td-side-link:hover { background:rgba(255,255,255,.04); color:#eee; }
-.td-side-link.active { color:#f3b184; background:rgba(231,139,81,.1); }
-.td-side-rail { display:flex; flex-direction:column; gap:6px; align-items:center; }
-.td-side-rail-item { width:28px; height:28px; border-radius:7px; border:1px solid rgba(255,255,255,.1); background:none; color:#898991; font:14px var(--font-display); cursor:pointer; display:grid; place-items:center; }
-.td-side-rail-item.active { color:#f3b184; background:rgba(231,139,81,.12); border-color:rgba(233,167,124,.35); }
+/* The sticky nav uses the theme's tokenized .fg-sidebar family. Only the
+   sticky positioning — specific to this long gallery page — stays here; every
+   color, border and radius comes from --fg-* tokens in the theme package. */
+.fg-sidebar { flex: none; position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow: auto; }
 .component-anchor { scroll-margin-top:96px; }
 .sample-usage { margin:16px 0 0; color:#a4a4ac; font-size:14px; line-height:1.8; border-top:1px solid rgba(255,255,255,.06); padding-top:12px; }
 .sample-usage code { color:#e9a77c; font:14px var(--font-display); }
@@ -103,7 +85,7 @@ button { font:inherit; }
 .theme-detail-page .sample-wide,
 .theme-components-page .sample-wide { grid-column:auto; }
 @media(max-width:1100px) { .main-content{padding:0 30px}.catalog-hero,.detail-hero{gap:20px}.hero-art{transform:scale(.9)} }
-@media(max-width:820px) { .topbar{padding:0 20px}.topnav{gap:16px}.topbar-meta{display:none}.main-content{padding:0 24px}.td-sidebar{display:none}.catalog-hero,.detail-hero{grid-template-columns:1fr}.hero-art{height:280px;order:-1}.theme-grid{grid-template-columns:1fr}.coming-visual{min-height:160px}.spec-overview{grid-template-columns:1fr;gap:18px}.install-band{align-items:flex-start;flex-direction:column}.install-command{width:100%;justify-content:space-between}.install-command code{white-space:normal;overflow-wrap:anywhere} }
+@media(max-width:820px) { .topbar{padding:0 20px}.topnav{gap:16px}.topbar-meta{display:none}.main-content{padding:0 24px}.fg-sidebar{display:none}.catalog-hero,.detail-hero{grid-template-columns:1fr}.hero-art{height:280px;order:-1}.theme-grid{grid-template-columns:1fr}.coming-visual{min-height:160px}.spec-overview{grid-template-columns:1fr;gap:18px}.install-band{align-items:flex-start;flex-direction:column}.install-command{width:100%;justify-content:space-between}.install-command code{white-space:normal;overflow-wrap:anywhere} }
 @media(max-width:560px) { .topbar{height:64px}.brand{min-width:auto}.brand-copy small{display:none}.topnav{gap:12px}.topnav a{font-size:14px}.main-content{padding:0 16px}.page-wrap{padding-top:24px}.hero-copy h1,.detail-hero h1,.docs-hero h1{font-size:42px;letter-spacing:-2.5px}.hero-stats{gap:18px}.hero-stats strong{font-size:18px}.hero-stats span{font-size:14px}.mini-pill{min-width:0;width:55%;padding:0 10px;font-size:14px}.mini-card{width:105px}.principles-strip{grid-template-columns:1fr;gap:15px}.sample-grid{grid-template-columns:1fr}.sample-wide{grid-column:span 1}.platform-grid,.adapter-demo-grid{grid-template-columns:1fr}.architecture-flow{grid-template-columns:1fr;}.architecture-flow>b{transform:rotate(90deg)}.flow-box{min-height:80px}.adapter-row{grid-template-columns:1fr;gap:6px}.roadmap-summary{grid-template-columns:1fr 1fr}.phase-content ul{grid-template-columns:1fr}.next-step-card{align-items:flex-start;flex-direction:column}.site-footer{font-size:14px}.detail-actions{flex-wrap:wrap}.preview-foot{font-size:14px} }
 @media(max-width:380px) { .brand-copy{display:none} }
 
@@ -193,10 +175,10 @@ h1, h2, h3, .display {
 .phase-content > p,
 .phase-content li { font-size: 14px; }
 .site-footer { font-size: 14px; }
-.td-sidebar-title { font-size: 14px; }
-.td-side-label { font-size: 14px; }
-.td-side-link { font-size: 14px; }
-.td-side-rail-item { font-size: 14px; }
+.fg-sidebar-title { font-size: 14px; }
+.fg-sidebar-label { font-size: 14px; }
+.fg-sidebar-link { font-size: 14px; }
+.fg-side-rail-item { font-size: 14px; }
 .code-tab,
 .code-title,
 .code-copy { font-size: 14px; }
@@ -231,7 +213,7 @@ h1, h2, h3, .display {
 .count-pill,
 .phase-meta,
 .status-label,
-.td-side-label,
+.fg-sidebar-label,
 .site-footer { font-size: 14px; }
 
 /* Code stays monospace at 12px even though all UI text uses Smiley Sans. */
@@ -260,8 +242,8 @@ code {
 }
 
 /* Sidebar text is a step larger than the 14px floor. */
-.td-side-link { font-size: 15px; }
-.td-sidebar-title { font-size: 15px; }
+.fg-sidebar-link { font-size: 15px; }
+.fg-sidebar-title { font-size: 15px; }
 
 /* Final readability pass: metadata floor 12px, descriptions 13px, code 12px. */
 .sample-id,
@@ -274,7 +256,7 @@ code {
 .count-pill,
 .phase-meta,
 .status-label,
-.td-side-label,
+.fg-sidebar-label,
 .site-footer,
 .code-head,
 .code-tab,
@@ -284,7 +266,7 @@ code {
 .spec-list code { font-size: 12px; }
 .sample-note,
 .sample-usage,
-.td-side-link { font-size: 13px; }
+.fg-sidebar-link { font-size: 13px; }
 .code-block pre { font-size: 12px; line-height: 1.7; }
 .spec-list p,
 .notice-card p,
@@ -364,7 +346,7 @@ button:focus-visible,
 .theme-tags span,
 .sample-note,
 .sample-usage,
-.td-side-label,
+.fg-sidebar-label,
 .site-footer,
 .preview-foot,
 .matrix-note,
@@ -386,30 +368,9 @@ button:focus-visible,
 .matrix-list.is-disabled { opacity: var(--uds-state-disabled-opacity, .45); pointer-events: none; }
 
 /* Component gallery usage-mode switch (native CSS vs Element Plus). */
-.usage-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 4px;
-  margin: 0 0 18px;
-  border: 1px solid rgba(255,255,255,.12);
-  border-radius: 999px;
-  background: rgba(255,255,255,.03);
-}
-.usage-toggle button {
-  appearance: none;
-  -webkit-appearance: none;
-  border: 0;
-  background: transparent;
-  color: #9b9ba3;
-  font: 14px var(--font-display);
-  padding: 8px 18px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: color .2s, background .2s;
-}
-.usage-toggle button:hover { color: #f0f0f2; }
-.usage-toggle button.active { color: #171719; background: #e98b51; }
+/* Usage/palette switchers use the tokenized .fg-segmented component from the
+   theme package. Only layout offsets remain here; all colors come from --fg-*. */
+.fg-segmented.palette-toggle { margin-bottom: 18px; }
 
 /* First gallery sample: bare material card + button examples in a sequential flow. */
 .sample-material-stage { flex-direction: column; align-items: flex-start; gap: 18px; }
@@ -442,18 +403,8 @@ button:focus-visible,
 /* Five state specimens. */
 .button-showcase-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
-/* Horizontal-scan Visa card demo. */
-.visa-card { width: 360px; max-width: 100%; height: 220px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-.visa-top { display: flex; align-items: center; justify-content: space-between; }
-.visa-chip { width: 38px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, #d9c07a, #a8873f); box-shadow: inset 0 1px 0 rgba(255,255,255,.4); }
-/* Text uses palette hooks: a light color palette turns the glass card light,
-   so hard-coded near-white text would disappear against it. */
-.visa-contactless { color: var(--fg-text-secondary, #9a9aa2); font-size: 16px; letter-spacing: 3px; }
-.visa-number { color: var(--fg-text-primary, #e7e7e9); font: 18px "DM Mono", ui-monospace, monospace; letter-spacing: 2px; }
-.visa-bottom { display: flex; align-items: flex-end; gap: 22px; }
-.visa-field small { display: block; color: var(--fg-text-muted, #85858e); font-size: 10px; letter-spacing: 1px; }
-.visa-field strong { font-size: 13px; letter-spacing: 1px; color: var(--fg-text-primary, #e7e7e9); }
-.visa-logo { margin-left: auto; font: italic 700 22px var(--font-display, "Smiley Sans", sans-serif); letter-spacing: 1px; color: var(--fg-text-primary, #e7e7e9); }
+/* The Visa card demo now uses the theme's .fg-credit-card component (material,
+   chip metal and text all from --fg-* tokens). No private styling remains. */
 
 /* Content & element showcase. */
 .elements-showcase { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; padding: 8px 0; }
@@ -462,12 +413,12 @@ button:focus-visible,
 .elements-dots { display: flex; align-items: center; gap: 10px; }
 
 /* Sidebar collapse: elastic (spring) transition. */
-.td-sidebar { transition: width .42s cubic-bezier(.34,1.56,.64,1), padding .42s cubic-bezier(.34,1.56,.64,1); }
-.td-sidebar-nav, .td-side-rail { animation: td-nav-in .38s cubic-bezier(.34,1.56,.64,1); }
+.fg-sidebar { transition: width .42s cubic-bezier(.34,1.56,.64,1), padding .42s cubic-bezier(.34,1.56,.64,1); }
+.fg-sidebar-nav, .fg-side-rail { animation: td-nav-in .38s cubic-bezier(.34,1.56,.64,1); }
 @keyframes td-nav-in { from { opacity: 0; transform: translateX(-6px) scale(.96); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .td-sidebar { transition: none; }
-  .td-sidebar-nav, .td-side-rail { animation: none; }
+  .fg-sidebar { transition: none; }
+  .fg-sidebar-nav, .fg-side-rail { animation: none; }
 }
 
 /* Theme detail: suitable app types. */
@@ -533,11 +484,11 @@ button:focus-visible,
 
 /* Gallery controls: usage-mode + palette tabs side by side. */
 .gallery-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 18px; }
-.gallery-controls .usage-toggle { margin: 0; }
+.gallery-controls .fg-segmented { margin: 0; }
 /* Three palettes need a little more room on narrow screens. */
 @media (max-width: 560px) {
-  .palette-toggle { flex-wrap: wrap; }
-  .palette-toggle button { padding: 7px 12px; font-size: 13px; }
+  .fg-segmented.palette-toggle { flex-wrap: wrap; }
+  .fg-segmented.palette-toggle .fg-segmented-item { padding: 7px 12px; font-size: 13px; }
 }
 
 /* Theme detail: quick start below the hero, driven by its own usage tabs.

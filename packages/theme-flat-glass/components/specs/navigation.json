@@ -18,5 +18,6 @@
   ],
   "pendingDecisions": [
     "Define top/side/bottom navigation layouts and responsive collapse."
-  ]
+  ],
+  "materialTier": "B-surface"
 }

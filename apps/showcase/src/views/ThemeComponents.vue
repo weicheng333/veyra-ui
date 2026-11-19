@@ -22,15 +22,15 @@
       <ThemeDetailSidebar :items="visibleSamples" :active-id="activeId" @navigate="scrollToComponent" />
       <div class="detail-content">
         <div class="gallery-controls">
-          <div class="usage-toggle" role="tablist" :aria-label="t('samples.usageMode')">
-            <button type="button" role="tab" :aria-selected="mode === 'native'" :class="{ active: mode === 'native' }" @click="setMode('native')">{{ t('code.native') }}</button>
-            <button type="button" role="tab" :aria-selected="mode === 'element-plus'" :class="{ active: mode === 'element-plus' }" @click="setMode('element-plus')">{{ t('code.elementPlus') }}</button>
-            <button type="button" role="tab" :aria-selected="mode === 'arco-vue'" :class="{ active: mode === 'arco-vue' }" @click="setMode('arco-vue')">{{ t('code.arcoVue') }}</button>
+          <div class="fg-segmented" role="tablist" :aria-label="t('samples.usageMode')">
+            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="mode === 'native'" @click="setMode('native')">{{ t('code.native') }}</button>
+            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="mode === 'element-plus'" @click="setMode('element-plus')">{{ t('code.elementPlus') }}</button>
+            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="mode === 'arco-vue'" @click="setMode('arco-vue')">{{ t('code.arcoVue') }}</button>
           </div>
-          <div class="usage-toggle palette-toggle" role="tablist" :aria-label="t('palette.label')">
-            <button type="button" role="tab" :aria-selected="palette === 'smoked'" :class="{ active: palette === 'smoked' }" @click="setPalette('smoked')">{{ t('palette.smoked') }}</button>
-            <button type="button" role="tab" :aria-selected="palette === 'rose'" :class="{ active: palette === 'rose' }" @click="setPalette('rose')">{{ t('palette.rose') }}</button>
-            <button type="button" role="tab" :aria-selected="palette === 'polar-lavender'" :class="{ active: palette === 'polar-lavender' }" @click="setPalette('polar-lavender')">{{ t('palette.polarLavender') }}</button>
+          <div class="fg-segmented palette-toggle" role="tablist" :aria-label="t('palette.label')">
+            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="palette === 'smoked'" @click="setPalette('smoked')">{{ t('palette.smoked') }}</button>
+            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="palette === 'rose'" @click="setPalette('rose')">{{ t('palette.rose') }}</button>
+            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="palette === 'polar-lavender'" @click="setPalette('polar-lavender')">{{ t('palette.polarLavender') }}</button>
           </div>
         </div>
         <div class="sample-grid">

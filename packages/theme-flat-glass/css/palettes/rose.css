@@ -42,4 +42,13 @@
   --fg-edge-inner: rgba(255, 220, 238, 0.06);
   --fg-text-primary: #f6e8ee;
   --fg-text-muted: #b59aa5;
+
+  /* Scan sweep follows the rose accent. */
+  --fg-scan-line: rgba(240, 147, 177, 0.72);
+  --fg-scan-glow: rgba(240, 147, 177, 0.5);
+
+  /* Rose gold chip. */
+  --fg-card-chip-face: linear-gradient(135deg, #edb9a6, #b9705c);
+  --fg-card-chip-edge: rgba(255, 236, 228, 0.45);
+  --fg-card-chip-line: rgba(96, 40, 32, 0.4);
 }

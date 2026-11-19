@@ -1,14 +1,14 @@
 <template>
-  <div class="visa-card fg-card fg-scan fg-scan--horizontal" aria-hidden="true">
-    <div class="visa-top">
-      <span class="visa-chip"></span>
-      <span class="visa-contactless">)))</span>
+  <div class="fg-credit-card fg-scan--horizontal" aria-hidden="true">
+    <div class="fg-credit-card-top">
+      <span class="fg-credit-card-chip"></span>
+      <span class="fg-credit-card-contactless">)))</span>
     </div>
-    <div class="visa-number">4242 4242 4242 4242</div>
-    <div class="visa-bottom">
-      <div class="visa-field"><small>CARD HOLDER</small><strong>ALEX MORGAN</strong></div>
-      <div class="visa-field"><small>VALID THRU</small><strong>08/29</strong></div>
-      <span class="visa-logo">VISA</span>
+    <div class="fg-credit-card-number">4242 4242 4242 4242</div>
+    <div class="fg-credit-card-bottom">
+      <div class="fg-credit-card-field"><small>CARD HOLDER</small><strong>ALEX MORGAN</strong></div>
+      <div class="fg-credit-card-field"><small>VALID THRU</small><strong>08/29</strong></div>
+      <span class="fg-credit-card-brand">VISA</span>
     </div>
   </div>
 </template>

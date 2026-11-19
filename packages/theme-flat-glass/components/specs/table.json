@@ -22,5 +22,6 @@
   ],
   "pendingDecisions": [
     "Define density, separators, sticky header, responsive overflow and sorting affordances."
-  ]
+  ],
+  "materialTier": "C-flat"
 }
