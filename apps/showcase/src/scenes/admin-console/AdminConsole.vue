@@ -1,516 +1,480 @@
 <template>
   <div class="console">
-    <aside class="console-side">
-      <div class="console-brand">
-        <span class="console-mark" aria-hidden="true" />
-        <div>
-          <strong>{{ pick(consoleMeta.product, locale) }}</strong>
-          <small>{{ pick(consoleMeta.workspace, locale) }}</small>
+    <aside class="side">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true" />
+        <div class="brand-copy">
+          <strong>{{ pick(copy.product, locale) }}</strong>
+          <small>{{ pick(copy.workspace, locale) }}</small>
         </div>
       </div>
 
-      <nav class="console-nav">
-        <div v-for="group in navGroups" :key="group.id" class="console-nav-group">
-          <span class="console-nav-label">{{ pick(group.label, locale) }}</span>
+      <nav class="nav">
+        <div v-for="group in navGroups" :key="group.id" class="nav-group">
+          <span class="nav-label">{{ pick(group.label, locale) }}</span>
           <button
             v-for="item in group.items"
             :key="item.id"
             type="button"
-            class="console-nav-item"
-            :class="{ 'is-active': activeNav === item.id }"
-            :disabled="item.disabled"
-            :aria-current="activeNav === item.id ? 'true' : undefined"
-            @click="activeNav = item.id"
+            class="nav-item"
+            :class="{ 'is-active': view === item.id }"
+            :aria-current="view === item.id ? 'page' : undefined"
+            @click="view = item.id"
           >
-            <span>{{ pick(item.label, locale) }}</span>
-            <span v-if="item.count" class="console-nav-count">{{ item.count }}</span>
+            <NavIcon :name="item.icon" />
+            <span class="nav-text">{{ pick(item.label, locale) }}</span>
+            <span v-if="item.count" class="nav-count">{{ item.count }}</span>
           </button>
         </div>
       </nav>
 
-      <div class="console-user">
-        <span class="console-avatar" aria-hidden="true">LC</span>
-        <div>
-          <strong>{{ pick(consoleMeta.user, locale) }}</strong>
-          <small>{{ pick(consoleMeta.userRole, locale) }}</small>
-        </div>
+      <div class="promo fg-card">
+        <strong>{{ pick(copy.promoTitle, locale) }}</strong>
+        <p>{{ pick(copy.promoBody, locale) }}</p>
+        <button type="button" class="fg-button fg-control--compact promo-action">
+          {{ pick(copy.promoAction, locale) }}
+        </button>
+      </div>
+
+      <div class="side-foot">
+        <button type="button" class="side-link">{{ pick(copy.help, locale) }}</button>
+        <button type="button" class="side-link">{{ pick(copy.logout, locale) }}</button>
       </div>
     </aside>
 
-    <div class="console-main">
-      <header class="console-head">
-        <div>
-          <h2 class="console-title">{{ t('scene.adminTitle') }}</h2>
-          <p class="console-sub">{{ pick(consoleMeta.syncedAt, locale) }}</p>
+    <div class="main">
+      <header class="topbar">
+        <div class="greet">
+          <h1>{{ pick(copy.greeting, locale) }}</h1>
+          <p>{{ pick(copy.greetingSub, locale) }}</p>
         </div>
-        <div class="console-tools">
-          <el-select v-model="range" size="small" class="console-range">
-            <el-option v-for="(option, i) in rangeOptions" :key="i" :label="pick(option, locale)" :value="i" />
-          </el-select>
-          <button type="button" class="fg-button fg-control--compact console-primary">
-            {{ t('scene.adminAction') }}
+        <div class="top-actions">
+          <label class="search">
+            <NavIcon name="search" class="search-icon" />
+            <input class="fg-input" type="search" :placeholder="pick(copy.searchPlaceholder, locale)" />
+          </label>
+          <button type="button" class="icon-btn" aria-label="notifications">
+            <NavIcon name="bell" />
           </button>
+          <div class="user">
+            <span class="avatar" aria-hidden="true">LC</span>
+            <span class="user-copy">
+              <strong>{{ pick(copy.user, locale) }}</strong>
+              <small>{{ pick(copy.userRole, locale) }}</small>
+            </span>
+          </div>
         </div>
       </header>
 
-      <section class="console-kpis">
-        <article v-for="kpi in kpis" :key="kpi.id" class="fg-card kpi">
-          <span class="kpi-label">{{ pick(kpi.label, locale) }}</span>
-          <strong class="kpi-value">{{ kpi.value }}</strong>
-          <span class="kpi-foot">
-            <em v-if="kpi.delta" :class="toneClass(kpi.tone)">{{ kpi.delta }}</em>
-            <span v-if="kpi.meta">{{ pick(kpi.meta, locale) }}</span>
-          </span>
-        </article>
-      </section>
-
-      <div class="console-body">
-        <section class="fg-card pane">
-          <div class="pane-head">
-            <h3>{{ t('scene.holdingsTitle') }}</h3>
-            <button type="button" class="fg-button fg-button--quiet fg-control--compact">
-              {{ t('scene.viewAll') }}
-            </button>
-          </div>
-
-          <el-table :data="holdings" size="small" class="console-table" :border="false">
-            <el-table-column :label="t('scene.colAsset')" min-width="188">
-              <template #default="{ row }">
-                <span class="asset-symbol">{{ row.symbol }}</span>
-                <span class="asset-name">{{ pick(row.name, locale) }}</span>
-              </template>
-            </el-table-column>
-            <el-table-column :label="t('scene.colQty')" align="right" min-width="104">
-              <template #default="{ row }"><span class="num">{{ row.qty }}</span></template>
-            </el-table-column>
-            <el-table-column :label="t('scene.colAvg')" align="right" min-width="96">
-              <template #default="{ row }"><span class="num">{{ row.avg }}</span></template>
-            </el-table-column>
-            <el-table-column :label="t('scene.colPrice')" align="right" min-width="96">
-              <template #default="{ row }"><span class="num">{{ row.price }}</span></template>
-            </el-table-column>
-            <el-table-column :label="t('scene.colChange')" align="right" min-width="88">
-              <template #default="{ row }">
-                <span class="num" :class="toneClass(row.changeTone)">{{ row.change }}</span>
-              </template>
-            </el-table-column>
-            <el-table-column :label="t('scene.colValue')" align="right" min-width="120">
-              <template #default="{ row }"><span class="num num-strong">{{ row.value }}</span></template>
-            </el-table-column>
-            <el-table-column :label="t('scene.colActions')" align="right" width="124">
-              <template #default="{ row }">
-                <span class="row-actions">
-                  <button type="button" class="fg-button fg-button--quiet fg-control--compact" :disabled="row.idle">
-                    {{ t('scene.trade') }}
-                  </button>
-                  <button type="button" class="fg-button fg-button--quiet fg-control--compact" :disabled="row.idle">
-                    {{ t('scene.transfer') }}
-                  </button>
-                </span>
-              </template>
-            </el-table-column>
-          </el-table>
-        </section>
-
-        <aside class="console-side-col">
-          <section class="fg-card pane">
-            <div class="pane-head">
-              <h3>{{ t('scene.allocationTitle') }}</h3>
-            </div>
-            <div class="alloc">
-              <div v-for="item in allocations" :key="item.id" class="alloc-row">
-                <span class="alloc-label">{{ pick(item.label, locale) }}</span>
-                <span class="alloc-track">
-                  <span class="alloc-fill" :style="{ width: item.pct + '%', opacity: item.alpha }" />
-                </span>
-                <span class="alloc-pct num">{{ item.pct.toFixed(1) }}%</span>
-              </div>
-            </div>
-          </section>
-
-          <section class="fg-card pane">
-            <div class="pane-head">
-              <h3>{{ t('scene.activityTitle') }}</h3>
-            </div>
-            <ul class="activity">
-              <li v-for="item in activities" :key="item.id">
-                <span class="fg-dot" :class="dotClass(item.tone)" />
-                <span class="activity-text">{{ pick(item.text, locale) }}</span>
-                <span class="activity-time">{{ pick(item.time, locale) }}</span>
-              </li>
-            </ul>
-          </section>
-        </aside>
+      <div v-if="view === 'overview'" class="range-row">
+        <span class="range-chip">{{ pick(copy.range, locale) }}</span>
       </div>
+
+      <OverviewView v-if="view === 'overview'" />
+      <TablePanel v-else-if="tableConfig" v-bind="tableConfig" />
+
+      <section v-else class="fg-card empty">
+        <h3>{{ pick(copy.settingsTitle, locale) }}</h3>
+        <p>{{ pick(copy.settingsEmpty, locale) }}</p>
+        <p class="empty-note">{{ pick(copy.settingsEmptyBody, locale) }}</p>
+      </section>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import {
-  activities,
-  allocations,
-  consoleMeta,
-  holdings,
-  kpis,
-  navGroups,
-  rangeOptions,
-} from './data.crypto'
-import { pick, type Tone } from './types'
+import NavIcon from './NavIcon.vue'
+import OverviewView from './views/OverviewView.vue'
+import TablePanel from './views/TablePanel.vue'
+import { copy, holdings, limits, navGroups, orders } from './data.crypto'
+import { pick, type TableColumn, type TableRow, type ViewId } from './types'
 
-const { t, locale } = useI18n()
-const activeNav = ref('dashboard')
-const range = ref(1)
+const { locale } = useI18n()
+const view = ref<ViewId>('overview')
 
-const toneClass = (tone?: Tone): string =>
-  tone === 'up' ? 'tone-up' : tone === 'down' ? 'tone-down' : 'tone-flat'
+const t2 = (zh: string, en: string): string => (locale.value.toLowerCase().startsWith('zh') ? zh : en)
 
-const dotClass = (tone: Tone): string =>
-  tone === 'up' ? 'fg-dot--danger' : tone === 'down' ? 'fg-dot--success' : ''
+interface PanelConfig {
+  title: string
+  lead?: string
+  rowActionLabel?: string
+  columns: TableColumn[]
+  rows: TableRow[]
+}
+
+const tableConfig = computed<PanelConfig | null>(() => {
+  const loc = locale.value
+
+  if (view.value === 'positions') {
+    const columns: TableColumn[] = [
+      { key: 'asset', label: t2('资产', 'Asset'), minWidth: 190 },
+      { key: 'qty', label: t2('数量', 'Quantity'), align: 'right', minWidth: 118 },
+      { key: 'avg', label: t2('均价', 'Avg. cost'), align: 'right', minWidth: 104 },
+      { key: 'price', label: t2('现价', 'Price'), align: 'right', minWidth: 104 },
+      { key: 'change', label: '24h', align: 'right', minWidth: 90 },
+      { key: 'value', label: t2('市值 (USD)', 'Value (USD)'), align: 'right', minWidth: 128 },
+      { key: '__actions', label: t2('操作', 'Actions'), align: 'right', minWidth: 92 },
+    ]
+    return {
+      title: pick(copy.positionsTitle, loc),
+      lead: pick(copy.positionsLead, loc),
+      rowActionLabel: t2('交易', 'Trade'),
+      columns,
+      rows: holdings.map((h) => ({
+        id: h.id,
+        disabled: h.idle,
+        cells: {
+          asset: { text: h.symbol, hint: pick(h.name, loc) },
+          qty: { text: h.qty },
+          avg: { text: h.avg },
+          price: { text: h.price },
+          change: { text: h.change, tone: h.changeTone },
+          value: { text: h.value },
+        },
+      })),
+    }
+  }
+
+  if (view.value === 'orders') {
+    const columns: TableColumn[] = [
+      { key: 'pair', label: t2('交易对', 'Pair'), minWidth: 128 },
+      { key: 'side', label: t2('方向', 'Side'), minWidth: 84 },
+      { key: 'price', label: t2('委托价', 'Price'), align: 'right', minWidth: 110 },
+      { key: 'qty', label: t2('成交 / 委托', 'Filled / Qty'), align: 'right', minWidth: 150 },
+      { key: 'filled', label: t2('进度', 'Progress'), align: 'right', minWidth: 96 },
+      { key: 'time', label: t2('时间', 'Time'), align: 'right', minWidth: 104 },
+    ]
+    return {
+      title: pick(copy.ordersTitle, loc),
+      lead: pick(copy.ordersLead, loc),
+      columns,
+      rows: orders.map((o) => ({
+        id: o.id,
+        cells: {
+          pair: { text: o.pair },
+          side: { text: pick(o.side, loc), tone: o.sideTone },
+          price: { text: o.price },
+          qty: { text: o.qty },
+          filled: { text: o.filled },
+          time: { text: pick(o.time, loc) },
+        },
+      })),
+    }
+  }
+
+  const columns: TableColumn[] = [
+    { key: 'scope', label: t2('限额项', 'Limit'), minWidth: 170 },
+    { key: 'limit', label: t2('上限', 'Cap'), align: 'right', minWidth: 130 },
+    { key: 'used', label: t2('已用', 'Used'), align: 'right', minWidth: 130 },
+    { key: 'usage', label: t2('占用率', 'Usage'), align: 'right', minWidth: 128 },
+    { key: 'state', label: t2('状态', 'State'), align: 'right', minWidth: 110 },
+  ]
+  return {
+    title: pick(copy.riskTitle, loc),
+    lead: pick(copy.riskLead, loc),
+    columns,
+    rows: limits.map((l) => ({
+      id: l.id,
+      cells: {
+        scope: { text: pick(l.scope, loc) },
+        limit: { text: l.limit },
+        used: { text: l.used },
+        usage: { text: `${l.usage}%`, bar: l.usage },
+        state: { text: pick(l.state, loc), tone: l.stateTone },
+      },
+    })),
+  }
+})
 </script>
 
 <style scoped>
 .console {
   display: grid;
-  grid-template-columns: 208px minmax(0, 1fr);
-  border: 1px solid var(--fg-divider);
-  border-radius: var(--fg-radius-panel, 18px);
-  overflow: hidden;
+  grid-template-columns: 216px minmax(0, 1fr);
+  min-height: calc(100vh - 76px);
+  border-top: 1px solid var(--fg-divider);
   background: var(--fg-canvas);
 }
-.console-side {
+.side {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 16px 12px;
+  gap: 14px;
+  padding: 14px 12px 12px;
   border-right: 1px solid var(--fg-divider);
+  background: var(--fg-surface-tint-start);
 }
-.console-brand {
+.brand {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 6px;
+  padding: 2px 6px 6px;
 }
-.console-mark {
+.brand-mark {
   width: 26px;
   height: 26px;
   flex: none;
   border-radius: 8px;
   background: var(--fg-accent-primary);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3);
 }
-.console-brand strong {
+.brand-copy strong {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
   letter-spacing: 0.08em;
   color: var(--fg-text-primary);
 }
-.console-brand small {
+.brand-copy small {
   display: block;
   margin-top: 2px;
-  font-size: 11px;
+  font-size: 10.5px;
   color: var(--fg-text-muted);
 }
-.console-nav {
+.nav {
   display: flex;
   flex-direction: column;
   gap: 14px;
 }
-.console-nav-group {
+.nav-group {
   display: flex;
   flex-direction: column;
   gap: 2px;
 }
-.console-nav-label {
+.nav-label {
   padding: 0 8px 4px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  letter-spacing: 0.09em;
   color: var(--fg-text-muted);
 }
-.console-nav-item {
-  display: flex;
+.nav-item {
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
-  gap: 8px;
+  gap: 9px;
   width: 100%;
-  padding: 7px 8px;
+  padding: 7px 9px;
   border: 0;
   border-radius: 8px;
   background: none;
   color: var(--fg-text-secondary);
   font: inherit;
-  font-size: 13px;
+  font-size: 12.5px;
   text-align: left;
   cursor: pointer;
   transition: background 0.18s var(--uds-easing-standard, ease), color 0.18s var(--uds-easing-standard, ease);
 }
-.console-nav-item:hover:not(:disabled) {
+.nav-item:hover {
   background: var(--fg-surface-tint-start);
   color: var(--fg-text-primary);
 }
-.console-nav-item.is-active {
+.nav-item.is-active {
   background: var(--fg-accent-soft);
   color: var(--fg-accent-light-5);
 }
-.console-nav-item:disabled {
-  color: var(--fg-text-muted);
-  opacity: 0.5;
-  cursor: not-allowed;
+.nav-text {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
-.console-nav-count {
-  font-size: 11px;
+.nav-count {
+  font-size: 10.5px;
   color: var(--fg-text-muted);
   font-variant-numeric: tabular-nums;
 }
-.console-user {
+.promo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding: 11px 12px 12px;
+}
+.promo strong {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-text-primary);
+}
+.promo p {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.5;
+  color: var(--fg-text-muted);
+}
+.promo-action {
+  justify-content: center;
+  width: 100%;
+  margin-top: 2px;
+}
+.side-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.side-link {
+  padding: 6px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--fg-text-muted);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.side-link:hover {
+  color: var(--fg-text-primary);
+  background: var(--fg-surface-tint-start);
+}
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  padding: 14px 18px 22px;
+}
+.topbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.greet h1 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--fg-text-primary);
+}
+.greet p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--fg-text-muted);
+}
+.top-actions {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-top: auto;
-  padding: 10px 8px 2px;
-  border-top: 1px solid var(--fg-divider);
+  gap: 8px;
 }
-.console-avatar {
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search-icon {
+  position: absolute;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  color: var(--fg-text-muted);
+  pointer-events: none;
+}
+.search .fg-input {
+  width: 236px;
+  padding-left: 30px;
+  font-size: 12.5px;
+}
+.icon-btn {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
+  flex: none;
+  border: 1px solid var(--fg-divider);
+  border-radius: 9px;
+  background: none;
+  color: var(--fg-text-secondary);
+  cursor: pointer;
+}
+.icon-btn:hover {
+  color: var(--fg-text-primary);
+  border-color: var(--fg-surface-border);
+}
+.user {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-left: 4px;
+}
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   flex: none;
   border-radius: 50%;
   background: var(--fg-fill-light);
   color: var(--fg-text-regular);
   font-size: 11px;
 }
-.console-user strong {
+.user-copy strong {
   display: block;
-  font-size: 12.5px;
-  color: var(--fg-text-primary);
-}
-.console-user small {
-  display: block;
-  margin-top: 1px;
-  font-size: 11px;
-  color: var(--fg-text-muted);
-}
-.console-main {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  min-width: 0;
-  padding: 16px;
-}
-.console-head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.console-title {
-  margin: 0;
-  font-size: 18px;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  color: var(--fg-text-primary);
-}
-.console-sub {
-  margin: 3px 0 0;
   font-size: 12px;
+  font-weight: 500;
+  color: var(--fg-text-primary);
+}
+.user-copy small {
+  display: block;
+  font-size: 10.5px;
   color: var(--fg-text-muted);
 }
-.console-tools {
+.range-row {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  flex: none;
+  justify-content: flex-end;
 }
-.console-range {
-  width: 108px;
+.range-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--fg-divider);
+  border-radius: 999px;
+  font-size: 11.5px;
+  color: var(--fg-text-secondary);
 }
-.console-range :deep(.el-select__wrapper) {
-  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.24), 0 0 0 1px var(--fg-border-strong);
-  background: var(--fg-surface-base);
-  border-radius: 8px;
-}
-.console-kpis {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-.kpi {
+.empty {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 12px 14px;
+  padding: 16px;
 }
-.kpi-label {
-  font-size: 11.5px;
-  letter-spacing: 0.02em;
-  color: var(--fg-text-muted);
-}
-.kpi-value {
-  font-size: 20px;
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--fg-text-primary);
-  font-variant-numeric: tabular-nums;
-}
-.kpi-foot {
-  display: flex;
-  align-items: baseline;
-  gap: 7px;
-  font-size: 11.5px;
-  color: var(--fg-text-muted);
-}
-.kpi-foot em {
-  font-style: normal;
-  font-variant-numeric: tabular-nums;
-}
-.console-body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 272px;
-  gap: 10px;
-  align-items: start;
-}
-.pane {
-  overflow: hidden;
-}
-.pane-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--fg-divider);
-}
-.pane-head h3 {
+.empty h3 {
   margin: 0;
   font-size: 13px;
   font-weight: 500;
   color: var(--fg-text-primary);
 }
-.console-table {
-  font-size: 13px;
-}
-.console-table :deep(.el-table__cell) {
-  padding: 6px 0;
-}
-.console-table :deep(.cell) {
-  padding: 0 14px;
-  line-height: 1.45;
-}
-.console-table :deep(.el-table__inner-wrapper::before) {
-  display: none;
-}
-.asset-symbol {
-  display: inline-block;
-  min-width: 52px;
-  font-weight: 500;
-  color: var(--fg-text-primary);
-}
-.asset-name {
-  color: var(--fg-text-muted);
-  font-size: 12px;
-}
-.num {
-  font-variant-numeric: tabular-nums;
-  color: var(--fg-text-regular);
-}
-.num-strong {
-  color: var(--fg-text-primary);
-}
-.tone-up {
-  color: var(--fg-status-danger);
-}
-.tone-down {
-  color: var(--fg-status-success);
-}
-.tone-flat {
-  color: var(--fg-text-muted);
-}
-.row-actions {
-  display: inline-flex;
-  gap: 2px;
-}
-.row-actions .fg-button {
-  padding: 0 8px;
-}
-.console-side-col {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.alloc {
-  display: flex;
-  flex-direction: column;
-  padding: 8px 14px 12px;
-}
-.alloc-row {
-  display: grid;
-  grid-template-columns: 42px minmax(0, 1fr) 48px;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 0;
-}
-.alloc-label {
-  font-size: 12px;
+.empty p {
+  margin: 0;
+  font-size: 12.5px;
   color: var(--fg-text-secondary);
 }
-.alloc-track {
-  display: block;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--fg-fill-light);
-  overflow: hidden;
-}
-.alloc-fill {
-  display: block;
-  height: 100%;
-  border-radius: 2px;
-  background: var(--fg-accent-primary);
-}
-.alloc-pct {
-  font-size: 12px;
-  text-align: right;
-}
-.activity {
-  display: flex;
-  flex-direction: column;
-  margin: 0;
-  padding: 4px 0 8px;
-  list-style: none;
-}
-.activity li {
-  display: grid;
-  grid-template-columns: 8px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 8px;
-  padding: 7px 14px;
-}
-.activity-text {
-  font-size: 12.5px;
-  color: var(--fg-text-regular);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.activity-time {
-  font-size: 11px;
-  color: var(--fg-text-muted);
-  white-space: nowrap;
+.empty-note {
+  color: var(--fg-text-muted) !important;
 }
 @media (max-width: 1180px) {
-  .console-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .console-body { grid-template-columns: minmax(0, 1fr); }
-  .console-side-col { flex-direction: row; }
-  .console-side-col .pane { flex: 1 1 0; }
+  .console { grid-template-columns: 196px minmax(0, 1fr); }
+  .search .fg-input { width: 180px; }
 }
-@media (max-width: 860px) {
+@media (max-width: 900px) {
   .console { grid-template-columns: minmax(0, 1fr); }
-  .console-side { flex-direction: row; flex-wrap: wrap; border-right: 0; border-bottom: 1px solid var(--fg-divider); }
-  .console-nav { flex-direction: row; flex-wrap: wrap; gap: 10px; }
-  .console-user { margin-top: 0; border-top: 0; padding-top: 0; }
-  .console-side-col { flex-direction: column; }
+  .side {
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--fg-divider);
+  }
+  .promo,
+  .side-foot {
+    display: none;
+  }
+  .nav {
+    flex-direction: row;
+    gap: 12px;
+  }
+  .nav-label {
+    display: none;
+  }
+  .main { padding: 12px 14px 18px; }
+  .search { display: none; }
 }
 </style>

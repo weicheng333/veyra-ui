@@ -30,7 +30,7 @@
     </header>
 
     <div class="layout">
-      <main id="main-content" class="main-content" tabindex="-1">
+      <main id="main-content" class="main-content" :class="{ 'is-full-bleed': route.meta.fullBleed }" tabindex="-1">
         <RouterView />
         <footer class="site-footer"><span>{{ t('footer.left') }}</span><span>{{ t('footer.right') }}</span></footer>
       </main>

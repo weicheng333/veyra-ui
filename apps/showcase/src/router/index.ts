@@ -19,7 +19,13 @@ export const router = createRouter({
     { path: '/themes', name: 'themes', component: ThemeCatalog },
     { path: '/themes/flat-glass', name: 'theme-detail', component: ThemeDetail },
     { path: '/themes/flat-glass/components', name: 'theme-components', component: ThemeComponents },
-    { path: '/themes/flat-glass/scenes', name: 'theme-scenes', component: ThemeScenes },
+    {
+      path: '/themes/flat-glass/scenes',
+      name: 'theme-scenes',
+      component: ThemeScenes,
+      // A scene is a full-page product surface: it owns the whole width.
+      meta: { fullBleed: true },
+    },
     {
       path: '/themes/flat-glass/material',
       name: 'theme-material',
