@@ -13,6 +13,7 @@
    to <html>, a container, or a single material element. */
 .fg-palette--polar-lavender,
 [data-palette="polar-lavender"] {
+  color-scheme: light;
   /* ── Signature gradient ────────────────────────────────────────── */
   --fg-surface-angle: 110deg;
   --fg-surface-mid-stop: 55%;
@@ -60,7 +61,9 @@
   --fg-border-soft: #C6CDE9;
   --fg-fill-light: #EFF3FC;
   --fg-fill-lighter: #F6F8FE;
-  --fg-surface-border: rgba(70, 80, 140, 0.20);
+  /* A light canvas needs a firmer hairline: at 0.20 the panel edge sat at
+     ~1.35:1 against the canvas and read as "no border at all". */
+  --fg-surface-border: rgba(58, 68, 124, 0.34);
   --fg-surface-tint-start: rgba(255, 255, 255, 0.62);
   --fg-surface-tint-end: rgba(255, 255, 255, 0.32);
   --fg-surface-note-border: rgba(91, 95, 158, 0.28);

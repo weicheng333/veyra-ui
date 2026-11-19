@@ -8,6 +8,7 @@
    `rose > smoked` work without duplicating the default values here. */
 .fg-palette--rose,
 [data-palette="rose"] {
+  color-scheme: dark;
   --fg-canvas: #1c1218;
   --fg-surface-base: #3a2330;
   --fg-surface-mid: #412836;
