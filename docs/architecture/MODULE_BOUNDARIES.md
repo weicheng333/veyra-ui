@@ -20,7 +20,7 @@
 | EP 弹层 teleport 到 body | 以实际挂载点验证 palette 与 popper class | 单有祖先作用域无法证明弹层正确；标记浏览器验收项。 |
 | 已批准 V5 或任意平级配色 | 七层背景沿用原顺序，左上/右下亮、右上/左下暗，材质无 backdrop-filter | 改顺序、亮暗方向或加模糊报 error；规则不改 token 值。 |
 
-Agent 将 Region 映射成 [CompositionNode](DATA_MODELS.md#compositionnode)，宿主补充实际 mountContext，Design System 读取同一份 [节点 Schema](MCP_INTERFACE.md#composition_validate) 并执行规则。Engine 执行本地 Owner、项目、用途与快照归属检查；项目持久化由 Engine 负责。先校验节点唯一、无环与主题存在，再按节点和上下文评估。硬约束返回 error，语境偏好返回 warning，缺乏实际挂载或截图证据返回 needsReview。每条诊断含 ruleId、nodeId、severity、reason、remedy，规则版本来自请求，节点路径由父链还原；宿主修订后重新校验。历史规格以只读投影生成新元数据，保留原始字段和导出。[现有材质规范](../MATERIAL_TIERS.md) · [现有组合指南](../AI_COMPOSITION.md)
+Agent 将 Region 映射成 [CompositionNode](DATA_MODELS.md#compositionnode)，宿主补充实际 mountContext，Design System 读取同一份 [节点 Schema](MCP_INTERFACE.md#composition_validate) 并执行规则。Engine 执行本地 Owner、项目、用途与快照归属检查；项目持久化由 Engine 负责。先校验节点唯一、无环与主题存在，再按节点和上下文评估。硬约束返回 error，语境偏好返回 warning，缺乏实际挂载或截图证据返回 needsReview。每条诊断含 ruleId、nodeId、severity、reason、remedy，规则版本来自请求，节点路径由父链还原；宿主修订后重新校验。历史规格以只读投影生成新元数据，保留原始字段和导出。[现有材质规范](../design-system/MATERIAL_TIERS.md) · [现有组合指南](../design-system/AI_COMPOSITION.md)
 
 Agent 负责主题选择和视觉观察，宿主负责实际读取与呈现。Engine 签发文件交付凭证，保存 Asset、按页证据、DesignImplementationSpec 和 ValidationRecord。Design System 决定规则结果，composition_validate 本身不写库。批准与改选 current 由本地 Owner 执行。节点、规则和映射复用既有规范。
 
@@ -46,3 +46,7 @@ Agent 提交产品、功能和页面定义；Engine 对完整需求快照负责�
 规则示意：nested-glass 的 when 匹配 parent.material=glass，assert 使用 material in 当前主题版本声明的全部非玻璃材质值；when 还须限定子材质属于该版本已知材质，以免误报未知子材质。失败输出 warning，单此一项 valid=true。另一条规则仅对玻璃且 parent.resolution=unknown 发 needsReview。proposal-2 替换 proposal-1 的嵌套兜底提示；同一节点若已有更具体的弹层挂载未知提示，仅保留该提示。其他独立诊断照常输出。
 
 按精确键分派只读标量，禁止拆分点路径、动态取属性、遍历原型、读取 parent.parent 或执行表达式。未知 path 在发布前拒绝。固定输入、规则、主题及 validator 构建时按 nodeId、ruleId 的确定顺序输出；图检查不读取 DOM、宿主状态或项目存储。
+
+## Phase 6–7 页面工程交付（Approved，2026-11-21）
+
+Design System 提供 Token、主题、组件、组合规则和 Validator。Engine 管理参考授权、证据、Pack、Blueprint、实施规格及校验记录。Agent 使用用户编码宿主的推理、文件编辑、命令执行和浏览器能力交付页面。MCP 传递版本化设计数据。源码、截图和复测记录由宿主在交付项目中管理。
