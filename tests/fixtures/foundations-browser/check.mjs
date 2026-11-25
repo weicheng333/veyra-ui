@@ -315,7 +315,7 @@ try {
     return panel
   }
   async function copyCode(panel) {
-    const text = await panel.locator('.fg-code pre code').textContent()
+    const text = await panel.locator('pre code').textContent()
     assert.ok(text.trim())
     await panel.locator('.fg-code-copy').click()
     assert.equal(await page.evaluate(() => navigator.clipboard.readText()), text)
@@ -471,16 +471,20 @@ try {
   ]) {
     const material = surface.locator('[data-spec-group="' + group + '"]')
     const spec = await openPanel(material, 'spec')
-    assert.ok((await spec.locator('.fg-code pre code').textContent()).includes(token))
     assert.equal(await spec.locator('.kit-layer-list > li').count(), group === 'glass' ? 7 : 0)
-    await material.locator('[data-material-action="spec"]').click()
+    const code = await openPanel(material, 'code')
+    assert.ok((await code.locator('.fg-code pre code').allTextContents()).some(text => text.includes(token)))
+    assert.equal(await spec.isVisible(), false)
+    await material.locator('[data-material-action="code"]').click()
   }
-  const surfaceCode = await openPanel(surface, 'code')
-  assert.match(await copyCode(surfaceCode), /class="fg-card"/)
-  await surface.locator('[data-material-action="code"]').click()
+  const glassSurface = surface.locator('[data-spec-group="glass"]')
+  const surfaceCode = await openPanel(glassSurface, 'code')
+  const glassMarkup = surfaceCode.locator('.fg-code').first()
+  assert.match(await copyCode(glassMarkup), /class="fg-card"/)
+  await glassSurface.locator('[data-material-action="code"]').click()
   assert.equal(await surfaceCode.isVisible(), false)
 
-  await openPanel(surface, 'usage')
+  await openPanel(glassSurface, 'usage')
   assert.equal(await surface.locator('.kit-glass-fallback').evaluate(node => getComputedStyle(node).backgroundImage.match(/linear-gradient\(/g).length), 1)
   assert.equal(await page.locator('#component-scan :is(.fg-scan, .fg-scan--horizontal)').count(), 2)
   assert.equal(await page.locator('#component-scan .fg-credit-card').count(), 0)
@@ -489,8 +493,9 @@ try {
     ['horizontal', '.fg-scan.fg-scan--horizontal', 'fg-scan-horizontal'],
   ]) {
     const scan = page.locator('#component-scan [data-spec-group="' + direction + '"]')
-    const spec = await openPanel(scan, 'spec')
-    assert.equal(await spec.locator('.fg-code pre code').first().textContent(), className)
+    await openPanel(scan, 'spec')
+    const code = await openPanel(scan, 'code')
+    assert.equal(await code.locator('.fg-code pre code').first().textContent(), '<div class="fg-card ' + className.slice(1).replaceAll('.', ' ') + '">Scan Light</div>')
     await page.emulateMedia({ reducedMotion: 'no-preference' })
     const effect = await scan.locator(className).evaluate(node => {
       const style = getComputedStyle(node, '::after')

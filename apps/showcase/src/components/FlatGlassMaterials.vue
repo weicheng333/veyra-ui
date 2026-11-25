@@ -162,6 +162,17 @@ const scanSnippet = (selector: string) => `<div class="fg-card ${selector}">Scan
     <MaterialShowcaseContainer id="component-metallic" class="component-anchor">
       <template #heading><h3>{{ copy('金属高光', 'Metallic Highlight') }}</h3></template>
       <div class="kit-material-shapes"><span class="fg-metallic-highlight" aria-hidden="true" /></div>
+      <template #spec>
+        <p>{{ copy('金属高光沿用主题的芯片表面与边缘变量。', 'The metallic highlight uses the theme’s chip surface and edge tokens.') }}</p>
+        <ShowcaseReferences :foundations="ownership.materials.metallic.foundations" />
+      </template>
+      <template #code>
+        <CodeBlock title="Native CSS" code='<span class="fg-metallic-highlight" aria-hidden="true"></span>' />
+        <CodeBlock :title="copy('金属高光 Token', 'Metallic highlight tokens')" :code="ownership.materials.metallic.tokens.join('\n')" />
+      </template>
+      <template #usage>
+        <RouterLink :to="{ query: { ...$route.query, section: 'examples' }, hash: '#component-payment-card' }">{{ copy('信用卡示例', 'Payment card example') }}</RouterLink>
+      </template>
     </MaterialShowcaseContainer>
 
     <MaterialShowcaseContainer id="component-laser" class="component-anchor">
