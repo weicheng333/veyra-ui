@@ -4,11 +4,57 @@
   "name": "Card",
   "status": "implemented",
   "category": "basic",
-  "summary": "Non-interactive content surface using the V5 material and a card shape role.",
+  "summary": "Non-interactive content surface using the card shape role. Independent ElCard can use the default V5 appearance or the flat quiet surface.",
+  "appearanceRecipes": {
+    "elementPlus": [
+      {
+        "appearance": "solid",
+        "scopes": [
+          "independent card surface"
+        ],
+        "styleMaterials": [
+          "surface"
+        ],
+        "evidence": [
+          ".el-card.fg-appearance--flat",
+          "var(--fg-surface-tint-start)"
+        ],
+        "previewClass": "fg-appearance--flat",
+        "tokens": [
+          "--fg-surface-tint-start",
+          "--fg-surface-border",
+          "--fg-divider"
+        ],
+        "verifiedBy": "foundations-browser/card"
+      },
+      {
+        "appearance": "glass",
+        "scopes": [
+          "independent card surface"
+        ],
+        "styleMaterials": [
+          "surface"
+        ],
+        "evidence": [
+          ".el-card",
+          "var(--fg-glass-background)",
+          "var(--fg-edge-inner"
+        ],
+        "previewClass": "",
+        "tokens": [
+          "--fg-glass-background",
+          "--fg-edge-inner",
+          "--fg-shadow-v5",
+          "--fg-divider"
+        ],
+        "verifiedBy": "foundations-browser/card"
+      }
+    ]
+  },
   "anatomy": [
     {
       "part": "surface",
-      "description": "Glass card surface with card radius and inner rim.",
+      "description": "Card-radius surface. The inner rim belongs to the V5 appearance.",
       "required": true
     },
     {
@@ -49,7 +95,7 @@
     {
       "id": "element-plus",
       "label": "Element Plus card",
-      "description": "ElCard themed by the adapter.",
+      "description": "ElCard themed by the adapter. The optional fg-appearance--flat class selects the quiet surface without changing the component API.",
       "classes": [
         "el-card"
       ]
@@ -94,7 +140,7 @@
     "focusVisible": {
       "description": "If interactive, the card receives the shared focus ring.",
       "tokens": {
-        "outline": "2px solid rgba(245, 106, 28, 0.85)"
+        "outline": "2px solid rgba(212, 214, 224, 0.85)"
       }
     },
     "pressed": {

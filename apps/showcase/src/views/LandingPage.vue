@@ -265,7 +265,7 @@
           <span>{{ t('landing.footerLibrary') }}</span>
           <RouterLink to="/explore">{{ t('landing.footerOverview') }}</RouterLink>
           <RouterLink to="/themes">{{ t('landing.footerThemes') }}</RouterLink>
-          <RouterLink to="/themes/flat-glass">{{ t('landing.footerMaterial') }}</RouterLink>
+          <RouterLink to="/themes/flat-glass/components">{{ t('landing.footerMaterial') }}</RouterLink>
         </div>
         <div class="footer-col">
           <span>{{ t('landing.footerDocs') }}</span>

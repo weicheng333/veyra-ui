@@ -1,0 +1,861 @@
+{
+  "theme": {
+    "themeVersion": "flat-glass@0.3.0",
+    "palettes": [
+      "polar-lavender",
+      "rose",
+      "smoked"
+    ],
+    "platforms": [
+      {
+        "platform": "android-compose",
+        "status": "guidance"
+      },
+      {
+        "platform": "figma",
+        "status": "guidance"
+      },
+      {
+        "platform": "react",
+        "status": "implemented"
+      },
+      {
+        "platform": "react-native",
+        "status": "guidance"
+      },
+      {
+        "platform": "swiftui",
+        "status": "guidance"
+      },
+      {
+        "platform": "vue",
+        "status": "implemented"
+      },
+      {
+        "platform": "web",
+        "status": "implemented"
+      }
+    ],
+    "ruleVersion": "proposal-2",
+    "packageName": "@veyra-ui/theme-flat-glass",
+    "exports": [
+      "@veyra-ui/theme-flat-glass/components/button",
+      "@veyra-ui/theme-flat-glass/components/card",
+      "@veyra-ui/theme-flat-glass/components/checkbox",
+      "@veyra-ui/theme-flat-glass/components/credit-card",
+      "@veyra-ui/theme-flat-glass/components/dialog",
+      "@veyra-ui/theme-flat-glass/components/drawer",
+      "@veyra-ui/theme-flat-glass/components/feedback",
+      "@veyra-ui/theme-flat-glass/components/input",
+      "@veyra-ui/theme-flat-glass/components/layout",
+      "@veyra-ui/theme-flat-glass/components/list-item",
+      "@veyra-ui/theme-flat-glass/components/navigation",
+      "@veyra-ui/theme-flat-glass/components/page-shell",
+      "@veyra-ui/theme-flat-glass/components/radio",
+      "@veyra-ui/theme-flat-glass/components/segmented",
+      "@veyra-ui/theme-flat-glass/components/select",
+      "@veyra-ui/theme-flat-glass/components/sidebar-nav",
+      "@veyra-ui/theme-flat-glass/components/switch",
+      "@veyra-ui/theme-flat-glass/components/table",
+      "@veyra-ui/theme-flat-glass/components/textarea",
+      "@veyra-ui/theme-flat-glass/components/tree",
+      "@veyra-ui/theme-flat-glass/coverage",
+      "@veyra-ui/theme-flat-glass/css",
+      "@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css",
+      "@veyra-ui/theme-flat-glass/css/palettes/rose.css",
+      "@veyra-ui/theme-flat-glass/css/palettes/smoked.css",
+      "@veyra-ui/theme-flat-glass/element-plus",
+      "@veyra-ui/theme-flat-glass/metadata",
+      "@veyra-ui/theme-flat-glass/rules/proposal-1",
+      "@veyra-ui/theme-flat-glass/rules/proposal-2",
+      "@veyra-ui/theme-flat-glass/schema/component",
+      "@veyra-ui/theme-flat-glass/schema/palette",
+      "@veyra-ui/theme-flat-glass/schema/theme",
+      "@veyra-ui/theme-flat-glass/tokens",
+      "@veyra-ui/theme-flat-glass/tokens/palettes/polar-lavender.tokens.json",
+      "@veyra-ui/theme-flat-glass/tokens/palettes/rose.tokens.json",
+      "@veyra-ui/theme-flat-glass/tokens/palettes/smoked.tokens.json",
+      "@veyra-ui/theme-flat-glass/validator",
+      "@veyra-ui/theme-flat-glass/validator/release"
+    ]
+  },
+  "packages": {
+    "native-css": {
+      "packageName": "@veyra-ui/theme-flat-glass",
+      "version": "0.3.0",
+      "cssPath": "@veyra-ui/theme-flat-glass/css",
+      "peers": [
+        {
+          "name": "element-plus",
+          "range": ">=2.8.0 <3",
+          "optional": true
+        }
+      ]
+    },
+    "element-plus": {
+      "packageName": "@veyra-ui/theme-flat-glass",
+      "version": "0.3.0",
+      "cssPath": "@veyra-ui/theme-flat-glass/css",
+      "adapterPath": "@veyra-ui/theme-flat-glass/element-plus",
+      "peers": [
+        {
+          "name": "element-plus",
+          "range": ">=2.8.0 <3",
+          "optional": true
+        }
+      ]
+    }
+  },
+  "assets": {
+    "tokensPath": "@veyra-ui/theme-flat-glass/tokens",
+    "appearanceCapabilitiesPath": "@veyra-ui/theme-flat-glass/coverage",
+    "identity": {
+      "name": "Dark Minimal Glass",
+      "aliases": [
+        "Flat Glass V5",
+        "Veyra Flat Glass"
+      ]
+    },
+    "schemas": {
+      "component": {
+        "specifier": "@veyra-ui/theme-flat-glass/schema/component",
+        "id": "https://veyra.dev/schemas/component.spec.schema.json"
+      },
+      "palette": {
+        "specifier": "@veyra-ui/theme-flat-glass/schema/palette",
+        "id": "https://veyra.dev/schemas/palette.tokens.schema.json"
+      },
+      "theme": {
+        "specifier": "@veyra-ui/theme-flat-glass/schema/theme",
+        "id": "https://veyra.dev/schemas/theme.tokens.schema.json"
+      }
+    },
+    "palettes": [
+      {
+        "id": "polar-lavender",
+        "cssPath": "@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css",
+        "tokensPath": "@veyra-ui/theme-flat-glass/tokens/palettes/polar-lavender.tokens.json",
+        "schemaPath": "@veyra-ui/theme-flat-glass/schema/palette",
+        "mappingGaps": []
+      },
+      {
+        "id": "rose",
+        "cssPath": "@veyra-ui/theme-flat-glass/css/palettes/rose.css",
+        "tokensPath": "@veyra-ui/theme-flat-glass/tokens/palettes/rose.tokens.json",
+        "schemaPath": "@veyra-ui/theme-flat-glass/schema/palette",
+        "mappingGaps": []
+      },
+      {
+        "id": "smoked",
+        "cssPath": "@veyra-ui/theme-flat-glass/css/palettes/smoked.css",
+        "tokensPath": "@veyra-ui/theme-flat-glass/tokens/palettes/smoked.tokens.json",
+        "schemaPath": "@veyra-ui/theme-flat-glass/schema/palette",
+        "mappingGaps": []
+      }
+    ]
+  },
+  "components": [
+    {
+      "sourcePath": "components/specs/button.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "A-glass",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "element-plus": ".el-button",
+        "native-css": ".fg-button"
+      },
+      "mappingGaps": [],
+      "component": {
+        "id": "button",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/button",
+        "roles": [
+          "action"
+        ],
+        "materials": [
+          "flat",
+          "glass"
+        ],
+        "adapters": [
+          "element-plus",
+          "native-css"
+        ],
+        "states": [
+          "default",
+          "disabled",
+          "focusVisible",
+          "hover",
+          "loading",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/card.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "A-glass",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "element-plus": ".el-card",
+        "native-css": ".fg-card--v1"
+      },
+      "mappingGaps": [],
+      "component": {
+        "id": "card",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/card",
+        "roles": [
+          "object",
+          "supporting"
+        ],
+        "materials": [
+          "glass",
+          "surface"
+        ],
+        "adapters": [
+          "element-plus",
+          "native-css"
+        ],
+        "states": [
+          "default",
+          "disabled",
+          "focusVisible",
+          "hover",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/checkbox.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "C-flat",
+      "implementation": "guidance",
+      "adapterEvidence": {
+        "element-plus": ".el-checkbox"
+      },
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only."
+      ],
+      "component": {
+        "id": "checkbox",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/checkbox",
+        "roles": [
+          "input"
+        ],
+        "materials": [
+          "flat"
+        ],
+        "adapters": [],
+        "states": [
+          "checked",
+          "disabled",
+          "focus",
+          "hover",
+          "indeterminate",
+          "unchecked"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/credit-card.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "A-glass",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "native-css": ".fg-credit-card"
+      },
+      "mappingGaps": [],
+      "component": {
+        "id": "credit-card",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/credit-card",
+        "roles": [
+          "object"
+        ],
+        "materials": [
+          "glass"
+        ],
+        "adapters": [
+          "native-css"
+        ],
+        "states": [
+          "default",
+          "disabled",
+          "scanned"
+        ],
+        "constraints": [
+          "The card is a leaf material node: content lives in child elements so the material's overflow:hidden and ::after scan layer never clip the text.",
+          "The chip is a physical metal colour with its own tokens; it must NOT follow the palette accent.",
+          "Demo card numbers must be fictional test numbers (e.g. 4242…); never render a real PAN."
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/dialog.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "A-glass",
+      "implementation": "guidance",
+      "adapterEvidence": {
+        "element-plus": ".el-dialog"
+      },
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only."
+      ],
+      "component": {
+        "id": "dialog",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/dialog",
+        "roles": [
+          "overlay"
+        ],
+        "materials": [
+          "glass"
+        ],
+        "adapters": [],
+        "states": [
+          "closing",
+          "open",
+          "opening"
+        ],
+        "constraints": [
+          "Separate modal scrim from dialog material.",
+          "Define clear action hierarchy."
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/drawer.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "A-glass",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "element-plus": ".el-drawer"
+      },
+      "mappingGaps": [
+        "The HTML example describes dialog semantics. The drawer recipe is Element Plus only."
+      ],
+      "component": {
+        "id": "drawer",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/drawer",
+        "roles": [
+          "overlay"
+        ],
+        "materials": [
+          "glass"
+        ],
+        "adapters": [
+          "element-plus"
+        ],
+        "states": [
+          "default",
+          "disabled",
+          "focusVisible",
+          "hover",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/feedback.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "A-glass",
+      "implementation": "guidance",
+      "adapterEvidence": {},
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only.",
+        "The draft groups multiple feedback components. Current short feedback guidance uses a light surface."
+      ],
+      "component": {
+        "id": "feedback",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/feedback",
+        "roles": [
+          "feedback"
+        ],
+        "materials": [
+          "surface"
+        ],
+        "adapters": [],
+        "states": [
+          "error",
+          "info",
+          "loading",
+          "success",
+          "warning"
+        ],
+        "constraints": [
+          "Use semantic status color for the icon/accent, not as a replacement for readable text."
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/input.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "C-inset",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "element-plus": ".el-input__wrapper",
+        "native-css": ".fg-input"
+      },
+      "mappingGaps": [],
+      "component": {
+        "id": "input",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/input",
+        "roles": [
+          "input"
+        ],
+        "materials": [
+          "inset"
+        ],
+        "adapters": [
+          "element-plus",
+          "native-css"
+        ],
+        "states": [
+          "default",
+          "disabled",
+          "focusVisible",
+          "hover",
+          "loading",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/layout.json",
+      "sourceStatus": null,
+      "sourceMaterialTier": "B-surface",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "native-css": ".fg-container"
+      },
+      "mappingGaps": [
+        "No component states declared in the source.",
+        "Legacy specification has no explicit source status."
+      ],
+      "component": {
+        "id": "layout",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/layout",
+        "roles": [
+          "layout"
+        ],
+        "materials": [],
+        "adapters": [
+          "native-css"
+        ],
+        "states": [],
+        "constraints": [
+          "These classes are geometry only: no palette overrides them, so all three color themes share one layout.",
+          "Prefer shared spacing tokens and choose the layout primitives that suit the page.",
+          "Do not put layout classes on the glass material itself — wrap the material instead (grid > card), otherwise overflow:hidden and the diagonal edge lighting clip the radius.",
+          "Use .fg-page-title for the Flat Glass display treatment and shared Core type roles for application UI."
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/list-item.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "A-glass",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "native-css": ".fg-list-item--v1"
+      },
+      "mappingGaps": [],
+      "component": {
+        "id": "list-item",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/list-item",
+        "roles": [
+          "supporting"
+        ],
+        "materials": [
+          "glass"
+        ],
+        "adapters": [
+          "native-css"
+        ],
+        "states": [
+          "default",
+          "disabled",
+          "focusVisible",
+          "hover",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/navigation.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "B-surface",
+      "implementation": "guidance",
+      "adapterEvidence": {},
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only."
+      ],
+      "component": {
+        "id": "navigation",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/navigation",
+        "roles": [
+          "navigation"
+        ],
+        "materials": [
+          "surface"
+        ],
+        "adapters": [],
+        "states": [
+          "active",
+          "default",
+          "disabled",
+          "focus",
+          "hover"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/page-shell.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "B-surface",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "native-css": ".fg-canvas"
+      },
+      "mappingGaps": [
+        "No component states declared in the source."
+      ],
+      "component": {
+        "id": "page-shell",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/page-shell",
+        "roles": [
+          "canvas",
+          "supporting"
+        ],
+        "materials": [
+          "surface"
+        ],
+        "adapters": [
+          "native-css"
+        ],
+        "states": [],
+        "constraints": [
+          "The canvas wash is a page-level decision, not a component one: apply it on <html> and <body> together so scrolling never reveals an unpainted strip.",
+          "A light palette must flip the code slab to a light surface; leaving a dark slab on a light page is the clearest sign that the theme stopped at the widgets.",
+          "Remove the canvas class on route leave so the site's own chrome returns untouched.",
+          "Never hard-code a code-block background in an app stylesheet; override --fg-code-bg per palette instead."
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/radio.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "C-flat",
+      "implementation": "guidance",
+      "adapterEvidence": {
+        "element-plus": ".el-radio"
+      },
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only."
+      ],
+      "component": {
+        "id": "radio",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/radio",
+        "roles": [
+          "input"
+        ],
+        "materials": [
+          "flat"
+        ],
+        "adapters": [],
+        "states": [
+          "disabled",
+          "focus",
+          "hover",
+          "selected",
+          "unselected"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/segmented.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "B-surface",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "element-plus": ".el-segmented",
+        "native-css": ".fg-segmented"
+      },
+      "mappingGaps": [],
+      "component": {
+        "id": "segmented",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/segmented",
+        "roles": [
+          "navigation"
+        ],
+        "materials": [
+          "surface"
+        ],
+        "adapters": [
+          "element-plus",
+          "native-css"
+        ],
+        "states": [
+          "default",
+          "disabled",
+          "focusVisible",
+          "hover",
+          "selected"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/select.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "C-inset-closed/B-surface-popper",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "element-plus": ".el-select__wrapper"
+      },
+      "mappingGaps": [
+        "The HTML example references .fg-select, for which there is no verified native recipe."
+      ],
+      "component": {
+        "id": "select",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/select",
+        "roles": [
+          "input",
+          "overlay"
+        ],
+        "materials": [
+          "inset",
+          "surface"
+        ],
+        "adapters": [
+          "element-plus"
+        ],
+        "states": [
+          "default",
+          "disabled",
+          "focusVisible",
+          "hover",
+          "pressed"
+        ],
+        "constraints": [
+          "The popper is teleported to <body>, outside any local [data-palette] ancestor. If a palette is applied to a sub-tree, the open dropdown falls back to the default smoked palette. Apply data-palette to <html>/<body> for a page-wide palette, or sync the attribute onto the teleport target."
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/sidebar-nav.json",
+      "sourceStatus": "implemented",
+      "sourceMaterialTier": "B-surface",
+      "implementation": "implemented",
+      "adapterEvidence": {
+        "native-css": ".fg-sidebar"
+      },
+      "mappingGaps": [],
+      "component": {
+        "id": "sidebar-nav",
+        "revision": 1,
+        "status": "published",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/sidebar-nav",
+        "roles": [
+          "navigation"
+        ],
+        "materials": [
+          "surface"
+        ],
+        "adapters": [
+          "native-css"
+        ],
+        "states": [
+          "active",
+          "default",
+          "focusVisible",
+          "hover"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/switch.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "C-flat",
+      "implementation": "guidance",
+      "adapterEvidence": {
+        "element-plus": ".el-switch__core"
+      },
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only."
+      ],
+      "component": {
+        "id": "switch",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/switch",
+        "roles": [
+          "input"
+        ],
+        "materials": [
+          "flat"
+        ],
+        "adapters": [],
+        "states": [
+          "disabled",
+          "focus",
+          "hover",
+          "off",
+          "on"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/table.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "C-flat",
+      "implementation": "guidance",
+      "adapterEvidence": {
+        "element-plus": ".el-table"
+      },
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only.",
+        "The draft labels the table flat. MATERIAL_TIERS.md describes a recessed surface."
+      ],
+      "component": {
+        "id": "table",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/table",
+        "roles": [
+          "data"
+        ],
+        "materials": [
+          "inset"
+        ],
+        "adapters": [],
+        "states": [
+          "default",
+          "empty",
+          "hover-row",
+          "loading",
+          "selected-row",
+          "sorted"
+        ],
+        "constraints": [
+          "Use glass material for the table container or header selectively; avoid giving every cell a heavy glass card treatment."
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/textarea.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "C-inset",
+      "implementation": "guidance",
+      "adapterEvidence": {
+        "element-plus": ".el-textarea__inner"
+      },
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only."
+      ],
+      "component": {
+        "id": "textarea",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/textarea",
+        "roles": [
+          "input"
+        ],
+        "materials": [
+          "inset"
+        ],
+        "adapters": [],
+        "states": [
+          "default",
+          "disabled",
+          "error",
+          "focus",
+          "readonly"
+        ]
+      }
+    },
+    {
+      "sourcePath": "components/specs/tree.json",
+      "sourceStatus": "draft",
+      "sourceMaterialTier": "C-flat",
+      "implementation": "guidance",
+      "adapterEvidence": {
+        "element-plus": ".el-tree"
+      },
+      "mappingGaps": [
+        "Draft specification. Adapter selectors, when present, show CSS coverage only."
+      ],
+      "component": {
+        "id": "tree",
+        "revision": 1,
+        "status": "draft",
+        "themeVersion": "flat-glass@0.3.0",
+        "specPath": "@veyra-ui/theme-flat-glass/components/tree",
+        "roles": [
+          "data",
+          "navigation"
+        ],
+        "materials": [
+          "flat"
+        ],
+        "adapters": [],
+        "states": [
+          "collapsed",
+          "disabled",
+          "dragging",
+          "expanded",
+          "hover",
+          "selected"
+        ],
+        "constraints": [
+          "Use restrained row surfaces; preserve hierarchy and indentation.",
+          "Tree connectors should not compete with glass edge highlights."
+        ]
+      }
+    }
+  ]
+}

@@ -89,7 +89,7 @@
   --fg-accent-soft: rgba(245, 106, 28, 0.10);
   --fg-accent-shadow: rgba(217, 84, 13, 0.25);
   /* RGB triplets for libraries that compose colors as rgb(var(--token))
-     (Arco Design uses --primary-5/6/7 this way). */
+     for rgb() and rgba() consumers. */
   --fg-accent-rgb: 245, 106, 28;
   --fg-accent-rgb-hover: 248, 145, 85;
   --fg-accent-rgb-active: 217, 84, 13;
@@ -172,6 +172,12 @@
      while the 1px ring and the wider glow keep focus clearly above hover. */
   --fg-focus-light: rgba(212, 214, 224, 0.60);
   --fg-focus-halo: rgba(212, 214, 224, 0.24);
+  /* Soft focus: the input wrapper's inset top edge + 1px ring + halo, with no
+     hard outline. Every focused control shares this treatment. */
+  --fg-focus-soft:
+    inset 0 1px 0 rgba(0, 0, 0, 0.24),
+    0 0 0 1px var(--fg-focus-light),
+    0 0 6px var(--fg-focus-halo);
   --fg-focus-glow:
     var(--fg-shadow-v5),
     0 0 0 1px var(--fg-focus-light),
@@ -613,8 +619,8 @@
   background: var(--fg-accent-light-3, #f89155);
 }
 .fg-segmented-item:focus-visible {
-  outline: 2px solid var(--fg-focus-light, rgba(212, 214, 224, 0.6));
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--fg-focus-soft);
 }
 .fg-segmented-item:disabled,
 .fg-segmented-item[aria-disabled="true"] {
@@ -688,8 +694,8 @@
   background: var(--fg-accent-soft, rgba(245, 106, 28, 0.10));
 }
 .fg-sidebar-link:focus-visible {
-  outline: 2px solid var(--fg-focus-light, rgba(212, 214, 224, 0.6));
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--fg-focus-soft);
 }
 .fg-sidebar-toggle {
   appearance: none;
@@ -765,8 +771,8 @@
   transform: translateY(-1px);
 }
 .fg-side-top:focus-visible {
-  outline: 2px solid var(--fg-focus-light, rgba(212, 214, 224, 0.6));
-  outline-offset: 2px;
+  outline: none;
+  box-shadow: var(--fg-focus-soft);
 }
 .fg-side-top-icon {
   display: grid;
@@ -942,6 +948,7 @@
   align-items: center;
   justify-content: space-between;
 }
+.fg-metallic-highlight,
 .fg-credit-card-chip {
   width: 40px;
   height: 30px;
@@ -951,6 +958,7 @@
   position: relative;
   overflow: hidden;
 }
+.fg-metallic-highlight::after,
 .fg-credit-card-chip::after {
   content: "";
   position: absolute;
@@ -1125,7 +1133,7 @@ html.fg-canvas { background-image: none; }
 .fg-input:focus-visible {
   outline: none;
   box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.24), 0 0 0 1px var(--fg-focus-light),
-    0 0 6px var(--fg-focus-halo, var(--fg-accent-soft));
+    0 0 6px var(--fg-focus-halo, rgba(212, 214, 224, 0.24));
 }
 .fg-input:disabled { opacity: 0.45; cursor: not-allowed; }
 
@@ -1171,13 +1179,15 @@ html.fg-canvas { background-image: none; }
 }
 .fg-button--quiet::before { display: none; }
 .fg-button--quiet:hover {
+  box-shadow: none;
+  filter: none;
   background: var(--fg-accent-soft);
   color: var(--fg-accent-light-3, var(--fg-accent-light-5));
 }
 .fg-button--quiet:active { transform: translateY(1px); }
 .fg-button--quiet:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 2px var(--fg-focus-halo, var(--fg-accent-soft));
+  box-shadow: 0 0 0 2px var(--fg-focus-halo, rgba(212, 214, 224, 0.24));
 }
 .fg-button--quiet:disabled,
 .fg-button--quiet[aria-disabled="true"] {
@@ -1202,4 +1212,98 @@ html.fg-canvas { background-image: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .fg-skeleton-line { animation: none; }
+}
+
+/* Data display: quiet surfaces and semantic accent. */
+.fg-collapse {
+  color: var(--fg-text-primary);
+  border-block: 1px solid var(--fg-divider);
+}
+.fg-collapse details + details { border-top: 1px solid var(--fg-divider); }
+.fg-collapse summary { cursor: pointer; padding: 12px; }
+.fg-collapse summary:hover { background: var(--fg-surface-tint-start); }
+.fg-collapse details > div { padding: 0 12px 12px; color: var(--fg-text-regular); }
+
+.fg-descriptions { margin: 0; }
+.fg-descriptions > div { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 12px; }
+.fg-descriptions > div + div { border-top: 1px solid var(--fg-divider); }
+.fg-descriptions dt { color: var(--fg-text-secondary); }
+.fg-descriptions dd { margin: 0; color: var(--fg-text-primary); }
+
+.fg-progress {
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: var(--fg-radius-pill);
+  background: var(--fg-surface-base);
+  color: var(--fg-accent-primary);
+  accent-color: var(--fg-accent-primary);
+  appearance: none;
+}
+.fg-progress::-webkit-progress-bar { background: var(--fg-surface-base); border-radius: inherit; }
+.fg-progress::-webkit-progress-value { background: var(--fg-accent-primary); border-radius: inherit; }
+.fg-progress::-moz-progress-bar { background: var(--fg-accent-primary); border-radius: inherit; }
+
+.fg-timeline { list-style: none; margin: 0; padding-inline-start: 7px; }
+.fg-timeline > li {
+  position: relative;
+  border-inline-start: 1px solid var(--fg-border-strong);
+  padding: 0 0 14px 16px;
+  color: var(--fg-text-regular);
+}
+.fg-timeline > li:last-child { border-color: transparent; padding-bottom: 0; }
+.fg-timeline > li::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 5px;
+  inset-inline-start: -5px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--fg-accent-primary);
+}
+
+.fg-badge {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  border-radius: var(--fg-radius-pill);
+}
+.fg-badge {
+  min-width: 1.5em;
+  padding-inline: 0.35em;
+  background: var(--fg-accent-soft);
+  color: var(--fg-text-primary);
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+/* Flat button variants retain the native button sizing and interaction API. */
+.fg-button:is(.fg-button--flat, .fg-button--primary) {
+  --fg-instance-radius: var(--fg-radius-compact);
+  min-height: var(--fg-control-height, var(--uds-control-height-compact));
+  background: var(--fg-surface-tint-start);
+  border-color: var(--fg-border-strong);
+  box-shadow: none;
+  color: var(--fg-text-primary);
+}
+.fg-button:is(.fg-button--flat, .fg-button--primary)::before { display: none; }
+.fg-button.fg-button--flat:hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--fg-fill-light);
+  filter: none;
+}
+@supports (background: color-mix(in srgb, black, white)) {
+  .fg-button.fg-button--primary {
+    background: color-mix(in srgb, var(--fg-accent-primary) 76%, black);
+    border-color: transparent;
+    color: white;
+  }
+  .fg-button.fg-button--primary:hover:not(:disabled, [aria-disabled="true"]) {
+    background: color-mix(in srgb, var(--fg-accent-primary) 78%, black);
+    filter: none;
+  }
+}
+.fg-button:is(.fg-button--flat, .fg-button--primary):focus-visible {
+  outline: none;
+  box-shadow: var(--fg-focus-glow), 0 0 0 1px var(--fg-focus-light);
 }

@@ -87,7 +87,7 @@
     "focusVisible": {
       "description": "Focus moves into the drawer; the close button shows a visible focus ring.",
       "tokens": {
-        "outline": "2px solid rgba(245, 106, 28, 0.85)"
+        "outline": "2px solid rgba(212, 214, 224, 0.85)"
       }
     },
     "pressed": {

@@ -3,169 +3,243 @@
     <div class="breadcrumb">
       <RouterLink to="/themes">{{ t('detail.breadcrumbThemes') }}</RouterLink>
       <span>/</span>
-      <RouterLink :to="themePath">{{ t('detail.breadcrumbName') }}</RouterLink>
+      {{ t('detail.breadcrumbName') }}
       <span>/</span>
       {{ t('detail.componentsBreadcrumb') }}
     </div>
 
-    <div class="docs-hero components-hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span> {{ t('detail.componentsEyebrow') }}</div>
-      <h1>{{ t('detail.componentsTitleA') }} <em>{{ t('detail.componentsTitleB') }}</em></h1>
-      <p class="lead">{{ t('detail.galleryBody') }}</p>
-      <div class="detail-actions">
-        <RouterLink class="primary-link" :to="themePath">{{ t('detail.backToTheme') }} <span>↖</span></RouterLink>
-        <a class="secondary-link" href="#components">{{ t('detail.liveSamples') }} ↓</a>
+    <header class="kit-hero">
+      <div>
+        <h1 class="fg-page-title">{{ t('catalog.themeTitle') }} <em>UI Kit</em></h1>
+        <p class="fg-lead">{{ kitCopy('极简主义 · 玻璃拟态 · 柔和深度 · 三套配色', 'Dark Minimalism · Glassmorphism · Soft Depth · Three palettes') }}</p>
+        <button type="button" class="fg-button fg-button--flat fg-control--compact" :aria-pressed="showQuickStart" @click="showQuickStart = !showQuickStart">{{ t('quick.title') }}</button>
       </div>
+      <div class="kit-hero-swatch fg-card" aria-hidden="true">
+        <span class="kit-hero-palette">{{ paletteName }}</span>
+        <span class="kit-hero-material">V5 Glass</span>
+      </div>
+    </header>
+
+    <div ref="toolbar" class="kit-toolbar">
+      <nav class="kit-sections" :aria-label="kitCopy('UI Kit 目录', 'UI Kit sections')">
+        <RouterLink
+          v-for="entry in sections" :key="entry.id"
+          :to="{ name: 'theme-components', query: { ...route.query, section: entry.id }, hash: '' }"
+          :aria-current="section === entry.id && !showQuickStart ? 'page' : undefined"
+          @click="showQuickStart = false"
+        >{{ kitCopy(entry.cn, entry.en) }}</RouterLink>
+      </nav>
+      <div class="fg-segmented palette-toggle" role="group" :aria-label="t('palette.label')">
+        <button v-for="option in THEME_PALETTES" :key="option" type="button" class="fg-segmented-item" :aria-pressed="palette === option" :class="{ 'is-active': palette === option }" @click="setPalette(option)">{{ t(PALETTE_LABEL_KEYS[option]) }}</button>
+      </div>
+      <button type="button" class="kit-mobile-language fg-button fg-button--flat" :aria-label="kitCopy('切换为英语', 'Switch to Chinese')" @click="setLocale(locale === 'zh-CN' ? 'en-US' : 'zh-CN')">{{ kitCopy('EN', '中文') }}</button>
     </div>
 
-    <div id="components" class="detail-body components-body">
-      <ThemeDetailSidebar :items="visibleSamples" :active-id="activeId" @navigate="scrollToComponent" />
-      <div class="detail-content">
-        <div class="gallery-controls">
-          <div class="fg-segmented" role="tablist" :aria-label="t('samples.usageMode')">
-            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="mode === 'native'" @click="setMode('native')">{{ t('code.native') }}</button>
-            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="mode === 'element-plus'" @click="setMode('element-plus')">{{ t('code.elementPlus') }}</button>
-            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="mode === 'arco-vue'" @click="setMode('arco-vue')">{{ t('code.arcoVue') }}</button>
-          </div>
-          <div class="fg-segmented palette-toggle" role="tablist" :aria-label="t('palette.label')">
-            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="palette === 'smoked'" @click="setPalette('smoked')">{{ t('palette.smoked') }}</button>
-            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="palette === 'rose'" @click="setPalette('rose')">{{ t('palette.rose') }}</button>
-            <button type="button" role="tab" class="fg-segmented-item" :aria-selected="palette === 'polar-lavender'" @click="setPalette('polar-lavender')">{{ t('palette.polarLavender') }}</button>
-          </div>
-          <RouterLink class="secondary-link gallery-scene-link" to="/themes/flat-glass/scenes">{{ t('scene.entry') }} ↗</RouterLink>
-        </div>
+    <ThemeQuickStart v-if="showQuickStart" />
+    <div v-else class="kit-layout" :class="{ 'kit-sidebar-collapsed': collapsed }" :style="{ '--kit-toolbar-height': toolbarHeight + 'px' }">
+      <ThemeDetailSidebar v-model:collapsed="collapsed" v-model:search="search" :section="section" :groups="sidebarGroups" :active-id="activeId" @navigate="scrollToMaterial" />
+      <div ref="content" class="kit-content">
+        <FlatGlassFoundations v-if="section === 'foundations'" :palette="palette" />
+        <FlatGlassMaterials v-else-if="section === 'materials'" />
+        <FlatGlassPatterns v-else-if="section === 'examples'" />
+        <div v-else id="components">
+          <h2 class="kit-directory-heading">{{ kitCopy('组件', 'Components') }}</h2>
+        <p v-if="!visibleSamples.length" class="fg-state-empty">{{ kitCopy('未找到匹配的组件。', 'No matching components.') }}</p>
         <div class="sample-grid">
-          <h2 class="sample-group-title" v-if="categoryHas('surfaces')">{{ t('samples.category.surfaces') }}</h2>
+          <template v-for="group in sampleGroups" :key="group.category">
+            <h2 class="sample-group-title">{{ t('samples.category.' + group.category) }}</h2>
+            <template v-for="sample in group.samples" :key="sample.id">
+              <GallerySample
+                v-if="sample.id === 'button' || sample.id === 'card'"
+                :id="sample.id"
+                :title="t(sample.nameKey)"
+                :usage="usageFor(sample)"
+                :code-title="snippetLabel(sample)"
+                :code="codeWithPalette(sample.id)"
+                :native-code="sample.epCode ? codeWithPalette(sample.id, true) : undefined"
+              >
+                <template v-if="sample.id === 'button'" #comparison><DataDisplayPreview id="button" mode="element-plus" /></template>
+                <template #default="{ appearanceClass }">
+                  <ButtonAppearancePreview v-if="sample.id === 'button'" :appearance-class="appearanceClass" />
+                  <DataDisplayPreview v-else id="card" mode="element-plus" :appearance-class="appearanceClass" />
+                </template>
+                <template v-if="sample.nativeCode" #native>
+                  <ButtonShowcase v-if="sample.id === 'button'" />
+                  <div v-else class="fg-card empty-material-card" aria-hidden="true"></div>
+                </template>
+              </GallerySample>
+              <GallerySample
+                v-else-if="sample.id === 'input'"
+                id="input"
+                :title="t('detail.sampleInputTitle')"
+                :usage="t('samples.usage.input')"
+                :note="t('detail.sampleInputNote')"
+                :code-title="snippetLabel(sample)"
+                :code="codeWithPalette('input')"
+              >
+                <div class="sample-stage form-stage">
+                  <label for="gallery-workspace-name" class="demo-label">{{ t('detail.workspaceName') }}</label>
+                  <el-input id="gallery-workspace-name" v-model="workspaceName" :placeholder="t('detail.enterName')" />
+                  <label for="gallery-workspace-description" class="demo-label">{{ t('detail.description') }}</label>
+                  <el-input
+                    id="gallery-workspace-description"
+                    v-model="description"
+                    type="textarea"
+                    :rows="2"
+                    :placeholder="t('detail.shortDescription')"
+                  />
+                  <div class="kit-field-states">
+                    <ElInput size="small" :aria-label="kitCopy('小号输入', 'Small input')" :placeholder="kitCopy('小号', 'Small')" />
+                    <ElInput size="large" :aria-label="kitCopy('大号输入', 'Large input')" :placeholder="kitCopy('大号', 'Large')" />
+                    <ElInput disabled :aria-label="kitCopy('禁用输入', 'Disabled input')" :placeholder="kitCopy('禁用', 'Disabled')" />
+                  </div>
+                  <ElForm label-position="top"><ElFormItem :label="t('detail.workspaceName')" :error="kitCopy('请输入有效名称', 'Enter a valid name')">
+                    <ElInput model-value="??" />
+                  </ElFormItem></ElForm>
+                </div>
+              </GallerySample>
 
-          <article v-if="isVisible('surface')" id="component-surface" class="sample-panel sample-wide component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('surface') }}</span><h3>{{ t('detail.sampleSurfaceTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage"><SurfaceShowcase /></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.surface') }) }}<code>{{ classFor('surface') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.surface') }) }}</p><InlineCodeText :text="t('samples.usage.surface')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('surface')" /><p class="sample-note">{{ t('detail.sampleSurfaceNote') }}</p></article>
-
-          <h2 class="sample-group-title" v-if="categoryHas('elements')">{{ t('samples.category.elements') }}</h2>
-
-          <article v-if="isVisible('elements')" id="component-elements" class="sample-panel component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('elements') }}</span><h3>{{ t('detail.sampleElementsTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage"><ElementsShowcase /></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.elements') }) }}<code>{{ classFor('elements') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.elements') }) }}</p><InlineCodeText :text="t('samples.usage.elements')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('elements')" /><p class="sample-note">{{ t('detail.sampleElementsNote') }}</p></article>
-
-          <h2 class="sample-group-title" v-if="categoryHas('components')">{{ t('samples.category.components') }}</h2>
-
-          <article v-if="isVisible('card')"  id="component-card" class="sample-panel component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('card') }}</span><h3>{{ t('detail.sampleCardTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage"><div class="fg-card empty-material-card" aria-hidden="true"></div></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.card') }) }}<code>{{ classFor('card') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.card') }) }}</p><InlineCodeText :text="t('samples.usage.card')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('card')" /><p class="sample-note">{{ t('detail.sampleCardNote') }}</p></article>
-
-          <article v-if="isVisible('button')" id="component-button" class="sample-panel sample-wide component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('button') }}</span><h3>{{ t('detail.sampleButtonTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage button-stage"><ButtonShowcase /></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.button') }) }}<code>{{ classFor('button') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.button') }) }}</p><InlineCodeText :text="t('samples.usage.button')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('button')" /><p class="sample-note">{{ t('detail.sampleButtonNote') }}</p></article>
-
-
-          <article v-if="isVisible('skeleton')" id="component-skeleton" class="sample-panel sample-wide component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('skeleton') }}</span><h3>{{ t('detail.sampleSkeletonTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage" style="flex-direction:column;align-items:flex-start;gap:14px"><div class="fg-card" style="width:100%;max-width:360px;display:flex;flex-direction:column;gap:9px" aria-hidden="true"><span class="fg-skeleton-line" style="width:42%"></span><span class="fg-skeleton-line"></span><span class="fg-skeleton-line" style="width:70%"></span></div><div class="fg-card" style="width:100%;max-width:360px;display:flex;align-items:center;gap:10px" aria-hidden="true"><span class="fg-skeleton-dot"></span><span class="fg-skeleton-line" style="width:72%"></span></div></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.skeleton') }) }}<code>{{ classFor('skeleton') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.skeleton') }) }}</p><InlineCodeText :text="t('samples.usage.skeleton')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('skeleton')" /><p class="sample-note">{{ t('detail.sampleSkeletonNote') }}</p></article>
-
-
-          <article v-if="isVisible('input')" id="component-input" class="sample-panel component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('input') }}</span><h3>{{ t('detail.sampleInputTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage form-stage"><label class="demo-label">{{ t('detail.workspaceName') }}</label><el-input v-model="workspaceName" :placeholder="t('detail.enterName')" /><label class="demo-label">{{ t('detail.description') }}</label><el-input v-model="description" type="textarea" :rows="2" :placeholder="t('detail.shortDescription')" /></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.input') }) }}<code>{{ classFor('input') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.input') }) }}</p><InlineCodeText :text="t('samples.usage.input')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('input')" /><p class="sample-note">{{ t('detail.sampleInputNote') }}</p></article>
-
-          <article v-if="isVisible('select')" id="component-select" class="sample-panel component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('select') }}</span><h3>{{ t('detail.sampleSelectTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage form-stage"><label class="demo-label">{{ t('detail.chooseDevice') }}</label><el-select v-model="selectedDevice" class="full-width" popper-class="fg-ep-popper" :placeholder="t('detail.selectDevice')"><el-option :label="t('detail.optLivingRoom')" value="living"/><el-option :label="t('detail.optBedroom')" value="bedroom"/><el-option :label="t('detail.optStudio')" value="studio"/></el-select><div class="switch-line"><span>{{ t('detail.enableNotifications') }}</span><el-switch v-model="notifications" /></div></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.select') }) }}<code>{{ classFor('select') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.select') }) }}</p><InlineCodeText :text="t('samples.usage.select')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('select')" /><p class="sample-note">{{ t('detail.sampleSelectNote') }}</p></article>
-
-          <article v-if="isVisible('table')" id="component-table" class="sample-panel sample-wide component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('table') }}</span><h3>{{ t('detail.sampleTableTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="table-stage"><el-table :data="tableData" size="small" style="width:100%"><el-table-column prop="name" :label="t('detail.colDevice')"/><el-table-column prop="type" :label="t('detail.colType')"/><el-table-column prop="status" :label="t('detail.colStatus')"><template #default="scope"><span class="table-status"><i></i>{{ scope.row.status }}</span></template></el-table-column></el-table></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.table') }) }}<code>{{ classFor('table') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.table') }) }}</p><InlineCodeText :text="t('samples.usage.table')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('table')" /><p class="sample-note">{{ t('detail.sampleTableNote') }}</p></article>
-
-          <article v-if="isVisible('drawer')" id="component-drawer" class="sample-panel component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('drawer') }}</span><h3>{{ t('detail.sampleDrawerTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage stage-center"><el-button type="primary" @click="drawerVisible = true">{{ t('detail.openInspector') }}</el-button></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.drawer') }) }}<code>{{ classFor('drawer') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.drawer') }) }}</p><InlineCodeText :text="t('samples.usage.drawer')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('drawer')" /><p class="sample-note">{{ t('detail.sampleDrawerNote') }}</p></article>
-
-          <h2 class="sample-group-title" v-if="categoryHas('effects')">{{ t('samples.category.effects') }}</h2>
-
-          <article v-if="isVisible('scan')" id="component-scan" class="sample-panel component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('scan') }}</span><h3>{{ t('detail.sampleScanTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage"><ScanShowcase /></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.scan') }) }}<code>{{ classFor('scan') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.scan') }) }}</p><InlineCodeText :text="t('samples.usage.scan')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('scan')" /><p class="sample-note">{{ t('detail.sampleScanNote') }}</p></article>
-
-          <article v-if="isVisible('laser')" id="component-laser" class="sample-panel component-anchor"><div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('laser') }}</span><h3>{{ t('detail.sampleLaserTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div><div class="sample-stage"><LaserCardShowcase /></div><p class="sample-class">{{ t('samples.classPrefix', { name: t('samples.name.laser') }) }}<code>{{ classFor('laser') }}</code>{{ t('samples.classSuffix', { name: t('samples.name.laser') }) }}</p><InlineCodeText :text="t('samples.usage.laser')" /><CodeBlock :title="snippetLabel" :code="codeWithPalette('laser')" /><p class="sample-note">{{ t('detail.sampleLaserNote') }}</p></article>
-
-          <!-- Arco Design Vue compatibility mode: same four simple components,
-               painted by the theme's Arco adapter. The showcase does not install
-               Arco itself, so the previews reproduce its DOM shape. -->
-          <template v-if="mode === 'arco-vue'">
-            <article id="component-button" class="sample-panel sample-wide component-anchor">
-              <div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('button') }}</span><h3>{{ t('detail.sampleButtonTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div>
-              <div class="sample-stage arco-preview">
-                <button type="button" class="arco-btn arco-btn-primary">Save</button>
-                <button type="button" class="arco-btn arco-btn-secondary">Default</button>
-                <button type="button" class="arco-btn arco-btn-outline">Outline</button>
-                <button type="button" class="arco-btn arco-btn-dashed">Dashed</button>
-                <button type="button" class="arco-btn arco-btn-text">Text</button>
-                <button type="button" class="arco-btn arco-btn-primary arco-btn-disabled" disabled>Disabled</button>
-              </div>
-              <p class="sample-class">{{ t('samples.arcoClassLabel') }}<code>{{ classFor('button') }}</code></p>
-              <InlineCodeText :text="usageTextFor('button')" />
-              <CodeBlock :title="snippetLabel" :code="codeWithPalette('button')" />
-              <p class="sample-note">{{ noteFor('button') }}</p>
-            </article>
-
-            <article id="component-skeleton" class="sample-panel sample-wide component-anchor">
-              <div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('skeleton') }}</span><h3>{{ t('detail.sampleSkeletonTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div>
-              <div class="sample-stage arco-preview arco-preview--column">
-                <div class="fg-card arco-skeleton-card">
-                  <div class="arco-skeleton arco-skeleton-animation">
-                    <div class="arco-skeleton-shape"></div>
-                    <ul class="arco-skeleton-line">
-                      <li class="arco-skeleton-line-row"></li>
-                      <li class="arco-skeleton-line-row" style="width:82%"></li>
-                      <li class="arco-skeleton-line-row" style="width:64%"></li>
-                    </ul>
+              <GallerySample
+                v-else-if="sample.id === 'select'"
+                id="select"
+                :title="t('detail.sampleSelectTitle')"
+                :usage="t('samples.usage.select')"
+                :note="t('detail.sampleSelectNote')"
+                :code-title="snippetLabel(sample)"
+                :code="codeWithPalette('select')"
+              >
+                <div class="sample-stage form-stage">
+                  <label for="gallery-device" class="demo-label">{{ t('detail.chooseDevice') }}</label>
+                  <el-select
+                    id="gallery-device"
+                    v-model="selectedDevice"
+                    class="full-width"
+                    popper-class="fg-ep-popper"
+                    :placeholder="t('detail.selectDevice')"
+                  >
+                    <el-option :label="t('detail.optLivingRoom')" value="living" />
+                    <el-option :label="t('detail.optBedroom')" value="bedroom" />
+                    <el-option :label="t('detail.optStudio')" value="studio" />
+                  </el-select>
+                  <div class="kit-field-states">
+                    <ElSelect size="small" :aria-label="kitCopy('小号选择', 'Small select')" :placeholder="kitCopy('小号', 'Small')" popper-class="fg-ep-popper"><ElOption :label="t('detail.optLivingRoom')" value="living" /></ElSelect>
+                    <ElSelect size="large" :aria-label="kitCopy('大号选择', 'Large select')" :placeholder="kitCopy('大号', 'Large')" popper-class="fg-ep-popper"><ElOption :label="t('detail.optStudio')" value="studio" /></ElSelect>
+                    <ElSelect disabled :aria-label="kitCopy('禁用选择', 'Disabled select')" :placeholder="kitCopy('禁用', 'Disabled')" />
                   </div>
                 </div>
-              </div>
-              <p class="sample-class">{{ t('samples.arcoClassLabel') }}<code>{{ classFor('skeleton') }}</code></p>
-              <InlineCodeText :text="usageTextFor('skeleton')" />
-              <CodeBlock :title="snippetLabel" :code="codeWithPalette('skeleton')" />
-              <p class="sample-note">{{ noteFor('skeleton') }}</p>
-            </article>
+              </GallerySample>
 
-            <article id="component-table" class="sample-panel sample-wide component-anchor">
-              <div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('table') }}</span><h3>{{ t('detail.sampleTableTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div>
-              <div class="sample-stage arco-preview arco-preview--column">
-                <div class="arco-table arco-table-border">
-                  <div class="arco-table-container">
-                    <table class="arco-table-element">
-                      <thead><tr class="arco-table-tr"><th class="arco-table-th">{{ t('detail.colDevice') }}</th><th class="arco-table-th">{{ t('detail.colType') }}</th><th class="arco-table-th">{{ t('detail.colStatus') }}</th></tr></thead>
-                      <tbody><tr class="arco-table-tr" v-for="(row, index) in tableData" :key="index"><td class="arco-table-td">{{ row.name }}</td><td class="arco-table-td">{{ row.type }}</td><td class="arco-table-td">{{ row.status }}</td></tr></tbody>
-                    </table>
-                  </div>
+              <GallerySample
+                v-else-if="sample.id === 'table'"
+                id="table"
+                class="sample-wide"
+                :title="t('detail.sampleTableTitle')"
+                :usage="t('samples.usage.table')"
+                :note="t('detail.sampleTableNote')"
+                :code-title="snippetLabel(sample)"
+                :code="codeWithPalette('table')"
+              >
+                <div class="table-stage">
+                  <el-table :data="tableData" size="small" style="width: 100%">
+                    <el-table-column prop="name" :label="t('detail.colDevice')" sortable />
+                    <el-table-column prop="type" :label="t('detail.colType')" />
+                    <el-table-column prop="status" :label="t('detail.colStatus')">
+                      <template #default="{ row }">
+                        <span class="table-status">{{ row.status }}</span>
+                      </template>
+                    </el-table-column>
+                  </el-table>
                 </div>
-              </div>
-              <p class="sample-class">{{ t('samples.arcoClassLabel') }}<code>{{ classFor('table') }}</code></p>
-              <InlineCodeText :text="usageTextFor('table')" />
-              <CodeBlock :title="snippetLabel" :code="codeWithPalette('table')" />
-              <p class="sample-note">{{ noteFor('table') }}</p>
-            </article>
+              </GallerySample>
 
-            <article id="component-divider" class="sample-panel sample-wide component-anchor">
-              <div class="sample-head"><div><span class="sample-id">{{ sampleIdFor('divider') }}</span><h3>{{ t('detail.sampleDividerTitle') }}</h3></div><span class="sample-type">{{ modeLabelLong }}</span></div>
-              <div class="sample-stage arco-preview arco-preview--column">
-                <div class="arco-divider arco-divider-horizontal"></div>
-                <div class="arco-divider arco-divider-horizontal arco-divider-with-text"><span class="arco-divider-text arco-divider-text-center">Flat Glass</span></div>
-              </div>
-              <p class="sample-class">{{ t('samples.arcoClassLabel') }}<code>{{ classFor('divider') }}</code></p>
-              <InlineCodeText :text="usageTextFor('divider')" />
-              <CodeBlock :title="snippetLabel" :code="codeWithPalette('divider')" />
-              <p class="sample-note">{{ noteFor('divider') }}</p>
-            </article>
+              <GallerySample
+                v-else-if="sample.id === 'drawer'"
+                id="drawer"
+                :title="t('detail.sampleDrawerTitle')"
+                :usage="t('samples.usage.drawer')"
+                :note="t('detail.sampleDrawerNote')"
+                :code-title="snippetLabel(sample)"
+                :code="codeWithPalette('drawer')"
+              >
+                <div class="sample-stage stage-center">
+                  <el-button @click="drawerVisible = true">{{ t('detail.openInspector') }}</el-button>
+                </div>
+              </GallerySample>
+
+              <GallerySample
+                v-else
+                :id="sample.id"
+                :class="{ 'sample-wide': wideExamples.has(sample.id) }"
+                :title="t(sample.nameKey)"
+                :usage="usageFor(sample)"
+                :code-title="snippetLabel(sample)"
+                :code="codeWithPalette(sample.id)"
+                :native-code="sample.epCode ? codeWithPalette(sample.id, true) : undefined"
+              >
+                <div class="sample-stage">
+                  <ElementPlusCatalogPreview v-if="elementPlusCatalogIds.has(sample.id)" :id="sample.id" />
+                  <DataDisplayPreview v-else :id="sample.id" mode="element-plus" />
+                </div>
+                <template v-if="sample.nativeCode" #native>
+                  <DataDisplayPreview :id="sample.id" mode="native" />
+                </template>
+              </GallerySample>
+            </template>
           </template>
-
         </div>
       </div>
     </div>
 
+    </div>
 
-    <el-drawer v-model="drawerVisible" :title="t('detail.nodeInspector')" size="380px" direction="rtl">
-      <div class="drawer-demo-content"><div class="drawer-node-icon">⌂</div><h3>{{ t('detail.homeHub') }}</h3><p>{{ t('detail.primaryDevice') }}</p><el-divider/><label class="demo-label">{{ t('detail.nodeName') }}</label><el-input v-model="nodeName"/><label class="demo-label">{{ t('detail.nodeType') }}</label><el-select v-model="nodeType" class="full-width" popper-class="fg-ep-popper"><el-option :label="t('detail.optContainer')" value="container"/><el-option :label="t('detail.optComponent')" value="component"/><el-option :label="t('detail.optAction')" value="action"/></el-select><div class="drawer-actions"><el-button @click="drawerVisible = false">{{ t('detail.cancel') }}</el-button><el-button type="primary" @click="drawerVisible = false">{{ t('detail.saveChanges') }}</el-button></div></div>
+    <el-drawer v-model="drawerVisible" :title="t('detail.nodeInspector')" size="min(380px, 100vw)" direction="rtl">
+      <div class="drawer-demo-content">
+        <div class="drawer-node-icon" aria-hidden="true"><ElIcon><House /></ElIcon></div>
+        <h3>{{ t('detail.homeHub') }}</h3>
+        <p>{{ t('detail.primaryDevice') }}</p>
+        <el-divider />
+        <label for="gallery-node-name" class="demo-label">{{ t('detail.nodeName') }}</label>
+        <el-input id="gallery-node-name" v-model="nodeName" />
+        <label for="gallery-node-type" class="demo-label">{{ t('detail.nodeType') }}</label>
+        <el-select id="gallery-node-type" v-model="nodeType" class="full-width" popper-class="fg-ep-popper">
+          <el-option :label="t('detail.optContainer')" value="container" />
+          <el-option :label="t('detail.optComponent')" value="component" />
+          <el-option :label="t('detail.optAction')" value="action" />
+        </el-select>
+        <div class="drawer-actions">
+          <el-button @click="drawerVisible = false">{{ t('detail.cancel') }}</el-button>
+          <el-button type="primary" @click="drawerVisible = false">{{ t('detail.saveChanges') }}</el-button>
+        </div>
+      </div>
     </el-drawer>
   </div>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, onBeforeUnmount, onMounted, ref, watch, nextTick } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import { House } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
+import { setLocale } from '../i18n'
+import ThemeQuickStart from '../components/ThemeQuickStart.vue'
 import ThemeDetailSidebar from '../components/ThemeDetailSidebar.vue'
-import CodeBlock from '../components/CodeBlock.vue'
-import InlineCodeText from '../components/InlineCodeText.vue'
+import ElementPlusCatalogPreview from '../components/ElementPlusCatalogPreview.vue'
+import { elementPlusCatalog, elementPlusCatalogIds } from '../data/elementPlusCatalog'
+import DataDisplayPreview from '../components/DataDisplayPreview.vue'
+import GallerySample from '../components/GallerySample.vue'
 import ButtonShowcase from '../components/ButtonShowcase.vue'
-import ElementsShowcase from '../components/ElementsShowcase.vue'
-import SurfaceShowcase from '../components/SurfaceShowcase.vue'
-import ScanShowcase from '../components/ScanShowcase.vue'
-import LaserCardShowcase from '../components/LaserCardShowcase.vue'
-import { componentSamples, type SampleCategory } from '../data/componentSamples'
+import FlatGlassFoundations from '../components/FlatGlassFoundations.vue'
+import FlatGlassMaterials from '../components/FlatGlassMaterials.vue'
+import FlatGlassPatterns from '../components/FlatGlassPatterns.vue'
+import ButtonAppearancePreview from '../components/ButtonAppearancePreview.vue'
+import catalog from '../data/flatGlassShowcase.json'
+import { foundationModules } from '../data/flatGlassFoundations'
+import { componentSamples, ELEMENT_PLUS_CATEGORIES, type SampleCategory, type ComponentSample } from '../data/componentSamples'
 import {
   applyThemePalette,
   isThemePalette,
   PALETTE_STORAGE_KEY,
+  THEME_PALETTES,
   useThemeCanvas,
   type ThemePalette,
 } from '../composables/useThemeCanvas'
@@ -176,12 +250,30 @@ const { t, locale } = useI18n()
 // from the theme package; leaving restores the site's own chrome.
 useThemeCanvas()
 
-const themePath = '/themes/flat-glass'
+const route = useRoute()
+const showQuickStart = ref(false)
+const search = ref('')
+const kitCopy = (cn: string, en: string) => locale.value === 'zh-CN' ? cn : en
+const sections = [
+  { id: 'foundations', cn: '基础规范', en: 'Foundations' },
+  { id: 'materials', cn: '风格物料', en: 'Style Materials' },
+  { id: 'components', cn: '组件', en: 'Components' },
+  { id: 'examples', cn: '风格扩展', en: 'Style-Extended Components' },
+]
+const section = computed(() => {
+  const foundation = catalog.find(entry => '#component-' + entry.id === route.hash)?.foundation
+  if (foundation || route.hash.startsWith('#foundation-')) return 'foundations'
+  const requested = route.query.section
+  if (requested === 'extended') return 'examples'
+  if (typeof requested === 'string' && sections.some(item => item.id === requested)) return requested
+  if (['#component-surface', '#component-scan', '#component-laser', '#component-metallic'].includes(route.hash)) return 'materials'
+  if (['#component-nested-surfaces', '#component-device-filter', '#component-elements', '#component-device-status', '#component-payment-card'].includes(route.hash)) return 'examples'
+  return 'components'
+})
 
 const workspaceName = ref(t('detail.workspaceDefault'))
 const description = ref(t('detail.descriptionDefault'))
 const selectedDevice = ref('living')
-const notifications = ref(true)
 const drawerVisible = ref(false)
 const nodeName = ref(t('detail.homeHub'))
 const nodeType = ref('container')
@@ -201,148 +293,54 @@ const PALETTE_LABEL_KEYS: Record<ThemePalette, string> = {
   'polar-lavender': 'palette.polarLavender',
 }
 
-// Three usage modes: the native CSS material, Element Plus, and Arco Design Vue.
-// All three render the SAME color palettes; only the component library changes.
-type UsageMode = 'native' | 'element-plus' | 'arco-vue'
-const USAGE_MODES: UsageMode[] = ['native', 'element-plus', 'arco-vue']
-const MODE_KEYS: Record<UsageMode, string> = {
-  native: 'code.native',
-  'element-plus': 'code.elementPlus',
-  'arco-vue': 'code.arcoVue',
+const wideExamples = new Set(['skeleton', 'calendar', 'transfer', 'date-picker-panel', 'virtualized-table'])
+const catalogSamples: ComponentSample[] = elementPlusCatalog.map(({ id, code }) => ({
+  id, category: 'components', nameKey: `samples.name.${id}`, usageKey: 'samples.catalogUsage', epCode: code,
+}))
+const samplesById = new Map([...componentSamples, ...catalogSamples].map(sample => [sample.id, sample]))
+const allSamples = catalog.filter(entry => !entry.foundation).flatMap(({ id, category }) => {
+  const sample = samplesById.get(id)
+  return sample ? [{ ...sample, category: category as SampleCategory }] : []
+})
+const searchAliases: Record<string, string[]> = {
+  layout: ['grid', 'row', 'col', '栅格布局'], 'layout-container': ['布局容器'],
+  space: ['间距'], divider: ['分割线'], input: ['textfield', '文本框'], select: ['combobox', '下拉框'], 'auto-complete': ['autocomplete', '自动补全'],
 }
-const MODE_LONG_KEYS: Record<UsageMode, string> = {
-  native: 'detail.nativeCss',
-  'element-plus': 'detail.elementPlus',
-  'arco-vue': 'detail.arcoVue',
-}
-const isUsageMode = (value: string | null): value is UsageMode =>
-  value !== null && USAGE_MODES.includes(value as UsageMode)
+const sampleGroups = computed(() => {
+  const normalize = (value: string) => value.toLowerCase().replace(/[\s_-]+/g, '')
+  const term = normalize(search.value.trim())
+  const matching = allSamples.filter(sample => !term || [sample.id, t(sample.nameKey, {}, { locale: 'zh-CN' }), t(sample.nameKey, {}, { locale: 'en-US' }),
+    catalog.find(entry => entry.id === sample.id)?.name, ...(searchAliases[sample.id] ?? [])].some(value => value && normalize(value).includes(term)))
+  return ELEMENT_PLUS_CATEGORIES.map(category => ({
+    category, samples: matching.filter(sample => sample.category === category),
+  })).filter(group => group.samples.length)
+})
+const visibleSamples = computed(() => sampleGroups.value.flatMap(group => group.samples))
 
-// The gallery tab is local to THIS page. It is seeded only by an explicit
-// `?mode=` query on the gallery route itself (deep links, e.g. the adapter
-// guide), never by the quick-start tab of the theme detail page — the two
-// selections are independent and must not follow each other across routes.
-const mode = ref<UsageMode>('native')
-try {
-  const fromUrl = new URLSearchParams(window.location.search).get('mode')
-  if (isUsageMode(fromUrl)) mode.value = fromUrl
-} catch {
-  /* ignore */
-}
-const modeLabel = computed(() => t(MODE_KEYS[mode.value]))
-const modeLabelLong = computed(() => t(MODE_LONG_KEYS[mode.value]))
-
-// Which usage modes each sample demonstrates in the gallery.
-const sampleModes: Record<string, UsageMode[]> = {
-  button: ['native'],
-  surface: ['native'],
-  elements: ['native'],
-  scan: ['native'],
-  laser: ['native'],
-  card: ['native'],
-  skeleton: ['native'],
-  input: ['element-plus'],
-  select: ['element-plus'],
-  table: ['element-plus'],
-  drawer: ['element-plus'],
-}
-
-// Arco mode renders its own article block (`<template v-if="mode === 'arco-vue'">`)
-// but shares the sidebar sample list, so the two article sets stay mutually
-// exclusive and the ids #component-button etc. never appear twice.
-const ARCO_SAMPLE_IDS = ['button', 'skeleton', 'table', 'divider']
-
-const isVisible = (id: string): boolean => (sampleModes[id] ?? []).includes(mode.value)
-const visibleSamples = computed(() =>
-  mode.value === 'arco-vue'
-    ? componentSamples.filter((sample) => ARCO_SAMPLE_IDS.includes(sample.id))
-    : componentSamples.filter((sample) => isVisible(sample.id)),
-)
-const categoryHas = (category: SampleCategory): boolean =>
-  visibleSamples.value.some((sample) => sample.category === category)
-
-function codeFor(id: string): string {
-  const sample = componentSamples.find((item) => item.id === id)
-  if (!sample) return ''
-  if (mode.value === 'native') return sample.nativeCode ?? ''
-  if (mode.value === 'arco-vue') return sample.arcoCode ?? ''
-  return sample.epCode ?? ''
-}
-
-// Which class name each sample demonstrates. Arco mode shows the class the
-// adapter targets rather than a class the author has to add by hand.
-const sampleClass: Record<string, string> = {
-  card: 'fg-card',
-  button: 'fg-button',
-  surface: 'fg-surface',
-  elements: 'fg-text-muted',
-  scan: 'fg-scan',
-  laser: 'fg-laser',
-  skeleton: 'fg-card',
-  input: 'el-input',
-  select: 'el-select',
-  table: 'el-table',
-  drawer: 'el-drawer',
-}
-const arcoClass: Record<string, string> = {
-  button: '.arco-btn',
-  skeleton: '.arco-skeleton-line-row',
-  table: '.arco-table-th / .arco-table-td',
-  divider: '.arco-divider-horizontal',
-}
-const classFor = (id: string): string =>
-  (mode.value === 'arco-vue' ? arcoClass[id] : sampleClass[id]) ?? ''
-
-// Sample numbers are document section numbers for the CURRENT usage mode:
-// they follow the sidebar order and stay consecutive (01, 02, 03 …) instead
-// of reusing hard-coded per-component ids that skip numbers in every mode.
-function sampleIdFor(id: string): string {
-  const index = visibleSamples.value.findIndex((sample) => sample.id === id)
-  const ordinal = index >= 0 ? String(index + 1).padStart(2, '0') : '--'
-  return `${ordinal} / ${t(`samples.name.${id}`)}`
+function usageFor(sample: ComponentSample): string {
+  return elementPlusCatalogIds.has(sample.id) ? '' : t(sample.usageKey)
 }
 
 // Every sample renders in the active palette, so the snippet names both the
 // component class and the palette that produced the colors on screen.
-const paletteAttr = computed(() => ` data-palette="${palette.value}"`)
 const paletteName = computed(() => t(PALETTE_LABEL_KEYS[palette.value]))
-const snippetLabel = computed(() => `${modeLabel.value} · ${paletteName.value}`)
+const snippetLabel = (sample: ComponentSample): string =>
+  `${t(sample.epCode ? 'code.elementPlus' : 'code.native')} · ${paletteName.value}`
 
-// Each usage mode documents its own components: Arco samples explain what the
-// adapter targets instead of describing native .fg-* classes.
-const NOTE_KEYS: Record<string, string> = {
-  surface: 'detail.sampleSurfaceNote',
-  elements: 'detail.sampleElementsNote',
-  card: 'detail.sampleCardNote',
-  button: 'detail.sampleButtonNote',
-  skeleton: 'detail.sampleSkeletonNote',
-  input: 'detail.sampleInputNote',
-  select: 'detail.sampleSelectNote',
-  table: 'detail.sampleTableNote',
-  divider: 'detail.sampleDividerNote',
-  drawer: 'detail.sampleDrawerNote',
-  scan: 'detail.sampleScanNote',
-  laser: 'detail.sampleLaserNote',
-}
-function usageTextFor(id: string): string {
-  if (mode.value === 'arco-vue') return t(`samples.usageArco.${id}`)
-  const sample = componentSamples.find((item) => item.id === id)
-  return t(sample?.usageKey ?? `samples.usage.${id}`)
-}
-function noteFor(id: string): string {
-  if (mode.value === 'arco-vue') return t('samples.arcoNote')
-  return t(NOTE_KEYS[id] ?? `detail.sample${id}Note`)
-}
-
-// Tags whose colors come from the palette. Neutral atoms (fg-dot, fg-text-muted,
+// Tags whose colors come from the palette. Neutral atoms (fg-text-muted,
 // fg-device-icon, fg-skeleton-*, fg-scan, fg-laser…) use fixed semantic colors, so
 // adding data-palette to them would be wrong — they inherit from their container.
-const MATERIAL_CLASS = /\b(fg-glass|fg-card|fg-button|fg-panel|fg-list-item|fg-surface)\b/
+const MATERIAL_CLASS = /\bfg-(?:glass|card|button|panel|list-item|surface|collapse|descriptions|progress|timeline|stat|state-empty|divider|tag|badge)\b/
 
-function codeWithPalette(id: string): string {
-  const code = codeFor(id)
-  if (!code) return code
-  const themed = code.replace(/<([a-z][a-z0-9]*)([^>]*\bclass="([^"]*)")/g, (m, tag, attrs, classes) =>
+function codeWithPalette(id: string, native = false): string {
+  const sample = allSamples.find(item => item.id === id)
+  const useNative = native || !sample?.epCode
+  const code = useNative ? sample?.nativeCode : sample?.epCode
+  if (!code) return ''
+  const scriptStart = code.indexOf('\n\n<script')
+  const markup = scriptStart === -1 ? code : code.slice(0, scriptStart)
+  const script = scriptStart === -1 ? '' : code.slice(scriptStart)
+  const themed = markup.replace(/<([a-z][a-z0-9]*)([^>]*\bclass="([^"]*)")/g, (m, tag, attrs, classes) =>
     MATERIAL_CLASS.test(classes) && !attrs.includes('data-palette')
       ? `<${tag}${attrs} data-palette="${palette.value}"`
       : m,
@@ -350,10 +348,10 @@ function codeWithPalette(id: string): string {
   // Third-party components are themed through their adapter, so they need a
   // palette scope on a container rather than an attribute on the tag itself.
   const body =
-    mode.value === 'native'
+    useNative
       ? themed
       : `<section data-palette="${palette.value}">\n${indent(themed)}\n</section>`
-  return `<!-- ${t('samples.paletteHint', { palette: paletteName.value })} -->\n${body}`
+  return `<!-- ${t('samples.paletteHint', { palette: paletteName.value })} -->\n${body}${script}`
 }
 
 const indent = (code: string): string =>
@@ -361,19 +359,6 @@ const indent = (code: string): string =>
     .split('\n')
     .map((line) => (line.trim() ? `  ${line}` : line))
     .join('\n')
-
-function setMode(next: UsageMode): void {
-  mode.value = next
-  // Keep the active usage mode in the URL so docs can link straight to it.
-  try {
-    const url = new URL(window.location.href)
-    if (next === 'native') url.searchParams.delete('mode')
-    else url.searchParams.set('mode', next)
-    window.history.replaceState(null, '', url)
-  } catch {
-    /* ignore */
-  }
-}
 
 const palette = ref<ThemePalette>('smoked')
 try {
@@ -397,54 +382,86 @@ function setPalette(next: ThemePalette): void {
 // palette must be applied on <html> (not a subtree) for the layers to re-resolve.
 watch(palette, (value) => applyThemePalette(value), { immediate: true })
 
-const activeId = ref(visibleSamples.value[0]?.id ?? componentSamples[0]?.id ?? '')
-
-watch(mode, () => {
-  const first = visibleSamples.value[0]
-  if (first) activeId.value = first.id
+const toolbar = ref<HTMLElement>()
+const content = ref<HTMLElement>()
+const toolbarHeight = ref(64)
+const collapsed = ref(false)
+try { collapsed.value = localStorage.getItem('pg.theme-detail.sidebar-collapsed') === '1' } catch {}
+watch(collapsed, value => {
+  try { localStorage.setItem('pg.theme-detail.sidebar-collapsed', value ? '1' : '0') } catch {}
+})
+const activeId = ref('')
+const materialGroups = ref<{ id: string; label?: string; items: { id: string; label: string }[] }[]>([])
+const sidebarGroups = computed(() => {
+  if (section.value === 'components') return sampleGroups.value.map(group => ({
+    id: group.category, label: t('samples.category.' + group.category),
+    items: group.samples.map(sample => ({ id: 'component-' + sample.id, label: t(sample.nameKey) })),
+  }))
+  if (section.value === 'foundations') return [{
+    id: 'foundations', items: foundationModules.map(([id, zh, en]) => ({ id: 'foundation-' + id, label: kitCopy(zh, en) })),
+  }]
+  return materialGroups.value
 })
 
-function scrollToComponent(id: string): void {
-  const el = document.getElementById(`component-${id}`)
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+function readMaterialHeadings() {
+  const groups = new Map<string, (typeof materialGroups.value)[number]>()
+  for (const article of content.value?.querySelectorAll<HTMLElement>('.component-anchor[id]') ?? []) {
+    const label = article.querySelector('h3,h4')?.textContent?.trim()
+    if (!label) continue
+    const heading = article.previousElementSibling
+    const groupLabel = section.value === 'examples'
+      ? (heading?.matches('h3') ? heading.textContent?.trim() : [...groups.keys()].at(-1))
+      : undefined
+    const id = groupLabel ?? section.value
+    if (!groups.has(id)) groups.set(id, { id, label: groupLabel, items: [] })
+    groups.get(id)?.items.push({ id: article.id, label })
+  }
+  materialGroups.value = [...groups.values()]
 }
 
-let scrollTicking = false
-function onScroll(): void {
-  if (scrollTicking) return
-  scrollTicking = true
-  window.requestAnimationFrame(() => {
-    scrollTicking = false
-    const anchors = Array.from(document.querySelectorAll<HTMLElement>('.component-anchor'))
-    if (anchors.length === 0) return
+function scrollToMaterial(id: string) {
+  const target = document.getElementById(id)
+  if (!target) return
+  target.scrollIntoView({ block: 'start', behavior: 'instant' })
+  activeId.value = id
+  const heading = target.querySelector<HTMLElement>('h3,h4')
+  heading?.setAttribute('tabindex', '-1')
+  heading?.focus({ preventScroll: true })
+  history.replaceState(history.state, '', '#' + id)
+}
 
-    const idOf = (el: HTMLElement): string => el.id.replace('component-', '')
-
-    const docHeight = document.documentElement.scrollHeight
-    if (window.scrollY + window.innerHeight >= docHeight - 4) {
-      activeId.value = idOf(anchors[anchors.length - 1])
-      return
-    }
-
-    const offset = 140
-    let current = idOf(anchors[0])
-    for (const anchor of anchors) {
-      if (anchor.getBoundingClientRect().top <= offset) current = idOf(anchor)
-    }
-    activeId.value = current
+let frame = 0
+function onScroll() {
+  if (frame) return
+  frame = requestAnimationFrame(() => {
+    frame = 0
+    const ids = sidebarGroups.value.flatMap(group => group.items.map(item => item.id))
+    const mobileToggle = document.querySelector('.kit-mobile-toggle')
+    const offset = Math.max(toolbar.value?.getBoundingClientRect().bottom ?? 140, mobileToggle?.getBoundingClientRect().bottom ?? 0) + 24
+    const current = [...ids].reverse().find(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= offset)
+    activeId.value = current ?? ids[0] ?? ''
   })
 }
 
+let resize: ResizeObserver
 onMounted(() => {
+  resize = new ResizeObserver(() => {
+    toolbarHeight.value = toolbar.value?.offsetHeight ?? 64
+    onScroll()
+  })
+  if (toolbar.value) resize.observe(toolbar.value)
   window.addEventListener('scroll', onScroll, { passive: true })
-  onScroll()
 })
-
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', onScroll)
-  // The palette attribute and the stored selection are reset by
-  // useThemeCanvas() when the theme context unmounts; do not duplicate it here.
+  resize?.disconnect()
+  cancelAnimationFrame(frame)
 })
+watch([section, locale, showQuickStart, search], async () => {
+  await nextTick()
+  if (section.value === 'materials' || section.value === 'examples') readMaterialHeadings()
+  onScroll()
+}, { immediate: true })
 
 watch(locale, () => {
   workspaceName.value = t('detail.workspaceDefault')
@@ -452,3 +469,64 @@ watch(locale, () => {
   nodeName.value = t('detail.homeHub')
 })
 </script>
+
+<style scoped>
+.sample-grid { gap: 0; }
+.kit-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: var(--fg-space-6);
+  align-items: stretch;
+  margin: var(--fg-space-5) 0 var(--fg-space-6);
+}
+.kit-hero h1 { margin: 0; white-space: nowrap; }
+.kit-hero .fg-button { margin-top: var(--fg-space-4); }
+.kit-hero-swatch {
+  min-height: 168px;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  justify-content: end;
+  padding: var(--fg-space-5);
+  overflow: hidden;
+}
+.kit-hero-palette { color: var(--fg-text-secondary); }
+.kit-hero-material { font-size: clamp(1.25rem, 3vw, 2.15rem); font-weight: 600; letter-spacing: -.03em; }
+.kit-toolbar { position: sticky; top: var(--shell-topbar-h); z-index: 25; background: var(--fg-canvas); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--fg-space-4); border-block: 1px solid var(--fg-divider); margin-bottom: var(--fg-space-4); padding: var(--fg-space-2) 0; }
+.kit-sections { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fg-space-3); }
+.kit-sections a { padding: var(--fg-space-2); color: var(--fg-text-secondary); border-block-end: 2px solid transparent; }
+.kit-sections a[aria-current] { color: var(--fg-text-primary); border-color: var(--fg-accent-primary); }
+.kit-toolbar .palette-toggle { margin: 0; max-width: 100%; flex-wrap: wrap; }
+.kit-field-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: var(--fg-space-3); align-items: center; }
+.kit-field-states :deep(.el-input--small .el-input__wrapper),
+.kit-field-states :deep(.el-select__wrapper.is-small) { min-height: var(--uds-field-height-compact); }
+.kit-field-states :deep(.el-input--large .el-input__wrapper),
+.kit-field-states :deep(.el-select__wrapper.is-large) { min-height: var(--uds-field-height-comfortable); }
+.kit-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--fg-space-5); align-items: start; --kit-sticky-top: calc(var(--shell-topbar-h) + var(--kit-toolbar-height)); }
+.kit-sidebar-collapsed { grid-template-columns: 40px minmax(0, 1fr); }
+@media (min-width: 961px) { .kit-layout { transition: grid-template-columns .34s cubic-bezier(.34, 1.56, .64, 1); } }
+@media (prefers-reduced-motion: reduce) { .kit-layout { transition: none; } }
+.kit-content { min-width: 0; }
+.kit-content :deep(.component-anchor), .kit-content :deep(.fnd-section) { scroll-margin-top: calc(var(--kit-sticky-top) + 12px); }
+@media (max-width: 960px) {
+  .kit-layout, .kit-sidebar-collapsed { grid-template-columns: minmax(0, 1fr); gap: var(--fg-space-2); }
+  .kit-layout { --kit-mobile-offset: 52px; }
+  .kit-content :deep(.component-anchor), .kit-content :deep(.fnd-section) { scroll-margin-top: calc(var(--kit-sticky-top) + var(--kit-mobile-offset) + 12px); }
+}
+@media (max-width: 560px) { .theme-components-page { --shell-topbar-h: 64px; } }
+.kit-mobile-language { display: none; }
+@media (max-width: 820px) {
+  .kit-mobile-language { display: inline-flex; min-height: 40px; }
+}
+.kit-directory-heading { margin-top: 0; }
+@media (max-width: 960px) {
+  .kit-hero h1 { white-space: normal; }
+}
+@media (max-width: 680px) {
+  .kit-hero { grid-template-columns: 1fr; gap: var(--fg-space-4); }
+  .kit-hero h1 { font-size: clamp(28px, 8vw, 44px); }
+  .kit-hero-swatch { min-height: 92px; }
+  .kit-sections { gap: 0 var(--fg-space-2); }
+}
+
+</style>

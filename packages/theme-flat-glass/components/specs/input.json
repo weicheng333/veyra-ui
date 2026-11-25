@@ -109,9 +109,10 @@
       }
     },
     "focusVisible": {
-      "description": "Element Plus focus class plus a 1px accent border; visible without color alone.",
+      "description": "The wrapper uses the neutral focus light and halo shared with Select.",
       "tokens": {
-        "boxShadow": "0 0 0 1px #f56a1c"
+        "focusColor": "--fg-focus-light",
+        "halo": "--fg-focus-halo"
       }
     },
     "pressed": {
@@ -131,11 +132,11 @@
     }
   },
   "tokens": {
-    "surface": "#29292e",
-    "border": "#4a4a52",
-    "focus": "#f56a1c",
-    "placeholder": "#85858e",
-    "radius": "--el-border-radius-base"
+    "surface": "--fg-surface-base",
+    "border": "--fg-border-strong",
+    "focus": "--fg-focus-light",
+    "placeholder": "--fg-placeholder",
+    "radius": "--fg-radius-compact"
   },
   "accessibility": {
     "role": "textbox",
@@ -144,7 +145,7 @@
       "Escape clears a teleported picker, not text input",
       "Enter submits only inside a form"
     ],
-    "focus": "Element Plus focus class and 1px accent border; use a persistent label in addition to color.",
+    "focus": "Element Plus focus class uses a neutral outline and halo. Keep a persistent label.",
     "contrast": "Text #e7e7e9 on #29292e exceeds 7:1; placeholder #85858e is supporting text, not a label replacement.",
     "notes": [
       "Always pair the field with a visible label or aria-label.",

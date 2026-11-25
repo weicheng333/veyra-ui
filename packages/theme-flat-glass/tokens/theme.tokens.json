@@ -1,11 +1,117 @@
 {
   "meta": {
-    "name": "Veyra Flat Glass",
+    "name": "Dark Minimal Glass",
+    "aliases": ["Flat Glass V5", "Veyra Flat Glass"],
     "id": "flat-glass",
     "version": "1.0.0",
     "status": "reference-approved-material",
     "source": "The final V5 HTML/CSS iteration approved in the conversation.",
-    "description": "Flat smoked-glass material with diagonal corner lighting: top-left and bottom-right light; top-right and bottom-left dark."
+    "description": "A Dark Minimalism theme with selective Glassmorphism and Soft Depth."
+  },
+  "themeDesign": {
+    "primaryLanguage": {
+      "name": "Dark Minimalism",
+      "role": "Defines quiet page and navigation surfaces, clear hierarchy and restrained controls. Palette variants may use light colors."
+    },
+    "secondaryLanguages": [
+      {
+        "name": "Glassmorphism",
+        "role": "Adds glass to independent objects, major overlays and brand showcases using the existing V5 recipe."
+      }
+    ],
+    "depthTreatment": {
+      "name": "Soft Depth",
+      "role": "Uses restrained shadows and inset edges to indicate elevation and focus."
+    },
+    "signatureFeatures": [
+      "Seven-layer V5 glass with a bright top-left and bottom-right and a dark top-right and bottom-left",
+      "Subtle lower-right surface glow and no backdrop blur",
+      "Optional Scan Light, Metallic Highlight and Laser Glow from Style Materials"
+    ],
+    "surfaceAppearances": {
+      "solid": "Solid",
+      "glass": "Glass"
+    },
+    "compositionRules": [
+      "Use Solid surfaces for the canvas, navigation, ordinary controls and short overlays.",
+      "Use a single full Glass surface per independent object. Inside it use a quiet Solid surface or an inset control."
+    ],
+    "discouragedCombinations": [
+      "Full Glass nested inside another full Glass surface",
+      "Scan Light and Laser Glow on the same object",
+      "Full Glass for routine control groups or short popovers"
+    ],
+    "dependencies": {
+      "foundations": [
+        "colors",
+        "typography",
+        "spacing",
+        "radius",
+        "borders",
+        "effects",
+        "grid",
+        "motion"
+      ],
+      "styleMaterials": [
+        "surface",
+        "scan",
+        "metallic",
+        "laser"
+      ]
+    },
+    "materialApplicationPolicy": {
+      "page-background": {
+        "defaultAppearance": "solid",
+        "availableAppearances": [
+          "solid"
+        ],
+        "guidance": "Use the canvas and its existing ambient glow."
+      },
+      "navigation": {
+        "defaultAppearance": "solid",
+        "availableAppearances": [
+          "solid"
+        ],
+        "guidance": "Use quiet surfaces for navigation. Selection uses the existing indicator."
+      },
+      "form-controls": {
+        "defaultAppearance": "solid",
+        "availableAppearances": [
+          "solid"
+        ],
+        "guidance": "Use an inset treatment for Input and Select triggers, and use Solid for regular actions."
+      },
+      "content-cards": {
+        "defaultAppearance": "glass",
+        "availableAppearances": [
+          "solid",
+          "glass"
+        ],
+        "guidance": "Standalone Card defaults to Glass. Nested cards use a quiet Solid surface. ElCard exposes both in the Showcase."
+      },
+      "floating-panels": {
+        "defaultAppearance": "solid",
+        "availableAppearances": [
+          "solid",
+          "glass"
+        ],
+        "guidance": "Use Solid for short poppers and Glass for substantial overlays such as Drawer. These are existing recipes by component and context."
+      },
+      "dialog": {
+        "defaultAppearance": "glass",
+        "availableAppearances": [
+          "glass"
+        ],
+        "guidance": "The current Element Plus Dialog uses the V5 glass adapter. Solid is a design option for other themes or a future implemented recipe."
+      },
+      "brand-showcase": {
+        "defaultAppearance": "glass",
+        "availableAppearances": [
+          "glass"
+        ],
+        "guidance": "Use Glass with a restrained Highlight when appropriate. Highlight is a lighting effect."
+      }
+    }
   },
   "designIntent": {
     "surface": "Flat, dark smoked surface. Avoid a convex or domed highlight.",

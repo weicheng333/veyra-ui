@@ -1,24 +1,21 @@
-<template>
-  <div class="button-showcase">
-    <div class="button-showcase-row">
-      <div v-for="state in states" :key="state.labelKey" class="button-specimen">
-        <button :class="['fg-button', state.cls]" type="button">{{ t('samples.name.button') }}</button>
-        <span class="button-specimen-label">{{ t(state.labelKey) }}</span>
-      </div>
-    </div>
-  </div>
-</template>
-
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
-
-const states = [
-  { cls: '', labelKey: 'samples.stateDefault' },
-  { cls: 'is-hover', labelKey: 'samples.stateHover' },
-  { cls: 'is-pressed', labelKey: 'samples.statePressed' },
-  { cls: 'is-focus-visible', labelKey: 'samples.stateFocus' },
-  { cls: 'is-disabled', labelKey: 'samples.stateDisabled' },
-]
 </script>
+
+<template>
+  <div class="button-examples">
+    <div class="button-actions">
+      <button class="fg-button fg-button--primary" type="button">{{ t('detail.saveChanges') }}</button>
+      <button class="fg-button fg-button--flat" type="button">{{ t('samples.buttonPreview') }}</button>
+      <button class="fg-button fg-button--quiet fg-control--compact" type="button">{{ t('detail.cancel') }}</button>
+    </div>
+    <button class="fg-button" type="button">{{ t('samples.buttonGlass') }}</button>
+  </div>
+</template>
+
+<style scoped>
+.button-examples { display: grid; justify-items: start; gap: var(--fg-space-4); }
+.button-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fg-space-2); }
+</style>

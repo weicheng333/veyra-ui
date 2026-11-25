@@ -1,0 +1,235 @@
+{
+  "ruleVersion": "proposal-2",
+  "rules": [
+    {
+      "id": "element-plus-overlay-mount-context",
+      "revision": 1,
+      "status": "published",
+      "themeVersion": "flat-glass@0.3.0",
+      "when": {
+        "all": [
+          {
+            "path": "adapter",
+            "op": "eq",
+            "value": "element-plus"
+          },
+          {
+            "path": "role",
+            "op": "eq",
+            "value": "overlay"
+          }
+        ]
+      },
+      "assert": {
+        "path": "mountContext",
+        "op": "in",
+        "value": [
+          "inline",
+          "body",
+          "portal"
+        ]
+      },
+      "severity": "needsReview",
+      "reason": "缺少 Element Plus 弹层实际挂载位置的证据。",
+      "remedy": "在浏览器中打开弹层，记录实际挂载位置，并在该位置核验主题配色和 popper class。"
+    },
+    {
+      "id": "group-action-flat",
+      "revision": 1,
+      "status": "published",
+      "themeVersion": "flat-glass@0.3.0",
+      "when": {
+        "path": "role",
+        "op": "eq",
+        "value": "group-action"
+      },
+      "assert": {
+        "path": "material",
+        "op": "in",
+        "value": [
+          "flat",
+          "quiet"
+        ]
+      },
+      "severity": "warning",
+      "reason": "常规操作组中的按钮应保持平面或轻样式。",
+      "remedy": "使用 flat 或 quiet 样式，通过纯色主按钮在组内标出主要操作。"
+    },
+    {
+      "id": "input-inset",
+      "revision": 1,
+      "status": "published",
+      "themeVersion": "flat-glass@0.3.0",
+      "when": {
+        "all": [
+          {
+            "path": "role",
+            "op": "eq",
+            "value": "input"
+          },
+          {
+            "path": "component.id",
+            "op": "in",
+            "value": [
+              "input",
+              "textarea",
+              "select"
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "path": "material",
+        "op": "eq",
+        "value": "inset"
+      },
+      "severity": "error",
+      "reason": "输入控件和选择器触发器需要保留凹槽表面。",
+      "remedy": "将控件材质改为 inset。打开后的选项列表作为独立弹层使用不透明轻表面。"
+    },
+    {
+      "id": "layout-glass",
+      "revision": 1,
+      "status": "published",
+      "themeVersion": "flat-glass@0.3.0",
+      "when": {
+        "all": [
+          {
+            "path": "role",
+            "op": "eq",
+            "value": "layout"
+          },
+          {
+            "path": "material",
+            "op": "eq",
+            "value": "glass"
+          }
+        ]
+      },
+      "assert": {
+        "path": "material",
+        "op": "in",
+        "value": [
+          "flat",
+          "surface"
+        ]
+      },
+      "severity": "warning",
+      "reason": "在布局容器使用完整玻璃会让区域整体凸起，并可能裁切边光。",
+      "remedy": "由布局容器控制间距和对齐，将完整玻璃移到需要强调的独立内容物件。"
+    },
+    {
+      "id": "nested-glass",
+      "revision": 1,
+      "status": "published",
+      "themeVersion": "flat-glass@0.3.0",
+      "when": {
+        "all": [
+          {
+            "path": "parent.material",
+            "op": "eq",
+            "value": "glass"
+          },
+          {
+            "path": "material",
+            "op": "in",
+            "value": [
+              "glass",
+              "surface",
+              "inset",
+              "flat",
+              "quiet"
+            ]
+          }
+        ]
+      },
+      "assert": {
+        "path": "material",
+        "op": "in",
+        "value": [
+          "surface",
+          "inset",
+          "flat",
+          "quiet"
+        ]
+      },
+      "severity": "warning",
+      "reason": "节点和实际承载层均使用完整玻璃，叠加后会弱化视觉层级。",
+      "remedy": "将子节点调整为适合其用途的轻表面、凹槽或平面材质。"
+    },
+    {
+      "id": "nested-glass-context",
+      "revision": 2,
+      "status": "published",
+      "themeVersion": "flat-glass@0.3.0",
+      "when": {
+        "path": "material",
+        "op": "eq",
+        "value": "glass"
+      },
+      "assert": {
+        "path": "parent.resolution",
+        "op": "in",
+        "value": [
+          "known",
+          "root",
+          "detached"
+        ]
+      },
+      "severity": "needsReview",
+      "reason": "尚未确认玻璃节点实际挂载的承载层。",
+      "remedy": "确认弹层挂载位置或补充承载层材质，再核对是否需要改为轻表面。"
+    },
+    {
+      "id": "select-options-surface",
+      "revision": 1,
+      "status": "published",
+      "themeVersion": "flat-glass@0.3.0",
+      "when": {
+        "all": [
+          {
+            "path": "role",
+            "op": "eq",
+            "value": "overlay"
+          },
+          {
+            "path": "component.id",
+            "op": "eq",
+            "value": "select"
+          }
+        ]
+      },
+      "assert": {
+        "path": "material",
+        "op": "eq",
+        "value": "surface"
+      },
+      "severity": "warning",
+      "reason": "展开的选择器选项列表使用轻表面以降低浮层的视觉重量。",
+      "remedy": "选择 surface 材质，使用不透明底色和必要的边界与投影。"
+    },
+    {
+      "id": "supporting-light-surface",
+      "revision": 1,
+      "status": "published",
+      "themeVersion": "flat-glass@0.3.0",
+      "when": {
+        "path": "role",
+        "op": "in",
+        "value": [
+          "supporting",
+          "short-feedback",
+          "skeleton"
+        ]
+      },
+      "assert": {
+        "path": "material",
+        "op": "eq",
+        "value": "surface"
+      },
+      "severity": "warning",
+      "reason": "辅助信息、短反馈和骨架占位宜保持较低的视觉层级。",
+      "remedy": "使用 surface 轻表面或沿用已有轻表面。短反馈浮层使用不透明底色保证可读。"
+    }
+  ]
+}

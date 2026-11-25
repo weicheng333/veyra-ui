@@ -67,6 +67,7 @@ const tabsEl = ref<HTMLElement | null>(null)
 const tabGeo = ref({ left: 0, width: 0 })
 const tabSwitching = ref(false)
 let tabTimer: number | undefined
+let tabsObserver: ResizeObserver | undefined
 
 const TAB_PAD_X = 10
 
@@ -112,7 +113,7 @@ function onTabKeydown(event: KeyboardEvent, index: number): void {
   event.preventDefault()
   selectTab(next)
   nextTick(() => {
-    tabsEl.value?.querySelectorAll<HTMLButtonElement>('.code-tab')[next]?.focus()
+    tabsEl.value?.querySelectorAll<HTMLButtonElement>('.fg-code-tab')[next]?.focus()
   })
 }
 
@@ -129,10 +130,21 @@ async function copyCode(): Promise<void> {
 }
 
 onMounted(() => {
-  if (hasTabs.value) nextTick(measureTab)
+  if (!tabsEl.value) return
+  tabsObserver = new ResizeObserver(measureTab)
+  tabsObserver.observe(tabsEl.value)
+  nextTick(measureTab)
 })
 
 onBeforeUnmount(() => {
   if (tabTimer !== undefined) window.clearTimeout(tabTimer)
+  tabsObserver?.disconnect()
 })
 </script>
+
+<style scoped>
+.fg-code-head { min-height: 35px; height: auto; }
+.fg-code-tabs { min-width: 0; overflow-x: auto; }
+.fg-code-tab, .fg-code-copy { flex: none; white-space: nowrap; }
+.fg-code-title { overflow-wrap: anywhere; }
+</style>

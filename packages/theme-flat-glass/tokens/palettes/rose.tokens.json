@@ -1,0 +1,55 @@
+{
+  "$schema": "../../schemas/palette.tokens.schema.json",
+  "meta": {
+    "id": "rose",
+    "name": {
+      "zh-CN": "玫瑰",
+      "en-US": "Rose"
+    },
+    "family": "flat-glass",
+    "kind": "color-palette",
+    "status": "implemented",
+    "stylesheet": "@veyra-ui/theme-flat-glass/css/palettes/rose.css",
+    "attribute": "data-palette=\"rose\"",
+    "class": "fg-palette--rose",
+    "description": "Rose applies its surface and semantic colors to the shared Flat Glass V5 composition."
+  },
+  "surfaceGradient": {
+    "kind": "linear-gradient",
+    "angle": "135deg",
+    "layer": "flat-smoked-surface",
+    "clip": "padding-box",
+    "stops": [
+      {
+        "position": "0%",
+        "color": "#3a2330"
+      },
+      {
+        "position": "62%",
+        "color": "#412836"
+      },
+      {
+        "position": "100%",
+        "color": "#4a2e3e"
+      }
+    ]
+  },
+  "semantic": {
+    "canvas": "#1c1218",
+    "textPrimary": "#f6e8ee",
+    "textRegular": "#d8bcc6",
+    "textMuted": "#b59aa5",
+    "borderStrong": "#6a4655",
+    "borderSoft": "#553646",
+    "accentPrimary": "#f56a1c",
+    "focusLight": "rgba(255, 190, 215, 0.62)",
+    "hoverLight": "rgba(255, 186, 214, 0.30)"
+  },
+  "constraints": {
+    "layerOrder": "V5 seven-layer order unchanged",
+    "lightDirection": "top-left and bottom-right light; top-right and bottom-left dark",
+    "innerRim": true,
+    "backdropFilter": false,
+    "note": "CSS is a hand-maintained adapter; JSON-to-CSS generation is not implemented yet. Keep both files in sync manually."
+  }
+}

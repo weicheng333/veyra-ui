@@ -1,4 +1,8 @@
-# @veyra-ui/theme-flat-glass
+# Dark Minimal Glass
+
+Dark Minimal Glass uses Dark Minimalism, selective Glassmorphism and Soft Depth. Flat Glass V5 is the legacy name. Read the design languages, Solid / Glass appearances and Material Application Policy from the existing `@veyra-ui/theme-flat-glass/tokens` export.
+
+Import `@veyra-ui/theme-flat-glass/coverage` for the generated `appearanceCapabilities` matrix. It records the scopes, defaults, recipe evidence and implementation and validation status for the Element Plus catalog and Native CSS previews.
 
 Flat Glass V5 theme package — the framework-agnostic material, component recipes, an optional Element Plus adapter, and three peer color palettes (Smoked / Rose / Polar Lavender).
 
@@ -6,11 +10,42 @@ Flat Glass V5 theme package — the framework-agnostic material, component recip
 
 - `@veyra-ui/theme-flat-glass/css`: framework-agnostic CSS material and shape recipes.
 - `@veyra-ui/theme-flat-glass/element-plus`: optional Element Plus visual adapter.
-- `@veyra-ui/theme-flat-glass/arco-design`: optional Arco Design **Vue** CSS adapter (`@arco-design/web-vue`).
 - `@veyra-ui/theme-flat-glass/css/palettes/*.css`: the optional color palettes (`rose`, `polar-lavender`, plus the shared `smoked` reset scope).
 - `@veyra-ui/theme-flat-glass/tokens`: source JSON tokens for the V5 material.
 - `@veyra-ui/theme-flat-glass/tokens/palettes/*.json`: design-intent tokens for color palettes.
 - `@veyra-ui/theme-flat-glass/schema/palette`: JSON Schema for color palette tokens.
+- `@veyra-ui/theme-flat-glass/metadata`: theme, component, and integration metadata.
+- `@veyra-ui/theme-flat-glass/rules/proposal-1` and `@veyra-ui/theme-flat-glass/rules/proposal-2`: versioned composition rules.
+- `@veyra-ui/theme-flat-glass/validator`: offline Node.js ESM composition validator.
+- `@veyra-ui/theme-flat-glass/validator/release`: validator version, compatible theme and rule versions, and SHA-256 of the executable in the package.
+
+## Composition validator
+
+The validator entry runs in Node.js 20 or later. A packed theme includes the validator, schemas, and rules it needs for offline checks. It uses the same approved composition input and output contracts as the Design System.
+
+```js
+import { getCompositionRules, validateComposition } from '@veyra-ui/theme-flat-glass/validator'
+
+const themeVersion = 'flat-glass@0.3.0'
+const { ruleVersion } = getCompositionRules(themeVersion)
+const result = validateComposition({
+  themeVersion,
+  ruleVersion,
+  nodes: [{
+    id: 'panel',
+    role: 'object',
+    material: 'glass',
+    state: 'default',
+    themeVersion,
+    adapter: 'native-css',
+    mountContext: 'inline',
+  }],
+})
+
+console.log(result.validatorVersion, result.valid, result.diagnostics)
+```
+
+Keep the returned validator version with the theme and ruleset versions when saving validation results. Pass `proposal-1` explicitly to replay its historical rules. Unsupported theme or ruleset versions produce an `unsupported_version` error. Local workspace checkouts can build the same artifact with `node scripts/build-validator-release.mjs` from the repository root.
 
 ## Usage
 
@@ -27,6 +62,8 @@ import '@veyra-ui/theme-flat-glass/element-plus'
 ```
 
 This package does not bundle Element Plus. The peer dependency is optional because the native CSS entry works without Element Plus.
+
+The Element Plus adapter applies the full glass material to standalone Card, Dialog, Drawer, MessageBox and Tour surfaces. Nested cards and secondary actions use quieter surfaces. Primary buttons use a solid accent, and Message, Notification and themed poppers use an opaque surface with a restrained shadow.
 
 ## V5 fidelity notes
 
@@ -63,7 +100,7 @@ The theme CSS is layered, so you can pick the level of control you need.
   <div class="fg-surface fg-surface--note">…</div>
   ```
 - **Navigation & switching** — `.fg-segmented` + `.fg-segmented-item` (mutually exclusive options; mark the active one with `aria-selected="true"`), and `.fg-sidebar` (`.fg-sidebar-head`, `.fg-sidebar-title`, `.fg-sidebar-nav`, `.fg-sidebar-label`, `.fg-sidebar-link.is-active`). Both repaint from `--fg-*` hooks, so every palette keeps them legible.
-- **Layout & page rhythm — `.fg-container` / `.fg-page` / `.fg-section` / `.fg-stack` / `.fg-row` / `.fg-grid--2|3|4|auto|sidebar`, plus `.fg-eyebrow`, `.fg-page-title`, `.fg-section-title`, `.fg-lead`, `.fg-stat-row`.** Components do not compose themselves; this layer carries the container width, 54px section rhythm and display type scale that make a composed page read like the official site. It is geometry only (rhythm tokens `--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`), so all palettes share one layout. Nest material classes on leaf nodes only — never on the grid or wrapper, whose `overflow: hidden` would clip the glass radius. Full skeleton and agent rules: `docs/AI_COMPOSITION.md`.
+- **Layout & page rhythm**. Choose from `.fg-container`, `.fg-page`, `.fg-section`, `.fg-stack`, `.fg-row`, and the `.fg-grid--*` variants according to the page's content. Typography and summary helpers include `.fg-page-title`, `.fg-section-title`, `.fg-lead`, and `.fg-stat-row`. Palette switching keeps the same layout. Apply glass to independent objects and keep layout wrappers free of material. See `docs/design-system/AI_COMPOSITION.md` in the repository for the optional composition example.
 - **Credit card — `.fg-credit-card`** (with `.fg-credit-card-chip`, `-number`, `-field`, `-brand`): the flagship glass object at the real 1.586:1 card ratio. The chip uses its own metal tokens (`--fg-card-chip-*`) so it stays metal in every palette; add `.fg-scan--horizontal` for the sweep. See `components/specs/credit-card.json`.
 - **Page shell — `.fg-canvas` + `.fg-code`**: a theme owns the whole page, not just its widgets. Add `.fg-canvas` to `<html>` and `<body>` and the backdrop wash comes from the palette; `.fg-code` (with `.fg-code-head`, `.fg-code-tabs`, `.fg-code-tab`, `.fg-code-title`, `.fg-code-copy`) themes code slabs. A light palette flips `--fg-code-bg` so no dark slab is left on a light page. Remove the canvas class when leaving the theme to restore the host app's own chrome. See `components/specs/page-shell.json`.
 
@@ -178,7 +215,7 @@ import '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'
 
 ### Design-intent token
 
-`@veyra-ui/theme-flat-glass/tokens/palettes/polar-lavender.tokens.json` records the gradient, semantic colors and material constraints; `@veyra-ui/theme-flat-glass/schema/palette` is its JSON Schema (2020-12). CSS remains a hand-maintained adapter — JSON → CSS generation is not implemented — so update both files when a value changes. Full schema validation is still a Phase 3 task.
+`@veyra-ui/theme-flat-glass/tokens/palettes/polar-lavender.tokens.json` and the corresponding `smoked.tokens.json` and `rose.tokens.json` record each palette’s gradient, semantic colors and material constraints. `@veyra-ui/theme-flat-glass/schema/palette` validates all three token files. Keep each design-intent file in sync with its hand-maintained stylesheet.
 
 All three palettes use the same import, scope and nesting rules shown above.
 
@@ -191,4 +228,4 @@ All three palettes use the same import, scope and nesting rules shown above.
 
 The theme exposes `.fg-control--compact|standard|comfortable` for height/padding/gap variants and static state classes (`.is-hover`, `.is-focus-visible`, `.is-pressed`, `.is-disabled`) for documentation matrices and tests. `.fg-glass--loading`, `.fg-glass--error`, `.fg-state-empty` and `.fg-skeleton-line` cover async/empty/error states.
 
-See `docs/COMPONENT_QUALITY.md` at the repository root for the full Phase 2 report. For which components take the glass material and which deliberately do not, see `docs/MATERIAL_TIERS.md`; every spec carries a `materialTier` field (A-glass / B-surface / C-inset / C-flat).
+See `docs/reports/COMPONENT_QUALITY.md` at the repository root for the full Phase 2 report. For which components take the glass material and which deliberately do not, see `docs/design-system/MATERIAL_TIERS.md`; every spec carries a `materialTier` field (A-glass / B-surface / C-inset / C-flat).

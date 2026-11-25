@@ -4,11 +4,44 @@
   "name": "Button",
   "status": "implemented",
   "category": "basic",
-  "summary": "Pill-shaped action control built on the V5 glass surface. Supports native CSS and an Element Plus adapter.",
+  "summary": "Pill-shaped action control. Use flat buttons for regular actions and the V5 glass appearance for standalone actions. Supports native CSS and an Element Plus adapter.",
+  "appearanceRecipes": {
+    "native": [
+      {
+        "appearance": "solid",
+        "scopes": [
+          "button surface"
+        ],
+        "styleMaterials": [
+          "surface"
+        ],
+        "evidence": [
+          ".fg-button--flat"
+        ],
+        "previewClass": "fg-button--flat",
+        "verifiedBy": "foundations-browser/native-button"
+      },
+      {
+        "appearance": "glass",
+        "scopes": [
+          "button surface"
+        ],
+        "styleMaterials": [
+          "surface"
+        ],
+        "evidence": [
+          ".fg-button--v5",
+          "var(--fg-glass-background)"
+        ],
+        "previewClass": "fg-button--v5",
+        "verifiedBy": "foundations-browser/native-button"
+      }
+    ]
+  },
   "anatomy": [
     {
       "part": "root",
-      "description": "Interactive glass pill; owns radius, surface and focus ring.",
+      "description": "Interactive pill; owns the radius, appearance and focus ring.",
       "required": true
     },
     {
@@ -25,7 +58,7 @@
     {
       "id": "pill-solid",
       "label": "Pill / solid",
-      "description": "Default V5 smoked-glass pill with light top-left and bottom-right edges.",
+      "description": "Standalone glass action using the theme's V5 surface recipe.",
       "classes": [
         "fg-glass",
         "fg-glass--pill",
@@ -114,9 +147,9 @@
       }
     },
     "focusVisible": {
-      "description": "2px accent ring outside the control, independent of the glass edge.",
+      "description": "Soft focus halo (inset edge + 1px ring + glow) on the control, independent of the glass edge; no hard outline.",
       "tokens": {
-        "outline": "2px solid rgba(245, 106, 28, 0.85)",
+        "outline": "2px solid rgba(212, 214, 224, 0.85)",
         "outlineOffset": "3px"
       }
     },
@@ -146,7 +179,7 @@
     "heightCompact": "--uds-control-height-compact",
     "heightStandard": "--uds-control-height-standard",
     "heightComfortable": "--uds-control-height-comfortable",
-    "focusRing": "--uds-focus-ring-color",
+    "focusRing": "--fg-focus-soft",
     "disabledOpacity": "--uds-state-disabled-opacity"
   },
   "accessibility": {
@@ -156,7 +189,7 @@
       "Space activates on keyup",
       "Tab moves focus"
     ],
-    "focus": "Visible 2px accent focus ring with 3px offset; never rely on the glass edge alone.",
+    "focus": "Visible soft focus halo from --fg-focus-soft; no hard outline; never rely on the glass edge alone.",
     "contrast": "Label uses --fg-text-primary (#e7e7e9) on a #29292e–#2e2e33 surface; measured contrast is above 7:1.",
     "notes": [
       "Icon-only buttons require an aria-label.",

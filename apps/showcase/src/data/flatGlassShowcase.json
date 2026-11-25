@@ -1,0 +1,740 @@
+[
+  {
+    "id": "color",
+    "name": "Color",
+    "category": "components",
+    "href": "https://element-plus.org/en-US/component/color",
+    "kind": "reference",
+    "anatomy": "Semantic surface and accent swatches",
+    "foundation": "colors"
+  },
+  {
+    "id": "typography",
+    "name": "Typography",
+    "category": "components",
+    "href": "https://element-plus.org/en-US/component/typography",
+    "kind": "reference",
+    "anatomy": "Heading and supporting text",
+    "foundation": "typography"
+  },
+  {
+    "id": "icon",
+    "name": "Icon",
+    "category": "components",
+    "href": "https://element-plus.org/en-US/component/icon",
+    "kind": "component",
+    "anatomy": "Icon glyph and size wrapper",
+    "foundation": "icons"
+  },
+  {
+    "id": "text",
+    "name": "Text",
+    "category": "components",
+    "href": "https://element-plus.org/en-US/component/text",
+    "kind": "component",
+    "anatomy": "Inline content with optional single-line truncation",
+    "foundationDependency": "typography"
+  },
+  {
+    "id": "border",
+    "name": "Border",
+    "category": "components",
+    "href": "https://element-plus.org/en-US/component/border",
+    "kind": "reference",
+    "anatomy": "Surface, border and inset spacing",
+    "foundation": "borders"
+  },
+  {
+    "id": "layout",
+    "name": "Layout",
+    "category": "layout",
+    "href": "https://element-plus.org/en-US/component/layout",
+    "kind": "component",
+    "anatomy": "Row holding a column with adjustable span offset",
+    "foundationDependency": "grid"
+  },
+  {
+    "id": "layout-container",
+    "name": "Layout Container",
+    "category": "layout",
+    "href": "https://element-plus.org/en-US/component/container",
+    "kind": "component",
+    "anatomy": "Header, main content and footer regions",
+    "foundationDependency": "grid"
+  },
+  {
+    "id": "space",
+    "name": "Space",
+    "category": "layout",
+    "href": "https://element-plus.org/en-US/component/space",
+    "kind": "component",
+    "anatomy": "Items in a horizontal or vertical flow",
+    "foundationDependency": "spacing"
+  },
+  {
+    "id": "scrollbar",
+    "name": "Scrollbar",
+    "category": "layout",
+    "href": "https://element-plus.org/en-US/component/scrollbar",
+    "kind": "component",
+    "anatomy": "Scrollable viewport, rail and thumb",
+    "foundationDependency": null
+  },
+  {
+    "id": "splitter",
+    "name": "Splitter",
+    "category": "layout",
+    "href": "https://element-plus.org/en-US/component/splitter",
+    "kind": "component",
+    "anatomy": "Panels and draggable separator",
+    "foundationDependency": null
+  },
+  {
+    "id": "divider",
+    "name": "Divider",
+    "category": "layout",
+    "href": "https://element-plus.org/en-US/component/divider",
+    "kind": "component",
+    "anatomy": "Separator with a label slot and content alignment",
+    "foundationDependency": "borders"
+  },
+  {
+    "id": "button",
+    "name": "Button",
+    "category": "components",
+    "href": "https://element-plus.org/en-US/component/button",
+    "kind": "component",
+    "anatomy": "Label, surface and optional loading indicator",
+    "foundationDependency": null
+  },
+  {
+    "id": "link",
+    "name": "Link",
+    "category": "components",
+    "href": "https://element-plus.org/en-US/component/link",
+    "kind": "component",
+    "anatomy": "Link label and destination",
+    "foundationDependency": null
+  },
+  {
+    "id": "auto-complete",
+    "name": "Autocomplete",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/autocomplete",
+    "kind": "component",
+    "anatomy": "Input, suggestions popper and option",
+    "foundationDependency": null
+  },
+  {
+    "id": "cascader",
+    "name": "Cascader",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/cascader",
+    "kind": "component",
+    "anatomy": "Trigger, levels of options and selection",
+    "foundationDependency": null
+  },
+  {
+    "id": "checkbox",
+    "name": "Checkbox",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/checkbox",
+    "kind": "component",
+    "anatomy": "Indicator and label",
+    "foundationDependency": null
+  },
+  {
+    "id": "color-picker-panel",
+    "name": "Color Picker Panel",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/color-picker-panel",
+    "kind": "component",
+    "anatomy": "Color selector and channel input",
+    "foundationDependency": null
+  },
+  {
+    "id": "color-picker",
+    "name": "Color Picker",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/color-picker",
+    "kind": "component",
+    "anatomy": "Trigger swatch and color panel",
+    "foundationDependency": null
+  },
+  {
+    "id": "date-picker-panel",
+    "name": "Date Picker Panel",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/date-picker-panel",
+    "kind": "component",
+    "anatomy": "Month controls, weekdays and day grid",
+    "foundationDependency": null
+  },
+  {
+    "id": "date-picker",
+    "name": "Date Picker",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/date-picker",
+    "kind": "component",
+    "anatomy": "Trigger, calendar popper and day",
+    "foundationDependency": null
+  },
+  {
+    "id": "datetime-picker",
+    "name": "DateTime Picker",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/datetime-picker",
+    "kind": "component",
+    "anatomy": "Date grid, time field and confirmation",
+    "foundationDependency": null
+  },
+  {
+    "id": "form",
+    "name": "Form",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/form",
+    "kind": "component",
+    "anatomy": "Form item, label and input",
+    "foundationDependency": null
+  },
+  {
+    "id": "input",
+    "name": "Input",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/input",
+    "kind": "component",
+    "anatomy": "Input wrapper, editable control and label",
+    "foundationDependency": null
+  },
+  {
+    "id": "input-number",
+    "name": "Input Number",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/input-number",
+    "kind": "component",
+    "anatomy": "Numeric field and increment controls",
+    "foundationDependency": null
+  },
+  {
+    "id": "input-tag",
+    "name": "Input Tag",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/input-tag",
+    "kind": "component",
+    "anatomy": "Tag list, text field and remove action",
+    "foundationDependency": null
+  },
+  {
+    "id": "input-otp",
+    "name": "Input OTP",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/input-otp",
+    "kind": "component",
+    "anatomy": "Ordered code cells",
+    "foundationDependency": null
+  },
+  {
+    "id": "mention",
+    "name": "Mention",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/mention",
+    "kind": "component",
+    "anatomy": "Text field, suggestion list and options",
+    "foundationDependency": null
+  },
+  {
+    "id": "radio",
+    "name": "Radio",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/radio",
+    "kind": "component",
+    "anatomy": "Mutually exclusive indicators and labels",
+    "foundationDependency": null
+  },
+  {
+    "id": "rate",
+    "name": "Rate",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/rate",
+    "kind": "component",
+    "anatomy": "Rating marks and selected value",
+    "foundationDependency": null
+  },
+  {
+    "id": "select",
+    "name": "Select",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/select",
+    "kind": "component",
+    "anatomy": "Inset trigger, option list and selection",
+    "foundationDependency": null
+  },
+  {
+    "id": "virtualized-select",
+    "name": "Virtualized Select",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/select-v2",
+    "kind": "component",
+    "anatomy": "Trigger and virtualized option viewport",
+    "foundationDependency": null
+  },
+  {
+    "id": "slider",
+    "name": "Slider",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/slider",
+    "kind": "component",
+    "anatomy": "Track, thumb and value tooltip",
+    "foundationDependency": null
+  },
+  {
+    "id": "switch",
+    "name": "Switch",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/switch",
+    "kind": "component",
+    "anatomy": "Track, thumb and state label",
+    "foundationDependency": null
+  },
+  {
+    "id": "time-picker",
+    "name": "Time Picker",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/time-picker",
+    "kind": "component",
+    "anatomy": "Trigger, time scroller and confirmation",
+    "foundationDependency": null
+  },
+  {
+    "id": "time-select",
+    "name": "Time Select",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/time-select",
+    "kind": "component",
+    "anatomy": "Trigger and discrete time options",
+    "foundationDependency": null
+  },
+  {
+    "id": "transfer",
+    "name": "Transfer",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/transfer",
+    "kind": "component",
+    "anatomy": "Available and selected lists with move actions",
+    "foundationDependency": null
+  },
+  {
+    "id": "tree-select",
+    "name": "TreeSelect",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/tree-select",
+    "kind": "component",
+    "anatomy": "Trigger and hierarchical options",
+    "foundationDependency": null
+  },
+  {
+    "id": "upload",
+    "name": "Upload",
+    "category": "form",
+    "href": "https://element-plus.org/en-US/component/upload",
+    "kind": "component",
+    "anatomy": "File-selection action and local file list",
+    "foundationDependency": null
+  },
+  {
+    "id": "avatar",
+    "name": "Avatar",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/avatar",
+    "kind": "component",
+    "anatomy": "Avatar surface and initials",
+    "foundationDependency": null
+  },
+  {
+    "id": "badge",
+    "name": "Badge",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/badge",
+    "kind": "component",
+    "anatomy": "Host content and count bubble",
+    "foundationDependency": null
+  },
+  {
+    "id": "calendar",
+    "name": "Calendar",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/calendar",
+    "kind": "component",
+    "anatomy": "Month toolbar and date grid",
+    "foundationDependency": null
+  },
+  {
+    "id": "card",
+    "name": "Card",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/card",
+    "kind": "component",
+    "anatomy": "Header, body and independent glass surface",
+    "foundationDependency": null
+  },
+  {
+    "id": "carousel",
+    "name": "Carousel",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/carousel",
+    "kind": "component",
+    "anatomy": "Viewport, content slides and controls",
+    "foundationDependency": null
+  },
+  {
+    "id": "collapse",
+    "name": "Collapse",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/collapse",
+    "kind": "component",
+    "anatomy": "Expandable headers and details areas",
+    "foundationDependency": null
+  },
+  {
+    "id": "descriptions",
+    "name": "Descriptions",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/descriptions",
+    "kind": "component",
+    "anatomy": "Labeled rows and values",
+    "foundationDependency": null
+  },
+  {
+    "id": "empty",
+    "name": "Empty",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/empty",
+    "kind": "component",
+    "anatomy": "Empty-state indicator and description",
+    "foundationDependency": null
+  },
+  {
+    "id": "image",
+    "name": "Image",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/image",
+    "kind": "component",
+    "anatomy": "Image container and media",
+    "foundationDependency": null
+  },
+  {
+    "id": "infinite-scroll",
+    "name": "Infinite Scroll",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/infinite-scroll",
+    "kind": "behavior",
+    "anatomy": "Scrollable region, visible items and end-reached handler",
+    "foundationDependency": null
+  },
+  {
+    "id": "progress",
+    "name": "Progress",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/progress",
+    "kind": "component",
+    "anatomy": "Track, filled indicator and value",
+    "foundationDependency": null
+  },
+  {
+    "id": "result",
+    "name": "Result",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/result",
+    "kind": "component",
+    "anatomy": "Status icon, title and supporting text",
+    "foundationDependency": null
+  },
+  {
+    "id": "skeleton",
+    "name": "Skeleton",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/skeleton",
+    "kind": "component",
+    "anatomy": "Text and leading placeholder shapes",
+    "foundationDependency": null
+  },
+  {
+    "id": "table",
+    "name": "Table",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/table",
+    "kind": "component",
+    "anatomy": "Header, sortable column and data rows",
+    "foundationDependency": null
+  },
+  {
+    "id": "virtualized-table",
+    "name": "Virtualized Table",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/table-v2",
+    "kind": "component",
+    "anatomy": "Column headers and bounded scrolling rows",
+    "foundationDependency": null
+  },
+  {
+    "id": "tag",
+    "name": "Tag",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/tag",
+    "kind": "component",
+    "anatomy": "Status label and background",
+    "foundationDependency": null
+  },
+  {
+    "id": "timeline",
+    "name": "Timeline",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/timeline",
+    "kind": "component",
+    "anatomy": "Milestone markers, line and content",
+    "foundationDependency": null
+  },
+  {
+    "id": "tree",
+    "name": "Tree",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/tree",
+    "kind": "component",
+    "anatomy": "Expandable nodes, children and current row",
+    "foundationDependency": null
+  },
+  {
+    "id": "virtualized-tree",
+    "name": "Virtualized Tree",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/tree-v2",
+    "kind": "component",
+    "anatomy": "Bounded viewport and virtualized nodes",
+    "foundationDependency": null
+  },
+  {
+    "id": "statistic",
+    "name": "Statistic",
+    "category": "data",
+    "href": "https://element-plus.org/en-US/component/statistic",
+    "kind": "component",
+    "anatomy": "Label and number",
+    "foundationDependency": null
+  },
+  {
+    "id": "affix",
+    "name": "Affix",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/affix",
+    "kind": "behavior",
+    "anatomy": "Scroll boundary and sticky content",
+    "foundationDependency": null
+  },
+  {
+    "id": "anchor",
+    "name": "Anchor",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/anchor",
+    "kind": "behavior",
+    "anatomy": "Navigation list and target anchor",
+    "foundationDependency": null
+  },
+  {
+    "id": "backtop",
+    "name": "Backtop",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/backtop",
+    "kind": "behavior",
+    "anatomy": "Scroll target and visible return control",
+    "foundationDependency": null
+  },
+  {
+    "id": "breadcrumb",
+    "name": "Breadcrumb",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/breadcrumb",
+    "kind": "component",
+    "anatomy": "Location links and separators",
+    "foundationDependency": null
+  },
+  {
+    "id": "dropdown",
+    "name": "Dropdown",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/dropdown",
+    "kind": "component",
+    "anatomy": "Trigger, menu and menu item",
+    "foundationDependency": null
+  },
+  {
+    "id": "menu",
+    "name": "Menu",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/menu",
+    "kind": "component",
+    "anatomy": "Navigation list and active item",
+    "foundationDependency": null
+  },
+  {
+    "id": "page-header",
+    "name": "Page Header",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/page-header",
+    "kind": "component",
+    "anatomy": "Back action and title",
+    "foundationDependency": null
+  },
+  {
+    "id": "steps",
+    "name": "Steps",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/steps",
+    "kind": "component",
+    "anatomy": "Step indicators and progress line",
+    "foundationDependency": null
+  },
+  {
+    "id": "tabs",
+    "name": "Tabs",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/tabs",
+    "kind": "component",
+    "anatomy": "Tab triggers and active panel",
+    "foundationDependency": null
+  },
+  {
+    "id": "pagination",
+    "name": "Pagination",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/pagination",
+    "kind": "component",
+    "anatomy": "Previous and next actions with page numbers",
+    "foundationDependency": null
+  },
+  {
+    "id": "segmented",
+    "name": "Segmented",
+    "category": "navigation",
+    "href": "https://element-plus.org/en-US/component/segmented",
+    "kind": "component",
+    "anatomy": "Option labels and selected segment",
+    "foundationDependency": null
+  },
+  {
+    "id": "alert",
+    "name": "Alert",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/alert",
+    "kind": "component",
+    "anatomy": "Semantic icon, title and optional close action",
+    "foundationDependency": null
+  },
+  {
+    "id": "dialog",
+    "name": "Dialog",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/dialog",
+    "kind": "component",
+    "anatomy": "Trigger, overlay, dialog heading and body",
+    "foundationDependency": null
+  },
+  {
+    "id": "drawer",
+    "name": "Drawer",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/drawer",
+    "kind": "component",
+    "anatomy": "Trigger, side surface, form and actions",
+    "foundationDependency": null
+  },
+  {
+    "id": "loading",
+    "name": "Loading",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/loading",
+    "kind": "service",
+    "anatomy": "Content region, mask and spinner",
+    "foundationDependency": null
+  },
+  {
+    "id": "message",
+    "name": "Message",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/message",
+    "kind": "service",
+    "anatomy": "Semantic icon, status text and dismissal",
+    "foundationDependency": null
+  },
+  {
+    "id": "message-box",
+    "name": "Message Box",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/message-box",
+    "kind": "service",
+    "anatomy": "Title, message and cancel or confirm action",
+    "foundationDependency": null
+  },
+  {
+    "id": "notification",
+    "name": "Notification",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/notification",
+    "kind": "service",
+    "anatomy": "Title, description and close action",
+    "foundationDependency": null
+  },
+  {
+    "id": "popconfirm",
+    "name": "Popconfirm",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/popconfirm",
+    "kind": "component",
+    "anatomy": "Trigger, popper and decision actions",
+    "foundationDependency": null
+  },
+  {
+    "id": "popover",
+    "name": "Popover",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/popover",
+    "kind": "component",
+    "anatomy": "Trigger, short title and content",
+    "foundationDependency": null
+  },
+  {
+    "id": "tooltip",
+    "name": "Tooltip",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/tooltip",
+    "kind": "component",
+    "anatomy": "Trigger, tooltip text and placement arrow",
+    "foundationDependency": null
+  },
+  {
+    "id": "tour",
+    "name": "Tour",
+    "category": "feedback",
+    "href": "https://element-plus.org/en-US/component/tour",
+    "kind": "component",
+    "anatomy": "Trigger and step card",
+    "foundationDependency": null
+  },
+  {
+    "id": "config-provider",
+    "name": "Config Provider",
+    "category": "utilities",
+    "href": "https://element-plus.org/en-US/component/config-provider",
+    "kind": "behavior",
+    "anatomy": "Inherited configuration with a compact action",
+    "foundationDependency": null
+  },
+  {
+    "id": "watermark",
+    "name": "Watermark",
+    "category": "utilities",
+    "href": "https://element-plus.org/en-US/component/watermark",
+    "kind": "behavior",
+    "anatomy": "Repeated text layer and content region",
+    "foundationDependency": null
+  }
+]

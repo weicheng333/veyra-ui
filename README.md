@@ -48,8 +48,8 @@ The showcase site runs on the Vite development server (normally `http://localhos
 | `/` | Public landing page. Full-screen hero, material showcase, capabilities, theme preview, and the primary **Explore** entry. |
 | `/explore` | Internal library overview: product positioning and core capabilities. |
 | `/themes` | Theme catalog inside the documentation shell. |
-| `/themes/flat-glass` | Flat Glass detail page (material, specs, app-fit guidance, tabbed quick start). |
-| `/themes/flat-glass/components` | Component gallery for the theme: index sidebar, live samples, usage notes, three usage tabs and mode-specific code snippets. |
+| `/themes/flat-glass` | Compatibility redirect to the component gallery. |
+| `/themes/flat-glass/components` | Component gallery for the theme: categorized sidebar, live samples, usage notes, code snippets and Quick Start. Material documentation is linked here in development. |
 | `/guides/platforms` | Platform usage guidance. |
 | `/guides/component-adapters` | Third-party component-library adapter guidance. |
 | `/roadmap` | Project roadmap (hidden in production builds). |
@@ -124,18 +124,18 @@ Components do not compose themselves. The theme also ships the outer skeleton �
 </div></div>
 ```
 
-Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) are geometry only, so every palette shares one layout. Rules, the full page skeleton and a copy-paste prompt for coding agents: `docs/AI_COMPOSITION.md`.
+Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) provide shared geometry across palettes. The project instructions point to the common design standard. The composition guide describes Flat Glass primitives and an optional example. [UI Kit Showcase v1.2](docs/design-system/UI_KIT_SHOWCASE.md) · [UI Kit implementation rules](docs/design-system/UI_KIT_IMPLEMENTATION.md) · [Flat Glass composition guide](docs/design-system/AI_COMPOSITION.md)
 
 ## V1 implementation status
 
 - Implemented: SpaceX-inspired official landing page, internal library overview, theme catalog/detail pages, platform guide, third-party adapter guide, roadmap page, native CSS theme entry, Element Plus CSS adapter.
 - Implemented color palettes: Smoked (V5 default), Rose and Polar Lavender (light, exact 110deg gradient) are three peer color themes of `theme-flat-glass`, switched with `data-palette`; none is a separate theme, component or page.
-- Implemented third-party CSS adapters: Element Plus (Vue, live demo in the showcase) and Arco Design Vue (`@arco-design/web-vue >=2.50.0 <3`: Button / Divider / Table / Skeleton + overlay tokens). Neither library is bundled in the theme package; Arco's React package renders different DOM and is not covered by this adapter.
-- Component gallery has three usage tabs (Native CSS / Element Plus / Arco Design Vue); the Arco tab previews adapter-compatible Arco DOM without installing Arco in the showcase. The theme detail page carries a tabbed quick start with per-mode install commands and import order (native CSS, Element Plus, Arco Design Vue), plus a single shared block for the three peer color palettes.
+- Element Plus is the optional third-party CSS adapter and is demonstrated in the showcase. Consumer applications install the library separately.
+- The component gallery organizes Native CSS and Element Plus examples in one directory, with one example per component. Quick Start in the gallery offers both integration paths.
 - Verified locally: `pnpm typecheck`, `pnpm build`, production preview, all routes, explore-to-internal navigation, browser back/forward, mobile menu, locale switch, and responsive widths at 1440px, 390px and 320px.
 - Typography: Smiley Sans (self-hosted display), Inter (self-hosted UI/body), DM Mono (self-hosted metadata/code); rebalanced type scale with larger small text and smaller display headings.
 - Draft: many component specifications; component samples are illustrative and still require design review.
 - Not implemented yet: JSON-to-CSS code generation, Figma/SwiftUI/Compose/React Native adapters, npm publishing pipeline, automated visual regression.
 - Deferred by agreement: new-style-from-reference workflow and image-to-code reconstruction history.
 
-See `docs/PROJECT_CONTEXT.md`, `docs/ARCHITECTURE.md`, and `docs/ROADMAP.md` before continuing development.
+See the [documentation index](docs/README.md) for architecture, design specifications, guides, plans, and engineering reports.

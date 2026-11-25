@@ -2,29 +2,27 @@
   "name": "layout",
   "title": "Layout & page rhythm",
   "category": "layout",
-  "summary": "Outer skeleton for composed pages: container width, section rhythm, stack/row/grid, display typography and stats. Components alone never compose into a page — these classes carry the rhythm that the official site uses, so consumers and AI assistants do not have to invent margins.",
+  "summary": "Optional Flat Glass layout primitives for container width, section rhythm, stack and grid, display typography and summaries. Select the primitives that suit the content and interactions.",
   "anatomy": [
     {
       "part": "container",
       "class": ".fg-container",
-      "description": "Centred content column (max 1180px) with 48px inline padding, collapsing to 24px below 820px.",
-      "required": true
+      "description": "Centred content column (max 1180px) with a 48px inline inset. At 820px and below it uses the current --fg-space-5 value (20px)."
     },
     {
       "part": "page",
       "class": ".fg-page",
-      "description": "Vertical page padding: 32px top, 54px bottom."
+      "description": "Vertical page padding: --fg-space-6 (24px) above and --fg-section-gap (54px) below."
     },
     {
       "part": "section",
       "class": ".fg-section",
-      "description": "A content block; consecutive sections are separated by 54px.",
-      "required": true
+      "description": "An optional content block. Consecutive sections use --fg-section-gap (54px)."
     },
     {
       "part": "stack",
       "class": ".fg-stack / .fg-stack--tight / .fg-stack--loose",
-      "description": "Vertical flow with 16px / 8px / 32px gaps."
+      "description": "Vertical flow with 16px / 8px / 24px gaps."
     },
     {
       "part": "row",
@@ -34,7 +32,7 @@
     {
       "part": "grid",
       "class": ".fg-grid--2 / --3 / --4 / --auto / --sidebar",
-      "description": "Column grids (24px gap). --auto uses minmax(240px, 1fr); --sidebar is 216px + fluid, used with .fg-sidebar."
+      "description": "Column grids use --fg-grid-gap (20px). The auto grid uses minmax(240px, 1fr). The sidebar variant pairs a 216px track with a fluid track and stacks below the theme breakpoint."
     },
     {
       "part": "eyebrow",
@@ -59,7 +57,7 @@
     {
       "part": "stats",
       "class": ".fg-stat-row > .fg-stat > .fg-stat-value",
-      "description": "Inline metric row with 32px gaps."
+      "description": "Inline metric row with --fg-space-6 (24px) gaps."
     }
   ],
   "tokens": [
@@ -87,14 +85,14 @@
   ],
   "rules": [
     "These classes are geometry only: no palette overrides them, so all three color themes share one layout.",
-    "Never hand-write margin/padding on page-level blocks; use the stack/section/container classes so the rhythm stays consistent.",
+    "Prefer shared spacing tokens and choose the layout primitives that suit the page.",
     "Do not put layout classes on the glass material itself — wrap the material instead (grid > card), otherwise overflow:hidden and the diagonal edge lighting clip the radius.",
-    "Display type belongs to the theme: use .fg-page-title instead of a bespoke font-size, otherwise the page stops reading as Veyra."
+    "Use .fg-page-title for the Flat Glass display treatment and shared Core type roles for application UI."
   ],
   "example": "<div class=\"fg-container\">\n  <div class=\"fg-page\">\n    <div class=\"fg-section\">\n      <p class=\"fg-eyebrow\"><span class=\"fg-eyebrow-line\"></span>Design system</p>\n      <h1 class=\"fg-page-title\">Ship the <em>glass</em>, keep the skeleton.</h1>\n      <p class=\"fg-lead\">One rhythm for every palette.</p>\n    </div>\n    <div class=\"fg-section\">\n      <h2 class=\"fg-section-title\">Surfaces</h2>\n      <div class=\"fg-grid fg-grid--3\">\n        <div class=\"fg-card\"><div class=\"fg-stack fg-stack--tight\">…</div></div>\n        <div class=\"fg-card\"><div class=\"fg-stack fg-stack--tight\">…</div></div>\n        <div class=\"fg-card\"><div class=\"fg-stack fg-stack--tight\">…</div></div>\n      </div>\n    </div>\n  </div>\n</div>",
   "a11y": [
     "Layout wrappers are presentational: use real landmark elements (header/nav/main/section) instead of generic divs where structure matters.",
-    "Keep exactly one h1 (.fg-page-title) per page and step down to h2 (.fg-section-title) for blocks.",
+    "Use a semantic page heading and step down through section headings. Apply the display classes where appropriate.",
     "Repeated sections must keep the same heading level so screen-reader navigation stays predictable.",
     "The lead measure of 510px exists to keep line length readable; do not widen it for long copy."
   ],

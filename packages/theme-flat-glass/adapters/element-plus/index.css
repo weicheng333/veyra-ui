@@ -4,10 +4,9 @@
  * Supported peer range: element-plus >=2.8.0 <3.
  * This file styles Element Plus DOM; it does not bundle Element Plus.
  *
- * Palette-driven colors: every color below resolves through a --fg-* hook
- * declared in css/index.css. The defaults equal the original V5 adapter
- * values, so the smoked palette renders exactly as before, while a light
- * palette (e.g. polar-lavender) can repaint Element Plus by overriding hooks.
+ * Palette-driven colors resolve through the --fg-* hooks in css/index.css.
+ * Independent cards and major overlays share the V5 material. Controls and
+ * short-lived feedback use quieter surfaces.
  */
 /* Element Plus reads its colours from --el-* variables. Mapping them to the
    theme's palette hooks means a palette applied to :root *or* to any
@@ -24,6 +23,12 @@
   --el-color-primary-light-8: var(--fg-accent-light-8, #fde0d0);
   --el-color-primary-light-9: var(--fg-accent-light-9, #fff0e7);
   --el-color-primary-dark-2: var(--fg-accent-dark-2, #d9540d);
+  /* Focus is neutral, never accent-coloured: Element Plus derives its focus
+     rings from --el-color-primary by default, which paints an orange border. */
+  --el-input-focus-border-color: var(--fg-focus-light, #d4d6e0);
+  --el-select-input-focus-border-color: var(--fg-focus-light, #d4d6e0);
+  --el-input-tag-input-focus-border-color: var(--fg-focus-light, #d4d6e0);
+  --el-pagination-hover-color: var(--fg-focus-light, #d4d6e0);
   --el-bg-color: var(--fg-surface-deep, #202024);
   --el-bg-color-page: var(--fg-canvas, #171719);
   --el-bg-color-overlay: var(--fg-surface-base, #29292e);
@@ -40,33 +45,52 @@
   --el-border-radius-round: 999px;
 }
 
-/* Buttons */
-.el-button:not(.is-text):not(.is-link) {
-  border: 1px solid transparent;
-  background: var(--fg-glass-background, linear-gradient(135deg, var(--fg-surface-base, #29292e), var(--fg-surface-lower-right, #2e2e33)));
-  color: var(--fg-text-primary, #e7e7e9);
-  box-shadow: var(--fg-shadow-v5, 0 6px 13px rgba(0,0,0,.28), inset 0 1px 0 rgba(0,0,0,.2));
-  transition: filter 180ms ease, transform 180ms ease, color 180ms ease, box-shadow 180ms ease;
+/* Element Plus applies these variables to its own hover, active and disabled
+   states. Keep round, dashed, grouped and loading behavior in the library. */
+.el-button--primary { --fg-ep-button-tone: var(--fg-accent-primary); }
+.el-button--success { --fg-ep-button-tone: var(--fg-status-success); }
+.el-button--warning { --fg-ep-button-tone: var(--fg-status-warning); }
+.el-button--danger { --fg-ep-button-tone: var(--fg-status-danger); }
+.el-button--info { --fg-ep-button-tone: var(--fg-text-secondary); }
+.el-button:not(.is-text, .is-link) {
+  --el-button-text-color: var(--fg-text-regular);
+  --el-button-bg-color: var(--fg-surface-tint-start);
+  --el-button-border-color: var(--fg-ep-button-tone, var(--fg-border-strong));
+  --el-button-hover-text-color: var(--fg-text-primary);
+  --el-button-hover-bg-color: var(--fg-fill-light);
+  --el-button-hover-border-color: var(--fg-ep-button-tone, var(--fg-button-hover-border));
+  --el-button-active-text-color: var(--fg-text-primary);
+  --el-button-active-bg-color: var(--fg-fill-lighter);
+  --el-button-active-border-color: var(--el-button-hover-border-color);
+  --el-button-disabled-text-color: var(--fg-text-muted);
+  --el-button-disabled-bg-color: var(--fg-surface-tint-start);
+  --el-button-disabled-border-color: var(--fg-divider);
+  box-shadow: none;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
-.el-button:not(.is-text):not(.is-link):hover {
-  color: var(--fg-button-hover-text, #fff);
-  border-color: var(--fg-button-hover-border, rgba(190, 191, 198, 0.38));
-  background: var(--fg-glass-background);
-  filter: brightness(1.08);
-  box-shadow: var(--fg-hover-glow);
+.el-button:is(.is-plain, .is-dashed):not(.is-text, .is-link) {
+  --el-button-bg-color: transparent;
 }
-.el-button:not(.is-text):not(.is-link):active { transform: translateY(1px); filter: brightness(.96); }
-.el-button--primary:not(.is-text):not(.is-link) {
-  color: #fff;
-  background: var(--fg-accent-gradient, linear-gradient(135deg, #f56a1c, #d9540d));
-  border-color: rgba(255,255,255,.12);
-  box-shadow: 0 5px 14px var(--fg-accent-shadow, rgba(217,84,13,.25)), inset 0 1px 0 rgba(255,255,255,.22);
+.el-button:not(.is-text, .is-link):focus-visible {
+  outline: 2px solid var(--fg-focus-light);
+  outline-offset: 2px;
 }
-.el-button:not(.is-text):not(.is-link):focus-visible {
-  outline: none;
-  box-shadow: var(--fg-focus-glow);
+
+/* Keep white labels readable on a solid accent, including the brightest
+   hover state of the smoked palette. Older engines keep the outlined style. */
+@supports (color: color-mix(in srgb, black, white)) {
+  .el-button--primary:not(.is-text, .is-link, .is-plain, .is-dashed) {
+    --el-button-text-color: #fff;
+    --el-button-bg-color: color-mix(in srgb, var(--fg-accent-primary) 76%, black);
+    --el-button-border-color: var(--el-button-bg-color);
+    --el-button-hover-text-color: #fff;
+    --el-button-hover-bg-color: color-mix(in srgb, var(--fg-accent-primary) 78%, black);
+    --el-button-hover-border-color: var(--el-button-hover-bg-color);
+    --el-button-active-text-color: #fff;
+    --el-button-active-bg-color: color-mix(in srgb, var(--fg-accent-primary) 70%, black);
+    --el-button-active-border-color: var(--el-button-active-bg-color);
+  }
 }
-.el-button.is-disabled, .el-button.is-disabled:hover { opacity: .45; }
 
 /* Inputs and textareas */
 .el-input__wrapper, .el-select__wrapper {
@@ -74,9 +98,13 @@
   box-shadow: inset 0 1px 0 rgba(0,0,0,.24), inset 0 -1px 0 rgba(255,255,255,.055), 0 0 0 1px var(--fg-border-strong, #4a4a52) !important;
   border-radius: 10px;
 }
-.el-input__wrapper.is-focus, .el-select__wrapper.is-focused {
+.el-input__wrapper:is(.is-focus, :focus-within),
+.el-select__wrapper.is-focused,
+.el-textarea .el-textarea__inner:focus {
   box-shadow: inset 0 1px 0 rgba(0,0,0,.24), 0 0 0 1px var(--fg-focus-light, #d4d6e0), 0 0 6px var(--fg-focus-halo, rgba(212,214,224,.2)) !important;
 }
+.el-input .el-input__inner:focus,
+.el-textarea .el-textarea__inner:focus { outline: none; }
 .el-input__inner, .el-textarea__inner { color: var(--fg-text-primary, #e7e7e9); }
 .el-input__inner::placeholder, .el-textarea__inner::placeholder { color: var(--fg-placeholder, #85858e); }
 .el-textarea__inner {
@@ -85,11 +113,63 @@
   border-radius: 10px;
   box-shadow: inset 0 1px 0 rgba(0,0,0,.24);
 }
-.el-textarea__inner:focus { border-color: var(--fg-focus-light, #d4d6e0); box-shadow: inset 0 1px 0 rgba(0,0,0,.24), 0 0 6px var(--fg-focus-halo, rgba(212,214,224,.2)); }
+.el-textarea .el-textarea__inner:focus { border-color: transparent; }
+
+/* Element Plus paints focus outlines from --el-color-primary on many widgets.
+   One catch-all keeps every focused el-* element on the neutral ring, including
+   ones whose selector we do not enumerate below. */
+[class^="el-"]:focus-visible,
+[class*=" el-"]:focus-visible {
+  outline: none !important;
+  box-shadow: var(--fg-focus-soft, inset 0 1px 0 rgba(0, 0, 0, .24), 0 0 0 1px rgba(212, 214, 224, .6), 0 0 6px rgba(212, 214, 224, .24)) !important;
+}
+/* Nested text fields sit inside a .el-input__wrapper / .el-select__wrapper that
+   already carries the focus halo. The catch-all above also matches the inner
+   input (its class starts with "el-"), which paints a SECOND rectangle around
+   the text — the "middle box" seen in date/text inputs. Cancel it so focus
+   feedback stays on the outer capsule only. */
+.el-input__inner:focus-visible,
+.el-textarea__inner:focus-visible,
+.el-select__input:focus-visible,
+.el-range-editor .el-input__inner:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+/* The remaining cases put the ring in box-shadow or a border rather than an
+   outline, so they need their own declarations. */
+.el-anchor__link:focus-visible,
+.el-table .caret-wrapper:focus-visible,
+.el-table__expand-icon:focus-visible,
+.el-table__column-filter-trigger:focus-visible,
+.el-pagination .btn-prev:focus-visible,
+.el-pagination .btn-next:focus-visible,
+.el-pagination .el-pager li:focus-visible,
+.el-table-filter__bottom button:focus-visible,
+.el-color-predefine__color-selector:focus-visible,
+.el-color-hue-slider__thumb:focus-visible,
+.el-color-svpanel__cursor:focus-visible,
+.el-color-alpha-slider__thumb:focus-visible,
+.el-color-picker:focus-visible:not(.is-disabled) .el-color-picker__trigger,
+.el-radio-button__original-radio:focus-visible + .el-radio-button__inner {
+  outline: none !important;
+  box-shadow: var(--fg-focus-soft, inset 0 1px 0 rgba(0, 0, 0, .24), 0 0 0 1px rgba(212, 214, 224, .6), 0 0 6px rgba(212, 214, 224, .24)) !important;
+}
+.el-color-picker.is-focused .el-color-picker__trigger {
+  box-shadow: var(--fg-focus-soft, inset 0 1px 0 rgba(0, 0, 0, .24), 0 0 0 1px rgba(212, 214, 224, .6), 0 0 6px rgba(212, 214, 224, .24)) !important;
+}
+.el-input-otp__input-field:focus-within,
+.el-input-tag.is-focused,
+.el-date-editor.is-focus .el-input__wrapper,
+.el-range-editor.is-active,
+.el-cascader .el-input.is-focus .el-input__wrapper {
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.24), 0 0 0 1px var(--fg-focus-light, #d4d6e0),
+    0 0 6px var(--fg-focus-halo, rgba(212, 214, 224, 0.24)) !important;
+}
 
 /* Cards, tags and switches */
 .el-card {
   --el-card-bg-color: var(--fg-surface-base, #29292e);
+  --el-box-shadow-light: var(--fg-shadow-v5);
   background: var(--fg-glass-background);
   border: 1px solid transparent;
   color: var(--fg-text-primary, #e7e7e9);
@@ -133,31 +213,40 @@
 .el-dialog__header, .el-drawer__header { color: var(--fg-text-primary, #e7e7e9); border-bottom: 1px solid var(--fg-divider, rgba(255,255,255,.07)); }
 .el-dialog__body, .el-drawer__body { color: var(--fg-text-regular, #c5c5ca); }
 
-/* Popper content can be teleported to body. This selector is intentionally global. */
-.fg-ep-popper.el-popper, .el-select__popper.el-popper, .el-picker__popper.el-popper {
-  background: var(--fg-glass-background, linear-gradient(135deg, var(--fg-surface-base, #29292e), var(--fg-surface-lower-right, #2e2e33)));
-  border: 1px solid transparent;
+/* Short-lived poppers need an opaque surface and one boundary. Match the
+   arrow to the popup while leaving Element Plus in charge of its placement. */
+.el-popper:is(.is-light, .is-dark, .fg-ep-popper),
+.el-popover.el-popper.is-dark {
+  --el-fill-color-blank: var(--fg-surface-base);
+  background: var(--fg-surface-base);
+  border: 1px solid var(--fg-border-strong);
   border-radius: 12px;
   color: var(--fg-text-primary, #e7e7e9);
   box-shadow: var(--fg-popper-shadow, 0 12px 30px rgba(0,0,0,.42));
 }
-.fg-ep-popper .el-select-dropdown__item { color: var(--fg-table-text, #d9d9de); }
-.fg-ep-popper .el-select-dropdown__item.hover, .fg-ep-popper .el-select-dropdown__item:hover { background: var(--fg-popper-hover-bg, rgba(255,255,255,.07)); }
-.fg-ep-popper .el-select-dropdown__item.selected { color: var(--fg-accent-light-3, #f89155); }
+.el-popper:is(.is-light, .is-dark, .fg-ep-popper) > .el-popper__arrow::before {
+  background: var(--fg-surface-base);
+  border-color: var(--fg-border-strong);
+}
+.el-popper .el-select-dropdown__item:not(.is-disabled) { color: var(--fg-text-regular); }
+.el-popper .el-select-dropdown__item:is(.hover, .is-hovering, :hover):not(.is-disabled) {
+  background: var(--fg-popper-hover-bg);
+}
+.el-popper .el-select-dropdown__item:is(.selected, .is-selected):not(.is-disabled) {
+  background: var(--fg-accent-soft);
+  color: var(--fg-text-primary);
+  font-weight: 600;
+}
 
 /* Inner rim on Element Plus material surfaces, matching the native ::before rim.
    Only `.el-card` is static by default; the other surfaces are already positioned
-   (drawer uses absolute for its slide-in, poppers absolute, toasts fixed) and
-   overriding their position would break their animation and placement. */
+   by the library, and overriding their position would break their placement. */
 .el-card { position: relative; }
 .el-card::before,
 .el-dialog::before,
 .el-drawer::before,
-.el-message::before,
-.el-notification::before,
-.fg-ep-popper.el-popper::before,
-.el-select__popper.el-popper::before,
-.el-picker__popper.el-popper::before {
+.el-message-box::before,
+.el-tour__content::before {
   content: "";
   position: absolute;
   inset: 1.5px;
@@ -167,16 +256,398 @@
   z-index: 0;
 }
 
-/* Messages and notifications are overlays, so they take the glass material. */
+/* Flat Card opts into the same quiet surface as a nested card. Keep ElCard's
+   slots, shadow API and DOM. An overlay still starts a separate surface. */
+.el-card.fg-appearance--flat,
+:is(.fg-glass, .fg-card, .fg-panel, .fg-list-item, .fg-credit-card, .el-card, .el-dialog, .el-drawer, .el-message-box, .el-tour__content) .el-card {
+  --el-box-shadow-light: none;
+  background: var(--fg-surface-tint-start);
+  border-color: var(--fg-surface-border);
+  box-shadow: none;
+}
+.el-card.fg-appearance--flat::before,
+:is(.fg-glass, .fg-card, .fg-panel, .fg-list-item, .fg-credit-card, .el-card, .el-dialog, .el-drawer, .el-message-box, .el-tour__content) .el-card::before {
+  content: none;
+}
+
+/* Keep feedback readable above the page with one flat surface and a shadow. */
 .el-message,
+.el-message.is-plain,
 .el-notification {
-  background: var(--fg-glass-background, linear-gradient(135deg, var(--fg-surface-base, #29292e), var(--fg-surface-lower-right, #2e2e33)));
-  border: 1px solid transparent;
+  background: var(--fg-surface-base);
+  border: 1px solid var(--fg-border-strong);
   color: var(--fg-text-primary, #e7e7e9);
-  box-shadow: var(--fg-shadow-v5, 0 6px 13px rgba(0,0,0,.28));
+  box-shadow: var(--fg-popper-shadow);
   border-radius: 12px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .el-button { transition: none !important; }
+}
+
+/* Data display */
+.el-collapse {
+  --el-collapse-border-color: var(--fg-divider);
+  --el-collapse-header-bg-color: var(--fg-surface-tint-start);
+  --el-collapse-header-text-color: var(--fg-text-primary);
+  --el-collapse-content-bg-color: transparent;
+  --el-collapse-content-text-color: var(--fg-text-regular);
+}
+.el-collapse-item__header, .el-collapse-item__content { padding-inline: 12px; }
+.el-descriptions { --el-descriptions-table-border: 1px solid var(--fg-divider); }
+.el-descriptions .el-descriptions__body { background: transparent; }
+.el-descriptions .el-descriptions__label.el-descriptions__cell.is-bordered-label {
+  background: var(--fg-surface-tint-start);
+  color: var(--fg-text-secondary);
+}
+.el-progress .el-progress-bar__outer { background: var(--fg-surface-base); }
+.el-progress:not(.is-success, .is-warning, .is-exception) .el-progress-bar__inner { background: var(--fg-accent-primary); }
+.el-progress .el-progress__text { color: var(--fg-text-regular); }
+.el-timeline .el-timeline-item__tail { border-color: var(--fg-border-strong); }
+.el-timeline .el-timeline-item__node:not([class*="el-timeline-item__node--primary"], [class*="el-timeline-item__node--success"], [class*="el-timeline-item__node--warning"], [class*="el-timeline-item__node--danger"], [class*="el-timeline-item__node--info"]) { background: var(--fg-accent-primary); }
+.el-timeline .el-timeline-item__content { color: var(--fg-text-regular); }
+.el-statistic {
+  --el-statistic-title-color: var(--fg-text-secondary);
+  --el-statistic-content-color: var(--fg-text-primary);
+}
+.el-empty { --el-empty-description-color: var(--fg-text-secondary); }
+.el-empty .el-empty__description p { color: var(--fg-text-secondary); }
+.el-skeleton {
+  --el-skeleton-color: var(--fg-skeleton-start);
+  --el-skeleton-to-color: var(--fg-skeleton-mid);
+}
+.el-skeleton .el-skeleton__item.fg-skeleton-line {
+  height: 8px;
+  border-radius: var(--fg-radius-pill);
+}
+.el-skeleton.is-animated .el-skeleton__item.fg-skeleton-line {
+  background: linear-gradient(90deg, var(--fg-skeleton-start), var(--fg-skeleton-mid), var(--fg-skeleton-end));
+  background-size: 200% 100%;
+  animation: fg-shimmer 1.4s ease-in-out infinite;
+}
+.el-skeleton .el-skeleton__item.fg-skeleton-dot {
+  width: 26px;
+  height: 26px;
+  border-radius: var(--uds-radius-compact, 8px);
+  background: var(--fg-skeleton-dot);
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .el-skeleton.is-animated .el-skeleton__item,
+  .el-skeleton.is-animated .el-skeleton__item.fg-skeleton-line { animation: none; }
+}
+.el-badge .el-badge__content--danger { border-color: var(--fg-surface-base); }
+
+/* Data navigation */
+.el-tree {
+  --el-tree-node-hover-bg-color: var(--fg-surface-tint-start);
+  --el-tree-text-color: var(--fg-text-regular);
+  --el-tree-expand-icon-color: var(--fg-text-secondary);
+  --el-tree-node-content-height: 34px;
+  background: transparent;
+}
+.el-tree .el-tree-node__content { border-radius: var(--fg-radius-compact); }
+.el-tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+  background: var(--fg-accent-soft);
+  color: var(--fg-text-primary);
+}
+.el-tree .el-tree-node:focus-visible > .el-tree-node__content {
+  box-shadow: inset 0 0 0 1px var(--fg-focus-light);
+}
+
+.el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-button-bg-color: var(--fg-surface-tint-start);
+  --el-pagination-button-disabled-bg-color: transparent;
+  --el-pagination-text-color: var(--fg-text-regular);
+  --el-pagination-hover-color: var(--fg-text-primary);
+}
+.el-pagination .el-pager li {
+  border-radius: var(--fg-radius-compact);
+}
+.el-pagination .el-pager li.is-active {
+  background: var(--fg-accent-soft);
+  color: var(--fg-text-primary);
+}
+.el-pagination .el-pager li:focus-visible {
+  outline: 1px solid var(--fg-focus-light);
+  outline-offset: -1px;
+}
+
+.el-steps .el-step__head:is(.is-wait, .is-process) {
+  border-color: var(--fg-border-strong);
+}
+.el-steps .el-step__icon.is-text { background: var(--fg-surface-base); }
+.el-steps .el-step__head.is-process .el-step__icon.is-text {
+  border-color: var(--fg-accent-primary);
+  background: var(--fg-accent-soft);
+}
+.el-steps .el-step__title.is-process { color: var(--fg-text-primary); }
+.el-steps .el-step__title.is-wait { color: var(--fg-text-secondary); }
+
+.el-tabs .el-tabs__nav-wrap::after { background: var(--fg-divider); }
+.el-tabs .el-tabs__active-bar { background: var(--fg-accent-primary); }
+.el-tabs .el-tabs__item { color: var(--fg-text-secondary); }
+.el-tabs .el-tabs__item:is(.is-active, :hover) { color: var(--fg-text-primary); }
+.el-tabs .el-tabs__item:focus-visible { box-shadow: 0 0 0 1px var(--fg-focus-light) inset; }
+.el-tabs .el-tabs__content { color: var(--fg-text-regular); }
+
+/* Inline feedback stays on a quiet surface; icons carry semantic color. */
+.el-alert {
+  --el-alert-border-radius-base: var(--fg-radius-compact);
+  --el-alert-bg-color: var(--fg-surface-tint-start);
+  background: var(--fg-surface-tint-start);
+  border: 1px solid var(--fg-divider);
+  color: var(--fg-text-primary);
+}
+.el-alert.el-alert:is(.is-light, .is-dark) { background: var(--fg-surface-tint-start); }
+.el-alert .el-alert__description,
+.el-message .el-message__content,
+.el-notification .el-notification__content { color: var(--fg-text-regular); }
+.el-notification .el-notification__title { color: var(--fg-text-primary); }
+
+.el-alert--info,
+.el-message--info,
+.el-notification { --fg-feedback-color: var(--fg-text-secondary); }
+.el-message--primary,
+.el-notification:has(.el-notification--primary) { --fg-feedback-color: var(--fg-accent-primary); }
+.el-alert--success,
+.el-message--success,
+.el-notification:has(.el-notification--success) { --fg-feedback-color: var(--fg-status-success); }
+.el-alert--warning,
+.el-message--warning,
+.el-notification:has(.el-notification--warning) { --fg-feedback-color: var(--fg-status-warning); }
+.el-alert--error,
+.el-message--error,
+.el-notification:has(.el-notification--error) { --fg-feedback-color: var(--fg-status-danger); }
+.el-alert .el-alert__icon,
+.el-message .el-message__icon,
+.el-notification .el-notification__icon { color: var(--fg-feedback-color, var(--fg-text-secondary)); }
+
+.el-alert .el-alert__close-btn,
+.el-message .el-message__closeBtn,
+.el-notification .el-notification__closeBtn { color: var(--fg-text-secondary); }
+.el-alert .el-alert__close-btn:hover,
+.el-message .el-message__closeBtn:hover,
+.el-notification .el-notification__closeBtn:hover { color: var(--fg-text-primary); }
+
+/* Form controls */
+.el-checkbox {
+  --el-checkbox-text-color: var(--fg-text-regular);
+  --el-checkbox-bg-color: var(--fg-surface-base);
+  --el-checkbox-input-border: 1px solid var(--fg-border-strong);
+  --el-checkbox-input-border-color-hover: var(--fg-focus-light);
+  --el-checkbox-checked-bg-color: var(--fg-accent-primary);
+  --el-checkbox-checked-input-border-color: var(--fg-accent-primary);
+  --el-checkbox-checked-text-color: var(--fg-text-primary);
+  --el-checkbox-disabled-input-fill: var(--fg-surface-tint-start);
+  --el-checkbox-disabled-border-color: var(--fg-divider);
+}
+.el-radio {
+  --el-radio-text-color: var(--fg-text-regular);
+  --el-radio-input-bg-color: var(--fg-surface-base);
+  --el-radio-input-border: 1px solid var(--fg-border-strong);
+  --el-radio-input-border-color-hover: var(--fg-focus-light);
+}
+.el-radio .el-radio__input.is-checked + .el-radio__label { color: var(--fg-text-primary); }
+.el-checkbox .el-checkbox__input input:focus-visible + .el-checkbox__inner,
+.el-radio .el-radio__input input:focus-visible + .el-radio__inner {
+  outline: 1px solid var(--fg-focus-light);
+  outline-offset: 3px;
+}
+
+.el-slider {
+  --el-slider-main-bg-color: var(--fg-accent-primary);
+  --el-slider-runway-bg-color: var(--fg-surface-base);
+  --el-slider-stop-bg-color: var(--fg-border-strong);
+  --el-slider-disabled-color: var(--fg-text-muted);
+}
+.el-slider .el-slider__button { background: var(--fg-surface-base); }
+.el-slider .el-slider__button-wrapper:focus-visible { outline: none; }
+.el-slider .el-slider__button-wrapper:focus-visible .el-slider__button {
+  outline: 1px solid var(--fg-focus-light);
+  outline-offset: 3px;
+}
+
+.el-input-number :is(.el-input-number__increase, .el-input-number__decrease) {
+  background: var(--fg-surface-tint-start);
+  border-color: var(--fg-divider);
+  color: var(--fg-text-regular);
+}
+.el-input-number :is(.el-input-number__increase, .el-input-number__decrease):hover:not(.is-disabled) {
+  color: var(--fg-text-primary);
+}
+.el-input-number :is(.el-input-number__increase, .el-input-number__decrease).is-disabled {
+  color: var(--fg-text-muted);
+}
+
+/* Data and navigation */
+.el-segmented {
+  --el-segmented-bg-color: var(--fg-surface-tint-start);
+  --el-segmented-color: var(--fg-text-regular);
+  --el-segmented-item-hover-bg-color: var(--fg-accent-soft);
+  --el-segmented-item-hover-color: var(--fg-text-primary);
+  --el-segmented-item-selected-bg-color: var(--fg-accent-soft);
+  --el-segmented-item-selected-color: var(--fg-text-primary);
+}
+.el-segmented .el-segmented__item-selected { box-shadow: inset 0 0 0 1px var(--fg-border-strong); }
+
+.el-result .el-result__icon :is(.icon-success, .icon-warning, .icon-error, .icon-info) {
+  fill: var(--fg-result-icon);
+}
+.el-result .el-result__icon .icon-success { --fg-result-icon: var(--fg-status-success); }
+.el-result .el-result__icon .icon-warning { --fg-result-icon: var(--fg-status-warning); }
+.el-result .el-result__icon .icon-error { --fg-result-icon: var(--fg-status-danger); }
+.el-result .el-result__icon .icon-info { --fg-result-icon: var(--fg-text-secondary); }
+.el-result .el-result__title p { color: var(--fg-text-primary); }
+.el-result .el-result__subtitle p { color: var(--fg-text-regular); }
+
+.el-breadcrumb .el-breadcrumb__inner:is(.is-link, :has(a)),
+.el-breadcrumb .el-breadcrumb__inner a { color: var(--fg-text-regular); }
+.el-breadcrumb .el-breadcrumb__inner.is-link:hover,
+.el-breadcrumb .el-breadcrumb__inner a:hover,
+.el-breadcrumb .el-breadcrumb__item:last-child .el-breadcrumb__inner { color: var(--fg-text-primary); }
+.el-breadcrumb .el-breadcrumb__separator { color: var(--fg-text-muted); }
+
+/* Catalog controls share the theme's inset surface and focus treatment. */
+.el-input-tag,
+.el-input-otp__item,
+.el-color-picker__trigger,
+.el-color-picker-panel,
+.el-date-picker-panel,
+.el-cascader-panel,
+.el-transfer-panel,
+.el-calendar {
+  --el-fill-color-blank: var(--fg-surface-base);
+  --el-fill-color-light: var(--fg-surface-tint-start);
+  --el-border-color-light: var(--fg-divider);
+  color: var(--fg-text-primary);
+}
+.el-input-tag,
+.el-input-otp__item {
+  background-color: var(--fg-surface-base);
+  box-shadow: inset 0 0 0 1px var(--fg-border-strong);
+}
+.el-input-tag:focus-within,
+.el-input-otp__item:focus {
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--fg-focus-light), 0 0 6px var(--fg-focus-halo);
+}
+.el-form .el-form-item__label { color: var(--fg-text-regular); }
+.el-rate { --el-rate-fill-color: var(--fg-status-warning); --el-rate-void-color: var(--fg-border-strong); }
+.el-avatar { --el-avatar-bg-color: var(--fg-surface-base); --el-avatar-text-color: var(--fg-text-primary); }
+.el-link { --el-link-text-color: var(--fg-text-regular); --el-link-hover-text-color: var(--fg-text-primary); }
+.el-text.el-text--info { --el-text-color: var(--fg-text-secondary); }
+.el-scrollbar { --el-scrollbar-bg-color: var(--fg-text-secondary); --el-scrollbar-hover-bg-color: var(--fg-text-primary); }
+.el-splitter {
+  --el-border-color-light: var(--fg-divider);
+  --el-fill-color-light: var(--fg-surface-tint-start);
+}
+.el-transfer-panel, .el-calendar { background: var(--fg-surface-base); }
+.el-calendar-table td.is-selected { background: var(--fg-accent-soft); }
+.el-calendar-table .el-calendar-day:hover { background: var(--fg-surface-tint-start); }
+.el-upload-list__item:hover { background-color: var(--fg-surface-tint-start); }
+
+.el-table-v2 {
+  --el-table-bg-color: var(--fg-surface-base);
+  --el-table-header-bg-color: var(--fg-surface-base);
+  --el-table-border-color: var(--fg-divider);
+  --el-table-row-hover-bg-color: var(--fg-surface-tint-start);
+  --el-table-text-color: var(--fg-text-regular);
+  --el-table-header-text-color: var(--fg-text-primary);
+}
+.el-tree-v2 .el-tree-node.is-current > .el-tree-node__content { background: var(--fg-accent-soft); }
+
+.el-menu {
+  --el-menu-bg-color: transparent;
+  --el-menu-text-color: var(--fg-text-regular);
+  --el-menu-hover-bg-color: var(--fg-surface-tint-start);
+  --el-menu-active-color: var(--fg-accent-primary);
+  --el-menu-border-color: var(--fg-divider);
+}
+.el-anchor { --el-anchor-bg-color: transparent; --el-anchor-color: var(--fg-text-regular); }
+.el-backtop {
+  --el-backtop-bg-color: var(--fg-surface-base);
+  --el-backtop-hover-bg-color: var(--fg-surface-lower-right);
+  --el-backtop-text-color: var(--fg-text-primary);
+}
+.el-page-header .el-page-header__content { color: var(--fg-text-primary); }
+.el-page-header .el-page-header__back { color: var(--fg-text-regular); }
+.el-carousel .el-carousel__arrow { background: var(--fg-surface-base); color: var(--fg-text-primary); }
+.el-image .el-image__placeholder, .el-image .el-image__error { background: var(--fg-surface-base); }
+
+.el-loading-mask { background-color: var(--fg-overlay-mask); }
+.el-loading-mask .el-loading-spinner .path { stroke: var(--fg-accent-primary); }
+.el-message-box,
+.el-tour .el-tour__content {
+  background: var(--fg-glass-background);
+  border: 1px solid transparent;
+  border-radius: var(--fg-radius-card);
+  box-shadow: var(--fg-overlay-shadow);
+  color: var(--fg-text-primary);
+}
+.el-message-box .el-message-box__title,
+.el-tour .el-tour__title { color: var(--fg-text-primary); }
+.el-message-box .el-message-box__message,
+.el-tour .el-tour__body { color: var(--fg-text-regular); }
+.el-tour .el-tour__arrow { background: var(--fg-surface-base); }
+.el-popper .el-popover__title { color: var(--fg-text-primary); }
+.el-popper .el-dropdown-menu__item:not(.is-disabled) { color: var(--fg-text-regular); }
+.el-popper .el-dropdown-menu__item:not(.is-disabled):is(:hover, :focus) {
+  background: var(--fg-popper-hover-bg);
+  color: var(--fg-text-primary);
+}
+
+/* Picker panels share the quiet overlay, including inline panel variants. */
+.el-date-picker,
+.el-date-range-picker,
+.el-time-panel,
+.el-date-picker-panel {
+  --el-datepicker-text-color: var(--fg-text-regular);
+  --el-datepicker-off-text-color: var(--fg-text-muted);
+  --el-datepicker-header-text-color: var(--fg-text-primary);
+  --el-datepicker-border-color: var(--fg-divider);
+  --el-datepicker-inner-border-color: var(--fg-divider);
+  --el-datepicker-inrange-bg-color: var(--fg-accent-soft);
+  --el-datepicker-inrange-hover-bg-color: var(--fg-fill-light);
+  --el-datepicker-hover-text-color: var(--fg-text-primary);
+  --el-datepicker-active-color: var(--fg-accent-primary);
+  --el-datepicker-icon-color: var(--fg-text-regular);
+}
+.el-date-picker-panel,
+.el-picker-panel.el-date-picker.is-border {
+  border-radius: var(--fg-radius-standard);
+  background: var(--fg-surface-base);
+}
+/* The popup paints the rounded surface. Keep its arrow and nested time list free to overflow. */
+.el-picker__popper .el-picker-panel.el-date-picker,
+.el-picker__popper .el-date-picker > .el-picker-panel__footer,
+.el-popper .el-color-picker-panel {
+  background-color: transparent;
+}
+.el-transfer-panel {
+  --el-transfer-panel-border-color: var(--fg-divider);
+  --el-transfer-panel-header-bg-color: var(--fg-fill-light);
+  border-radius: var(--fg-radius-compact);
+}
+.el-color-picker__trigger,
+.el-input-tag,
+.el-input-otp__item {
+  border-radius: var(--fg-radius-compact);
+}
+.el-color-picker:focus-visible .el-color-picker__trigger {
+  outline: 1px solid var(--fg-focus-light);
+  outline-offset: 2px;
+}
+.el-form-item.is-error :is(.el-input__wrapper, .el-select__wrapper) {
+  box-shadow: inset 0 0 0 1px var(--fg-status-danger) !important;
+}
+.el-form-item.is-error :is(.el-input__wrapper, .el-select__wrapper):focus-within {
+  box-shadow: inset 0 0 0 1px var(--fg-status-danger), 0 0 6px var(--fg-focus-halo) !important;
+}
+.el-input__wrapper.is-disabled,
+.el-input.is-disabled .el-input__wrapper,
+.el-select__wrapper.is-disabled {
+  color: var(--fg-text-muted);
+  background: var(--fg-surface-tint-start) !important;
 }

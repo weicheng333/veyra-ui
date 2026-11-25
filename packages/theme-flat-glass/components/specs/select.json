@@ -79,9 +79,9 @@
       "description": "Wrapper border lightens; popper is closed."
     },
     "focusVisible": {
-      "description": "Accent border on the wrapper and visible focus on the active option.",
+      "description": "Neutral focus light and halo on the wrapper. The open option list retains keyboard and selected indicators.",
       "tokens": {
-        "boxShadow": "0 0 0 1px #f56a1c"
+        "boxShadow": "0 0 0 1px rgba(212, 214, 224, 0.60)"
       }
     },
     "pressed": {
@@ -96,10 +96,11 @@
   },
   "tokens": {
     "surface": "#29292e",
-    "popperSurface": "--fg-glass-background",
+    "popperSurface": "--fg-surface-base",
     "selectedText": "#f89155",
-    "focus": "#f56a1c",
-    "radius": "--el-border-radius-base"
+    "focus": "--fg-focus-light",
+    "radius": "--el-border-radius-base",
+    "popperShadow": "--fg-popper-shadow"
   },
   "accessibility": {
     "role": "combobox",
@@ -115,13 +116,13 @@
       "Pass popper-class so the teleported dropdown receives the theme.",
       "Provide a label; placeholder is not a label.",
       "Use one accent only: the selected option is highlighted; do not also paint the trigger with the glass material.",
-      "The closed trigger is an inset slot (C tier); only the open popper takes the glass material (A tier)."
+      "The closed trigger is an inset slot (C tier); the open popper uses an opaque quiet surface (B tier)."
     ]
   },
   "examples": {
     "elementPlus": "<el-select v-model=\"device\" popper-class=\"fg-ep-popper\">\n  <el-option label=\"Living room\" value=\"living\" />\n</el-select>",
     "html": "<label class=\"demo-label\" for=\"device\">Device</label>\n<select id=\"device\" class=\"fg-select\">\n  <option>Living room</option>\n</select>"
   },
-  "materialTier": "C-inset-closed/A-glass-popper",
+  "materialTier": "C-inset-closed/B-surface-popper",
   "paletteScopeWarning": "The popper is teleported to <body>, outside any local [data-palette] ancestor. If a palette is applied to a sub-tree, the open dropdown falls back to the default smoked palette. Apply data-palette to <html>/<body> for a page-wide palette, or sync the attribute onto the teleport target."
 }

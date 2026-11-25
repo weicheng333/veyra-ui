@@ -3,11 +3,17 @@
 ## Project mission
 Build and maintain **Veyra UI**, a framework-agnostic UI design system with multiple independently publishable visual themes. The repository is a pnpm Monorepo. The official website is **Veyra Design System**, a Vue 3 + TypeScript + Vite application. npm scope: `@veyra-ui`; current version: `0.3.0`. Repositories: primary Yunxiao Codeup `veyraui` in the Beijing Region organization (remote `codeup`, `veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git`, default branch `main`, test branch `develop`); GitHub mirror `weicheng333/veyra-ui` (remote `origin`) is kept in sync for public pushes.
 
+## Task routing and reuse
+
+Before editing, open the matching standards and real usage examples in the [task and capability routes](docs/guides/AGENT_ROUTING.md). Identify the existing implementation, applicable constraint and observable acceptance check. Inspect available wrappers and installed APIs before adding dependencies or duplicating behavior. On changes to dependencies, wrappers or standards, update the affected route and run `pnpm check:agent-routes`. Review the actual diff and correct violations before reporting completion.
+
+For a visual Chat profile export or an explicitly requested design handoff integration, load [Design Integration & Validation](.agents/skills/veyra-design-integration/SKILL.md). A sample, a verification-only request, or a missing package permits inspection only.
+
 ## Current product scope (V1)
 1. A public official landing page at `/` with a full-screen, SpaceX-inspired presentation and an **Explore** entry.
 2. An internal library overview at `/explore` explaining product positioning and core capabilities.
 3. An official website with a theme catalog at `/themes`.
-4. A theme detail page for each available style (material, specs, install) plus a dedicated component gallery page with live samples, usage notes and Native/Element Plus code tabs.
+4. Theme details, Native CSS and Element Plus quick start, and one categorized component gallery with reusable examples and code.
 5. Platform usage guidance (CSS/Web, Vue, React, Figma, SwiftUI, Android Compose; clearly distinguish implemented adapters from guidance/planned adapters).
 6. Third-party component-library integration guidance and a working Element Plus adapter demonstration.
 7. A project roadmap and handoff context so a future coding agent can continue the work.
@@ -17,6 +23,18 @@ Do not implement or add detailed documentation for the previously discussed topi
 - Workflow for creating entirely new visual styles from reference images.
 - Historical image-to-code reconstruction diary.
 These are deferred for a later discussion. Do not silently reintroduce them into V1 navigation or roadmap scope.
+
+## Design System and UI Kit work
+
+Read [UI Kit Showcase v1.2](docs/design-system/UI_KIT_SHOWCASE.md) before creating or changing any UI Kit, Foundation, component, adapter, or theme. Follow the [implementation sequence](docs/design-system/UI_KIT_IMPLEMENTATION.md#新增与修改物料的执行顺序) and [verification checklist](docs/design-system/UI_KIT_IMPLEMENTATION.md#验证清单). For Flat Glass, also read the linked material and composition guides.
+
+- For a theme change, read [Theme Design Specification](docs/design-system/THEME_DESIGN.md) and the theme’s Material Application Policy. Declare language roles and depth in the existing theme schema. Derive appearance controls from implemented material recipes and preserve stable IDs, routes, palette keys, CSS selectors and Element Plus APIs.
+- Before generating or changing component appearances, follow [Component Appearance Compatibility](docs/design-system/COMPONENT_APPEARANCE.md). Analyze anatomy and each candidate against the theme policy and actual recipes, regenerate the coverage matrix, and verify affected runtime states. Use the matrix as the source of Showcase appearance options.
+- Before coding, determine a single v1.2 owner, check for existing Token, material and component definitions, and verify the actual Element Plus version. A visual-only variant stays with its component. Patterns and business examples reference existing definitions. Supply appearance switches only for actual alternatives. For new themes, resolve the shared Foundations roles first, then document theme material scope, fallbacks, and compatibility.
+- Compare a new or changed preview with the closest Foundation. Record one [ownership decision](docs/design-system/UI_KIT_IMPLEMENTATION.md#目录条目的职责判定) in the catalog and cover any overlapping subject with a distinct, browser-tested component behavior. When resuming work, use the catalog entry and its test to recover this decision.
+- Use the shared Preview → Toolbar → Detail Panel structure in `MaterialShowcaseContainer.vue`. Reuse `FoundationSection.vue` and `FoundationTokens.vue` for Foundations and `GallerySample.vue` for the catalog. Render real components, disclose technical values on demand, and verify overlays at their actual mount point. Use Element Plus Icons for authored UI examples.
+- Run `pnpm check:design-system` for design system changes. For rendering, behavior, Token mapping, or adapter changes, also run `pnpm typecheck` and `pnpm check:design-system:browser`, then inspect the screenshots for the affected examples. Record actual browser results and any unverified scope before describing a visual task as complete.
+- When changing rules, use the [change process](docs/design-system/UI_KIT_IMPLEMENTATION.md#规范变更流程) and sync affected code, examples, tests, and compatibility notes.
 
 ## Architecture decisions
 - Use pnpm workspaces (Monorepo).
@@ -34,14 +52,15 @@ These are deferred for a later discussion. Do not silently reintroduce them into
 ## Development rules
 - Keep package boundaries clear. Do not put website-only dependencies in theme packages.
 - Do not change approved V5 material values without a documented change and visual review.
-- Do not claim an adapter exists for a platform unless a working adapter is included. For V1, native CSS, the Element Plus CSS adapter and the Arco Design **Vue** CSS adapter (`@arco-design/web-vue`) are implemented. `@arco-design/web-react` has different DOM and is NOT covered; React itself uses the framework-agnostic CSS (no React component library is shipped). Figma, SwiftUI, Compose, and React Native are guidance/planned mappings only.
+- Native CSS and the Element Plus CSS adapter are implemented. React uses framework-agnostic CSS. Figma, SwiftUI, Compose, and React Native are guidance or planned mappings.
 - i18n strings in `apps/showcase/src/i18n/locales/*.ts` are compiled by vue-i18n. Never start a message with `@`, `$` or `|` — a leading `@` is parsed as linked-message syntax and crashes the page. Use the `{'@'}` literal or rephrase, and keep exact scoped package names in code blocks.
+- Use full V5 glass for independent objects and substantial overlays. Use quiet surfaces for nested cards, short feedback, poppers, and skeletons. Use flat actions for regular button groups, inset surfaces for inputs, and reserve the native glass button for standalone actions.
 - Prefer semantic tokens and small reusable component recipes over duplicated page-level CSS.
 - When adding a component adapter, document the supported third-party library and tested version range.
-- The component gallery has exactly three usage tabs: Native CSS, Element Plus, Arco Design Vue (`?mode=arco-vue`). Usage mode and color palette are independent axes: a new third-party adapter may get its own tab, but every color palette must keep repainting all samples in every mode. The Arco tab previews Arco Vue DOM shape via `arco-preview.css`; do not add `@arco-design/web-vue` as a showcase dependency (its stylesheet carries a global normalize pass).
-- Quick start belongs below the hero on the theme detail page (`/themes/flat-glass`) and has its own three usage tabs (Native CSS / Element Plus / Arco Design Vue), mirrored into that page's `?mode=` only. Give each mode its own install command, app-entry import order (library CSS → theme CSS → adapter) and first component snippet; keep one shared, mode-independent block for the three peer color palettes. The component gallery does not repeat the quick start, and no single color palette gets its own quick-start block. Quick-start tabs and gallery usage tabs are **independent page-local state**: never carry the selected mode across the route (the "Explore components" link stays mode-neutral), because that silently forces the gallery open in a third-party tab the reader did not pick. Only an explicit `?mode=` on the gallery route may seed the gallery tab.
-- The sticky component-gallery sidebar has a back-to-top control (`ThemeDetailSidebar.vue`) placed as the LAST child of the aside (`#components > aside > button`, bottom of the panel): it appears after scrolling and collapses to an arrow icon when the sidebar is collapsed.
-- `/guides/platforms` only states WHICH platforms are satisfied: glass cards (`fg-card`) grouped by stack — Native CSS / Vue 3 / React — each with its support status. Do not re-add per-framework install or code tutorials there (they live in the theme detail quick-start), and do not re-add EP/Arco tutorial sections or live demos to `/guides/component-adapters` (it keeps only the architecture flow, the library status table, the compatibility caution card and one visual-testing explainer card). Each adapter's supported version range + verified version is stated inside the corresponding third-party component's quick-start install block on the theme detail page (`element-plus ≥2.8.0 <3`, verified 2.9.x; `@arco-design/web-vue ≥2.50.0 <3`, verified 2.59.0) — not as a separate explainer card.
+- Flat Glass UI Kit Showcase lives at `/themes/flat-glass/components` and follows `docs/design-system/UI_KIT_SHOWCASE.md`. The 82-entry Element Plus 2.14.7 inventory maps to 78 component previews and four Foundations references. Use actual Element Plus previews and retain existing Native CSS comparisons. Foundations, Style Materials, Components and Patterns & Examples share the same palette switch. Show Extended Components only when a qualifying reusable interface exists.
+- Quick start is an alternate view of the component gallery. The gallery opens on examples. Integration tabs are local to Quick start. Style Materials is public within the UI Kit. The legacy material notes route is linked in development only.
+- The UI Kit shares a sticky top-level section navigation and one responsive material index. Components use the seven categories in v1.2 §4. Input, Select, Switch and Checkbox belong to Form & Data Entry. The fourth entry `Style-Extended Components` links to the existing Patterns & Examples while no qualifying Extended Component exists.
+- The platform guide shows supported stacks. The adapter guide shows library status, the CSS mapping flow, and compatibility and visual testing guidance. Element Plus is exercised in the showcase. Keep install steps in the theme quick start and adapter documentation.
 - Check overlay/teleported popup behavior in the target library; do not assume scoped CSS reaches teleported DOM.
 - Branch & release flow: `develop` is the **remote** Codeup integration branch, not a local working branch. Local development runs `pnpm dev` on `localhost:5173` and never triggers CI. Never accumulate local work on `develop` — branch off it with short-lived, lowercase-hyphen names: `feat/`, `fix/`, `docs/`, `refactor/`, `chore/` (e.g. `feat/add-rose-palette`). Delete the branch after merge. Pushing to remote `develop` deploys staging via `.workflow/staging.yml` (`triggerEvents: push`); a merge request into `main` deploys production via `.workflow/prod.yml` (`triggerEvents: mergeRequestMerged`). `main` is a protected branch in Codeup: direct push and force push are denied, merge via MR only. `test.cursortrial.top` is the staging site (`DEPLOY_ENV=staging`, `/var/www/veyra/staging`) — the test/staging naming mismatch is intentional and must not be renamed without updating deploy.sh, ci-publish.sh, Nginx and both pipelines together.
 - Keep docs in sync with package exports and actual implementation.
@@ -50,19 +69,17 @@ These are deferred for a later discussion. Do not silently reintroduce them into
 ## Commands
 - `pnpm install`
 - `pnpm dev`
-- `pnpm build` (Turborepo; local cache, no key required)
+- `pnpm build` (static design gate, then Turborepo build)
 - `pnpm typecheck` (Turborepo)
+- `pnpm check:design-system` (read-only design contracts, Token checks, coverage, and composition rules)
+- `pnpm check:design-system:browser` (build, run production Showcase checks, save visual evidence)
 - `bash scripts/ci-publish.sh` — release entry point (env: `DEPLOY_ENV`, `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_KEY_B64`, optional `DEPLOY_SHA`)
 
 ## Deployment contract
-- `scripts/ci-publish.sh` runs in CI: decode the per-environment key → `ssh mkdir -p <env>/releases/.incoming-<sha>` → `rsync -rlptz --delete` (never `-a`: it tries to chown as a non-root user) → call the server-side script.
-- `scripts/deploy.sh` runs on the ECS (`/var/www/veyra/deploy.sh`) and is the single source of truth: verify `index.html` + `assets/`, atomically swap `current` (`ln -sfn` + `mv -Tf`), run a four-probe health check (`/`, hashed main JS, `/themes/flat-glass/components`, `/explore`, all through `curl -k --resolve <host>:443:127.0.0.1`), auto-rollback on failure, keep the 5 newest releases. Manual firefighting and the pipeline must go through this same script — never add release logic to the pipeline YAML.
-- `prod` deploys as `deploy-prod`, `staging` as `deploy-staging`; filesystem ownership enforces the boundary and `deploy.sh` re-checks the identity.
-- `.workflow/staging.yml` / `.workflow/prod.yml` are Yunxiao Flow YAML pipelines and stay thin: one job, `corepack enable` + `pnpm build` in the same step (turbo needs a real pnpm binary), then `bash scripts/ci-publish.sh`.
-- A `type: codeup` source in Flow YAML must use the **HTTPS** clone URL `https://veyraxplus-cn-beijing.devops.aliyuncs.com/codeup/veyraui.git` (Codeup page → 克隆/下载 → HTTPS). The console rejects the SSH form (`veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git`) with `codeup代码源不支持ssh地址，请使用http协议` and `endpoint地址格式不正确`. SSH is only for local git remotes. Both pipelines were created and validated in the Beijing Region console on 2026-11-09 (`veyra-staging` = pipeline 1408574, `veyra-prod` = 1408575), each with four variables and `DEPLOY_KEY_B64` in private mode.
-- Full contract, rollback procedure and troubleshooting table: `docs/DEPLOYMENT.md`.
+
+Follow the [deployment contract](docs/guides/DEPLOYMENT.md) for pipeline, identity, atomic release, health check and rollback rules.
 
 ## Before finishing a task
 1. Summarize changed files and behavior.
-2. Update `docs/PROJECT_CONTEXT.md` and `docs/ROADMAP.md` if project status or tasks changed.
+2. Update `docs/planning/PROJECT_CONTEXT.md` and `docs/planning/ROADMAP.md` if project status or tasks changed.
 3. State what was actually verified and what still needs local testing.

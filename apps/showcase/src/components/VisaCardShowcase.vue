@@ -1,7 +1,7 @@
 <template>
   <div class="fg-credit-card fg-scan--horizontal" aria-hidden="true">
     <div class="fg-credit-card-top">
-      <span class="fg-credit-card-chip"></span>
+      <span class="fg-credit-card-chip fg-metallic-highlight"></span>
       <span class="fg-credit-card-contactless">)))</span>
     </div>
     <div class="fg-credit-card-number">4242 4242 4242 4242</div>

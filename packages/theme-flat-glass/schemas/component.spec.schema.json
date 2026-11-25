@@ -4,20 +4,6 @@
   "title": "Veyra component specification",
   "description": "A theme-owned component recipe: anatomy, variants, sizes, interaction states, tokens, accessibility contract and examples.",
   "type": "object",
-  "required": [
-    "id",
-    "name",
-    "status",
-    "category",
-    "summary",
-    "anatomy",
-    "variants",
-    "sizes",
-    "states",
-    "tokens",
-    "accessibility",
-    "examples"
-  ],
   "properties": {
     "$schema": {
       "type": "string"
@@ -42,7 +28,10 @@
         "basic",
         "form",
         "data",
-        "feedback"
+        "feedback",
+        "navigation",
+        "layout",
+        "utility"
       ]
     },
     "summary": {
@@ -67,10 +56,23 @@
           },
           "required": {
             "type": "boolean"
+          },
+          "class": {
+            "type": "string",
+            "minLength": 1
           }
         },
         "additionalProperties": false
       }
+    },
+    "appearanceRecipes": {
+      "type": "object",
+      "minProperties": 1,
+      "properties": {
+        "elementPlus": { "$ref": "#/$defs/appearanceRecipes" },
+        "native": { "$ref": "#/$defs/appearanceRecipes" }
+      },
+      "additionalProperties": false
     },
     "variants": {
       "type": "array",
@@ -109,10 +111,7 @@
         "type": "object",
         "required": [
           "id",
-          "label",
-          "height",
-          "paddingX",
-          "fontSize"
+          "label"
         ],
         "properties": {
           "id": {
@@ -146,9 +145,34 @@
           },
           "class": {
             "type": "string"
+          },
+          "width": {
+            "$ref": "#/$defs/dimension"
+          },
+          "minWidth": {
+            "$ref": "#/$defs/dimension"
+          },
+          "aspectRatio": {
+            "type": "string",
+            "pattern": "^\\d+(\\.\\d+)?\\s*/\\s*\\d+(\\.\\d+)?$"
           }
         },
-        "additionalProperties": false
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "height",
+              "paddingX",
+              "fontSize"
+            ]
+          },
+          {
+            "required": [
+              "width",
+              "aspectRatio"
+            ]
+          }
+        ]
       }
     },
     "density": {
@@ -183,50 +207,69 @@
       }
     },
     "states": {
-      "type": "object",
-      "required": [
-        "default",
-        "hover",
-        "focusVisible",
-        "pressed",
-        "disabled"
-      ],
-      "properties": {
-        "default": {
-          "$ref": "#/$defs/state"
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "default"
+          ],
+          "properties": {
+            "default": {
+              "$ref": "#/$defs/state"
+            },
+            "hover": {
+              "$ref": "#/$defs/state"
+            },
+            "focusVisible": {
+              "$ref": "#/$defs/state"
+            },
+            "pressed": {
+              "$ref": "#/$defs/state"
+            },
+            "disabled": {
+              "$ref": "#/$defs/state"
+            },
+            "loading": {
+              "$ref": "#/$defs/state"
+            }
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/state"
+          }
         },
-        "hover": {
-          "$ref": "#/$defs/state"
-        },
-        "focusVisible": {
-          "$ref": "#/$defs/state"
-        },
-        "pressed": {
-          "$ref": "#/$defs/state"
-        },
-        "disabled": {
-          "$ref": "#/$defs/state"
-        },
-        "loading": {
-          "$ref": "#/$defs/state"
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
         }
-      },
-      "additionalProperties": false
+      ]
     },
     "tokens": {
-      "type": "object",
-      "minProperties": 1,
-      "additionalProperties": {
-        "type": "string"
-      }
+      "oneOf": [
+        {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1
+        }
+      ]
     },
     "accessibility": {
       "type": "object",
       "required": [
-        "role",
-        "keyboard",
-        "focus",
-        "contrast"
+        "role"
       ],
       "properties": {
         "role": {
@@ -251,7 +294,20 @@
           }
         }
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "keyboard",
+            "focus"
+          ]
+        },
+        {
+          "required": [
+            "notes"
+          ]
+        }
+      ]
     },
     "examples": {
       "type": "object",
@@ -270,10 +326,101 @@
         }
       },
       "additionalProperties": false
+    },
+    "materialTier": {
+      "enum": [
+        "A-glass",
+        "B-surface",
+        "C-flat",
+        "C-inset",
+        "C-inset-closed/A-glass-popper",
+        "C-inset-closed/B-surface-popper"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "material": {
+      "type": "string",
+      "minLength": 1
+    },
+    "shapeRole": {
+      "type": "string",
+      "minLength": 1
+    },
+    "content": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "a11y": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "pendingDecisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "example": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paletteScopeWarning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "paletteValues": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "string"
+        }
+      }
     }
   },
   "additionalProperties": false,
   "$defs": {
+    "appearanceRecipes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["appearance", "scopes", "styleMaterials", "evidence"],
+        "properties": {
+          "appearance": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "scopes": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "styleMaterials": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "evidence": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "type": "string", "minLength": 1 } },
+          "previewClass": { "type": "string", "pattern": "^[a-zA-Z0-9_-]*$" },
+          "scopeKind": { "enum": ["component", "region"] },
+          "policyRegion": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "tokens": { "type": "array", "uniqueItems": true, "items": { "type": "string", "pattern": "^--" } },
+          "verifiedBy": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
     "dimension": {
       "type": "string",
       "pattern": "^-?[0-9]+(\\.[0-9]+)?(px|rem|em|%)$"
@@ -296,5 +443,66 @@
       },
       "additionalProperties": false
     }
-  }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "id",
+        "status",
+        "name",
+        "category",
+        "summary",
+        "anatomy",
+        "variants",
+        "states",
+        "tokens",
+        "accessibility",
+        "examples"
+      ],
+      "properties": {
+        "states": {
+          "type": "object"
+        },
+        "tokens": {
+          "type": "object"
+        }
+      }
+    },
+    {
+      "required": [
+        "id",
+        "status",
+        "material",
+        "shapeRole",
+        "content",
+        "states",
+        "materialTier"
+      ],
+      "properties": {
+        "states": {
+          "type": "array"
+        }
+      }
+    },
+    {
+      "required": [
+        "name",
+        "category",
+        "summary",
+        "anatomy",
+        "tokens",
+        "rules",
+        "example",
+        "a11y"
+      ],
+      "properties": {
+        "category": {
+          "const": "layout"
+        },
+        "tokens": {
+          "type": "array"
+        }
+      }
+    }
+  ]
 }

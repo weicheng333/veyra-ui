@@ -114,36 +114,47 @@ Parked as an optional item; it depends on real demand. Safe boundary: hue, lumin
 - [x] Publish and roll back by hand through the real release contract (`scripts/ci-publish.sh` → `scripts/deploy.sh`: atomic symlink swap, health-checked, auto-rollback on failure, 5 releases retained). See `docs/guides/DEPLOYMENT.md`.
 - [x] Verify the first pipeline-driven deployment end to end: staging `veyra-staging` #9 (2026-11-11, 1m26s, `develop` push) and prod `veyra-prod` #2 (2026-11-11, 1m44s, triggered by merging MR #1 `develop → main` with Fast-forward-only). Both switched `current` to `9852df58…` (owned by `deploy-staging` / `deploy-prod`) with all health checks 200. Note: `main` is a protected branch — direct pushes are rejected (`PermissionDenied`), so production releases must go through a merge request. Cloudflare cache invalidation after a release remains unverified until the ICP filing is granted.
 
-## Veyrui Ecosystem · 七阶段路线图
+## 主题规范
 
-本节扩展生态交付计划。上述 V1 发布与视觉历史继续作为原项目记录。[生态 PRD](VEYRUI_ECOSYSTEM_PRD.md) · [技术架构](../architecture/ECOSYSTEM_ARCHITECTURE.md)
+Flat Glass 已迁入 UI Kit Showcase v1.1。四个模块和三套配色共用原展示路由，82 条官方条目可查阅，保留 Native CSS 对照。适配标记基于选择器和共享样式，逐组件全变体及跨 Element Plus 版本的回归矩阵尚未建立。[产物规范](../design-system/UI_KIT_SHOWCASE.md) · [适配覆盖](../design-system/ADAPTER_COVERAGE.md)
 
-第一批交付 Flat Glass 0.3.0 元数据、`proposal-1` 历史规则和本地 SQLite 原型。[第一批验收报告](../reports/IMPLEMENTATION_BATCH_1_REPORT.md)
+Flat Glass 的主题元数据、组合规则与 Validator 已完成本地包验证，三套配色已完成 Chrome 桌面与移动验收。[主题与组合校验验收](../reports/DESIGN_SYSTEM_VERIFICATION.md)
 
-第二批通过 D12、E21、E22、E23 的本地验收。D12 使用已批准的 `proposal-2` 判断实际玻璃承载层，并支持 `proposal-1` 重放。Engine 已验证项目生命周期与需求快照、来源权利与撤权、作业租约与隔离缓存。[第二批验收报告](../reports/IMPLEMENTATION_BATCH_2_REPORT.md)
+通用设计规范已按四级组织，根目录 `AGENTS.md` 已接入，`pnpm check:design-system` 提供只读验收入口。[规范与验收范围](../design-system/UI_KIT_SHOWCASE.md)
 
-第三批交付 D13 离线包入口与浏览器视觉基线、E24 引用绑定事务、E25 本地确认及 E26 基础服务；此后补验了真实 macOS 交互批准与取消。[第三批验收报告](../reports/IMPLEMENTATION_BATCH_3_REPORT.md)
+### Foundations 重构与验收
 
-第四批实现 E30–E32。GitHub 匿名元数据查询完成真实联调，Figma 和上传来源完成受控回放。统一检索通过音乐、金融标注样本与本地接口验收。真实授权 Figma 文件和 E40 字节导入等待后续验证。[第四批验收报告](../reports/IMPLEMENTATION_BATCH_4_REPORT.md)
+九类物料已在 `/themes/flat-glass/components?section=foundations` 重构。继续使用原导航锚点、中英文、三套平级配色和现有 V5 参数。
 
-第五批实现 E40–E41。本地 PNG 导入、授权交付、Receipt 和结构分析已通过真文件测试；外部字节及结构化来源采用受控回放。真实 Figma 联调仍待验证。后续任务等待授权。[第五批验收报告](../reports/IMPLEMENTATION_BATCH_5_REPORT.md)
+| 模块 | 已交付 |
+| --- | --- |
+| Colors · Typography | 四组语义色板、复制和样例文字对比度；Aa、八级排版和使用同一 UI 字体的实际筛选表格。 |
+| Iconography · Spacing & Sizing · Radius | 官方图标和可操作状态；按实际像素的间距标尺、双适配控件实测高度；圆角标尺和卡片、字段、对话框。 |
+| Borders & Shadows · Effects | 分隔线、控件焦点和浮层阴影；真实 V5、渐变回退、背景切换和实际遮罩。 |
+| Layout & Grid · Motion | 三列和列表详情，实时读取列数与间距；可触发控件反馈、浮层显隐、加载及减少动效。 |
 
-第六批实现 E50–E52。按页参考包、蓝图校验和 Owner 管理事务通过本地自动化测试。Blueprint 的真实 macOS 批准、设为当前及撤回已通过，Phase 6 等待授权。[第六批验收报告](../reports/IMPLEMENTATION_BATCH_6_REPORT.md)
+本地生产构建在 Chrome 158 中通过 320、390、820、821、1440px 与三套配色的 15 种组合，另通过剪贴板、直接锚点、键盘焦点、减少动效以及组件画廊 Select 和 Drawer 的实测。设计系统检查 46 项、类型检查与构建通过。
 
-| 阶段与目标 | 范围及前置依赖 | 交付物 | 独立验收 | 风险与处理 |
-| --- | --- | --- | --- | --- |
-| 1 · Design System 扩展 | 以现有主题、20 份规格和材质规范作基线，建立只读 metadata 投影和组合规则 | 版本化主题/组件清单、规则、验证器及正反例 | 对独立玻璃与嵌套玻璃返回不同结果；批准的 V5、三配色、EP 弹层与现有导出回归通过 | 旧 schema 与既有字段不同；兼容读取并比较发布包 |
-| 2 · Engine 基础 | 依赖已评审对象/接口契约，可与阶段 1 独立排期 | Workspace/Project（含项目列表与需求快照存取）、单 Owner 与项目绑定、来源注册、缓存、任务租约及 CLI | 用合成来源重试同一写入只产生一份结果，重启可续跑，同一 Owner 跨项目越权读取被拒 | 单机任务争用；记录负载再决定分库或独立 worker |
-| 3 · 来源与检索 | 依赖 2，准备 GitHub 公开授权样本、Figma 授权文件及上传样本 | 三类首版来源、查询分解、排序及出处清单（Mobbin 可选） | 用户不提供链接也能按页面任务获得候选；测试失权、限流、零命中与单源失败 | 平台变更；停用相应能力并返回缺口 |
-| 4 · 分析与布局提取 | 依赖 2–3 的授权快照 | Asset 导入、受控交付与回执、结构解析、截图证据、宿主推断提交接口 | 对照标注样本定位区域和层级；单图无法确认的交互/断点均标为推断 | 解析误判；保存原定位、方法与人工复核 |
-| 5 · Blueprint Generator | 依赖 2–4 和可追溯需求；先用已记录的宿主决策样本验收 | 按页 Pack、页面图、导航、断点、决策记录、审核及 current 事务切换 | 同一主题生成音乐队列与金融流水两套不同交互；拒绝悬空引用，空证据有解释 | 退化为模板；按任务覆盖与理由验收 |
-| 6 · Agent 与 MCP | 依赖 1、5，准备双宿主测试账户 | 独立 Skill、20 项工具 Schema、实施规格与 ValidationRecord、CLI/API 映射、宿主配置说明 | Codex 与 Claude Code 分别完成发现、选材、校验与导出；撤销文件授权后拒绝交付与视觉提取 | 宿主版本差异；协商能力并记录降级 |
-| 7 · 端到端验证与发布 | 依赖 1–6、来源许可及独立发布授权 | 两领域演练报告、兼容矩阵、版本清单及回退指引 | 按 PRD 音乐样本从空 Workspace 到规格导出、历史改选；撤权素材不能导出，官网与主题包可独立构建；回退至前一契约版本可重放 | 服务或规则版本错配；固定包、规则及 Pack revision，分模块发布 |
+后续将九个模块纳入 `pnpm check:design-system:browser`，覆盖 320、390、820、821、1280、1920px 与三套配色的 18 种组合。静态检查扩至 53 项，根构建先运行静态检查。人工截图清单与复测指令集中在 [浏览器回归与视觉审查](../../tests/fixtures/visual-baseline.md)。
 
-阶段 1 冻结 CompositionNode 与规则诊断样本。阶段 2 建立隔离、撤权、清除和并发恢复测试；阶段 3 测量冷/热搜索，阶段 4 测量各格式解析上限，并分别提交预算供审核。阶段 6 以已审核的共同契约完成双宿主重放。阶段 7 汇总同一机器和样本条件下的回归结果，尚无批准阈值的性能指标记录为待验。详细方法见[本地非功能验收](../architecture/ECOSYSTEM_ARCHITECTURE.md#本地首版非功能验收)。
+Smoked 的弱化文字在表面底色上的样本对比度为 3.96:1，展板按普通文本目标标明差距。若后续调整该 Token，应单独复核主题和组件状态。更多浏览器、Element Plus 版本和其他 JSON／CSS 映射的一致性继续按需补验。
 
-七阶段的正式开发任务与依赖见[工程开发任务书](IMPLEMENTATION_TASKS.md)。阶段 1 对应 D10–D13；阶段 2 对应 E20–E26，覆盖 Workspace 生命周期、来源、项目绑定和可信 Owner 确认；阶段 3 对应 E30–E32；阶段 4 对应 E40–E41；阶段 5 对应 E50–E52；阶段 6 对应 A60、E60、E61；阶段 7 对应 V70–V71。阶段 6 的校验留档同时锁定 validatorVersion、engineVersion 和 ruleVersion。
+四个 UI Kit 分区已统一采用预览、工具栏和互斥详情面板。色块内显示 HEX、完整 Token 和复制图标，下方仅保留语义名称。基础物料的代码块按内容显示中英文标题。圆角面板说明 Native CSS 与 Element Plus 的圆角来源，示例代码与标尺轮廓逐项对应。快速开始及开发材质说明继续作为独立文档，组件演示本身的折叠行为继续由实际组件管理。[新版展示规范](../design-system/UI_KIT_IMPLEMENTATION.md#页面展示结构)
 
-## Phase 6–7 页面工程交付（Approved，2026-11-21）
+### UI Kit Showcase v1.2
 
-Phase 6 的 A60 交付宿主生成页面及浏览器修复流程，E60 交付规格存证和导出，E61 验证 Codex、Claude Code 的 MCP 数据调用。Phase 7 的 V70 要求音乐与金融两个真实页面样本通过浏览器验收，V71 交接可复现源码和结果，三个模块分别发布。Figma 实文件读取按可选连接器单列验收。
+独立预览子项分别提供「规范与适配」。四个颜色分组各自显示 CSS 映射，对比度随品牌主色与文字组展示。布局和外观切换同步更新当前预览的规范。
+
+已按 v1.2 完成 Flat Glass 权威归属、四项 Foundations 引用、78 项组件预览、独立扫描光和金属高光，以及 Patterns & Examples 迁移。保留局部 Button、Card 外观切换。当前暂无满足独立 API 条件的扩展组件。[迁移审计](../reports/UI_KIT_V1_2_MIGRATION.md)
+
+### 混合设计语言主题
+
+Dark Minimal Glass 已接入主题设计元数据和材质应用策略。Solid / Glass 显示名称映射现有 CSS 配方。[主题设计规范](../design-system/THEME_DESIGN.md)
+
+- [x] Unify the four Showcase sections under a sticky navigation and responsive material index. Use the seven v1.2 component categories and Element Plus navigation icons.
+
+已接入 Component Appearance Capability Matrix，覆盖 82 项目录及原生 Button 对照。矩阵由主题策略、组件结构与配方生成，Showcase 根据验证状态提供切换。其余组件的逐项跨浏览器验证继续按改动范围补充。
+
+- [x] Distinguish Foundation definitions from the actual Layout, Text, Space and Divider component behaviors and add targeted ownership and browser regression checks.
+
+- [x] 接入按任务查规范与能力的开发入口，覆盖现有组件、国际化库及直接依赖变化的回归检查。

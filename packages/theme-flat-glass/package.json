@@ -1,7 +1,7 @@
 {
   "name": "@veyra-ui/theme-flat-glass",
   "version": "0.3.0",
-  "description": "Veyra UI Flat Glass theme tokens and framework-agnostic CSS with optional Element Plus and Arco Design Vue adapters.",
+  "description": "Veyra UI Dark Minimal Glass theme tokens and framework-agnostic CSS with optional Element Plus adapter.",
   "license": "MIT",
   "files": [
     "tokens/",
@@ -9,29 +9,36 @@
     "adapters/",
     "components/",
     "schemas/",
+    "validator/",
+    "dist/composition-validator.mjs",
+    "dist/validator-LICENSES.txt",
     "README.md"
   ],
   "exports": {
     "./css": "./css/index.css",
     "./css/palettes/*.css": "./css/palettes/*.css",
     "./element-plus": "./adapters/element-plus/index.css",
-    "./arco-design": "./adapters/arco-design/index.css",
     "./tokens": "./tokens/theme.tokens.json",
     "./tokens/palettes/*.json": "./tokens/palettes/*.json",
     "./components/*": "./components/specs/*.json",
     "./schema/theme": "./schemas/theme.tokens.schema.json",
     "./schema/component": "./schemas/component.spec.schema.json",
-    "./schema/palette": "./schemas/palette.tokens.schema.json"
+    "./schema/palette": "./schemas/palette.tokens.schema.json",
+    "./coverage": "./components/coverage.json",
+    "./metadata": "./components/metadata.json",
+    "./rules/proposal-1": "./components/composition-rules.json",
+    "./rules/proposal-2": "./components/composition-rules.proposal-2.json",
+    "./validator": "./validator/index.mjs",
+    "./validator/release": "./validator/release.json"
+  },
+  "scripts": {
+    "prepack": "node ../../scripts/build-validator-release.mjs"
   },
   "peerDependencies": {
-    "element-plus": ">=2.8.0 <3",
-    "@arco-design/web-vue": ">=2.50.0 <3"
+    "element-plus": ">=2.8.0 <3"
   },
   "peerDependenciesMeta": {
     "element-plus": {
-      "optional": true
-    },
-    "@arco-design/web-vue": {
       "optional": true
     }
   },

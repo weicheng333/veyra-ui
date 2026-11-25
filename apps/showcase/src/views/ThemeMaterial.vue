@@ -13,8 +13,7 @@
       <h1>{{ t('material.titleA') }} <em>{{ t('material.titleB') }}</em></h1>
       <p class="lead">{{ t('material.lead') }}</p>
       <div class="detail-actions">
-        <RouterLink class="primary-link" :to="themePath">{{ t('material.backToTheme') }} <span>↖</span></RouterLink>
-        <RouterLink class="secondary-link" :to="`${themePath}/components`">{{ t('detail.exploreComponents') }} ↗</RouterLink>
+        <RouterLink class="primary-link" :to="themePath">{{ t('detail.exploreComponents') }} <span>↖</span></RouterLink>
       </div>
     </div>
 
@@ -23,7 +22,7 @@
       <h2>{{ t('material.namingTitle') }}</h2>
       <p>{{ t('material.namingBody') }}</p>
       <div class="material-reasons">
-        <article class="fg-surface material-reason"><span>FLAT</span><h3>{{ t('material.flatTitle') }}</h3><p>{{ t('material.flatBody') }}</p></article>
+        <article class="fg-surface material-reason"><span>SOLID</span><h3>{{ t('material.solidTitle') }}</h3><p>{{ t('material.solidBody') }}</p></article>
         <article class="fg-surface material-reason"><span>SMOKED</span><h3>{{ t('material.smokedTitle') }}</h3><p>{{ t('material.smokedBody') }}</p></article>
         <article class="fg-surface material-reason"><span>GLASS</span><h3>{{ t('material.glassTitle') }}</h3><p>{{ t('material.glassBody') }}</p></article>
       </div>
@@ -35,7 +34,7 @@
       <p>{{ t('material.familyBody') }}</p>
       <div class="family-grid">
         <article class="fg-surface fg-surface--spec">
-          <span class="family-tag">FLAT SURFACE</span>
+          <span class="family-tag">SOLID SURFACE</span>
           <strong>{{ t('material.familySurfaceTitle') }}</strong>
           <p>{{ t('material.familySurfaceBody') }}</p>
           <code>.fg-surface</code>
@@ -63,6 +62,6 @@ import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
 const { t } = useI18n()
-const themePath = '/themes/flat-glass'
+const themePath = '/themes/flat-glass/components'
 
 </script>

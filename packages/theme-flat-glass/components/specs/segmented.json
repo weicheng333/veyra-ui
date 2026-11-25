@@ -92,7 +92,7 @@
     ]
   },
   "examples": {
-    "html": "<div class=\"fg-segmented\" role=\"tablist\">\n  <button class=\"fg-segmented-item\" role=\"tab\" aria-selected=\"true\">原生 CSS</button>\n  <button class=\"fg-segmented-item\" role=\"tab\" aria-selected=\"false\">Element Plus</button>\n  <button class=\"fg-segmented-item\" role=\"tab\" aria-selected=\"false\">Arco Design Vue</button>\n</div>",
+    "html": "<div class=\"fg-segmented\" role=\"tablist\">\n  <button class=\"fg-segmented-item\" role=\"tab\" aria-selected=\"true\">原生 CSS</button>\n  <button class=\"fg-segmented-item\" role=\"tab\" aria-selected=\"false\">Element Plus</button>\n</div>",
     "notes": "Every color resolves through --fg-* hooks, so the selected segment repaints with data-palette instead of staying orange."
   },
   "materialTier": "B-surface"

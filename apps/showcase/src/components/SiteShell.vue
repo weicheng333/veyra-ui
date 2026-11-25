@@ -30,7 +30,7 @@
     </header>
 
     <div class="layout">
-      <main id="main-content" class="main-content" :class="{ 'is-full-bleed': route.meta.fullBleed }" tabindex="-1">
+      <main id="main-content" class="main-content" tabindex="-1">
         <RouterView />
         <footer class="site-footer"><span>{{ t('footer.left') }}</span><span>{{ t('footer.right') }}</span></footer>
       </main>
@@ -60,7 +60,10 @@ let switchTimer: number | undefined
 
 function measureActive(): void {
   const nav = navEl.value
-  if (!nav) return
+  if (!nav) {
+    indicator.value = { left: 0, width: 0 }
+    return
+  }
   const active = nav.querySelector<HTMLElement>('a.active')
   if (!active) {
     indicator.value = { left: 0, width: 0 }

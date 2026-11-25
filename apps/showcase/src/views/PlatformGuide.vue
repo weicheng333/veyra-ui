@@ -20,7 +20,6 @@
           <p>{{ t('platforms.groupVueBody') }}</p>
           <ul class="platform-adapter-list">
             <li><span>Element Plus</span><span class="status-label implemented">{{ t('platforms.adapterReady') }}</span></li>
-            <li><span>Arco Design Vue</span><span class="status-label implemented">{{ t('platforms.adapterReady') }}</span></li>
           </ul>
         </article>
 

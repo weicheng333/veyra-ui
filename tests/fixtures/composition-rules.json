@@ -1,0 +1,129 @@
+{
+  "cases": [
+    {
+      "name": "independent glass card",
+      "nodes": [
+        { "id": "card", "role": "object", "material": "glass", "adapter": "native-css", "mountContext": "inline" }
+      ],
+      "expected": []
+    },
+    {
+      "name": "glass card over glass parent",
+      "nodes": [
+        { "id": "panel", "role": "object", "material": "glass", "adapter": "native-css", "mountContext": "inline" },
+        { "id": "card", "parentId": "panel", "role": "object", "material": "glass", "adapter": "native-css", "mountContext": "inline" }
+      ],
+      "expected": [
+        { "ruleId": "nested-glass-context", "nodeId": "card", "severity": "needsReview" }
+      ],
+      "contextualExpectation": [
+        { "ruleId": "nested-glass", "nodeId": "card", "severity": "warning" }
+      ]
+    },
+    {
+      "name": "glass card over light parent",
+      "nodes": [
+        { "id": "panel", "role": "object", "material": "surface", "adapter": "native-css", "mountContext": "inline" },
+        { "id": "card", "parentId": "panel", "role": "object", "material": "glass", "adapter": "native-css", "mountContext": "inline" }
+      ],
+      "expected": [
+        { "ruleId": "nested-glass-context", "nodeId": "card", "severity": "needsReview" }
+      ],
+      "contextualExpectation": []
+    },
+    {
+      "name": "supporting surfaces within a glass panel",
+      "nodes": [
+        { "id": "panel", "role": "object", "material": "glass", "adapter": "native-css", "mountContext": "inline" },
+        { "id": "details", "parentId": "panel", "role": "supporting", "material": "surface", "adapter": "native-css", "mountContext": "inline" },
+        { "id": "hint", "parentId": "panel", "role": "short-feedback", "material": "surface", "adapter": "element-plus", "mountContext": "portal" },
+        { "id": "placeholder", "parentId": "panel", "role": "skeleton", "material": "surface", "adapter": "element-plus", "mountContext": "inline" }
+      ],
+      "expected": []
+    },
+    {
+      "name": "raised skeleton and layout",
+      "nodes": [
+        { "id": "placeholder", "role": "skeleton", "material": "glass", "adapter": "element-plus", "mountContext": "inline" },
+        { "id": "grid", "role": "layout", "material": "glass", "adapter": "native-css", "mountContext": "inline" }
+      ],
+      "expected": [
+        { "ruleId": "supporting-light-surface", "nodeId": "placeholder", "severity": "warning" },
+        { "ruleId": "layout-glass", "nodeId": "grid", "severity": "warning" }
+      ]
+    },
+    {
+      "name": "inset input and lightweight grouped actions",
+      "nodes": [
+        { "id": "search", "role": "input", "material": "inset", "component": { "id": "input", "revision": 1 }, "adapter": "element-plus", "mountContext": "inline" },
+        { "id": "category", "role": "input", "material": "inset", "component": { "id": "select", "revision": 1 }, "adapter": "element-plus", "mountContext": "inline" },
+        { "id": "options", "parentId": "category", "role": "overlay", "material": "surface", "component": { "id": "select", "revision": 1 }, "adapter": "element-plus", "mountContext": "body" },
+        { "id": "subscribe", "role": "input", "material": "flat", "component": { "id": "checkbox", "revision": 1 }, "adapter": "element-plus", "mountContext": "inline" },
+        { "id": "cancel", "role": "group-action", "material": "quiet", "adapter": "native-css", "mountContext": "inline" },
+        { "id": "save", "role": "group-action", "material": "flat", "adapter": "element-plus", "mountContext": "inline" },
+        { "id": "standalone", "role": "action", "material": "glass", "adapter": "native-css", "mountContext": "inline" }
+      ],
+      "expected": []
+    },
+    {
+      "name": "flat input and raised grouped action",
+      "nodes": [
+        { "id": "search", "role": "input", "material": "flat", "component": { "id": "input", "revision": 1 }, "adapter": "element-plus", "mountContext": "inline" },
+        { "id": "save", "role": "group-action", "material": "glass", "adapter": "native-css", "mountContext": "inline" }
+      ],
+      "expected": [
+        { "ruleId": "input-inset", "nodeId": "search", "severity": "error" },
+        { "ruleId": "group-action-flat", "nodeId": "save", "severity": "warning" }
+      ]
+    },
+    {
+      "name": "raised Select options pair with an inset trigger",
+      "nodes": [
+        { "id": "category", "role": "input", "material": "inset", "component": { "id": "select", "revision": 1 }, "adapter": "element-plus", "mountContext": "inline" },
+        { "id": "options", "parentId": "category", "role": "overlay", "material": "glass", "component": { "id": "select", "revision": 1 }, "adapter": "element-plus", "mountContext": "body" }
+      ],
+      "expected": [
+        { "ruleId": "select-options-surface", "nodeId": "options", "severity": "warning" }
+      ]
+    },
+    {
+      "name": "unknown Element Plus overlay mounting",
+      "nodes": [
+        { "id": "drawer", "role": "overlay", "material": "glass", "adapter": "element-plus", "mountContext": "unknown" }
+      ],
+      "expected": [
+        { "ruleId": "element-plus-overlay-mount-context", "nodeId": "drawer", "severity": "needsReview" }
+      ]
+    },
+    {
+      "name": "Element Plus overlay with a known body mount",
+      "nodes": [
+        { "id": "trigger", "role": "action", "material": "flat", "adapter": "element-plus", "mountContext": "inline" },
+        { "id": "drawer", "parentId": "trigger", "role": "overlay", "material": "glass", "adapter": "element-plus", "mountContext": "body" }
+      ],
+      "expected": []
+    }
+  ],
+  "invalidPredicates": [
+    {
+      "name": "parent material is outside the allowed paths",
+      "predicate": { "all": [{ "path": "parent.material", "op": "eq", "value": "glass" }] }
+    },
+    {
+      "name": "prototype traversal is outside the allowed paths",
+      "predicate": { "path": "constructor.prototype", "op": "exists" }
+    },
+    {
+      "name": "expression property",
+      "predicate": { "path": "material", "op": "eq", "value": "glass", "expression": "node.material === 'glass'" }
+    },
+    {
+      "name": "expression operation",
+      "predicate": { "path": "material", "op": "eval", "value": "node.material === 'glass'" }
+    },
+    {
+      "name": "in operation with a scalar",
+      "predicate": { "path": "material", "op": "in", "value": "surface" }
+    }
+  ]
+}

@@ -49,10 +49,9 @@
   color: #050506;
 }
 
-.landing-site :focus-visible {
-  outline: 1px solid var(--l-accent);
-  outline-offset: 4px;
-}
+/* Landing used to paint a 1px accent outline on every focused element.
+   Removed: focus now falls through to the site-wide neutral ring, the same
+   treatment the UI Kit inputs use. */
 
 .landing-site .hero-copy h1,
 .display,

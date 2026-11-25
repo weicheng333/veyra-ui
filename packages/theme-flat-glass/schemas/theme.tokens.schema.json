@@ -22,6 +22,7 @@
       "required": ["name", "id", "version", "status", "source", "description"],
       "properties": {
         "name": { "type": "string", "minLength": 1 },
+        "aliases": { "$ref": "#/$defs/names" },
         "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
         "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
         "status": { "type": "string", "minLength": 1 },
@@ -30,6 +31,7 @@
       },
       "additionalProperties": false
     },
+    "themeDesign": { "$ref": "#/$defs/themeDesign" },
     "designIntent": {
       "type": "object",
       "minProperties": 1,
@@ -110,6 +112,67 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "names": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "themeDesign": {
+      "type": "object",
+      "required": ["primaryLanguage", "secondaryLanguages", "depthTreatment", "signatureFeatures", "surfaceAppearances", "compositionRules", "discouragedCombinations", "dependencies", "materialApplicationPolicy"],
+      "properties": {
+        "primaryLanguage": { "$ref": "#/$defs/designRole" },
+        "secondaryLanguages": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/designRole" } },
+        "depthTreatment": { "$ref": "#/$defs/designRole" },
+        "signatureFeatures": { "$ref": "#/$defs/names" },
+        "surfaceAppearances": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": { "$ref": "#/$defs/designId" },
+          "additionalProperties": { "type": "string", "minLength": 1 }
+        },
+        "compositionRules": { "$ref": "#/$defs/names" },
+        "discouragedCombinations": { "$ref": "#/$defs/names" },
+        "dependencies": {
+          "type": "object",
+          "required": ["foundations", "styleMaterials"],
+          "properties": {
+            "foundations": { "$ref": "#/$defs/designIds" },
+            "styleMaterials": { "$ref": "#/$defs/designIds" }
+          },
+          "additionalProperties": false
+        },
+        "materialApplicationPolicy": {
+          "type": "object",
+          "required": ["page-background", "navigation", "form-controls", "content-cards", "floating-panels", "dialog", "brand-showcase"],
+          "propertyNames": { "$ref": "#/$defs/designId" },
+          "additionalProperties": { "$ref": "#/$defs/materialPolicyEntry" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "designId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "designIds": { "type": "array", "uniqueItems": true, "items": { "$ref": "#/$defs/designId" } },
+    "designRole": {
+      "type": "object",
+      "required": ["name", "role"],
+      "properties": {
+        "name": { "type": "string", "minLength": 1 },
+        "role": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "materialPolicyEntry": {
+      "type": "object",
+      "required": ["defaultAppearance", "availableAppearances", "guidance"],
+      "properties": {
+        "defaultAppearance": { "$ref": "#/$defs/designId" },
+        "availableAppearances": { "type": "array", "$ref": "#/$defs/designIds", "minItems": 1 },
+        "guidance": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
     "dimension": {
       "type": "string",
       "pattern": "^-?[0-9]+(\\.[0-9]+)?(px|rem|em|%)$"

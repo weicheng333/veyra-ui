@@ -139,49 +139,25 @@ The gallery uses separators and on-demand code disclosure. The Native CSS button
 
 ## Current integration contract
 
-The component gallery combines Native CSS and Element Plus and prefers the native sample for duplicates. The quick start has those two integration paths. The admin scene is accessible from the gallery. Element Plus is exercised in the showcase on 2.14.7. See [architecture](../architecture/ARCHITECTURE.md), [adapter details](../guides/THIRD_PARTY_ADAPTERS.md) and [material tiers](../design-system/MATERIAL_TIERS.md). Earlier implementation notes record the history of the project.
+The previous v1.1 Flat Glass UI Kit Showcase opened at `/themes/flat-glass/components` with Foundations, Style Materials, Components and Style Extensions. The three peer palettes shared all modules. The component catalog uses Element Plus 2.14.7 with retained Native CSS recipes, plus both integration paths in Quick Start. The UI Kit replaces earlier gallery grouping rules. [Architecture](../architecture/ARCHITECTURE.md) · [Product standard](../design-system/UI_KIT_SHOWCASE.md) · [Adapter coverage](../design-system/ADAPTER_COVERAGE.md)
+
+The Foundations tab guides visitors through nine modules with live specimens, compact specifications, actual component use and expandable mappings. `FlatGlassFoundations.vue` reads CSS variables under the current palette. The registry in `apps/showcase/src/data/flatGlassFoundations.ts` supplies roles and variable names. The typography scale applies and displays the same 24 Core values. Colors measures representative text pairs from computed styles. The Native CSS / Element Plus sizing comparison reports the height of the actual controls.
+
+The v1.1 presentation refactor introduced `MaterialShowcaseContainer.vue` for all four sections, with optional specifications, code and usage slots. The toolbar opens one detail panel per material and preserves mounted example state. Each Foundation supplies a localized title for its mapping or example code. Each color swatch shows its HEX value, full CSS token and copy icon inside the swatch, with its semantic name below. The color registry supplies both the swatches and the full mappings. The radius panel describes the Native CSS and Element Plus rules, and its example code follows the same six specimens as the scale. The three extracted Style Extensions examples expose the source of the same Vue component used in the preview.
 
 ## Next work (priority order)
 
-### Ecosystem engineering batch 1
+The root `AGENTS.md` directs UI Kit work to the four-level design standard. Keep the current presentation and runtime mappings when extending a Foundation. Track remaining coverage in the [Foundations roadmap](ROADMAP.md#foundations-重构与验收).
 
-- D10 generated a deterministic Flat Glass 0.3.0 metadata projection from the existing package and all 20 component specifications.
-- D11 delivered the `proposal-1` composition rules and historical fixtures. The approved parent-context contract activates `proposal-2` for current metadata.
-- E20 compiled the approved shared registry and verified a portable Node.js and SQLite prototype at `prototypes/reference-engine/`, outside the pnpm workspace. The Engine retains its independent project boundary.
-- The [first batch acceptance report](../reports/IMPLEMENTATION_BATCH_1_REPORT.md) records tested commands and handoff artifacts.
+### Design System validation
 
-### Ecosystem engineering batch 2
-
-- D12 resolves the actual material carrier and returns deterministic, versioned composition diagnostics. Both approved rule versions are available for replay.
-- E21 adds local Owner-scoped lifecycle operations and transactional definition snapshots. E22 adds source registration, rights decisions and revocation. E23 adds durable job leases, retries and project-scoped caches.
-- The [second batch acceptance report](../reports/IMPLEMENTATION_BATCH_2_REPORT.md) records local test evidence and outstanding integration work. Later tasks await authorization.
-
-### Ecosystem engineering batch 3
-
-- D13 adds offline package entry points for metadata, rules and the validator. The isolated package fixture passed desktop and mobile Chrome checks for all three palettes.
-- E24–E26 add transactional reference bindings, a macOS Owner confirmation entry, and local Engine integration with scoped CLI/loopback HTTP and restart recovery.
-- The [third batch acceptance report](../reports/IMPLEMENTATION_BATCH_3_REPORT.md) describes the test evidence and remaining verification. Interactive OS approval still needs a present Owner. External source connectors are a later task.
-
-### Ecosystem engineering batch 4
-
-- Phase 3 adds GitHub public metadata discovery, scoped Figma and upload connectors, and ranked reference search with ephemeral scoped references. GitHub passed a live anonymous check. Figma passed replay, with live authorized-file verification pending.
-- The [batch report](../reports/IMPLEMENTATION_BATCH_4_REPORT.md) records the cache and ranking evidence and the prerequisites for E40. Later tasks await authorization.
-
-### Ecosystem engineering batch 5
-
-- E40 adds bounded PNG and design-node JSON imports, live permission checks, and host-bound resource tickets and receipts. E41 adds evidence-scoped PNG and node observations, versioned analysis and restricted host proposals.
-- Local PNG and loopback delivery were exercised end to end. Live Figma access remains pending. See the [fifth batch acceptance report](../reports/IMPLEMENTATION_BATCH_5_REPORT.md) for evidence and the next batch prerequisites.
-
-### Ecosystem engineering batch 6
-
-- E50–E52 add page-scoped reference packs, versioned blueprint validation, and a local Owner approval and selection lifecycle.
-- The [sixth batch acceptance report](../reports/IMPLEMENTATION_BATCH_6_REPORT.md) records immutable history, crash recovery and successful interactive macOS Owner approval, selection and withdrawal.
+Flat Glass 0.3.0 has deterministic component metadata, versioned composition rules and an offline Validator. The current ruleset is `proposal-2`. The validator also supports replay with `proposal-1`. The read-only `pnpm check:design-system` includes Foundation token, template and asset checks. `pnpm check:design-system:browser` builds and exercises the production Showcase with Chrome, covers all nine Foundations modules and saves evidence to `coverage/foundations/`. Regenerate metadata and the Validator fingerprint together with `node scripts/build-validator-release.mjs` when updating published component guidance. [Browser workflow](../../tests/fixtures/visual-baseline.md) · [Theme and composition verification](../reports/DESIGN_SYSTEM_VERIFICATION.md)
 
 ### Existing Design System and website backlog
 
 1. Verify Element Plus adapter selectors against the actual installed Element Plus version, especially Drawer and teleported poppers.
 2. Refine Button, Input, Select, Card, List Item and Drawer component specifications and states.
-3. Add JSON Schema validation for tokens and component specs.
+3. Extend JSON-to-CSS parity checks to additional mappings as the Foundations work identifies stable counterparts.
 4. Add JSON-to-CSS generation so JSON and CSS cannot drift.
 5. Consider lazy-loading internal routes and Element Plus so the landing page ships less JavaScript.
 6. Add Changesets / CI and prepare independent theme package publishing.
@@ -195,6 +171,20 @@ The component gallery combines Native CSS and Element Plus and prefers the nativ
 - Update the roadmap and project context when tasks are completed or scope changes.
 - At the end, report actual verification only. If dependencies could not be installed or the build could not run, say so clearly.
 
-## Phase 6–7 页面工程交付（Approved，2026-11-21）
+### UI Kit Showcase v1.2
 
-按本轮交接，Phase 1–5 已阶段验收。会话 B 进入 Phase 6 时须采用修订后的 A60、E60、E61 与 V70、V71 验收口径，具体证据见同目录 IMPLEMENTATION_TASKS.md。真实页面和双宿主连接仍待工程验证。
+The current gallery keeps nine Foundations modules and four material entries. Element Plus 2.14.7 supplies 82 inventory entries, of which 78 have component previews and four link to Foundations. Patterns & Examples contains three patterns and two application examples. The old extended query and foundational component anchors route to their new owners. Local appearance toggles drive Native CSS Button and ElCard. Read the [v1.2 product standard](../design-system/UI_KIT_SHOWCASE.md), [implementation rules](../design-system/UI_KIT_IMPLEMENTATION.md), and [migration audit](../reports/UI_KIT_V1_2_MIGRATION.md).
+
+Independent preview groups own their specifications and adapter panel. Color mappings follow the four swatch groups, with measured contrast next to the relevant button or text samples. Layout and appearance switches display the specifications for the active preview.
+
+Dark Minimal Glass is the display name of the existing `flat-glass` theme. The theme token export is the source for design languages, depth, appearances, and the Material Application Policy. Flat Glass V5 remains a display alias. [Theme Design Specification](../design-system/THEME_DESIGN.md)
+
+### Shared Showcase navigation
+
+All four UI Kit sections use the same sticky material index. It follows real content IDs, with component categories from the Element Plus v1.2 inventory. The mobile index opens as a scrollable panel. The fourth top-level entry is labeled Style-Extended Components and opens the existing Patterns & Examples showcase.
+
+Component appearance decisions live in the theme coverage matrix and drive the Showcase switches. The build discovers theme packages with themeDesign, evaluates shared anatomy profiles and theme-specific recipes, and exports the result through coverage.
+
+Foundation-adjacent entries declare `foundationDependency` in the catalog. The gallery links Layout and Layout Container to Grid, Text to Typography, Space to Spacing, and Divider to Borders. Their live previews exercise specific Element Plus APIs.
+
+Agent tasks start at the [task and capability routes](../guides/AGENT_ROUTING.md). The design check verifies route targets, selected usage examples and reviewed Showcase dependency versions.
