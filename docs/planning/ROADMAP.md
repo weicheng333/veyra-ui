@@ -158,3 +158,5 @@ Dark Minimal Glass 已接入主题设计元数据和材质应用策略。Solid /
 - [x] Distinguish Foundation definitions from the actual Layout, Text, Space and Divider component behaviors and add targeted ownership and browser regression checks.
 
 - [x] 接入按任务查规范与能力的开发入口，覆盖现有组件、国际化库及直接依赖变化的回归检查。
+
+- [x] Align Core and Flat Glass npm metadata, rules and offline validator artifacts for the 0.3.1 package release.

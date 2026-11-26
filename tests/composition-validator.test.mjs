@@ -12,7 +12,7 @@ import {
 const readJson = path => JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'))
 const historical = readJson('./fixtures/composition-rules.json')
 const manifest = readJson('../validator/build-info.json')
-const themeVersion = 'flat-glass@0.3.0'
+const themeVersion = manifest.themeVersion
 const node = (id, fields = {}) => ({
   id, themeVersion, role: 'object', material: 'glass', adapter: 'native-css', state: 'default',
   mountContext: 'inline', ...fields,

@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/theme-flat-glass",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "Veyra UI Dark Minimal Glass theme tokens and framework-agnostic CSS with optional Element Plus adapter.",
   "license": "MIT",
   "files": [

@@ -12,17 +12,19 @@ const release = fileURLToPath(new URL('../scripts/build-validator-release.mjs', 
 test('offline packed Core and Flat Glass resolve all exports and execute both validator versions without Vue or Element Plus', t => {
   const directory = mkdtempSync(join(tmpdir(), 'veyrui-d13-package-'))
   t.after(() => rmSync(directory, { recursive: true, force: true }))
+  const versionOf = name => JSON.parse(readFileSync(join(root, 'packages', name, 'package.json'), 'utf8')).version
   for (const name of ['core', 'theme-flat-glass']) {
     execFileSync('pnpm', ['--dir', join(root, 'packages', name), 'pack', '--pack-destination', directory])
   }
   writeFileSync(join(directory, 'package.json'), '{"private":true,"type":"module"}\n')
   execFileSync('npm', ['install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund',
-    '--cache', join(directory, 'npm-cache'), './veyra-ui-core-0.3.0.tgz', './veyra-ui-theme-flat-glass-0.3.0.tgz'], { cwd: directory })
+    '--cache', join(directory, 'npm-cache'), `./veyra-ui-core-${versionOf('core')}.tgz`, `./veyra-ui-theme-flat-glass-${versionOf('theme-flat-glass')}.tgz`], { cwd: directory })
   const installed = join(directory, 'node_modules/@veyra-ui/theme-flat-glass/')
   const exported = JSON.parse(readFileSync(join(installed, 'package.json')))
   assert.deepEqual(exported.peerDependenciesMeta, { 'element-plus': { optional: true } })
   assert.deepEqual(Object.keys(exported.dependencies), ['@veyra-ui/core'])
-  assert.equal(exported.dependencies['@veyra-ui/core'], '0.3.0')
+  assert.equal(exported.version, versionOf('theme-flat-glass'))
+  assert.equal(exported.dependencies['@veyra-ui/core'], versionOf('core'))
   writeFileSync(join(directory, 'consume.mjs'), `
     import assert from 'node:assert/strict'
     import { readFileSync, existsSync } from 'node:fs'

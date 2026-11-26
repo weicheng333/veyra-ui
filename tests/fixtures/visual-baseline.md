@@ -69,7 +69,7 @@ pnpm --dir packages/core pack --pack-destination "$fixture"
 pnpm --dir packages/theme-flat-glass pack --pack-destination "$fixture"
 printf '{"private":true,"type":"module"}\n' > "$fixture/package.json"
 npm --prefix "$fixture" install --offline --ignore-scripts --no-audit --no-fund \
-  --cache "$fixture/npm-cache" "$fixture/veyra-ui-core-0.3.0.tgz" "$fixture/veyra-ui-theme-flat-glass-0.3.0.tgz"
+  --cache "$fixture/npm-cache" "$fixture"/veyra-ui-core-*.tgz "$fixture"/veyra-ui-theme-flat-glass-*.tgz
 for package in vue element-plus vite; do
   ln -s "$repo/apps/showcase/node_modules/$package" "$fixture/node_modules/$package"
 done

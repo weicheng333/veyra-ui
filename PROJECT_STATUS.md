@@ -1,9 +1,9 @@
 # Project Status
 
 - Project: Veyra Design System (official website for Veyra UI)
-- Version: 0.3.0
+- Version: 0.3.1
 - npm packages: `@veyra-ui/core`, `@veyra-ui/theme-flat-glass`
-- GitHub repository: `veyra-ui` — pushed to `git@github.com:weicheng333/veyra-ui.git` (private). Default branch `main` at `v0.3.0`; tags `v0.2.0` and `v0.3.0` pushed. Feature branches `feature/veyra-rebrand` and `feature/components-page-and-turbo` remain local only.
+- GitHub repository: `veyra-ui` — pushed to `git@github.com:weicheng333/veyra-ui.git` (private). Default branch `main`; Git release tags include `v0.2.0`, `v0.3.0` and `v0.3.1`. Feature branches `feature/veyra-rebrand` and `feature/components-page-and-turbo` remain local only.
 - Repository model: pnpm Monorepo
 - Official site: Vue 3 + TypeScript + Vite + Vue Router
 - Current theme package: Flat Glass (V5 smoked material)

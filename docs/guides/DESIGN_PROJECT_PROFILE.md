@@ -2,10 +2,10 @@
 
 | 快照字段 | 本次导出值 |
 | --- | --- |
-| profileId / revision | veyra-flat-glass / 1 |
+| profileId / revision | veyra-flat-glass / 2 |
 | contractVersion / 产物标准 | 1 / UI Kit Showcase v1.2 |
 | 适用范围 | 现有 flat-glass 主题的视觉样板与 Showcase；其他主题需另行核对主题专属部分 |
-| 项目包 | @veyra-ui/core 与 @veyra-ui/theme-flat-glass 0.3.0 |
+| 项目包 | @veyra-ui/core 与 @veyra-ui/theme-flat-glass 0.3.1 |
 | 已安装环境 | Vue 3.5.44、TypeScript 5.7.3、Vite 6.4.5、Element Plus 2.14.7、@element-plus/icons-vue 2.3.2 |
 | 外观矩阵版本依据 | coverage 的 sourceFingerprint 为 `232de2a4894eb6238612399e829b9ae7bb21a25179dd904696c799ac8226e94c` |
 

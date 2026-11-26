@@ -2,7 +2,7 @@
 
 这是一次模拟的阶段性交接。所引用的项目截图实际存在，用户批准记录为空。正文可用作单文件清单模板。
 
-**identity** · contractVersion 1，handoffId select-study，revision 1，previousRevision 无，profile 为 veyra-flat-glass / 1，flat-glass / rose。范围为选择器的收起和展开状态，阶段为核心样板校准。
+**identity** · contractVersion 1，handoffId select-study，revision 2，previousRevision 1，profile 为 veyra-flat-glass / 2，flat-glass / rose。范围为选择器的收起和展开状态，阶段为核心样板校准。
 
 **sources / artifacts** · S1 为[既有 Rose Select 截图](../reports/assets/d13/rose-select.png)，1280 × 800。用作视觉对照；对外发送本例时一并附上原图。S2 为随包的[项目快照](DESIGN_PROJECT_PROFILE.md)。P1 为下方完整 HTML，复制到 preview.html 后用浏览器打开。P1 用于核对字段、选项和触发器轮廓，原生选项列表的绘制因平台而异。
 

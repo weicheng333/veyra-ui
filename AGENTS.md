@@ -1,7 +1,7 @@
 # Agent Instructions — Veyra Design System
 
 ## Project mission
-Build and maintain **Veyra UI**, a framework-agnostic UI design system with multiple independently publishable visual themes. The repository is a pnpm Monorepo. The official website is **Veyra Design System**, a Vue 3 + TypeScript + Vite application. npm scope: `@veyra-ui`; current version: `0.3.0`. Repositories: primary Yunxiao Codeup `veyraui` in the Beijing Region organization (remote `codeup`, `veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git`, default branch `main`, test branch `develop`); GitHub mirror `weicheng333/veyra-ui` (remote `origin`) is kept in sync for public pushes.
+Build and maintain **Veyra UI**, a framework-agnostic UI design system with multiple independently publishable visual themes. The repository is a pnpm Monorepo. The official website is **Veyra Design System**, a Vue 3 + TypeScript + Vite application. npm scope: `@veyra-ui`; current version: `0.3.1`. Repositories: primary Yunxiao Codeup `veyraui` in the Beijing Region organization (remote `codeup`, `veyraxplus@veyraxplus-cn-beijing.devops.aliyuncs.com:codeup/veyraui.git`, default branch `main`, test branch `develop`); GitHub mirror `weicheng333/veyra-ui` (remote `origin`) is kept in sync for public pushes.
 
 ## Task routing and reuse
 

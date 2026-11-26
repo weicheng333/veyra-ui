@@ -25,7 +25,7 @@
 | vue-i18n | 11.4.18 | 语言切换调用已有 setLocale，沿用现有语言包、持久化和 HTML lang 同步，见[国际化入口](../../apps/showcase/src/i18n/index.ts)。 |
 | vue-router | 4.6.4 | 页面导航和深链接沿用[路由表](../../apps/showcase/src/router/index.ts)及已有 RouterLink。 |
 | vue | 3.5.44 | 需要基础物料运行值或主题生命周期时先查[基础物料组合函数](../../apps/showcase/src/composables/useFoundationShowcase.ts)和[主题组合函数](../../apps/showcase/src/composables/useThemeCanvas.ts)。 |
-| @veyra-ui/theme-flat-glass | 0.3.0 | 沿用[主题加载顺序](../../apps/showcase/src/main.ts)和现有 Native CSS 或 Element Plus 适配器。 |
+| @veyra-ui/theme-flat-glass | 0.3.1 | 沿用[主题加载顺序](../../apps/showcase/src/main.ts)和现有 Native CSS 或 Element Plus 适配器。 |
 | @fontsource/inter | 5.3.0 | 基础 UI 字体通过[应用入口](../../apps/showcase/src/main.ts)按字重加载。 |
 | @fontsource/dm-mono | 5.3.0 | 等宽字体复用[应用入口](../../apps/showcase/src/main.ts)已加载的字重。 |
 

@@ -5,7 +5,7 @@
 This project uses a **Monorepo for development** and **multiple packages for distribution**.
 
 - Brand: **Veyra**; component library: **Veyra UI**; official website: **Veyra Design System**.
-- GitHub repository: `veyra-ui`; npm scope: `@veyra-ui`; current version: `0.3.0`.
+- GitHub repository: `veyra-ui`; npm scope: `@veyra-ui`; current version: `0.3.1`.
 - One Git repository contains the official site, shared tokens and theme source packages.
 - Each theme package has its own package name and version.
 - A product project installs only the theme package it needs.

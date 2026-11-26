@@ -151,7 +151,7 @@ The root `AGENTS.md` directs UI Kit work to the four-level design standard. Keep
 
 ### Design System validation
 
-Flat Glass 0.3.0 has deterministic component metadata, versioned composition rules and an offline Validator. The current ruleset is `proposal-2`. The validator also supports replay with `proposal-1`. The read-only `pnpm check:design-system` includes Foundation token, template and asset checks. `pnpm check:design-system:browser` builds and exercises the production Showcase with Chrome, covers all nine Foundations modules and saves evidence to `coverage/foundations/`. Regenerate metadata and the Validator fingerprint together with `node scripts/build-validator-release.mjs` when updating published component guidance. [Browser workflow](../../tests/fixtures/visual-baseline.md) · [Theme and composition verification](../reports/DESIGN_SYSTEM_VERIFICATION.md)
+Flat Glass 0.3.1 has deterministic component metadata, versioned composition rules and an offline Validator. The current ruleset is `proposal-2`. The validator also supports replay with `proposal-1`. The read-only `pnpm check:design-system` includes Foundation token, template and asset checks. `pnpm check:design-system:browser` builds and exercises the production Showcase with Chrome, covers all nine Foundations modules and saves evidence to `coverage/foundations/`. Regenerate metadata and the Validator fingerprint together with `node scripts/build-validator-release.mjs` when updating published component guidance. [Browser workflow](../../tests/fixtures/visual-baseline.md) · [Theme and composition verification](../reports/DESIGN_SYSTEM_VERIFICATION.md)
 
 ### Existing Design System and website backlog
 
