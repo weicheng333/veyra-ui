@@ -1,0 +1,88 @@
+@import "@veyra-ui/core/css";
+
+:root {
+  --lg-canvas: #0b1322;
+  --lg-surface-solid: #142038;
+  --lg-surface-glass: linear-gradient(145deg, rgba(130, 200, 255, 0.18) 0%, rgba(32, 54, 92, 0.46) 55%, rgba(18, 30, 56, 0.64) 100%);
+  --lg-border-rim: rgba(186, 232, 255, 0.34);
+  --lg-border-subtle: rgba(148, 198, 240, 0.18);
+  --lg-shadow-float: 0 14px 36px rgba(6, 16, 36, 0.46), inset 0 1px 0 rgba(215, 242, 255, 0.34);
+  --lg-text-primary: #f0f7ff;
+  --lg-text-secondary: #a7bdd8;
+  --lg-accent-primary: #5cd4ff;
+  --lg-focus-ring: 0 0 0 2px rgba(92, 212, 255, 0.72);
+  --lg-radius-card: 26px;
+  --lg-radius-pill: 999px;
+}
+
+.lg-canvas {
+  background: radial-gradient(circle at 20% 0%, rgba(72, 168, 255, 0.18), transparent 45%),
+    radial-gradient(circle at 85% 95%, rgba(114, 128, 255, 0.14), transparent 40%),
+    var(--lg-canvas);
+  color: var(--lg-text-primary);
+}
+
+.lg-glass {
+  position: relative;
+  background: var(--lg-surface-glass);
+  border: 1px solid var(--lg-border-rim);
+  border-radius: var(--lg-radius-card);
+  box-shadow: var(--lg-shadow-float);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  color: var(--lg-text-primary);
+}
+
+.lg-solid {
+  background: var(--lg-surface-solid);
+  border: 1px solid var(--lg-border-subtle);
+  border-radius: var(--uds-radius-standard);
+  color: var(--lg-text-primary);
+}
+
+.lg-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--uds-space-2);
+  min-height: var(--uds-control-height-compact);
+  padding: 0 var(--uds-space-5);
+  border-radius: var(--lg-radius-pill);
+  border: 1px solid var(--lg-border-rim);
+  background: var(--lg-surface-glass);
+  color: var(--lg-text-primary);
+  box-shadow: var(--lg-shadow-float);
+  backdrop-filter: blur(14px) saturate(150%);
+  -webkit-backdrop-filter: blur(14px) saturate(150%);
+  cursor: pointer;
+  font: 600 14px/1 var(--uds-font-family-ui);
+  transition: border-color var(--uds-motion-fast) var(--uds-easing-standard),
+    box-shadow var(--uds-motion-fast) var(--uds-easing-standard);
+}
+
+.lg-button:hover {
+  border-color: var(--lg-accent-primary);
+}
+
+.lg-button:focus-visible {
+  outline: none;
+  box-shadow: var(--lg-shadow-float), var(--lg-focus-ring);
+}
+
+.lg-card {
+  position: relative;
+  padding: var(--uds-space-6);
+  background: var(--lg-surface-glass);
+  border: 1px solid var(--lg-border-rim);
+  border-radius: var(--lg-radius-card);
+  box-shadow: var(--lg-shadow-float);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  color: var(--lg-text-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-button {
+    transition: none;
+  }
+}

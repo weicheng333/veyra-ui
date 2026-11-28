@@ -139,7 +139,8 @@
           "required": ["foundations", "styleMaterials"],
           "properties": {
             "foundations": { "$ref": "#/$defs/designIds" },
-            "styleMaterials": { "$ref": "#/$defs/designIds" }
+            "styleMaterials": { "$ref": "#/$defs/designIds" },
+            "interactionMotion": { "$ref": "#/$defs/designIds" }
           },
           "additionalProperties": false
         },

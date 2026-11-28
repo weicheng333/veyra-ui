@@ -1,0 +1,164 @@
+{
+  "$schema": "../core/schemas/theme-extension.schema.json",
+  "schemaVersion": "1.0.0",
+  "themeId": "flat-glass",
+  "designLanguageAnalysis": {
+    "colorLanguage": "Three peer palettes (Smoked dark default, Rose warm dark, Polar Lavender cool light) switching only L2 --fg-* variables while keeping semantic roles and physical metallic tokens decoupled from accent hues.",
+    "typographyLanguage": "Inter UI sans-serif with Chinese fallback stack and DM Mono for technical/code values across an 8-step Core type scale (Display 48px down to Caption 12px).",
+    "visualMaterialLanguage": "Three-tier hierarchy: A-tier seven-layer blur-free V5 Glass for independent objects and primary overlays, B-tier quiet solid surface (.fg-surface) for nested regions and short poppers, C-tier inset/flat surfaces for form fields and routine actions.",
+    "lightingAndSpatialHierarchy": "Strict diagonal corner lighting (top-left & bottom-right bright, top-right & bottom-left dark), subtle lower-right surface glow, 1.5px inner rim, soft depth shadows, zero backdrop-filter blur.",
+    "interactionBehavior": "Restrained neutral smoked hover lift and soft downward-blooming focus halo without harsh outline flashes; keyboard focus always stays stronger than hover.",
+    "motionLaws": "Fast 120ms control transitions and 180ms overlay reveals using Core standard easing; derived physics stays tightly damped (4px cap) and all ambient/interactive effects degrade cleanly under prefers-reduced-motion.",
+    "componentDesignLanguage": "Element Plus 2.14.7 APIs preserved intact via CSS variable mapping and selective surface overrides; Native CSS recipes provide framework-agnostic equivalents.",
+    "layoutAndPageStyle": "Full-page theme ownership (.fg-canvas + .fg-code), generous breathing room around glass objects, hairline dividers, 820px responsive single-column collapse.",
+    "scenariosAndConstraints": {
+      "suitableScenarios": [
+        "Smart-home & IoT device control consoles",
+        "Fintech & payment telemetry dashboards",
+        "Automotive / media hardware companion interfaces"
+      ],
+      "hardConstraints": [
+        "Never alter approved V5 seven-layer background order or diagonal lighting without visual review",
+        "Never introduce backdrop-filter blur into V5 Flat Glass surfaces",
+        "Never stack two full Glass surfaces directly inside each other",
+        "Never combine Scan Light, Laser Glow, and Pointer Glow on the same DOM node (::after conflict)"
+      ]
+    }
+  },
+  "capabilityAdaptationMatrix": [
+    {
+      "componentId": "button",
+      "baseLibrary": "native-css + element-plus",
+      "supportedAppearances": ["solid", "glass"],
+      "supportedCapabilities": [
+        "interaction-motion.physics.magnetic",
+        "interaction-motion.lighting.laser-glow"
+      ],
+      "excludedCapabilities": [
+        "interaction-motion.lighting.scan-light",
+        "interaction-motion.lighting.pointer-glow"
+      ],
+      "rationale": "Standalone pill actions benefit from tight 4px magnetic pull or single-pass hover laser sheen; continuous looping scan beams distract from action affordances."
+    },
+    {
+      "componentId": "card",
+      "baseLibrary": "element-plus + native-css",
+      "supportedAppearances": ["glass", "solid"],
+      "supportedCapabilities": [
+        "interaction-motion.lighting.pointer-glow",
+        "interaction-motion.lighting.scan-light",
+        "interaction-motion.lighting.laser-glow"
+      ],
+      "excludedCapabilities": [
+        "interaction-motion.physics.magnetic"
+      ],
+      "rationale": "Large content cards should stay spatially anchored (no magnetic drift) while supporting one lighting capability at a time on independent glass cards."
+    },
+    {
+      "componentId": "input",
+      "baseLibrary": "element-plus + native-css",
+      "supportedAppearances": ["solid"],
+      "supportedCapabilities": [],
+      "excludedCapabilities": [
+        "interaction-motion.physics.magnetic",
+        "interaction-motion.lighting.pointer-glow",
+        "interaction-motion.lighting.scan-light",
+        "interaction-motion.lighting.laser-glow"
+      ],
+      "rationale": "Inset text entry controls require stable geometry, high caret legibility and unobstructed focus halos."
+    },
+    {
+      "componentId": "dialog",
+      "baseLibrary": "element-plus",
+      "supportedAppearances": ["glass"],
+      "supportedCapabilities": [
+        "interaction-motion.lighting.pointer-glow"
+      ],
+      "excludedCapabilities": [
+        "interaction-motion.physics.magnetic",
+        "interaction-motion.lighting.scan-light",
+        "interaction-motion.lighting.laser-glow"
+      ],
+      "rationale": "Independent modal panels carry V5 glass and may opt into subtle outer specular pointer glow, but must never drift magnetically or flash continuously."
+    },
+    {
+      "componentId": "table",
+      "baseLibrary": "element-plus",
+      "supportedAppearances": ["solid"],
+      "supportedCapabilities": [],
+      "excludedCapabilities": [
+        "interaction-motion.physics.magnetic",
+        "interaction-motion.lighting.pointer-glow",
+        "interaction-motion.lighting.scan-light",
+        "interaction-motion.lighting.laser-glow"
+      ],
+      "rationale": "Dense tabular data requires quiet recessed surfaces and uninterrupted row scanning."
+    }
+  ],
+  "derivedCandidates": [
+    {
+      "assetId": "components.system.theme-switcher",
+      "name": "Theme Palette & Surface Switcher",
+      "category": "components",
+      "subcategory": "系统功能",
+      "designSource": "derived",
+      "implementationSource": "shared",
+      "reusedPrimitives": ["fg-surface", "fg-segmented", "fg-button--flat", "ElIcon"],
+      "sharedCapabilities": ["interaction-motion.physics.magnetic"],
+      "justification": "Provides a reusable system control for switching Flat Glass peer palettes and inspecting surface hierarchy using shared restrained magnetic triggers.",
+      "status": "implemented"
+    },
+    {
+      "assetId": "components.business.device-control-panel",
+      "name": "Specular Device Control Panel",
+      "category": "components",
+      "subcategory": "业务",
+      "designSource": "derived",
+      "implementationSource": "shared",
+      "reusedPrimitives": ["fg-card", "fg-surface", "ElSwitch", "ElSlider", "fg-button--v5"],
+      "sharedCapabilities": [
+        "interaction-motion.lighting.pointer-glow",
+        "interaction-motion.physics.magnetic"
+      ],
+      "justification": "Combines a single V5 Glass outer card with pointer glow, quiet nested Element Plus controls (no nested glass), and one magnetic standalone action button without overlapping effect layers.",
+      "status": "implemented"
+    }
+  ],
+  "compositionRules": [
+    {
+      "id": "comp-no-double-glass",
+      "scope": "nesting",
+      "severity": "warning",
+      "condition": "A full V5 Glass container directly nests another full V5 Glass surface.",
+      "guidance": "Switch the inner container to .fg-surface or .fg-appearance--flat to preserve hierarchy."
+    },
+    {
+      "id": "comp-no-same-node-after-conflict",
+      "scope": "effect-stacking",
+      "severity": "error",
+      "condition": "More than one ::after lighting capability (Scan Light, Laser Glow, Pointer Glow) is attached to the same DOM element.",
+      "guidance": "Attach at most one lighting capability per surface node, or isolate effects on distinct structural layers."
+    },
+    {
+      "id": "comp-no-nested-magnetic",
+      "scope": "motion-stacking",
+      "severity": "error",
+      "condition": "A magnetic child element is rendered inside a magnetic parent container.",
+      "guidance": "Keep magnetic physics on leaf action triggers only; outer containers remain spatially anchored."
+    },
+    {
+      "id": "comp-pointer-glow-clipping",
+      "scope": "overlay-clipping",
+      "severity": "warning",
+      "condition": "Pointer Glow is applied to an element hosting non-teleported dropdown poppers that overflow its bounding box.",
+      "guidance": "Pointer Glow enforces overflow: hidden; keep poppers teleported to body or attach Pointer Glow to a non-popover card shell."
+    },
+    {
+      "id": "comp-reduced-motion-preservation",
+      "scope": "accessibility",
+      "severity": "error",
+      "condition": "A derived component relies solely on magnetic movement or lighting sweep to indicate interactive state.",
+      "guidance": "Retain static focus halos, borders and semantic text cues when prefers-reduced-motion: reduce is active."
+    }
+  ]
+}

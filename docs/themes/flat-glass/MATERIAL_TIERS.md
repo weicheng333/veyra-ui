@@ -1,6 +1,6 @@
 # Dark Minimal Glass 材质分层
 
-本文只约束 Flat Glass，包括 Smoked、Rose 和 Polar Lavender。基础语义、组件兼容性与展示方式遵循 [UI Kit Showcase 规范](UI_KIT_SHOWCASE.md)。
+本文只约束 Flat Glass，包括 Smoked、Rose 和 Polar Lavender。基础语义、组件兼容性与展示方式遵循 [UI Kit Showcase 规范](../../design-system/UI_KIT_SHOWCASE.md)。
 
 > 这套材质的语言是「凸起的实体玻璃片」——七层背景、亮边、内描边、投影。它适合表现**物件**，不适合表现**区域**。判断一个组件该不该玻璃化，先问：它是被注视的对象，还是承载内容的背景？
 
@@ -58,14 +58,14 @@ Flat Glass 的 Style Materials 分区展示 V5 独立物件、轻表面、凹槽
 
 ### UI Kit v1.2 局部外观
 
-Flat Glass Showcase 在 [Style Materials](UI_KIT_SHOWCASE.md#3-style-materials--风格专属物料) 集中展示 A／B／C 表面、V5 的边缘与深度、Scan Light、Metallic Highlight 和 Laser Glow。通用颜色、圆角、投影及动效尺度从 Foundations 引用。设备状态和信用卡各有一处应用示例。
+Flat Glass Showcase 在 [Style Materials](../../design-system/UI_KIT_SHOWCASE.md#3-style-materials--风格专属物料) 集中展示 A／B／C 表面、V5 的边缘与深度、Scan Light、Metallic Highlight 和 Laser Glow。通用颜色、圆角、投影及动效尺度从 Foundations 引用。设备状态和信用卡各有一处应用示例。
 
 在组件目录中，Native CSS Button 默认使用 Solid，独立强调操作可选 Glass（`fg-button--v5`）。独立 Element Plus Card 默认使用 Glass；`fg-appearance--flat` 复用卡片的轻表面处理。嵌套 Card 继续按 B 级表面处理。两个局部控件都保留现有组件语义，配色继续由 Palette 设置。
 
 
 ## Material Application Policy
 
-按 [主题元数据](../../packages/theme-flat-glass/tokens/theme.tokens.json) 中的区域规则选用配方。
+按 [主题元数据](../../../packages/theme-flat-glass/tokens/theme.tokens.json) 中的区域规则选用配方。
 
 | 区域 | 当前默认 | 支持与边界 |
 | --- | --- | --- |

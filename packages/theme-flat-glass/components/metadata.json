@@ -39,6 +39,9 @@
     "ruleVersion": "proposal-2",
     "packageName": "@veyra-ui/theme-flat-glass",
     "exports": [
+      "@veyra-ui/theme-flat-glass/capabilities",
+      "@veyra-ui/theme-flat-glass/capabilities/css",
+      "@veyra-ui/theme-flat-glass/capabilities/manifest",
       "@veyra-ui/theme-flat-glass/components/button",
       "@veyra-ui/theme-flat-glass/components/card",
       "@veyra-ui/theme-flat-glass/components/checkbox",
@@ -65,6 +68,8 @@
       "@veyra-ui/theme-flat-glass/css/palettes/rose.css",
       "@veyra-ui/theme-flat-glass/css/palettes/smoked.css",
       "@veyra-ui/theme-flat-glass/element-plus",
+      "@veyra-ui/theme-flat-glass/extension-plan",
+      "@veyra-ui/theme-flat-glass/manifest",
       "@veyra-ui/theme-flat-glass/metadata",
       "@veyra-ui/theme-flat-glass/rules/proposal-1",
       "@veyra-ui/theme-flat-glass/rules/proposal-2",

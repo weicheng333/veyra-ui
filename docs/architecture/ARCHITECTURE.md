@@ -9,7 +9,7 @@ This project uses a **Monorepo for development** and **multiple packages for dis
 - One Git repository contains the official site, shared tokens and theme source packages.
 - Each theme package has its own package name and version.
 - A product project installs only the theme package it needs.
-- Shared tokens can be published as a dependency when more themes require them.
+- Core is independently published and is a dependency of the Flat Glass theme package. Git release tags and npm package versions are tracked separately.
 
 ## 2. Workspace packages
 
@@ -17,7 +17,7 @@ This project uses a **Monorepo for development** and **multiple packages for dis
 The official website, with two deliberately separate presentation layers:
 
 - **Public landing page** (`src/views/LandingPage.vue`, route `/`): full-screen, cinematic brand page. It renders outside `SiteShell`, uses `meta.layout = 'landing'`, and has its own styles in `src/styles/landing.css`.
-- **Internal product platform** (`/explore` onward): documentation shell with top bar and footer. The library overview, theme catalog, theme detail, guides and roadmap all render inside `SiteShell`; overview-specific styles live in `src/styles/overview.css`.
+- **Internal product platform** (`/explore` onward): documentation shell with top bar and footer. The library overview, theme catalog, UI Kit, guides and roadmap all render inside `SiteShell`; overview-specific styles live in `src/styles/overview.css`.
 
 The **Explore** action on the landing page navigates to `/explore`, which explains the product and links to the catalog, platform guidance, adapter guidance and roadmap. Vue Router history is shared, so normal browser back/forward behavior is preserved.
 
@@ -26,31 +26,41 @@ Style-independent values: spacing scale, radius roles, typography primitives and
 
 `tokens/core.tokens.json` captures the design intent and `schemas/core.tokens.schema.json` validates its structure. `css/index.css` is the hand-maintained runtime mapping for the shipped variables. Theme and palette JSON and CSS are maintained in their own packages. `pnpm check:design-system` validates the JSON sources against their schemas and compares the eight typography roles with Core CSS. See the [UI Kit Showcase standard](../design-system/UI_KIT_SHOWCASE.md) for product ownership and the [implementation rules](../design-system/UI_KIT_IMPLEMENTATION.md) for runtime mappings and verification.
 
-### `packages/theme-flat-glass` (`@veyra-ui/theme-flat-glass`)
-The first independently installable theme. It owns:
-- `tokens/theme.tokens.json`: structured material source.
-- `css/index.css`: framework-agnostic web material and shape recipes.
-- `css/palettes/*.css`: independently importable color palettes (`rose`, `polar-lavender`) plus the shared `smoked` reset scope.
-- `tokens/palettes/*.json` and `schemas/palette.tokens.schema.json`: color palette design intent and its contract.
-- `adapters/element-plus/index.css`: optional Element Plus adapter.
-- `components/specs/*.json`: versioned component specifications and retained draft profiles.
+### `packages/shared-capabilities` (`@veyra-ui/shared-capabilities`, private)
+Internal monorepo source of truth for cross-theme interaction, physics motion and lighting capabilities (`pointer-track`, `magnetic`, `pointer-glow`, `scan-light`, `laser-glow`), governed by `registry.json` and `schemas/capability-registry.schema.json`. Themes never declare this package as a runtime dependency; `scripts/build-theme-capabilities.mjs` resolves transitive dependencies, validates theme parameter presets, tree-shakes unused capabilities, and inlines only the required JS/CSS/types directly into each theme package's `dist/`.
 
-### Flat Glass UI Kit Showcase
+### `packages/theme-flat-glass` (`@veyra-ui/theme-flat-glass`)
+The primary independently installable theme (**Dark Minimal Glass**). It owns:
+- `tokens/theme.tokens.json`: structured material source and Material Application Policy.
+- `theme-manifest.json`: six-category asset registry aligned with `ui-theme-classification`, recording independent `designSource` and `implementationSource`.
+- `capabilities.config.json` & `dist/capabilities.{mjs,d.mts,css}`: Flat Glass presets (4px restrained magnetic, 160px smoked pointer glow, 3.4s scan light, 0.55s laser glow) and bundled shared capabilities.
+- `theme-extension-plan.json`: nine-dimension design language analysis, capability adaptation matrix, derived components and composition rules.
+- `css/index.css` & `css/palettes/*.css`: framework-agnostic web recipes and peer palettes (`smoked`, `rose`, `polar-lavender`).
+- `adapters/element-plus/index.css`: optional Element Plus adapter.
+- `components/specs/*.json`, `components/coverage.json`, `components/metadata.json`, composition rules and offline validator.
+
+### `packages/theme-liquid-glass` (`@veyra-ui/theme-liquid-glass`)
+Second independently installable reference theme (**Liquid Glass**) proving multi-theme isolation over the shared capability layer: consumes the exact same `magnetic` and `pointer-glow` source with elastic 14px / 260px screen presets while tree-shaking out unused `scan-light` and `laser-glow`.
+
+### UI Kit Showcase Routes
 
 | Route | Responsibility |
 | --- | --- |
-| `/themes/flat-glass` | Compatibility redirect to the component gallery |
-| `/themes/flat-glass/components` | UI Kit with Foundations, Style Materials, Components and the supporting Patterns & Examples section. Extended Components is optional and currently hidden. The catalog opens on Components. Use the `section` query to open another module directly. Quick Start remains available from the header. |
-| `/themes/flat-glass/material` | Development-only material notes linked from Style Materials |
+| `/themes/flat-glass` | Compatibility redirect to `/themes/flat-glass/components` |
+| `/themes/flat-glass/components` | Manifest-driven six-category UI Kit for Dark Minimal Glass (`foundations`, `materials`, `interaction-motion`, `components`, `layouts-blocks`; `page-templates` omitted as `NOT_PRESENT`). Preserves legacy `?section=extended` and `#component-scan`/`#component-laser` links. |
+| `/themes/liquid-glass/components` | Manifest-driven UI Kit for Liquid Glass (`foundations`, `materials`, `interaction-motion`, `components`), demonstrating dynamic section generation and independent shared-capability presets. |
+| `/capabilities` | Development-only Shared Capabilities Registry showing all registered capabilities, dependency graph, multi-theme presets and tree-shaken bundle sizes. |
+| `/themes/flat-glass/material` | Development-only material notes linked from Visual Materials |
+| `/architecture`, `/roadmap` | Development pages for workspace architecture and the roadmap |
 
-`flatGlassShowcase.json` records the installed Element Plus inventory and its Foundations destinations. `flatGlassOwnership.json` records material dependencies, supported local appearances, patterns and application examples. `componentSamples.ts` and `elementPlusCatalog.ts` supply snippets. `GallerySample.vue` renders the default preview, specification and code. Existing Native CSS samples appear as optional comparisons. `FlatGlassFoundations.vue` reads runtime CSS variables for specimens, and `FlatGlassMaterials.vue` uses theme tokens for material specifications. In the showcase, `useThemeCanvas.ts` applies the palette to the document root so that body-teleported overlays receive it. Consumers can use local `data-palette` scopes if overlays inherit from or explicitly receive the same scope. [Adapter integration](../guides/THIRD_PARTY_ADAPTERS.md)
+`flatGlassShowcase.json` records the installed Element Plus inventory and its Foundations destinations. `flatGlassOwnership.json` records material dependencies, patterns and application examples. The generated `appearanceCapabilities` matrix in the theme coverage export determines the available appearance options. `componentSamples.ts` and `elementPlusCatalog.ts` supply snippets. `GallerySample.vue` renders the default preview, specification and code. Existing Native CSS samples appear as optional comparisons. `FlatGlassFoundations.vue` reads runtime CSS variables for specimens, and `FlatGlassMaterials.vue` uses theme tokens for material specifications. In the showcase, `useThemeCanvas.ts` applies the palette to the document root so that body-teleported overlays receive it. Consumers can use local `data-palette` scopes if overlays inherit from or explicitly receive the same scope. [Adapter integration](../guides/THIRD_PARTY_ADAPTERS.md)
 
 ## 3. Dependency direction
 
 ```text
 apps/showcase
   ├── Vue / Vue Router
-  ├── Element Plus (showcase demo only)
+  ├── Element Plus and Element Plus Icons (live previews)
   └── @veyra-ui/theme-flat-glass
         └── @veyra-ui/core
 
@@ -72,7 +82,7 @@ The theme package does not depend on Vue or React. Element Plus is an optional p
 - `@veyra-ui/theme-flat-glass/element-plus`: optional CSS adapter for Element Plus, demonstrated with real components.
 - `@veyra-ui/theme-flat-glass/tokens`: raw JSON token file.
 
-For Element Plus, import its default CSS first, then the theme CSS, then the Element Plus adapter. The adapter uses Element Plus CSS variables and public component class hooks; teleported poppers may need a `popper-class` such as `fg-ep-popper`.
+For Element Plus, import its default CSS first, then the theme CSS, the Element Plus adapter and optional palette CSS. The adapter uses Element Plus CSS variables and public component class hooks; teleported poppers may need a `popper-class` such as `fg-ep-popper`.
 
 ## 5. Future package expansion
 
@@ -81,6 +91,10 @@ When a new theme is approved, add a new package under `packages/theme-<name>` wi
 ## 6. Deployment
 
 The official site is a static Vite SPA. Build it with `pnpm --filter @veyra-ui/showcase build`. Deploy `apps/showcase/dist` to a static host and enable history fallback to `index.html`.
+
+## 7. Verification
+
+Run `pnpm check:design-system` for static token, export, coverage and composition checks. The production Showcase browser suite covers render and interaction at multiple viewport widths and palette scopes. [Implementation and verification](../design-system/UI_KIT_IMPLEMENTATION.md#验证清单)
 
 ## Color pipeline
 
@@ -95,7 +109,7 @@ Color travels through four layers, and only the second one is where a color swit
 
 ### Switching color
 
-A palette is an attribute scope: `data-palette="rose"` (or `data-palette="smoked"` to go back to the default) on a container or on a single material element. Material components inside re-resolve their own `--fg-glass-background` against the scoped palette variables; palette-neutral atoms (`fg-dot`, `fg-text-muted`, `fg-device-icon`, `fg-skeleton-*`, `fg-scan`, `fg-laser`) keep their fixed semantic colors.
+A palette is an attribute scope: `data-palette="rose"` (or `data-palette="smoked"` to go back to the default) on a container or on a single material element. Material components inside re-resolve their own `--fg-glass-background` against the scoped palette variables; Scan Light reads the selected palette’s `--fg-scan-line` and `--fg-scan-glow` hooks. Laser Glow uses the theme’s shared white highlight.
 
 ```html
 <!-- one component -->
@@ -115,17 +129,13 @@ A palette is an attribute scope: `data-palette="rose"` (or `data-palette="smoked
 
 ### Element Plus
 
-The palette must sit on a **container**, never on the component tag:
-
-- Element Plus colors its *inner* elements (`.el-input__wrapper` …), not the outer tag;
-- overlays (popper, dialog, drawer, message) teleport to `<body>`, where a tag-level scope cannot reach;
-- multi-root components drop undeclared attributes.
+Apply `data-palette` to a container whose descendants include the rendered controls. For teleported overlays, set the palette on the document root, as the Showcase does, or use the component’s supported mounting options to keep the popup in the local scope. For example, `ElSelect` supports `:teleported="false"`.
 
 The adapter maps `--el-*` to `--fg-*` on `:root:root` (to outrank `html.dark`) and re-declares the mapping on `[data-palette]`, so a scoped palette repaints Element Plus too.
 
 ### Color palettes (three peers)
 
-`smoked`, `rose` and `polar-lavender` (极地薰衣草紫) are **peer color palettes** of Flat Glass — equal alternatives selected with `data-palette`, never separate themes, pages or component examples. Each is one optional stylesheet (plus a design-intent token where specified). The table below only records the specific values of the light palette:
+`smoked`, `rose` and `polar-lavender` (极地薰衣草紫) are **peer color palettes** of Flat Glass — equal alternatives selected with `data-palette`, never separate themes, pages or component examples. Each has a palette stylesheet and a matching design-intent JSON file. The table below only records the specific values of the light palette:
 
 | Layer | What changes | What stays locked |
 | --- | --- | --- |

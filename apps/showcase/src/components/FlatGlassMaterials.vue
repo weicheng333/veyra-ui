@@ -4,7 +4,6 @@ import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { TopRight } from '@element-plus/icons-vue'
 import theme from '../../../../packages/theme-flat-glass/tokens/theme.tokens.json'
-import LaserCardShowcase from './LaserCardShowcase.vue'
 import CodeBlock from './CodeBlock.vue'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'
 import ShowcaseReferences from './ShowcaseReferences.vue'
@@ -31,19 +30,28 @@ const insetCode = `<input class="fg-input" aria-label="Inset field" value="Inset
 const depthCode = `.independent-object { box-shadow: var(--fg-shadow-v5); }
 .major-overlay { box-shadow: var(--fg-overlay-shadow); }
 .on-hover { box-shadow: var(--fg-hover-glow); }`
-const scanDirections = [
-  { id: 'vertical', label: ['纵向', 'Vertical'], selector: 'fg-scan', note: ['横线从上往下扫过。', 'A horizontal line sweeps from top to bottom.'] },
-  { id: 'horizontal', label: ['横向', 'Horizontal'], selector: 'fg-scan fg-scan--horizontal', note: ['竖线从左往右扫过。', 'A vertical line sweeps from left to right.'] },
-] as const
-const scanSnippet = (selector: string) => `<div class="fg-card ${selector}">Scan Light</div>`
 </script>
 
 <template>
   <section class="kit-materials" aria-labelledby="materials-title">
-    <h2 id="materials-title">Style Materials</h2>
-    <RouterLink v-if="isDev" to="/themes/flat-glass/material">{{ copy('开发材质说明', 'Developer material notes') }} <ElIcon aria-hidden="true"><TopRight /></ElIcon></RouterLink>
+    <h2 id="materials-title">{{ copy('视觉材质', 'Visual Materials') }}</h2>
+    <p class="kit-section-lead">{{ copy('可跨载体复用的纯静态表面与质感配方。动态光效与交互动效已统一归入「交互与动效」。', 'Reusable static surface and texture recipes. Dynamic lighting and motion capabilities live under Interaction & Motion.') }}</p>
+    <div class="kit-materials-links">
+      <RouterLink :to="{ query: { ...$route.query, section: 'interaction-motion' }, hash: '' }">{{ copy('前往交互与动效（扫描光 / 激光高光）', 'View Interaction & Motion (Scan Light / Laser Glow)') }}</RouterLink>
+      <RouterLink v-if="isDev" to="/themes/flat-glass/material">{{ copy('开发材质说明', 'Developer material notes') }} <ElIcon aria-hidden="true"><TopRight /></ElIcon></RouterLink>
+    </div>
+
     <MaterialShowcaseContainer id="component-surface" class="component-anchor">
-      <template #heading><h3>{{ copy('V5 Glass 与材质层级', 'V5 Glass and surface hierarchy') }}</h3></template>
+      <template #heading>
+        <div class="kit-item-head">
+          <h3>{{ copy('V5 Glass 与材质层级', 'V5 Glass and surface hierarchy') }}</h3>
+          <div class="kit-provenance">
+            <span class="fg-tag">{{ copy('玻璃', 'Glass') }}</span>
+            <span class="fg-tag">{{ copy('原始复现', 'Reconstructed') }}</span>
+            <span class="fg-tag">{{ copy('主题专属', 'Theme-specific') }}</span>
+          </div>
+        </div>
+      </template>
       <p>{{ copy('独立物件使用完整玻璃，内部内容用轻表面，输入和选择触发器用凹槽。', 'Use full glass for independent objects, quiet surfaces for nested content and inset treatments for fields.') }}</p>
       <ElSwitch v-model="light" :aria-label="copy('浅色背景', 'Light backdrop')" :active-text="copy('浅色背景', 'Light backdrop')" :inactive-text="copy('深色背景', 'Dark backdrop')" />
       <div class="kit-material-stage">
@@ -139,31 +147,20 @@ const scanSnippet = (selector: string) => `<div class="fg-card ${selector}">Scan
       </MaterialShowcaseContainer>
     </MaterialShowcaseContainer>
 
-    <MaterialShowcaseContainer id="component-scan" class="component-anchor">
-      <template #heading><h3>{{ copy('扫描光', 'Scan Light') }}</h3></template>
-      <div class="kit-scan-groups">
-        <MaterialShowcaseContainer v-for="direction in scanDirections" :key="direction.id" as="section" :data-spec-group="direction.id">
-          <div class="kit-material-shapes"><div class="fg-card" :class="direction.selector">{{ copy(direction.label[0], direction.label[1]) }}</div></div>
-          <template #spec>
-            <p>{{ copy(direction.note[0], direction.note[1]) }} {{ copy('每次循环约 3.4 秒。扫描线随配色变化，开启减少动效后隐藏。', 'Each loop takes about 3.4 seconds. The palette colors the scan line, and reduced motion hides it.') }}</p>
-            <ShowcaseReferences :foundations="ownership.materials.scan.foundations" />
-          </template>
-          <template #code>
-            <CodeBlock title="Native CSS" :code="scanSnippet(direction.selector)" />
-            <CodeBlock :title="copy('扫描光 Token', 'Scan tokens')" :code="ownership.materials.scan.tokens.join('\n')" />
-          </template>
-          <template #usage>
-            <RouterLink :to="{ query: { ...$route.query, section: 'examples' }, hash: '#component-device-status' }">{{ copy('设备状态示例', 'Device status example') }}</RouterLink>
-          </template>
-        </MaterialShowcaseContainer>
-      </div>
-    </MaterialShowcaseContainer>
-
     <MaterialShowcaseContainer id="component-metallic" class="component-anchor">
-      <template #heading><h3>{{ copy('金属高光', 'Metallic Highlight') }}</h3></template>
+      <template #heading>
+        <div class="kit-item-head">
+          <h3>{{ copy('金属高光', 'Metallic Highlight') }}</h3>
+          <div class="kit-provenance">
+            <span class="fg-tag">{{ copy('金属', 'Metallic') }}</span>
+            <span class="fg-tag">{{ copy('原始复现', 'Reconstructed') }}</span>
+            <span class="fg-tag">{{ copy('主题专属', 'Theme-specific') }}</span>
+          </div>
+        </div>
+      </template>
       <div class="kit-material-shapes"><span class="fg-metallic-highlight" aria-hidden="true" /></div>
       <template #spec>
-        <p>{{ copy('金属高光沿用主题的芯片表面与边缘变量。', 'The metallic highlight uses the theme’s chip surface and edge tokens.') }}</p>
+        <p>{{ copy('金属高光沿用主题的芯片表面与边缘变量。物理金属色独立于强调色，保持金 / 玫瑰金 / 拉丝银质感。', 'The metallic highlight uses the theme’s chip surface and edge tokens, keeping physical metal hues independent of accent colors.') }}</p>
         <ShowcaseReferences :foundations="ownership.materials.metallic.foundations" />
       </template>
       <template #code>
@@ -171,32 +168,23 @@ const scanSnippet = (selector: string) => `<div class="fg-card ${selector}">Scan
         <CodeBlock :title="copy('金属高光 Token', 'Metallic highlight tokens')" :code="ownership.materials.metallic.tokens.join('\n')" />
       </template>
       <template #usage>
-        <RouterLink :to="{ query: { ...$route.query, section: 'examples' }, hash: '#component-payment-card' }">{{ copy('信用卡示例', 'Payment card example') }}</RouterLink>
+        <RouterLink :to="{ query: { ...$route.query, section: 'layouts-blocks' }, hash: '#component-payment-card' }">{{ copy('信用卡区块示例', 'Payment card block example') }}</RouterLink>
       </template>
-    </MaterialShowcaseContainer>
-
-    <MaterialShowcaseContainer id="component-laser" class="component-anchor">
-      <template #heading><h3>{{ copy('激光高光', 'Laser highlight') }}</h3></template>
-      <LaserCardShowcase />
-      <p>{{ copy('悬停或按 Tab 聚焦时触发一次高光。减少动态效果开启时停用光扫。', 'Hover or focus with Tab for a single highlight pass. Reduced motion disables the sweep.') }}</p>
-      <template #spec>
-        <p>{{ copy('用于独立物件的单次反光，避免与扫描光叠加。此项目的高光色与轨迹由现有 CSS 配方提供。', 'Use one highlight pass on an independent object. Avoid stacking it with Scan Light. The current CSS recipe defines the highlight color and track.') }}</p>
-        <ShowcaseReferences :foundations="ownership.materials.laser.foundations" />
-      </template>
-      <template #code>
-        <CodeBlock title="Native CSS" :code="sampleById('laser')?.nativeCode ?? ''" />
-      </template>
-      <template #usage><RouterLink :to="{ query: { ...$route.query, section: 'examples' }, hash: '#component-payment-card' }">{{ copy('信用卡示例', 'Payment card example') }}</RouterLink></template>
     </MaterialShowcaseContainer>
   </section>
 </template>
 
 <style scoped>
 .kit-materials article { padding: var(--fg-space-6) 0; border-block-start: 1px solid var(--fg-divider); }
-.kit-materials h3 { margin-top: 0; }
+.kit-materials h3 { margin: 0; }
 .kit-materials p { color: var(--fg-text-secondary); }
 .kit-materials code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
-.kit-material-stage, .kit-scan-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--fg-space-4); margin: var(--fg-space-4) 0; }
+.kit-section-lead { margin: var(--fg-space-2) 0 var(--fg-space-3); }
+.kit-materials-links { display: flex; flex-wrap: wrap; gap: var(--fg-space-4); margin-bottom: var(--fg-space-4); font-size: 13px; }
+.kit-materials-links a { text-decoration: underline; text-underline-offset: 0.2em; }
+.kit-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fg-space-2); margin-bottom: var(--fg-space-2); }
+.kit-provenance { display: flex; flex-wrap: wrap; gap: var(--fg-space-1); }
+.kit-material-stage { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--fg-space-4); margin: var(--fg-space-4) 0; }
 .kit-stage-backdrop { background: #202024; padding: var(--fg-space-4); border-radius: var(--fg-radius-standard); }
 .kit-light-stage { background: #ececf0; }
 .kit-glass-example, .kit-quiet-example, .kit-inset-example { display: flex; flex-direction: column; justify-content: center; align-items: start; gap: var(--fg-space-2); min-width: 0; min-height: 162px; }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 // Each case demonstrates what the component adds to its upstream Foundation.
 export const componentBehaviors = new Map([
   ['text', {
-    foundation: 'typography', category: 'components',
+    foundation: 'typography', category: 'basic',
     async verify(sample) {
       const text = sample.locator('.el-text')
       assert.ok(await text.evaluate(node => node.scrollWidth > node.clientWidth))

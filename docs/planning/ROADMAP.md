@@ -2,7 +2,7 @@
 
 This roadmap intentionally excludes the previously discussed new-style creation workflow and image-to-code reconstruction history. Those topics are postponed.
 
-## V1 — Official portal and first theme (implemented)
+## Phase 1 — Official portal and first theme (V1, implemented)
 - [x] Consolidate Quick Start and discovery in the component gallery, retire the standalone theme detail and admin template, and simplify the theme catalog.
 - [x] Rebalance the admin scene around one glass asset panel, with quiet supporting data and narrow-screen navigation.
 - [x] Align shared data-display and loading examples across Native CSS and Element Plus. Match skeleton layout and shimmer, unify the focus halo for inputs and selects.
@@ -15,7 +15,7 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Combine Native CSS and Element Plus gallery samples into one categorized directory with a single preview per component.
 - [x] Add flat Native CSS button variants and reuse the navigation indicator in the segmented gallery example.
 - [x] Reconcile the gallery, scene navigation, material rules and adapter status across project and showcase docs.
-- [ ] Add standalone Smoked and Rose design-intent palette JSON files to match their shipped CSS.
+- [x] Add standalone Smoked and Rose design-intent palette JSON files to match their shipped CSS.
 - [ ] Validate the expanded adapter coverage across the supported Element Plus version range.
 - [x] pnpm Monorepo workspace.
 - [x] Vue 3 + TypeScript + Vite + Vue Router showcase app.
@@ -49,7 +49,7 @@ This roadmap intentionally excludes the previously discussed new-style creation 
 - [x] Add 极地薰衣草紫 / Polar Lavender as the third **peer color palette** of Flat Glass (alongside `smoked` and `rose`): exact 110deg three-stop gradient, palette geometry hooks, a complete smoked reset scope, design-intent JSON token + schema, Element Plus palette-hook refactor, three-way gallery switch and bilingual docs. Color palettes stay peers — no dedicated component sample, showcase component or page.
 - [ ] Verify Element Plus selector compatibility against the installed version.
 
-## V1.1 — Token and component quality
+## Phase 2 — Token and component quality (V1.1)
 Phase 2 (roadmap page) is complete. Details: `docs/reports/COMPONENT_QUALITY.md`.
 - [x] Define JSON Schema for core tokens, theme tokens and component specs.
 - [x] Complete Button, Input, Select, Card, List Item and Drawer specs.
@@ -59,7 +59,7 @@ Phase 2 (roadmap page) is complete. Details: `docs/reports/COMPONENT_QUALITY.md`
 - [ ] Lazy-load internal routes and Element Plus to reduce the landing page JavaScript bundle.
 - [ ] Add a second theme slot so the style showcase can compare more than one visual language.
 
-## V1.2 — Build and release automation
+## Phase 3 — Build and release automation (V1.2)
 - [ ] Implement JSON token validation.
 - [ ] Implement JSON → CSS generation.
 - [ ] Add generated-file consistency checks.
@@ -82,20 +82,6 @@ Phase 2 (roadmap page) is complete. Details: `docs/reports/COMPONENT_QUALITY.md`
 - [x] Map Element Plus `--el-*` variables to the palette hooks so scoped palettes repaint third-party widgets.
 - [x] Document Rose palette usage (import → scope class → mixed palettes on the material page).
 
-## Optional — Theme editor
-Parked as an optional item; it depends on real demand. Safe boundary: hue, luminance, edge-light alpha and radius are editable; layer order, light direction and the no-blur rule stay locked.
-- [x] Compose the glass background per component so multiple palettes can coexist (scoped palette classes).
-- [ ] Parametric CSS-variable generation (hue / luminance / edge alpha / radius).
-- [ ] Live preview plus CSS / JSON export.
-- [ ] Save, name and share palette presets.
-
-## V1.3 — Additional adapters
-- [ ] Evaluate Ant Design adapter.
-- [ ] Evaluate Naive UI adapter.
-- [ ] Validate React usage with the native CSS entry.
-- [ ] Figma token/style mapping.
-- [ ] Assess SwiftUI and Android Compose implementation requirements.
-
 ## Deployment checklist
 - [x] `pnpm install` succeeds on the target machine.
 - [x] `pnpm typecheck` succeeds.
@@ -116,7 +102,7 @@ Parked as an optional item; it depends on real demand. Safe boundary: hue, lumin
 
 ## 主题规范
 
-Flat Glass 已迁入 UI Kit Showcase v1.1。四个模块和三套配色共用原展示路由，82 条官方条目可查阅，保留 Native CSS 对照。适配标记基于选择器和共享样式，逐组件全变体及跨 Element Plus 版本的回归矩阵尚未建立。[产物规范](../design-system/UI_KIT_SHOWCASE.md) · [适配覆盖](../design-system/ADAPTER_COVERAGE.md)
+Flat Glass 已迁入 UI Kit Showcase v1.1。四个模块和三套配色共用原展示路由，82 条官方条目可查阅，保留 Native CSS 对照。适配标记基于选择器和共享样式，逐组件全变体及跨 Element Plus 版本的回归矩阵尚未建立。[产物规范](../design-system/UI_KIT_SHOWCASE.md) · [适配覆盖](../themes/flat-glass/ADAPTER_COVERAGE.md)
 
 Flat Glass 的主题元数据、组合规则与 Validator 已完成本地包验证，三套配色已完成 Chrome 桌面与移动验收。[主题与组合校验验收](../reports/DESIGN_SYSTEM_VERIFICATION.md)
 
@@ -158,3 +144,15 @@ Dark Minimal Glass 已接入主题设计元数据和材质应用策略。Solid /
 - [x] Distinguish Foundation definitions from the actual Layout, Text, Space and Divider component behaviors and add targeted ownership and browser regression checks.
 
 - [x] 接入按任务查规范与能力的开发入口，覆盖现有组件、国际化库及直接依赖变化的回归检查。
+
+### 主题设计体系 v2.0 重构（六大分类、共享能力层、主题衍生与交接流程）
+
+- [x] 统一对齐 `ui-theme-classification` 六大一级分类（Foundations / Visual Materials / Interaction & Motion / Components / Layouts & Blocks / Page Templates），建立 `theme-manifest.schema.json` 与动态清单驱动的 Showcase 导航与目录（空类自动省略，旧链接兼容）。
+- [x] 完成 Flat Glass 存量物料重分类：剥离静态材质与动态光效，将 Scan Light / Laser Glow 迁入 `interaction-motion`，将组合与业务区块迁入 `layouts-blocks`。
+- [x] 建立内部共享设计能力层（`packages/shared-capabilities` + `registry.json` + Schema 契约），实现 `pointer-track`、`magnetic`、`pointer-glow`、`scan-light`、`laser-glow` 框架无关能力与依赖/参数/冲突工具。
+- [x] 建立构建期按需内联打包脚本（`scripts/build-theme-capabilities.mjs`）及第二参考主题 `@veyra-ui/theme-liquid-glass`，验证多主题参数隔离、传递依赖解析、未使用能力 Tree-shaking 及零内部依赖的独立 NPM 交付。
+- [x] 在各主题 `interaction-motion` 栏目接入同源构建产物预览，并新增开发态 `/capabilities` 共享能力注册中心视图。
+- [x] 建立主题设计语言分析与扩展机制（`THEME_EXTENSION.md`、`theme-extension-plan.json`、`composition-check.mjs`、双维度来源追踪），在 Flat Glass 下完成「主题配色切换器」与「流光设备控制面板」发散组件实现。
+- [x] 建立面向 `ui-theme-classification` 标准分类包的交接规范（`DESIGN_HANDOFF.md`）与工程集成 Skill（`.agents/skills/veyra-theme-integration/` + CLI 检视脚本）。
+- [x] **分类体系严格纠偏（6 大一级分类 + 63 个官方初始二级分类）**：建立唯一权威分类数据源 `@veyra-ui/core/taxonomy`，全量修正 `theme-flat-glass`、`theme-liquid-glass`、`flatGlassShowcase.json` 与 `componentSamples.ts` 的二级分类与归属关系，接入 `tests/taxonomy-validation.test.mjs` 自动化校验。
+- [x] **建设共享交互与动效平台与设计实验台（`/interaction-motion`）**：升级 `registry.json` v2.0 参数 Schema 与 6 项框架无关能力（新增简谐弹簧 `spring`、磁吸作用范围 `range`、流光扩散 `spread` / 跟随速度 `followSpeed`）；新增公开全局「共享交互与动效」页面、实时预览舞台、Element Plus Schema 参数表单、隔离预设管理、开发代码映射及 `ThemeInteractionMotionSection.vue` 主题自动展示。

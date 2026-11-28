@@ -1,0 +1,30 @@
+/* Shared Capability CSS: interaction-motion.lighting.pointer-glow */
+[data-veyra-pointer-glow] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-veyra-pointer-glow]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--veyra-glow-opacity, 0);
+  mix-blend-mode: var(--veyra-glow-blend, normal);
+  background: radial-gradient(
+    var(--veyra-glow-radius, 180px) circle at var(--veyra-glow-x, 50%) var(--veyra-glow-y, 50%),
+    var(--veyra-glow-color, rgba(255, 255, 255, 1)) 0%,
+    transparent var(--veyra-glow-spread, 70%)
+  );
+  transition: opacity 180ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-pointer-glow]::after {
+    opacity: 0;
+    transition: none;
+  }
+}

@@ -1,6 +1,6 @@
 # Flat Glass UI Kit v1.2 迁移审计
 
-[v1.2 产物规范](../design-system/UI_KIT_SHOWCASE.md)负责分类和展示内容。[UI Kit 工程规则](../design-system/UI_KIT_IMPLEMENTATION.md)承接原规范中的 Token 架构、模板、兼容及 Agent 工作流；[材质分层](../design-system/MATERIAL_TIERS.md)继续约束 V5。[浏览器验收](../../tests/fixtures/visual-baseline.md)定义测试步骤。此文记录迁移依据与实现范围。
+[v1.2 产物规范](../design-system/UI_KIT_SHOWCASE.md)负责分类和展示内容。[UI Kit 工程规则](../design-system/UI_KIT_IMPLEMENTATION.md)承接原规范中的 Token 架构、模板、兼容及 Agent 工作流；[材质分层](../themes/flat-glass/MATERIAL_TIERS.md)继续约束 V5。[浏览器验收](../../tests/fixtures/visual-baseline.md)定义测试步骤。此文记录迁移依据与实现范围。
 
 ## 差异与决定
 
@@ -159,11 +159,11 @@
 
 | 领域 | 入口 |
 | --- | --- |
-| 规范与 Agent | [UI_KIT_SHOWCASE.md](../design-system/UI_KIT_SHOWCASE.md)、[UI_KIT_IMPLEMENTATION.md](../design-system/UI_KIT_IMPLEMENTATION.md)、[MATERIAL_TIERS.md](../design-system/MATERIAL_TIERS.md)、[AGENTS.md](../../AGENTS.md)，以及 README、文档索引、架构、项目上下文和路线图 |
+| 规范与 Agent | [UI_KIT_SHOWCASE.md](../design-system/UI_KIT_SHOWCASE.md)、[UI_KIT_IMPLEMENTATION.md](../design-system/UI_KIT_IMPLEMENTATION.md)、[MATERIAL_TIERS.md](../themes/flat-glass/MATERIAL_TIERS.md)、[AGENTS.md](../../AGENTS.md)，以及 README、文档索引、架构、项目上下文和路线图 |
 | 目录和归属 | [官方清单](../../apps/showcase/src/data/flatGlassShowcase.json)、[归属登记](../../apps/showcase/src/data/flatGlassOwnership.json)、[主页面](../../apps/showcase/src/views/ThemeComponents.vue)、[导航与兼容锚点](../../apps/showcase/src/router/index.ts)、[跨栏目引用](../../apps/showcase/src/components/ShowcaseReferences.vue) |
 | 展示 | [基础物料数据](../../apps/showcase/src/data/flatGlassFoundations.ts)、[基础表面](../../apps/showcase/src/components/foundations/FoundationSurfaces.vue)、[基础几何和图标](../../apps/showcase/src/components/foundations/FoundationGeometry.vue)、[材质](../../apps/showcase/src/components/FlatGlassMaterials.vue)、[组合与应用](../../apps/showcase/src/components/FlatGlassPatterns.vue)、[组件容器](../../apps/showcase/src/components/GallerySample.vue)、[组件规格](../../apps/showcase/src/components/FlatGlassComponentSpec.vue) |
 | 主题实现与对照 | [Native CSS](../../packages/theme-flat-glass/css/index.css)、[Element Plus 适配](../../packages/theme-flat-glass/adapters/element-plus/index.css)、[Button 演示](../../apps/showcase/src/components/ButtonAppearancePreview.vue)、[Card 演示](../../apps/showcase/src/components/DataDisplayPreview.vue)、原有金属、高光、信用卡和扫描光样例组件 |
-| 生成与回归 | [覆盖清单生成](../../scripts/build-coverage.mjs)、[适配覆盖](../design-system/ADAPTER_COVERAGE.md)、[组件规格](../../packages/theme-flat-glass/components/specs/)、[元数据](../../packages/theme-flat-glass/components/metadata.json)、[归属检查](../../tests/foundations.test.mjs)、[生产浏览器脚本](../../tests/fixtures/foundations-browser/check.mjs) |
+| 生成与回归 | [覆盖清单生成](../../scripts/build-coverage.mjs)、[适配覆盖](../themes/flat-glass/ADAPTER_COVERAGE.md)、[组件规格](../../packages/theme-flat-glass/components/specs/)、[元数据](../../packages/theme-flat-glass/components/metadata.json)、[归属检查](../../tests/foundations.test.mjs)、[生产浏览器脚本](../../tests/fixtures/foundations-browser/check.mjs) |
 
 ## 本地验收
 

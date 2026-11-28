@@ -14,8 +14,8 @@ const requireFromShowcase = createRequire(join(showcase, 'package.json'))
 // Use the same stylesheet parser as the Showcase build.
 const { parse } = createRequire(requireFromShowcase.resolve('vite/package.json'))('postcss')
 const assetsPattern = /\.(?:svgz?|png|jpe?g|webp|gif|avif|ico|bmp)$/i
-const tokenName = /^--(?:uds|fg|fnd)-[a-z0-9]+(?:-[a-z0-9]+)*$/
-const projectToken = /^--(?:uds|fg|fnd)-/
+const tokenName = /^--(?:uds|fg|lg|veyra|fnd)-[a-z0-9]+(?:-[a-z0-9]+)*$/
+const projectToken = /^--(?:uds|fg|lg|veyra|fnd)-/
 
 function files(directory) {
   return readdirSync(directory, { withFileTypes: true }).flatMap(entry => {
@@ -135,17 +135,17 @@ test('The repository instructions route design-system work to the existing autho
   assert.match(readFileSync(join(root, 'AGENTS.md'), 'utf8'), /\]\(docs\/design-system\/THEME_DESIGN\.md\)/)
   assert.match(readFileSync(join(root, 'docs/design-system/THEME_DESIGN.md'), 'utf8'), /materialApplicationPolicy/)
   const instructions = readFileSync(join(root, 'AGENTS.md'), 'utf8')
-  assert.match(instructions, /\[UI Kit Showcase v1\.2\]\(docs\/design-system\/UI_KIT_SHOWCASE\.md\)/)
+  assert.match(instructions, /\[UI Kit Showcase v2\.0\]\(docs\/design-system\/UI_KIT_SHOWCASE\.md\)/)
   assert.match(instructions, /docs\/design-system\/UI_KIT_IMPLEMENTATION\.md#新增与修改物料的执行顺序/)
-  assert.match(readFileSync(join(root, 'docs/design-system/UI_KIT_SHOWCASE.md'), 'utf8'), /^# .+ v1\.2$/m)
+  assert.match(readFileSync(join(root, 'docs/design-system/UI_KIT_SHOWCASE.md'), 'utf8'), /^# .+ v2\.0$/m)
   assert.match(readFileSync(join(root, 'docs/design-system/UI_KIT_IMPLEMENTATION.md'), 'utf8'), /^## Showcase Presentation Standard$/m)
   const layout = JSON.parse(readFileSync(join(root, 'packages/theme-flat-glass/components/specs/layout.json'), 'utf8'))
   assert.ok(layout.anatomy.every(part => !part.required), 'Layout primitives must remain optional')
 })
 
-test('The UI Kit material, component and example views reuse the shared documentation controls', () => {
+test('The UI Kit material, interaction, component and block views reuse the shared documentation controls', () => {
   for (const file of [
-    'foundations/FoundationSection.vue', 'FlatGlassMaterials.vue', 'GallerySample.vue', 'FlatGlassPatterns.vue',
+    'foundations/FoundationSection.vue', 'FlatGlassMaterials.vue', 'FlatGlassInteractionMotion.vue', 'GallerySample.vue', 'FlatGlassPatterns.vue',
   ]) {
     const source = readFileSync(join(showcase, 'src/components', file), 'utf8')
     assert.match(source, /<MaterialShowcaseContainer\b/, file)
@@ -159,9 +159,11 @@ test('Showcase ownership has resolvable references and has a scoped appearance d
   const foundations = new Set(foundationModules.map(([id]) => id))
   const componentIds = new Set(catalog.filter(item => !item.foundation).map(item => item.id))
   const materialIds = new Set(Object.keys(ownership.materials))
+  const interactionIds = new Set(Object.keys(ownership.interactionMotion))
   const { themeDesign } = JSON.parse(readFileSync(join(root, 'packages/theme-flat-glass/tokens/theme.tokens.json'), 'utf8'))
   for (const id of themeDesign.dependencies.foundations) assert.ok(foundations.has(id), id)
   for (const id of themeDesign.dependencies.styleMaterials) assert.ok(materialIds.has(id), id)
+  for (const id of themeDesign.dependencies.interactionMotion ?? []) assert.ok(interactionIds.has(id), id)
   for (const [region, policy] of Object.entries(themeDesign.materialApplicationPolicy)) {
     assert.ok(policy.availableAppearances.includes(policy.defaultAppearance), region)
     for (const appearance of policy.availableAppearances) assert.ok(appearance in themeDesign.surfaceAppearances, region)
@@ -177,9 +179,16 @@ test('Showcase ownership has resolvable references and has a scoped appearance d
     for (const foundation of material.foundations) assert.ok(foundations.has(foundation), id + ' → ' + foundation)
     for (const token of material.tokens) assert.ok(css.includes(token + ':'), id + ' → ' + token)
   }
-  for (const item of [...Object.values(ownership.patterns), ...Object.values(ownership.examples)]) {
+  for (const [id, effect] of Object.entries(ownership.interactionMotion)) {
+    assert.ok(effect.foundations.length, id)
+    for (const foundation of effect.foundations) assert.ok(foundations.has(foundation), id + ' → ' + foundation)
+    for (const material of effect.materials ?? []) assert.ok(materialIds.has(material), id + ' → ' + material)
+    for (const token of effect.tokens) assert.ok(css.includes(token + ':'), id + ' → ' + token)
+  }
+  for (const item of Object.values(ownership.layoutsBlocks)) {
     for (const id of item.components) assert.ok(componentIds.has(id), id)
     for (const id of item.materials) assert.ok(materialIds.has(id), id)
+    for (const id of item.interactionMotion ?? []) assert.ok(interactionIds.has(id), id)
     for (const id of item.foundations) assert.ok(foundations.has(id), id)
   }
   const { appearanceCapabilities: matrix } = JSON.parse(readFileSync(join(root, 'packages/theme-flat-glass/components/coverage.json'), 'utf8'))
@@ -249,7 +258,7 @@ test('Every catalog entry declares its ownership and every Foundation-adjacent p
 })
 
 test('Ownership review rejects omissions, duplicate entries, conflicting owners and untested behaviors', () => {
-  const text = { id: 'text', kind: 'component', category: 'components', href: '/text' }
+  const text = { id: 'text', kind: 'component', category: 'basic', href: '/text' }
   const cases = new Map([['text', componentBehaviors.get('text')]])
   const linked = { ...text, foundationDependency: 'typography' }
   assert.throws(() => checkComponentOwnership([text], cases), /text: missing Foundation ownership decision/)

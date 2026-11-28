@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { TopRight } from '@element-plus/icons-vue'
 import catalog from '../data/flatGlassShowcase.json'
+import { getSubcategoryLabel } from '../data/themeTaxonomy'
 import { appearanceLabel, componentAppearance } from '../data/componentAppearances'
 import ShowcaseReferences from './ShowcaseReferences.vue'
 import coverage from '../../../../packages/theme-flat-glass/components/coverage.json'
@@ -92,7 +93,7 @@ const adapterLabel = computed(() => {
     <p v-if="spec?.status === 'draft'">{{ copy('下方组件规格仍为草案。可运行能力以示例和当前 Element Plus 接口为准。', 'The component specification is a draft. The live preview and installed Element Plus API determine current behavior.') }}</p>
     <dl>
       <dt>{{ copy('基础组件', 'Identity & base') }}</dt>
-      <dd>Element Plus · {{ entry.name }} · {{ $t('samples.category.' + entry.category) }} <code v-for="tag in api.tags" :key="tag">{{ tag }}</code></dd>
+      <dd>Element Plus · {{ entry.name }} · {{ getSubcategoryLabel('components', entry.category, locale) }} <code v-for="tag in api.tags" :key="tag">{{ tag }}</code></dd>
       <dt>{{ copy('接口兼容', 'API compatibility') }}</dt>
       <dd>
         {{ copy('适配层保留 Element Plus 的 Props、事件、插槽和语义。下列为示例使用的绑定。', 'The adapter preserves Element Plus props, events, slots and semantics. These are the bindings used in the example.') }}

@@ -19,9 +19,9 @@ import '@veyra-ui/theme-flat-glass/css'
 import '@veyra-ui/theme-flat-glass/element-plus'
 ```
 
-Element Plus is the adapter exercised in the showcase. The package declares `>=2.8.0 <3`; the current gallery was verified with 2.14.7. Individual components introduced later require their corresponding library versions. The UI Kit shows Element Plus previews where applicable and keeps the Native CSS recipes as comparisons. Catalog entries, CSS selector evidence and verified browser behavior are separate measures. [Coverage inventory](../design-system/ADAPTER_COVERAGE.md)
+Element Plus is the adapter exercised in the showcase. The package declares `>=2.8.0 <3`; the current gallery was verified with 2.14.7. Individual components introduced later require their corresponding library versions. The UI Kit shows Element Plus previews where applicable and keeps the Native CSS recipes as comparisons. Catalog entries, CSS selector evidence and verified browser behavior are separate measures. [Coverage inventory](../themes/flat-glass/ADAPTER_COVERAGE.md)
 
-The adapter maps palette tokens and applies the [material hierarchy](../design-system/MATERIAL_TIERS.md): ordinary actions are flat, inputs are inset, nested cards are quiet, and standalone cards and substantial overlays retain V5. Short feedback and common poppers use opaque light-weight surfaces.
+The adapter maps palette tokens and applies the [material hierarchy](../themes/flat-glass/MATERIAL_TIERS.md): ordinary actions are flat, inputs are inset, nested cards are quiet, and standalone cards and substantial overlays retain V5. Short feedback and common poppers use opaque light-weight surfaces.
 
 For teleported Select dropdown content, use:
 ```vue

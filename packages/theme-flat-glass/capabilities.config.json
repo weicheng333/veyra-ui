@@ -1,0 +1,59 @@
+{
+  "schemaVersion": "1.0.0",
+  "themeId": "flat-glass",
+  "capabilities": [
+    {
+      "id": "interaction-motion.lighting.scan-light",
+      "designSource": "reconstructed",
+      "params": {
+        "durationMs": 3400,
+        "direction": "vertical",
+        "insetPercent": 8,
+        "lineColor": "var(--fg-scan-line, rgba(233, 167, 124, 0.7))",
+        "glowColor": "var(--fg-scan-glow, rgba(233, 167, 124, 0.5))"
+      },
+      "carriers": ["Card", "DeviceStatusBlock", "PaymentCard"],
+      "notes": "Preserves exact V5 3.4s palette-driven scan sweep."
+    },
+    {
+      "id": "interaction-motion.lighting.laser-glow",
+      "designSource": "reconstructed",
+      "params": {
+        "durationMs": 550,
+        "skewDeg": -18,
+        "bandWidthPercent": 45,
+        "highlightColor": "rgba(255, 255, 255, 0.68)"
+      },
+      "carriers": ["Card", "Button", "Panel"],
+      "notes": "Preserves exact V5 0.55s -18deg white hover/focus laser sheen."
+    },
+    {
+      "id": "interaction-motion.physics.magnetic",
+      "designSource": "derived",
+      "params": {
+        "range": 16,
+        "strength": 0.16,
+        "maxOffset": 4,
+        "stiffness": 0.24,
+        "damping": 0.82,
+        "scaleOnActive": 0.985
+      },
+      "carriers": ["Button", "Icon"],
+      "notes": "Restrained Dark Minimalism magnetic pull: 16px range, tight 4px cap and quick damping."
+    },
+    {
+      "id": "interaction-motion.lighting.pointer-glow",
+      "designSource": "derived",
+      "params": {
+        "radius": 160,
+        "intensity": 0.14,
+        "spread": 70,
+        "followSpeed": 0.35,
+        "color": "#e7e7e9",
+        "blendMode": "normal"
+      },
+      "carriers": ["Card", "Container"],
+      "notes": "Subtle neutral smoked specular halo without breaking V5 no-blur rule."
+    }
+  ]
+}

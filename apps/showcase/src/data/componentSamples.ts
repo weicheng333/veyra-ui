@@ -1,4 +1,20 @@
-export type SampleCategory = 'surfaces' | 'elements' | 'layout' | 'utilities' | 'components' | 'form' | 'data' | 'navigation' | 'feedback' | 'effects'
+export type ComponentSubcategoryId =
+  | 'basic'
+  | 'layout'
+  | 'input'
+  | 'selection'
+  | 'form'
+  | 'navigation'
+  | 'data-display'
+  | 'data-visualization'
+  | 'feedback'
+  | 'overlay'
+  | 'media'
+  | 'editor'
+  | 'system'
+  | 'business'
+
+export type SampleCategory = ComponentSubcategoryId | 'snippet-only'
 
 export interface ComponentSample {
   id: string
@@ -9,35 +25,30 @@ export interface ComponentSample {
   epCode?: string
 }
 
-/** Category display order for the theme-detail sidebar. */
-export const ELEMENT_PLUS_CATEGORIES = ['layout', 'components', 'form', 'data', 'navigation', 'feedback', 'utilities'] as const
-export const SAMPLE_CATEGORIES: SampleCategory[] = ['layout', 'components', 'form', 'data', 'navigation', 'feedback', 'utilities', 'surfaces', 'elements', 'effects']
-
 export const componentSamples: ComponentSample[] = [
-  // ── 内容表面 Flat surfaces ────────────────────────────────────
+  // ── Non-component snippet helpers (materials & blocks reference code) ──
   {
     id: 'surface',
-    category: 'surfaces',
+    category: 'snippet-only',
     nameKey: 'samples.name.surface',
     usageKey: 'samples.usage.surface',
     nativeCode:
       '<div class="fg-surface fg-surface--spec">\n  <strong>Spec title</strong>\n  <p>Supporting copy</p>\n</div>\n\n<div class="fg-surface fg-surface--note">\n  <strong>Note</strong>\n  <p>Supporting copy</p>\n</div>',
   },
 
-  // ── 内容与元素 Content & elements ─────────────────────────────
   {
     id: 'elements',
-    category: 'elements',
+    category: 'snippet-only',
     nameKey: 'samples.name.elements',
     usageKey: 'samples.usage.elements',
     nativeCode:
       '<span class="fg-text-muted">主设备 · EL-0401</span>\n<span class="fg-device-icon" aria-hidden="true"><ElIcon><House /></ElIcon></span>\n\n<script setup>\nimport { House } from \'@element-plus/icons-vue\'\n</script>',
   },
 
-  // ── 组件 Components ───────────────────────────────────────────
+  // ── 组件 Components (categories resolved from flatGlassShowcase.json) ──
   {
     id: 'checkbox',
-    category: 'components',
+    category: 'selection',
     nameKey: 'samples.name.checkbox',
     usageKey: 'samples.usage.checkbox',
     epCode: `<el-checkbox label="Notifications" checked />
@@ -45,7 +56,7 @@ export const componentSamples: ComponentSample[] = [
   },
   {
     id: 'radio',
-    category: 'components',
+    category: 'selection',
     nameKey: 'samples.name.radio',
     usageKey: 'samples.usage.radio',
     epCode: `<el-radio-group v-model="mode">
@@ -60,7 +71,7 @@ const mode = ref('auto')
   },
   {
     id: 'slider',
-    category: 'components',
+    category: 'input',
     nameKey: 'samples.name.slider',
     usageKey: 'samples.usage.slider',
     epCode: `<el-slider v-model="level" tooltip-class="fg-ep-popper" aria-label="Brightness" />
@@ -72,7 +83,7 @@ const level = ref(64)
   },
   {
     id: 'input-number',
-    category: 'components',
+    category: 'input',
     nameKey: 'samples.name.inputNumber',
     usageKey: 'samples.usage.inputNumber',
     epCode: `<el-input-number v-model="quantity" :min="1" :max="10" aria-label="Device count" />
@@ -84,7 +95,7 @@ const quantity = ref(3)
   },
   {
     id: 'segmented',
-    category: 'components',
+    category: 'navigation',
     nameKey: 'samples.name.segmented',
     usageKey: 'samples.usage.segmented',
     epCode: `<el-segmented v-model="view" :options="['Overview', 'Activity']" />
@@ -96,14 +107,14 @@ const view = ref('Overview')
   },
   {
     id: 'result',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.result',
     usageKey: 'samples.usage.result',
     epCode: `<el-result icon="success" title="Sync complete" sub-title="All devices are up to date." />`,
   },
   {
     id: 'breadcrumb',
-    category: 'components',
+    category: 'navigation',
     nameKey: 'samples.name.breadcrumb',
     usageKey: 'samples.usage.breadcrumb',
     epCode: `<el-breadcrumb separator="/">
@@ -113,14 +124,14 @@ const view = ref('Overview')
   },
   {
     id: 'alert',
-    category: 'components',
+    category: 'feedback',
     nameKey: 'samples.name.alert',
     usageKey: 'samples.usage.alert',
     epCode: `<el-alert title="Connection interrupted" type="warning" show-icon />`,
   },
   {
     id: 'message',
-    category: 'components',
+    category: 'feedback',
     nameKey: 'samples.name.message',
     usageKey: 'samples.usage.message',
     epCode: `<el-button @click="save">Show message</el-button>
@@ -135,7 +146,7 @@ function save() {
   },
   {
     id: 'notification',
-    category: 'components',
+    category: 'feedback',
     nameKey: 'samples.name.notification',
     usageKey: 'samples.usage.notification',
     epCode: `<el-button @click="notify">Show notification</el-button>
@@ -154,7 +165,7 @@ function notify() {
   },
   {
     id: 'tree',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.tree',
     usageKey: 'samples.usage.tree',
     epCode: `<el-tree :data="devices" node-key="id" highlight-current default-expand-all />
@@ -168,14 +179,14 @@ const devices = [
   },
   {
     id: 'pagination',
-    category: 'components',
+    category: 'navigation',
     nameKey: 'samples.name.pagination',
     usageKey: 'samples.usage.pagination',
     epCode: `<el-pagination layout="prev, pager, next" :total="80" :page-size="10" :pager-count="5" />`,
   },
   {
     id: 'steps',
-    category: 'components',
+    category: 'navigation',
     nameKey: 'samples.name.steps',
     usageKey: 'samples.usage.steps',
     epCode: `<el-steps :active="1">
@@ -186,7 +197,7 @@ const devices = [
   },
   {
     id: 'tabs',
-    category: 'components',
+    category: 'navigation',
     nameKey: 'samples.name.tabs',
     usageKey: 'samples.usage.tabs',
     epCode: `<el-tabs>
@@ -196,7 +207,7 @@ const devices = [
   },
   {
     id: 'collapse',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.collapse',
     usageKey: 'samples.usage.collapse',
     nativeCode: "<div class=\"fg-collapse\"><details><summary>Device details</summary><div>Living room</div></details></div>",
@@ -204,7 +215,7 @@ const devices = [
   },
   {
     id: 'descriptions',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.descriptions',
     usageKey: 'samples.usage.descriptions',
     nativeCode: "<dl class=\"fg-descriptions\"><div><dt>Location</dt><dd>Living room</dd></div></dl>",
@@ -212,7 +223,7 @@ const devices = [
   },
   {
     id: 'progress',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.progress',
     usageKey: 'samples.usage.progress',
     nativeCode: "<progress class=\"fg-progress\" aria-label=\"Sync progress\" value=\"64\" max=\"100\">64%</progress>",
@@ -220,7 +231,7 @@ const devices = [
   },
   {
     id: 'timeline',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.timeline',
     usageKey: 'samples.usage.timeline',
     nativeCode: "<ol class=\"fg-timeline\"><li>Connected</li><li>Synced</li></ol>",
@@ -228,7 +239,7 @@ const devices = [
   },
   {
     id: 'statistic',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.statistic',
     usageKey: 'samples.usage.statistic',
     nativeCode: "<div class=\"fg-stat\">Devices <strong class=\"fg-stat-value\">24</strong></div>",
@@ -236,7 +247,7 @@ const devices = [
   },
   {
     id: 'tag',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.tag',
     usageKey: 'samples.usage.tag',
     nativeCode: "<span class=\"fg-tag\">Online</span>",
@@ -244,7 +255,7 @@ const devices = [
   },
   {
     id: 'badge',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.badge',
     usageKey: 'samples.usage.badge',
     nativeCode: "<span>Inbox <span class=\"fg-badge\">3</span></span>",
@@ -252,7 +263,7 @@ const devices = [
   },
   {
     id: 'empty',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.empty',
     usageKey: 'samples.usage.empty',
     nativeCode: "<div class=\"fg-state-empty\">No devices</div>",
@@ -260,7 +271,7 @@ const devices = [
   },
   {
     id: 'card',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.card',
     usageKey: 'samples.usage.card',
     nativeCode:
@@ -270,7 +281,7 @@ const devices = [
   },
   {
     id: 'button',
-    category: 'components',
+    category: 'basic',
     nameKey: 'samples.name.button',
     usageKey: 'samples.usage.button',
     nativeCode: `<button class="fg-button fg-button--primary" type="button">Save</button>
@@ -286,7 +297,7 @@ const devices = [
   },
   {
     id: 'skeleton',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.skeleton',
     usageKey: 'samples.usage.skeleton',
     nativeCode:
@@ -311,7 +322,7 @@ const devices = [
   },
   {
     id: 'input',
-    category: 'components',
+    category: 'input',
     nameKey: 'samples.name.input',
     usageKey: 'samples.usage.input',
     epCode:
@@ -319,7 +330,7 @@ const devices = [
   },
   {
     id: 'select',
-    category: 'components',
+    category: 'selection',
     nameKey: 'samples.name.select',
     usageKey: 'samples.usage.select',
     epCode:
@@ -327,7 +338,7 @@ const devices = [
   },
   {
     id: 'table',
-    category: 'components',
+    category: 'data-display',
     nameKey: 'samples.name.table',
     usageKey: 'samples.usage.table',
     epCode:
@@ -335,24 +346,24 @@ const devices = [
   },
   {
     id: 'divider',
-    category: 'components',
+    category: 'layout',
     nameKey: 'samples.name.divider',
     usageKey: 'samples.usage.divider',
     epCode: '<el-divider content-position="left">Recent activity</el-divider>',
   },
   {
     id: 'drawer',
-    category: 'components',
+    category: 'overlay',
     nameKey: 'samples.name.drawer',
     usageKey: 'samples.usage.drawer',
     epCode:
       '<el-drawer v-model="visible" title="Node inspector" direction="rtl" size="min(380px, 100vw)">\n  <el-input v-model="name" />\n</el-drawer>',
   },
 
-  // ── 附加效果 Add-on effects ───────────────────────────────────
+  // ── Interaction & Motion snippet helpers ──────────────────────
   {
     id: 'scan',
-    category: 'effects',
+    category: 'snippet-only',
     nameKey: 'samples.name.scan',
     usageKey: 'samples.usage.scan',
     nativeCode:
@@ -360,7 +371,7 @@ const devices = [
   },
   {
     id: 'laser',
-    category: 'effects',
+    category: 'snippet-only',
     nameKey: 'samples.name.laser',
     usageKey: 'samples.usage.laser',
     nativeCode:

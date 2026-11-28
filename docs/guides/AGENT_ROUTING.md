@@ -6,11 +6,13 @@
 
 | 任务条件 | 权威入口和阅读范围 |
 | --- | --- |
-| 向外部视觉 Chat 提供项目约束，或接收已校准样板 | 使用 [Design Integration & Validation](../../.agents/skills/veyra-design-integration/SKILL.md)，按[视觉交接契约](DESIGN_HANDOFF.md)导出快照、核实确认范围和受影响的实现。 |
-| 新建、移动或删除 UI Kit 物料 | [产物规范](../design-system/UI_KIT_SHOWCASE.md)的唯一归属和对应栏目、[工程规则](../design-system/UI_KIT_IMPLEMENTATION.md)的目录条目职责判定。对照最相近的现有样张。 |
+| 接收 `ui-theme-classification` 分类包并集成主题 | 使用 [VEYRUI Theme Integration](../../.agents/skills/veyra-theme-integration/SKILL.md) 与[主题交接契约](DESIGN_HANDOFF.md)，运行 `integrate-classification.mjs` 校验分类、匹配共享能力并生成配置草稿。 |
+| 新建、移动或删除 UI Kit 物料 | [产物与展示规范 v2.0](../design-system/UI_KIT_SHOWCASE.md)的六大分类与双维度来源标注、[工程规则](../design-system/UI_KIT_IMPLEMENTATION.md)的目录条目职责判定。对照最相近的现有样张。 |
+| 新增、修改或复用跨主题共享动效/能力 | 阅读[共享设计能力规范](../design-system/SHARED_CAPABILITIES.md)，核对 `packages/shared-capabilities/registry.json` 与 `scripts/build-theme-capabilities.mjs`，禁止按名称盲目合并或破坏原始复刻精度。 |
+| 基于已有主题做组件适配、发散扩展或组合校验 | 阅读[主题衍生与扩展规范](../design-system/THEME_EXTENSION.md)与[组件外观兼容](../design-system/COMPONENT_APPEARANCE.md)，同步更新 `theme-extension-plan.json` 与组合校验。 |
 | 调整字体、颜色、布局、动效或展示模板 | [工程规则](../design-system/UI_KIT_IMPLEMENTATION.md)的 Foundations 运行映射、受影响模块及展示结构。动效还需核对[减少动效验收](../../tests/fixtures/visual-baseline.md)。 |
-| 修改组件交互、浮层或外观 | 阅读[组件外观兼容](../design-system/COMPONENT_APPEARANCE.md)和[适配器指南](THIRD_PARTY_ADAPTERS.md)，查[覆盖清单](../design-system/ADAPTER_COVERAGE.md)定位现有适配。 |
-| 修改主题、配色或材质 | 阅读[主题定义](../design-system/THEME_DESIGN.md)。涉及 Flat Glass 时加读[材质分层](../design-system/MATERIAL_TIERS.md)；涉及表面嵌套和页面组合时加读[组合规则](../design-system/AI_COMPOSITION.md)。 |
+| 修改组件交互、浮层或外观 | 阅读[组件外观兼容](../design-system/COMPONENT_APPEARANCE.md)和[适配器指南](THIRD_PARTY_ADAPTERS.md)，查[覆盖清单](../themes/flat-glass/ADAPTER_COVERAGE.md)定位现有适配。 |
+| 修改主题、配色或材质 | 阅读[主题定义](../design-system/THEME_DESIGN.md)。涉及 Flat Glass 时加读[主题规格](../themes/flat-glass/THEME_SPEC.md)及[材质分层](../themes/flat-glass/MATERIAL_TIERS.md)；涉及表面嵌套和页面组合时加读[组合规则](../themes/flat-glass/AI_COMPOSITION.md)。 |
 | 修改共享包、导出或网站边界 | 阅读[工程架构](../architecture/ARCHITECTURE.md)中对应模块，再查该包的 package.json 和实际消费者。 |
 | 修改本地开发、构建或发布 | 按目标读取[本地开发](LOCAL_DEVELOPMENT.md)或[部署契约](DEPLOYMENT.md)。 |
 

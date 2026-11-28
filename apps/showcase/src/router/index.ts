@@ -16,11 +16,22 @@ export const router = createRouter({
     { path: '/themes', name: 'themes', component: ThemeCatalog },
     { path: '/themes/flat-glass', redirect: to => ({ name: 'theme-components', query: to.query, hash: to.hash }) },
     { path: '/themes/flat-glass/components', name: 'theme-components', component: () => import('../views/ThemeComponents.vue') },
+    { path: '/themes/liquid-glass', redirect: to => ({ name: 'liquid-glass-components', query: to.query, hash: to.hash }) },
+    { path: '/themes/liquid-glass/components', name: 'liquid-glass-components', component: () => import('../views/LiquidGlassKit.vue') },
     ...(import.meta.env.DEV ? [{
       path: '/themes/flat-glass/material',
       name: 'theme-material',
       component: () => import('../views/ThemeMaterial.vue'),
     }] : []),
+    {
+      path: '/interaction-motion',
+      name: 'interaction-motion',
+      component: () => import('../views/SharedInteractionMotionView.vue'),
+    },
+    {
+      path: '/capabilities',
+      redirect: to => ({ name: 'interaction-motion', query: to.query }),
+    },
     { path: '/guides/platforms', name: 'platforms', component: PlatformGuide },
     { path: '/guides/component-adapters', name: 'adapters', component: AdapterGuide },
     {

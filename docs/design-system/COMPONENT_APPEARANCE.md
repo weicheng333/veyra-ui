@@ -23,6 +23,4 @@
 
 Showcase 直接从矩阵读取已实现且验证通过的切换项及对应 CSS 映射。预览、规范和代码共用这组数据。分析规则基于组件职责与实际配方，只有经验证的显式配方才声明可切换。生成计划将目标标为复用、验证或实现后验证；无目标的组件保留功能展示。通过浏览器验收后记录 `verifiedBy`。变更 Theme Design Languages、Style Materials、Material Application Policy、Element Plus 版本或结构、Component Tokens 或验证结论后，重新执行分析并复核相应样例。新的主题接入时使用其自身的主题声明与配方证据自动建立矩阵。
 
-Dark Minimal Glass 的 Checkbox 为 Solid，Element Plus Button 为 Solid，Native Button 和独立 ElCard 有 Solid 与 Glass。DatePicker 的触发器和日历浮层当前沿用 Solid，日历日期继续用独立的状态样式。Dialog 的 Glass 仅作用于对话框面板，遮罩是独立区域。
-
-主题、通用参数、视觉配方、组件和组合示例各循现有归属。[主题设计](THEME_DESIGN.md) · [材质策略](MATERIAL_TIERS.md) · [UI Kit v1.2](UI_KIT_SHOWCASE.md)
+[主题设计规范](THEME_DESIGN.md) · [UI Kit v1.2](UI_KIT_SHOWCASE.md) · [Flat Glass 实现示例](../themes/flat-glass/THEME_SPEC.md#组件外观)

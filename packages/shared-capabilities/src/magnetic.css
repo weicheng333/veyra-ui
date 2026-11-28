@@ -1,0 +1,21 @@
+/* Shared Capability CSS: interaction-motion.physics.magnetic
+   Uses CSS `translate` property independently from `transform` so active/press
+   scale rules never collide with magnetic pointer translation. */
+[data-veyra-magnetic] {
+  translate: var(--veyra-mag-x, 0px) var(--veyra-mag-y, 0px);
+  will-change: translate;
+}
+
+[data-veyra-magnetic]:active {
+  scale: var(--veyra-mag-active-scale, 0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-magnetic] {
+    translate: 0px 0px;
+    will-change: auto;
+  }
+  [data-veyra-magnetic]:active {
+    scale: 1;
+  }
+}

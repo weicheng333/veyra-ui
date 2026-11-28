@@ -10,6 +10,13 @@
     "components/",
     "schemas/",
     "validator/",
+    "theme-manifest.json",
+    "theme-extension-plan.json",
+    "capabilities.config.json",
+    "dist/capabilities.mjs",
+    "dist/capabilities.d.mts",
+    "dist/capabilities.css",
+    "dist/capabilities-manifest.json",
     "dist/composition-validator.mjs",
     "dist/validator-LICENSES.txt",
     "README.md"
@@ -20,6 +27,11 @@
     "./element-plus": "./adapters/element-plus/index.css",
     "./tokens": "./tokens/theme.tokens.json",
     "./tokens/palettes/*.json": "./tokens/palettes/*.json",
+    "./manifest": "./theme-manifest.json",
+    "./extension-plan": "./theme-extension-plan.json",
+    "./capabilities": "./dist/capabilities.mjs",
+    "./capabilities/css": "./dist/capabilities.css",
+    "./capabilities/manifest": "./dist/capabilities-manifest.json",
     "./components/*": "./components/specs/*.json",
     "./schema/theme": "./schemas/theme.tokens.schema.json",
     "./schema/component": "./schemas/component.spec.schema.json",
@@ -32,7 +44,7 @@
     "./validator/release": "./validator/release.json"
   },
   "scripts": {
-    "prepack": "node ../../scripts/build-validator-release.mjs"
+    "prepack": "node ../../scripts/build-theme-capabilities.mjs && node ../../scripts/build-validator-release.mjs"
   },
   "peerDependencies": {
     "element-plus": ">=2.8.0 <3"

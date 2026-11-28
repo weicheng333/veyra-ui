@@ -9,6 +9,7 @@
         <GooIndicator :left="indicator.left" :width="indicator.width" :height="32" :switching="switching" />
         <RouterLink to="/explore" class="topnav-overview" :class="{ active: route.path === '/explore' }" :aria-current="route.path === '/explore' ? 'page' : undefined">{{ t('nav.overview') }}</RouterLink>
         <RouterLink to="/themes" class="topnav-themes" :class="{ active: route.path === '/themes' || route.path.startsWith('/themes/') }" :aria-current="route.path === '/themes' || route.path.startsWith('/themes/') ? 'page' : undefined">{{ t('nav.themes') }}</RouterLink>
+        <RouterLink to="/interaction-motion" class="topnav-motion" :class="{ active: route.path === '/interaction-motion' }" :aria-current="route.path === '/interaction-motion' ? 'page' : undefined">{{ t('nav.interactionMotion') }}</RouterLink>
         <RouterLink to="/guides/platforms" class="topnav-platforms" :class="{ active: route.path.startsWith('/guides/platforms') }" :aria-current="route.path.startsWith('/guides/platforms') ? 'page' : undefined">{{ t('nav.platforms') }}</RouterLink>
         <RouterLink to="/guides/component-adapters" class="topnav-adapters" :class="{ active: route.path.startsWith('/guides/component-adapters') }" :aria-current="route.path.startsWith('/guides/component-adapters') ? 'page' : undefined">{{ t('nav.adapters') }}</RouterLink>
         <RouterLink v-if="!isProd" to="/architecture" class="topnav-architecture" :class="{ active: route.path === '/architecture' }" :aria-current="route.path === '/architecture' ? 'page' : undefined">{{ t('nav.architecture') }}</RouterLink>
@@ -74,6 +75,10 @@ function measureActive(): void {
   // could round a side down to zero.
   const navBox = nav.getBoundingClientRect()
   const activeBox = active.getBoundingClientRect()
+  if (nav.scrollWidth > nav.clientWidth && getComputedStyle(nav).overflowX === 'auto') {
+    if (activeBox.left < navBox.left) nav.scrollLeft += activeBox.left - navBox.left
+    else if (activeBox.right > navBox.right) nav.scrollLeft += activeBox.right - navBox.right
+  }
   if (activeBox.width === 0) {
     indicator.value = { left: 0, width: 0 }
     return

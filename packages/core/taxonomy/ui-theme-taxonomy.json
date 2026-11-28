@@ -1,0 +1,114 @@
+{
+  "$schema": "../schemas/taxonomy.schema.json",
+  "schemaVersion": "1.0.0",
+  "authority": "ui-theme-classification",
+  "topLevelCount": 6,
+  "initialSubcategoryCount": 63,
+  "categories": [
+    {
+      "id": "foundations",
+      "name": { "zh": "基础规范", "en": "Foundations" },
+      "responsibility": { "zh": "全局设计规则或参数", "en": "Global design rules and foundational tokens." },
+      "subcategories": [
+        { "id": "color", "name": { "zh": "色彩", "en": "Color" }, "origin": "initial" },
+        { "id": "typography", "name": { "zh": "字体", "en": "Typography" }, "origin": "initial" },
+        { "id": "icon", "name": { "zh": "图标", "en": "Iconography" }, "origin": "initial" },
+        { "id": "spacing", "name": { "zh": "间距", "en": "Spacing" }, "origin": "initial" },
+        { "id": "sizing", "name": { "zh": "尺寸", "en": "Sizing" }, "origin": "initial" },
+        { "id": "radius", "name": { "zh": "圆角", "en": "Radius" }, "origin": "initial" },
+        { "id": "border", "name": { "zh": "边框", "en": "Borders" }, "origin": "initial" },
+        { "id": "shadow", "name": { "zh": "阴影", "en": "Shadows" }, "origin": "initial" },
+        { "id": "elevation", "name": { "zh": "视觉层级", "en": "Visual Hierarchy & Elevation" }, "origin": "initial" },
+        { "id": "opacity", "name": { "zh": "透明度", "en": "Opacity" }, "origin": "initial" },
+        { "id": "spatial-responsive", "name": { "zh": "空间与响应式", "en": "Spatial & Responsive" }, "origin": "initial" },
+        { "id": "motion-params", "name": { "zh": "动效参数", "en": "Motion Parameters" }, "origin": "initial" }
+      ]
+    },
+    {
+      "id": "materials",
+      "name": { "zh": "视觉材质", "en": "Visual Materials" },
+      "responsibility": { "zh": "可复用的静态表面或质感", "en": "Reusable static surface and material recipes." },
+      "subcategories": [
+        { "id": "flat", "name": { "zh": "平面", "en": "Flat / Solid" }, "origin": "initial" },
+        { "id": "glass", "name": { "zh": "玻璃", "en": "Glass" }, "origin": "initial" },
+        { "id": "metallic", "name": { "zh": "金属", "en": "Metallic" }, "origin": "initial" },
+        { "id": "soft", "name": { "zh": "柔性", "en": "Soft / Clay" }, "origin": "initial" },
+        { "id": "embossed", "name": { "zh": "浮雕", "en": "Embossed" }, "origin": "initial" },
+        { "id": "texture", "name": { "zh": "纹理", "en": "Texture" }, "origin": "initial" },
+        { "id": "optical", "name": { "zh": "光学", "en": "Optical" }, "origin": "initial" },
+        { "id": "gradient", "name": { "zh": "渐变", "en": "Gradient" }, "origin": "initial" }
+      ]
+    },
+    {
+      "id": "interaction-motion",
+      "name": { "zh": "交互与动效", "en": "Interaction & Motion" },
+      "responsibility": { "zh": "操作行为、交互反馈、运动或动态视觉效果", "en": "Interaction mechanics, feedback, physics motion and dynamic visual effects." },
+      "subcategories": [
+        { "id": "interaction-behavior", "name": { "zh": "交互行为", "en": "Interaction Behavior" }, "description": { "zh": "单个操作机制、输入事件和操作规则（如指针跟踪、拖拽、吸附）", "en": "Single input mechanics and interaction rules such as pointer tracking and drag." }, "origin": "initial" },
+        { "id": "interaction-pattern", "name": { "zh": "交互模式", "en": "Interaction Pattern" }, "description": { "zh": "完成操作目标的可复用行为流程（如渐进披露、拖拽排序）", "en": "Reusable behavioral workflows such as progressive disclosure and drag sorting." }, "origin": "initial" },
+        { "id": "basic-motion", "name": { "zh": "基础动效", "en": "Basic Motion" }, "description": { "zh": "通用的简单运动原语（位移、缩放、旋转、淡入淡出）", "en": "Fundamental motion primitives like translate, scale, rotate and fade." }, "origin": "initial" },
+        { "id": "micro-interaction", "name": { "zh": "微交互动效", "en": "Micro-interaction" }, "description": { "zh": "短时操作反馈（按压回弹、选中反馈、聚焦反馈）", "en": "Brief tactile feedback for press, select and focus states." }, "origin": "initial" },
+        { "id": "physics-motion", "name": { "zh": "物理动效", "en": "Physics Motion" }, "description": { "zh": "以力、速度、阻尼等为核心的运动模型（磁吸、弹簧、惯性、碰撞）", "en": "Force, velocity and damping motion models including magnetic pull and spring physics." }, "origin": "initial" },
+        { "id": "transition-motion", "name": { "zh": "转场动效", "en": "Transition Motion" }, "description": { "zh": "跨视图、容器或布局状态的连续变化（共享元素、页面切换）", "en": "Continuous transitions across views, containers or layout states." }, "origin": "initial" },
+        { "id": "scroll-motion", "name": { "zh": "滚动动效", "en": "Scroll Motion" }, "description": { "zh": "以滚动进度或滚动位置为核心的视觉运动（视差、滚动揭示）", "en": "Scroll-linked motion such as parallax and scroll reveals." }, "origin": "initial" },
+        { "id": "text-motion", "name": { "zh": "文字动效", "en": "Text Motion" }, "description": { "zh": "以文字或数字的表现为主要目标（打字机、数字滚动、字符变形）", "en": "Typography and numeric animations such as rolling counters and text morphs." }, "origin": "initial" },
+        { "id": "lighting-effects", "name": { "zh": "光影特效", "en": "Lighting Effects" }, "description": { "zh": "以光源、边缘辉光、扫描光等为主要表现（指针流光、激光扫描、呼吸光）", "en": "Dynamic illumination such as pointer glow, scan beams and laser sweeps." }, "origin": "initial" },
+        { "id": "material-effects", "name": { "zh": "材质特效", "en": "Material Effects" }, "description": { "zh": "以动态表面或光学变形为主要表现（动态折射、液态变形、流体扰动）", "en": "Dynamic surface or optical distortions such as live refraction and liquid morphing." }, "origin": "initial" },
+        { "id": "particle-effects", "name": { "zh": "粒子特效", "en": "Particle Effects" }, "description": { "zh": "以粒子群的分布和演化为主要表现（聚合、扩散、轨迹粒子）", "en": "Particle emission, clustering, trails and dispersion." }, "origin": "initial" },
+        { "id": "spatial-graphics", "name": { "zh": "空间与图形特效", "en": "Spatial & Graphic Effects" }, "description": { "zh": "以空间深度、程序化图形及空间变形为主要表现（3D 倾斜、程序化背景）", "en": "3D tilt, spatial distortion and procedural graphics." }, "origin": "initial" }
+      ]
+    },
+    {
+      "id": "components",
+      "name": { "zh": "组件", "en": "Components" },
+      "responsibility": { "zh": "独立 UI 功能及语义", "en": "Standalone UI components grouped by functional responsibility." },
+      "subcategories": [
+        { "id": "basic", "name": { "zh": "基础", "en": "Basic" }, "origin": "initial" },
+        { "id": "layout", "name": { "zh": "布局", "en": "Layout" }, "origin": "initial" },
+        { "id": "input", "name": { "zh": "输入", "en": "Input" }, "origin": "initial" },
+        { "id": "selection", "name": { "zh": "选择", "en": "Selection" }, "origin": "initial" },
+        { "id": "form", "name": { "zh": "表单", "en": "Form" }, "origin": "initial" },
+        { "id": "navigation", "name": { "zh": "导航", "en": "Navigation" }, "origin": "initial" },
+        { "id": "data-display", "name": { "zh": "数据展示", "en": "Data Display" }, "origin": "initial" },
+        { "id": "data-visualization", "name": { "zh": "数据可视化", "en": "Data Visualization" }, "origin": "initial" },
+        { "id": "feedback", "name": { "zh": "反馈", "en": "Feedback" }, "origin": "initial" },
+        { "id": "overlay", "name": { "zh": "浮层", "en": "Overlay" }, "origin": "initial" },
+        { "id": "media", "name": { "zh": "媒体", "en": "Media" }, "origin": "initial" },
+        { "id": "editor", "name": { "zh": "编辑", "en": "Editor" }, "origin": "initial" },
+        { "id": "system", "name": { "zh": "系统功能", "en": "System" }, "origin": "initial" },
+        { "id": "business", "name": { "zh": "业务", "en": "Business" }, "origin": "initial" }
+      ]
+    },
+    {
+      "id": "layouts-blocks",
+      "name": { "zh": "布局与区块", "en": "Layouts & Blocks" },
+      "responsibility": { "zh": "多组件空间组织、页面骨架或区域结构", "en": "Multi-component spatial compositions, shells and regional blocks." },
+      "subcategories": [
+        { "id": "page-shell", "name": { "zh": "页面骨架", "en": "Page Shell" }, "origin": "initial" },
+        { "id": "spatial-layout", "name": { "zh": "空间布局", "en": "Spatial Layout" }, "origin": "initial" },
+        { "id": "navigation-block", "name": { "zh": "导航区块", "en": "Navigation Block" }, "origin": "initial" },
+        { "id": "content-block", "name": { "zh": "内容区块", "en": "Content Block" }, "origin": "initial" },
+        { "id": "data-block", "name": { "zh": "数据区块", "en": "Data Block" }, "origin": "initial" },
+        { "id": "form-block", "name": { "zh": "表单区块", "en": "Form Block" }, "origin": "initial" },
+        { "id": "business-block", "name": { "zh": "业务区块", "en": "Business Block" }, "origin": "initial" },
+        { "id": "responsive-layout", "name": { "zh": "响应式布局", "en": "Responsive Layout" }, "origin": "initial" }
+      ]
+    },
+    {
+      "id": "page-templates",
+      "name": { "zh": "页面模板", "en": "Page Templates" },
+      "responsibility": { "zh": "完整页面及使用场景", "en": "Complete page templates and representative end-to-end scenarios." },
+      "subcategories": [
+        { "id": "brand-marketing", "name": { "zh": "品牌营销", "en": "Brand & Marketing" }, "origin": "initial" },
+        { "id": "admin-console", "name": { "zh": "后台管理", "en": "Admin Console" }, "origin": "initial" },
+        { "id": "data-analytics", "name": { "zh": "数据分析", "en": "Data Analytics" }, "origin": "initial" },
+        { "id": "ecommerce", "name": { "zh": "电子商务", "en": "E-commerce" }, "origin": "initial" },
+        { "id": "ai-app", "name": { "zh": "AI 应用", "en": "AI Applications" }, "origin": "initial" },
+        { "id": "finance-app", "name": { "zh": "金融应用", "en": "Finance Applications" }, "origin": "initial" },
+        { "id": "content-app", "name": { "zh": "内容应用", "en": "Content Applications" }, "origin": "initial" },
+        { "id": "creative-app", "name": { "zh": "创意应用", "en": "Creative Applications" }, "origin": "initial" },
+        { "id": "general-utility", "name": { "zh": "通用功能", "en": "General Utility" }, "origin": "initial" }
+      ]
+    }
+  ]
+}

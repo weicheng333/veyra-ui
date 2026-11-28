@@ -41,13 +41,14 @@
       <div ref="content" class="kit-content">
         <FlatGlassFoundations v-if="section === 'foundations'" :palette="palette" />
         <FlatGlassMaterials v-else-if="section === 'materials'" />
-        <FlatGlassPatterns v-else-if="section === 'examples'" />
+        <FlatGlassInteractionMotion v-else-if="section === 'interaction-motion'" :palette="palette" />
+        <FlatGlassPatterns v-else-if="section === 'layouts-blocks'" />
         <div v-else id="components">
           <h2 class="kit-directory-heading">{{ kitCopy('组件', 'Components') }}</h2>
         <p v-if="!visibleSamples.length" class="fg-state-empty">{{ kitCopy('未找到匹配的组件。', 'No matching components.') }}</p>
         <div class="sample-grid">
           <template v-for="group in sampleGroups" :key="group.category">
-            <h2 class="sample-group-title">{{ t('samples.category.' + group.category) }}</h2>
+            <h2 class="sample-group-title">{{ getSubcategoryLabel('components', group.category, locale) }}</h2>
             <template v-for="sample in group.samples" :key="sample.id">
               <GallerySample
                 v-if="sample.id === 'button' || sample.id === 'card'"
@@ -187,6 +188,7 @@
             </template>
           </template>
         </div>
+        <FlatGlassDerivedComponents v-if="!search.trim()" :palette="palette" @update:palette="setPalette" />
       </div>
     </div>
 
@@ -230,11 +232,15 @@ import GallerySample from '../components/GallerySample.vue'
 import ButtonShowcase from '../components/ButtonShowcase.vue'
 import FlatGlassFoundations from '../components/FlatGlassFoundations.vue'
 import FlatGlassMaterials from '../components/FlatGlassMaterials.vue'
+import FlatGlassInteractionMotion from '../components/FlatGlassInteractionMotion.vue'
 import FlatGlassPatterns from '../components/FlatGlassPatterns.vue'
+import FlatGlassDerivedComponents from '../components/FlatGlassDerivedComponents.vue'
 import ButtonAppearancePreview from '../components/ButtonAppearancePreview.vue'
 import catalog from '../data/flatGlassShowcase.json'
+import flatGlassManifest from '../../../../packages/theme-flat-glass/theme-manifest.json'
+import { activeSectionsForManifest, COMPONENT_SUBCATEGORIES, getSubcategoryLabel, resolveSectionForManifest, type ThemeManifest } from '../data/themeTaxonomy'
 import { foundationModules } from '../data/flatGlassFoundations'
-import { componentSamples, ELEMENT_PLUS_CATEGORIES, type SampleCategory, type ComponentSample } from '../data/componentSamples'
+import { componentSamples, type SampleCategory, type ComponentSample } from '../data/componentSamples'
 import {
   applyThemePalette,
   isThemePalette,
@@ -254,22 +260,20 @@ const route = useRoute()
 const showQuickStart = ref(false)
 const search = ref('')
 const kitCopy = (cn: string, en: string) => locale.value === 'zh-CN' ? cn : en
-const sections = [
-  { id: 'foundations', cn: '基础规范', en: 'Foundations' },
-  { id: 'materials', cn: '风格物料', en: 'Style Materials' },
-  { id: 'components', cn: '组件', en: 'Components' },
-  { id: 'examples', cn: '风格扩展', en: 'Style-Extended Components' },
-]
-const section = computed(() => {
-  const foundation = catalog.find(entry => '#component-' + entry.id === route.hash)?.foundation
-  if (foundation || route.hash.startsWith('#foundation-')) return 'foundations'
-  const requested = route.query.section
-  if (requested === 'extended') return 'examples'
-  if (typeof requested === 'string' && sections.some(item => item.id === requested)) return requested
-  if (['#component-surface', '#component-scan', '#component-laser', '#component-metallic'].includes(route.hash)) return 'materials'
-  if (['#component-nested-surfaces', '#component-device-filter', '#component-elements', '#component-device-status', '#component-payment-card'].includes(route.hash)) return 'examples'
-  return 'components'
-})
+const manifest = flatGlassManifest as ThemeManifest
+const sections = activeSectionsForManifest(manifest).map(entry => ({
+  id: entry.id,
+  cn: entry.zh,
+  en: entry.en,
+}))
+const section = computed(() =>
+  resolveSectionForManifest(
+    manifest,
+    route.query.section,
+    route.hash,
+    hash => Boolean(catalog.find(entry => '#component-' + entry.id === hash)?.foundation),
+  ),
+)
 
 const workspaceName = ref(t('detail.workspaceDefault'))
 const description = ref(t('detail.descriptionDefault'))
@@ -295,7 +299,7 @@ const PALETTE_LABEL_KEYS: Record<ThemePalette, string> = {
 
 const wideExamples = new Set(['skeleton', 'calendar', 'transfer', 'date-picker-panel', 'virtualized-table'])
 const catalogSamples: ComponentSample[] = elementPlusCatalog.map(({ id, code }) => ({
-  id, category: 'components', nameKey: `samples.name.${id}`, usageKey: 'samples.catalogUsage', epCode: code,
+  id, category: 'basic', nameKey: `samples.name.${id}`, usageKey: 'samples.catalogUsage', epCode: code,
 }))
 const samplesById = new Map([...componentSamples, ...catalogSamples].map(sample => [sample.id, sample]))
 const allSamples = catalog.filter(entry => !entry.foundation).flatMap(({ id, category }) => {
@@ -311,8 +315,8 @@ const sampleGroups = computed(() => {
   const term = normalize(search.value.trim())
   const matching = allSamples.filter(sample => !term || [sample.id, t(sample.nameKey, {}, { locale: 'zh-CN' }), t(sample.nameKey, {}, { locale: 'en-US' }),
     catalog.find(entry => entry.id === sample.id)?.name, ...(searchAliases[sample.id] ?? [])].some(value => value && normalize(value).includes(term)))
-  return ELEMENT_PLUS_CATEGORIES.map(category => ({
-    category, samples: matching.filter(sample => sample.category === category),
+  return COMPONENT_SUBCATEGORIES.map(sub => ({
+    category: sub.id, samples: matching.filter(sample => sample.category === sub.id),
   })).filter(group => group.samples.length)
 })
 const visibleSamples = computed(() => sampleGroups.value.flatMap(group => group.samples))
@@ -394,7 +398,7 @@ const activeId = ref('')
 const materialGroups = ref<{ id: string; label?: string; items: { id: string; label: string }[] }[]>([])
 const sidebarGroups = computed(() => {
   if (section.value === 'components') return sampleGroups.value.map(group => ({
-    id: group.category, label: t('samples.category.' + group.category),
+    id: group.category, label: getSubcategoryLabel('components', group.category, locale.value),
     items: group.samples.map(sample => ({ id: 'component-' + sample.id, label: t(sample.nameKey) })),
   }))
   if (section.value === 'foundations') return [{
@@ -409,7 +413,7 @@ function readMaterialHeadings() {
     const label = article.querySelector('h3,h4')?.textContent?.trim()
     if (!label) continue
     const heading = article.previousElementSibling
-    const groupLabel = section.value === 'examples'
+    const groupLabel = (section.value === 'layouts-blocks' || section.value === 'interaction-motion')
       ? (heading?.matches('h3') ? heading.textContent?.trim() : [...groups.keys()].at(-1))
       : undefined
     const id = groupLabel ?? section.value
@@ -459,7 +463,7 @@ onBeforeUnmount(() => {
 })
 watch([section, locale, showQuickStart, search], async () => {
   await nextTick()
-  if (section.value === 'materials' || section.value === 'examples') readMaterialHeadings()
+  if (section.value === 'materials' || section.value === 'interaction-motion' || section.value === 'layouts-blocks') readMaterialHeadings()
   onScroll()
 }, { immediate: true })
 

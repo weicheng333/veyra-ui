@@ -124,7 +124,7 @@ Components do not compose themselves. The theme also ships the outer skeleton �
 </div></div>
 ```
 
-Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) provide shared geometry across palettes. The project instructions point to the common design standard. The composition guide describes Flat Glass primitives and an optional example. [UI Kit Showcase v1.2](docs/design-system/UI_KIT_SHOWCASE.md) · [UI Kit implementation rules](docs/design-system/UI_KIT_IMPLEMENTATION.md) · [Flat Glass composition guide](docs/design-system/AI_COMPOSITION.md)
+Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) provide shared geometry across palettes. The project instructions point to the common design standard. The composition guide describes Flat Glass primitives and an optional example. [UI Kit Showcase v1.2](docs/design-system/UI_KIT_SHOWCASE.md) · [UI Kit implementation rules](docs/design-system/UI_KIT_IMPLEMENTATION.md) · [Flat Glass composition guide](docs/themes/flat-glass/AI_COMPOSITION.md)
 
 ## V1 implementation status
 

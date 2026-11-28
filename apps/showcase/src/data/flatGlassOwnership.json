@@ -1,18 +1,41 @@
 {
   "materials": {
-    "surface": { "foundations": ["colors", "radius", "borders", "effects"], "tokens": ["--fg-glass-background", "--fg-edge-inner", "--fg-shadow-v5", "--fg-hover-glow", "--fg-focus-glow", "--fg-overlay-shadow", "--fg-border-start", "--fg-border-end", "--fg-surface-tint-start", "--fg-surface-deep", "--fg-surface-base"] },
-    "scan": { "foundations": ["colors", "effects", "motion"], "tokens": ["--fg-scan-line", "--fg-scan-glow"] },
-    "metallic": { "foundations": ["colors", "radius", "effects"], "tokens": ["--fg-card-chip-face", "--fg-card-chip-edge", "--fg-card-chip-line"] },
-    "laser": { "foundations": ["effects", "motion"], "tokens": [] }
+    "surface": {
+      "foundations": ["colors", "radius", "borders", "effects"],
+      "tokens": ["--fg-glass-background", "--fg-edge-inner", "--fg-shadow-v5", "--fg-hover-glow", "--fg-focus-glow", "--fg-overlay-shadow", "--fg-border-start", "--fg-border-end", "--fg-surface-tint-start", "--fg-surface-deep", "--fg-surface-base"]
+    },
+    "metallic": {
+      "foundations": ["colors", "radius", "effects"],
+      "tokens": ["--fg-card-chip-face", "--fg-card-chip-edge", "--fg-card-chip-line"]
+    }
   },
-  "patterns": {
+  "interactionMotion": {
+    "scan": {
+      "foundations": ["colors", "effects", "motion"],
+      "materials": ["surface"],
+      "tokens": ["--fg-scan-line", "--fg-scan-glow"]
+    },
+    "laser": {
+      "foundations": ["effects", "motion"],
+      "materials": ["surface"],
+      "tokens": []
+    },
+    "magnetic": {
+      "foundations": ["motion"],
+      "materials": ["surface"],
+      "tokens": []
+    },
+    "pointer-glow": {
+      "foundations": ["colors", "effects", "motion"],
+      "materials": ["surface"],
+      "tokens": ["--fg-text-primary"]
+    }
+  },
+  "layoutsBlocks": {
     "nested-surfaces": { "components": ["card", "statistic"], "materials": ["surface"], "foundations": ["grid", "spacing"] },
     "device-filter": { "components": ["input", "select", "radio", "button", "alert"], "materials": ["surface"], "foundations": ["grid", "spacing", "colors"] },
-    "elements": { "components": ["segmented"], "materials": ["surface"], "foundations": ["icons", "colors", "motion"] }
-  },
-  "examples": {
-    "device-status": { "components": [], "materials": ["surface", "scan"], "foundations": ["icons", "colors"] },
-    "payment-card": { "components": [], "materials": ["surface", "metallic", "scan"], "foundations": ["typography", "radius"] }
-  },
-  "extendedComponents": []
+    "elements": { "components": ["segmented"], "materials": ["surface"], "foundations": ["icons", "colors", "motion"] },
+    "device-status": { "components": [], "materials": ["surface"], "interactionMotion": ["scan"], "foundations": ["icons", "colors"] },
+    "payment-card": { "components": [], "materials": ["surface", "metallic"], "interactionMotion": ["scan"], "foundations": ["typography", "radius"] }
+  }
 }

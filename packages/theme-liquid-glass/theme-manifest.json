@@ -1,0 +1,124 @@
+{
+  "$schema": "../core/schemas/theme-manifest.schema.json",
+  "schemaVersion": "2.0.0",
+  "taxonomyAuthority": "ui-theme-classification",
+  "themeId": "liquid-glass",
+  "themeName": {
+    "zh": "液态玻璃（Liquid Glass）",
+    "en": "Liquid Glass"
+  },
+  "categories": [
+    "foundations",
+    "materials",
+    "interaction-motion",
+    "components",
+    "layouts-blocks",
+    "page-templates"
+  ],
+  "assets": [
+    {
+      "id": "foundations.color",
+      "anchorId": "foundation-colors",
+      "name": { "zh": "色彩体系", "en": "Color System" },
+      "category": "foundations",
+      "subcategoryId": "color",
+      "subcategory": { "zh": "色彩", "en": "Color" },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "深海冷色画布、半透明液态玻璃与青白高光色板", "en": "Deep oceanic slate canvas, translucent glass fills and cyan specular accents." },
+      "implementationRefs": ["packages/theme-liquid-glass/css/index.css"]
+    },
+    {
+      "id": "materials.glass.liquid-surface",
+      "anchorId": "component-liquid-surface",
+      "name": { "zh": "液态折射玻璃", "en": "Liquid Glass Surface" },
+      "category": "materials",
+      "subcategoryId": "glass",
+      "subcategory": { "zh": "玻璃", "en": "Glass" },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "16px 背景模糊与冷色顶缘高光的液态玻璃表面", "en": "16px backdrop-blur translucent liquid glass surface with specular top rim." },
+      "tokens": ["--lg-surface-glass", "--lg-border-rim", "--lg-shadow-float"],
+      "references": { "foundations": ["colors"] },
+      "implementationRefs": ["packages/theme-liquid-glass/css/index.css"]
+    },
+    {
+      "id": "materials.flat.frost-solid",
+      "anchorId": "component-liquid-solid",
+      "name": { "zh": "磨砂实底表面", "en": "Frost Solid Surface" },
+      "category": "materials",
+      "subcategoryId": "flat",
+      "subcategory": { "zh": "平面", "en": "Flat / Solid" },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "高可读性实底容器，用于液态玻璃壳体内部承载密集内容与表单", "en": "High-contrast solid surface for nested forms and dense content inside liquid glass shells." },
+      "tokens": ["--lg-surface-solid"],
+      "references": { "foundations": ["colors"] },
+      "implementationRefs": ["packages/theme-liquid-glass/css/index.css"]
+    },
+    {
+      "id": "interaction-motion.physics.magnetic",
+      "anchorId": "component-magnetic",
+      "name": { "zh": "磁吸动效（液态弹性预设）", "en": "Magnetic Pull (Liquid Elastic Preset)" },
+      "category": "interaction-motion",
+      "subcategoryId": "physics-motion",
+      "subcategory": { "zh": "物理动效", "en": "Physics Motion" },
+      "designSource": "derived",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.physics.magnetic",
+      "purpose": { "zh": "引用共享磁吸弹簧引擎，注入 14px 大行程、柔和阻尼的液态物理参数", "en": "References the shared magnetic spring engine with 14px elastic travel and softer fluid damping." },
+      "references": { "materials": ["liquid-surface"] },
+      "implementationRefs": ["packages/theme-liquid-glass/capabilities.config.json", "packages/theme-liquid-glass/dist/capabilities.mjs"],
+      "carriers": ["Button", "Card"]
+    },
+    {
+      "id": "interaction-motion.lighting.pointer-glow",
+      "anchorId": "component-pointer-glow",
+      "name": { "zh": "指针跟随流光（液态青光预设）", "en": "Pointer Glow (Luminous Cyan Preset)" },
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": { "zh": "光影特效", "en": "Lighting Effects" },
+      "designSource": "derived",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.lighting.pointer-glow",
+      "purpose": { "zh": "引用共享指针跟随流光引擎，注入 260px 宽半径与 screen 混合的冷色流光参数", "en": "References the shared pointer glow engine with 260px radius and screen-blended cyan specular sheen." },
+      "references": { "materials": ["liquid-surface"] },
+      "implementationRefs": ["packages/theme-liquid-glass/capabilities.config.json", "packages/theme-liquid-glass/dist/capabilities.mjs"],
+      "carriers": ["Card", "Button"]
+    },
+    {
+      "id": "components.basic.button",
+      "anchorId": "component-lg-button",
+      "name": { "zh": "液态玻璃磁吸按钮", "en": "Liquid Glass Magnetic Button" },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": { "zh": "基础", "en": "Basic" },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "Button 变体：结合液态玻璃表面并引用共享磁吸能力（液态参数），展示多主题配置隔离", "en": "Button variant combining Liquid Glass surface and referencing shared Magnetic Pull (liquid elastic preset)." },
+      "references": { "materials": ["liquid-surface"], "interactionMotion": ["magnetic"] },
+      "implementationRefs": ["packages/theme-liquid-glass/css/index.css", "packages/theme-liquid-glass/dist/capabilities.mjs"]
+    },
+    {
+      "id": "components.data.card",
+      "anchorId": "component-lg-card",
+      "name": { "zh": "液态玻璃流光卡片", "en": "Liquid Glass Specular Card" },
+      "category": "components",
+      "subcategoryId": "data-display",
+      "subcategory": { "zh": "数据展示", "en": "Data Display" },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "Card 变体：结合液态玻璃表面并引用共享指针跟随流光能力（260px screen 预设）", "en": "Card variant combining Liquid Glass surface and referencing shared Pointer Glow (260px screen preset)." },
+      "references": { "materials": ["liquid-surface"], "interactionMotion": ["pointer-glow"] },
+      "implementationRefs": ["packages/theme-liquid-glass/css/index.css", "packages/theme-liquid-glass/dist/capabilities.mjs"]
+    }
+  ],
+  "coverage": [
+    { "category": "foundations", "status": "PARTIAL", "rationale": "Uses @veyra-ui/core scales with Liquid Glass palette tokens (color)." },
+    { "category": "materials", "status": "PRESENT", "rationale": "Liquid Glass translucent surface (glass) and Frost Solid container (flat) recipes." },
+    { "category": "interaction-motion", "status": "PRESENT", "rationale": "References shared Magnetic Pull (physics-motion) and Pointer Glow (lighting-effects) with Liquid Glass presets; excludes unused capabilities." },
+    { "category": "components", "status": "PARTIAL", "rationale": "Button (basic) and Card (data-display) reference variants verifying independent theme capability configuration." },
+    { "category": "layouts-blocks", "status": "NOT_PRESENT", "rationale": "No blocks authored yet; omitted dynamically from Showcase navigation." },
+    { "category": "page-templates", "status": "NOT_PRESENT", "rationale": "No full page templates authored yet; omitted dynamically from Showcase navigation." }
+  ]
+}

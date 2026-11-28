@@ -2,11 +2,10 @@
 
 | 想了解什么 | 从这里开始 |
 | --- | --- |
-| 视觉 Chat 与 Codex 如何交换资料、校准和验收 | [交接契约](guides/DESIGN_HANDOFF.md) · [项目快照](guides/DESIGN_PROJECT_PROFILE.md) · [模拟样例](guides/DESIGN_HANDOFF_EXAMPLE.md) |
 | 开工前该读哪些规范、复用哪些实现 | [按任务查规范与能力](guides/AGENT_ROUTING.md) |
 | 官网、主题包和适配器如何组织 | [设计系统架构](architecture/ARCHITECTURE.md) |
 | UI Kit、Foundations、组件、主题遵循哪些规则 | [UI Kit Showcase v1.2 产物规范](design-system/UI_KIT_SHOWCASE.md) · [实现规则与 Agent 流程](design-system/UI_KIT_IMPLEMENTATION.md) |
-| Flat Glass 如何组合、适配哪些组件 | [材质分层](design-system/MATERIAL_TIERS.md) · [页面组合指南](design-system/AI_COMPOSITION.md) · [适配器覆盖](design-system/ADAPTER_COVERAGE.md) |
+| Flat Glass 主题具体如何设计、组合和适配 | [主题规格](themes/flat-glass/THEME_SPEC.md) · [材质分层](themes/flat-glass/MATERIAL_TIERS.md) · [页面组合指南](themes/flat-glass/AI_COMPOSITION.md) · [适配器覆盖](themes/flat-glass/ADAPTER_COVERAGE.md) |
 | 如何启动项目或部署 | [本地开发](guides/LOCAL_DEVELOPMENT.md) · [部署](guides/DEPLOYMENT.md) |
 | 如何接入不同框架与第三方组件 | [平台接入](guides/PLATFORM_USAGE.md) · [第三方适配器接入](guides/THIRD_PARTY_ADAPTERS.md) |
 | 当前项目状态和后续工作 | [项目上下文](planning/PROJECT_CONTEXT.md) · [路线图](planning/ROADMAP.md) |

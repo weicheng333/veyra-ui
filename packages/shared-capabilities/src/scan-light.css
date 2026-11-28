@@ -1,0 +1,58 @@
+/* Shared Capability CSS: interaction-motion.lighting.scan-light */
+[data-veyra-scan] {
+  position: relative;
+  overflow: hidden;
+}
+
+[data-veyra-scan]::after {
+  content: "";
+  position: absolute;
+  left: var(--veyra-scan-inset, 8%);
+  right: var(--veyra-scan-inset, 8%);
+  top: 0;
+  height: var(--veyra-scan-beam-size, 1px);
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--veyra-scan-line, rgba(233, 167, 124, 0.7)), transparent);
+  box-shadow: 0 0 8px var(--veyra-scan-glow, rgba(233, 167, 124, 0.5));
+  opacity: 0;
+  animation: veyra-scan-sweep var(--veyra-scan-duration, 3400ms) ease-in-out var(--veyra-scan-iteration, infinite);
+}
+
+[data-veyra-scan="horizontal"]::after {
+  top: var(--veyra-scan-inset, 6%);
+  bottom: var(--veyra-scan-inset, 6%);
+  left: 0;
+  right: auto;
+  width: var(--veyra-scan-beam-size, 1px);
+  height: auto;
+  background: linear-gradient(180deg, transparent, var(--veyra-scan-line, rgba(233, 167, 124, 0.7)), transparent);
+  animation: veyra-scan-horizontal var(--veyra-scan-duration, 3400ms) ease-in-out var(--veyra-scan-iteration, infinite);
+}
+
+[data-veyra-scan-state="paused"]::after {
+  animation-play-state: paused;
+}
+
+@keyframes veyra-scan-sweep {
+  0% { top: 0; opacity: 0; }
+  12% { opacity: var(--veyra-scan-opacity, 0.9); }
+  72% { opacity: calc(var(--veyra-scan-opacity, 0.9) * 0.62); }
+  88% { top: 100%; opacity: 0; }
+  100% { top: 100%; opacity: 0; }
+}
+
+@keyframes veyra-scan-horizontal {
+  0% { left: 0; opacity: 0; }
+  12% { opacity: var(--veyra-scan-opacity, 0.9); }
+  72% { opacity: calc(var(--veyra-scan-opacity, 0.9) * 0.62); }
+  88% { left: 100%; opacity: 0; }
+  100% { left: 100%; opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-scan]::after {
+    animation: none;
+    opacity: 0;
+  }
+}

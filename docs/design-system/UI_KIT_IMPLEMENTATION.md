@@ -1,6 +1,6 @@
 # UI Kit 实现规则
 
-产物归属和需要展示的内容以 [UI Kit Showcase v1.2](UI_KIT_SHOWCASE.md) 为权威。本文保留仓库的视觉、无障碍、Token、适配、实现与验收要求。具体设计参数沿用相应主题规范、JSON Token 和运行时 CSS。
+产物归属和需要展示的内容以 [UI Kit Showcase v2.0](UI_KIT_SHOWCASE.md)（分类权威遵循 `ui-theme-classification` 六大分类）为准。共享能力封装与打包遵循 [SHARED_CAPABILITIES.md](SHARED_CAPABILITIES.md)，主题衍生与组合校验遵循 [THEME_EXTENSION.md](THEME_EXTENSION.md)。本文保留仓库的视觉、无障碍、Token、适配、实现与验收要求。具体设计参数沿用相应主题规范、JSON Token 和运行时 CSS。
 
 ## Design System Rules
 
@@ -41,11 +41,12 @@
 
 - **Foundations**。保留字体标尺、基础尺寸、可操作布局和动效等核心样张。Token、复杂特效表达式和补充应用收在对应面板。预览可采用适合物料的线性、网格或交互布局。
 - **颜色**。色块内显示当前配色的 HEX、完整 CSS Token 和复制图标，色块下方仅显示语义名称。半透明色以带 Alpha 的八位 HEX 展示。根据实际叠色选择可读的文字颜色。点击色块或使用键盘激活时复制所显示的 HEX。窄屏允许 Token 折行。各组提供应用示例和本组的 CSS 映射。按钮文字对比度随品牌主色展示，文字与背景的对比度随文字组展示。预览、复制和映射使用同一个 Token 登记表及运行值。
-- **Style Materials**。材质、深浅背景切换及效果默认可见。层序、CSS 类和参数进入规范面板，代码进入代码面板。
-- **Components**。默认展示实际组件与状态。现有 Native CSS 对照放在应用示例，代码可以分别复制。用户操作的原生折叠面板、树或弹层作为实际组件行为保留。
-- **Extended Components、Patterns & Examples**。通过工具栏公开已有组件、材质、适配和源码。按 v1.2 归属展示；跨栏目互链，同一示例集中维护。
+- **Visual Materials（视觉材质）**。仅展示纯静态表面与材质质感（V5 Glass / 轻表面 / 凹槽 / 金属高光），层序、CSS 类和参数进入规范面板，代码进入代码面板。
+- **Interaction & Motion（交互与动效）**。展示扫描光、激光高光、磁吸与指针流光等动态能力；共享能力直接导入当前主题的 `dist/capabilities.mjs`，按该主题预设参数实时运行并披露参数契约、载体与减弱动效降级。
+- **Components（组件）**。默认展示实际 Element Plus 组件与状态，保留 Native CSS 对照，并在末尾按需呈现基于主题设计语言发散的系统/业务组件（标注 `Derived` 与实现来源）。
+- **Layouts & Blocks（布局与区块）与 Page Templates（页面模板）**。按六大分类动态展示已存在的空间、表单、导航与业务区块（无模板时自动省略页面模板栏目），通过工具栏公开引用关系与源码。
 
-四个 Showcase 一级入口使用粘性导航。各分区用共享目录定位现有物料。目录组来自 v1.2 §4 的七类官方条目，录入控件属于 Form & Data Entry。侧栏标题 18px，分组标题 14px，条目 16px。移动端从目录按钮展开面板，物料定位使用实际导航高度。第四个入口显示「风格扩展」，现有组合和业务内容继续使用 Patterns & Examples 的产物定义。
+顶层粘性导航与响应式物料目录由各主题的 `theme-manifest.json` 经 `apps/showcase/src/data/themeTaxonomy.ts` 动态生成，仅呈现该主题实际拥有的分类。目录组中组件沿用七类官方条目，录入控件属于 Form & Data Entry。侧栏保留折叠、搜索与返回顶部交互，移动端从目录按钮展开面板。历史链接（`?section=extended` / `#component-scan` / `#component-laser` 等）自动映射至新分类。
 
 新增物料复用 `MaterialShowcaseContainer.vue`。它用 `MaterialToolbar.vue` 与 `MaterialDetailPanel.vue` 实现披露交互。Foundations 通过 `FoundationSection.vue` 接入，组件目录通过 `GallerySample.vue` 接入。快速开始与开发材质说明是独立文档，保留安装步骤与说明的阅读结构。
 
@@ -102,7 +103,7 @@
 - 每个官方条目在目录中记录一次[职责判定](#目录条目的职责判定)。组件示例展示真实的 Props、插槽或行为。
 - 保持 Element Plus 官方 props、事件、插槽、键盘行为和组件语义。优先用公开主题变量映射，必要的样式覆盖放在独立适配器中。主题包不内置 Element Plus。组件颜色、字体、间距、圆角、动效沿用 Foundations。
 - 按实际支持展示 Default、Hover、Active、Focus、Disabled、Loading，以及必要的尺寸、变体、错误、空态或展开态。分别记录公开 API、相关 Token、样例用法，以及仍依赖上游默认行为的部分；不支持的状态无需造样例。
-- 浮层须在实际挂载位置验证配色、层级、可读性及键盘恢复。目录条目数、样例覆盖、样式适配证据和浏览器实测范围应分别记录，并标注依赖版本。[适配器指南](../guides/THIRD_PARTY_ADAPTERS.md) · [覆盖清单](ADAPTER_COVERAGE.md)
+- 浮层须在实际挂载位置验证配色、层级、可读性及键盘恢复。目录条目数、样例覆盖、样式适配证据和浏览器实测范围应分别记录，并标注依赖版本。[适配器指南](../guides/THIRD_PARTY_ADAPTERS.md) · [覆盖清单](../themes/flat-glass/ADAPTER_COVERAGE.md)
 
 生成组件前执行 [Component Appearance Compatibility](COMPONENT_APPEARANCE.md) 的分析与验收。由生成的主题覆盖矩阵提供默认外观、可用选项和区域，验证实际挂载位置及原有接口。
 
@@ -122,7 +123,7 @@
 
 先读 [Theme Design Specification](THEME_DESIGN.md) 和对应的材质策略，使用现有主题 Schema 的 themeDesign。区分 Theme、Palette、Appearance、Depth、Variant 与 State。Showcase 只从实际登记的组件配方生成外观选项。Dark Minimal Glass 的 Solid 映射现有 `fg-button--flat` 和 `fg-appearance--flat`，Glass 映射 `fg-button--v5` 或 ElCard 默认适配。使用现有 Element Plus Props、Events、Slots 和实例状态。主题改名沿用稳定 ID、包导出、路由和 Palette 键，并保留旧名称别名。
 
-新风格沿用基础语义、公开组件 API 和现有包边界。各配色共享目录、示例和集成方式。主题材质定义使用范围、降级策略和局部外观，保持参数与 Foundations 的单向依赖。Flat Glass 的七层背景、角光、内描边、无背景模糊及材质等级按 [材质分层](MATERIAL_TIERS.md) 和 [组合指南](AI_COMPOSITION.md) 执行，其布局示例为可选择的用法。
+新风格沿用基础语义、公开组件 API 和现有包边界。各配色共享目录、示例和集成方式。主题材质定义使用范围、降级策略和局部外观，保持参数与 Foundations 的单向依赖。Flat Glass 的七层背景、角光、内描边、无背景模糊及材质等级按 [材质分层](../themes/flat-glass/MATERIAL_TIERS.md) 和 [组合指南](../themes/flat-glass/AI_COMPOSITION.md) 执行，其布局示例为可选择的用法。
 
 ## Agent 执行与验收
 

@@ -1,40 +1,33 @@
-# Chat 与 Codex 的视觉交接契约 v1
+# VEYRUI 主题交接与集成契约
 
-一次往返使用一份项目快照和一份交接清单。快照描述设计环境；清单描述本次设计、证据与确认范围。设计归属沿用 [UI Kit v1.2](../design-system/UI_KIT_SHOWCASE.md)，集成沿用[工程规则](../design-system/UI_KIT_IMPLEMENTATION.md)。本契约只用于双方交换成果。
+本文定义通用 UI 主题分类包（由 `ui-theme-classification` Skill 产出）进入 **VEYRUI** 仓库后的工程交接边界、处理步骤与验收标准。
 
-## Codex → Chat
+## 1. 职责隔离
 
-使用[当前 Project Profile](DESIGN_PROJECT_PROFILE.md)作为可直接发送的模板。每次导出明确 profileId、revision、契约及 UI Kit 版本、目标主题与范围、实际依赖版本、可复用组件、Token 与材质映射、资源限制、稳定接口和矩阵版本依据。附规范正文和此次相关摘录。本地 Markdown 链接供维护者追溯；接收方需要的内容须随包提供。用户补充要求与 1～N 张参考图分别编号，保留查看位置、视口或原图尺寸（如已知）以及可用范围。
+| 环节 | 权威归属 | 产出物 | 禁止越界 |
+|---|---|---|---|
+| **UI 复现** | 上游视觉/前端复现任务 | 原始可运行样板、参考定位 | 不修改 VEYRUI 项目治理 |
+| **UI 主题分类** | 通用 `ui-theme-classification` Skill | 标准化六分类包（`theme-profile.json`、`source-inventory.json`、`manifest.json`、`relationships.json`） | 不写入 VEYRUI 工程迁移、共享注册、构建或扩展逻辑 |
+| **VEYRUI 工程集成** | `.agents/skills/veyra-theme-integration/SKILL.md` | 主题包配置、共享能力绑定、六分类 Showcase 集成与内联产物 | 不降低原始复刻精度，不虚构未观察实现 |
+| **主题衍生与扩展** | [THEME_EXTENSION.md](../design-system/THEME_EXTENSION.md) | 设计语言分析、能力适配矩阵、发散组件与组合校验 | 不覆盖已验收的 `reconstructed` 原始复刻物料 |
 
-## 交给 Chat 的说明（可直接复制）
+## 2. 标准输入契约
 
-> 请先读取随附的 Project Profile、UI Kit v1.2、参考图和用户补充要求。自行识别图中区域，用图片编号及位置记录依据。先选择能代表排版、表面、控件、导航、数据或弹层的少量样板，用可运行的 HTML/CSS 或等价代码校准。能预览就记录环境与实际效果；不能预览就交付源码和待验项。请用户针对具体版本、状态和属性确认视觉基准。确认后再扩展四阶段 Showcase，逐组件判断材质适用范围。导出一份下述清单和被引用的附件，让 Codex 能重放样板、辨认锁定属性、复用项目组件并核对差异。遇到缺少项目资料或视觉冲突，列出问题并保留已有确认记录。
+VEYRUI 仅接收符合 `ui-theme-classification` 输出契约的目录，至少包含：
 
-## Chat → Codex
+- `theme-profile.json`：主题身份、视觉/交互/动效/空间语言及 `unknowns`。
+- `source-inventory.json`：原始文件与参考来源清单及访问限制。
+- `manifest.json`：六大一级分类的唯一权威资产表（`id`、`category`、`subcategory`、`implementationStatus`、`reusePotential`、`evidenceType`、`sourceRefs`、`implementationRefs`、`details`）与 `coverage`、`unresolved`。
+- `relationships.json`：资产间设计关系（`USES` / `VARIANT_OF` / `COMPOSED_OF` / `APPLIES_TO` / `NESTED_IN` / `COMBINES_WITH` / `MAY_CONFLICT_WITH` / `SIMILAR_TO`）。
 
-交付一份 Markdown 或 JSON 清单，使用下列字段名。小型参数表、矩阵和代码可直接内嵌；附件使用包内相对路径及稳定 ID。阶段性交接允许留空，注明原因、影响与下一步。只有进入相应阶段的产物才计入该阶段完成量。
+## 3. 工程接入流程
 
-| 字段 | 最少内容及引用关系 |
-| --- | --- |
-| identity | contractVersion、handoffId、revision、previousRevision、profileId / profileRevision、主题、范围、阶段。重发同一版本应有相同内容；修改产生新 revision，并列受影响 ID。 |
-| sources / artifacts | 参考图、用户输入、项目约束和原型分别编号。注明文件或可访问定位、用途；至少交付可重放的核心样板代码及打开步骤。确认时冻结当版附件或内容摘要。截图、录屏、可编辑设计文件及分拆的 JSON 可选。 |
-| decisions | 每项含 ID、视觉结论、来源类别和定位。Observed 表示图中直接可见的事实，定位到图号与区域；Inferred 写推断依据及不确定处；Derived 写扩展需求及其依赖的决定。来源类别与审批状态分别记录。 |
-| tokens / materials | 参数记录语义、具体值或引用、单位、适用配色与状态、决定 ID、现有 Token 或待映射项。材质记录有序图层、光向、颜色/透明度、边界、阴影、触发、减弱动效与降级。已有配方可引用快照中的版本化摘录，仅列差异。 |
-| components / applicability | 记录预览 ID、唯一栏目、原型部位、目标 Element Plus 或内部组件、适用的 props/slots/events、状态和上游材质。对每一候选 Appearance 写出适用或排除、作用区域、理由、默认值和证据。支持多个、一个、局部或全部排除，对应项目 multi / single / partial / not-applicable。部分适用时单列区域。设计提议交由 Codex 对照[现有矩阵](../design-system/COMPONENT_APPEARANCE.md)核实。 |
-| baseline / locks | 基准 ID、revision、状态、样板版本、视口、配色、交互状态和比对方式。每项锁定记录属性或配方 ID、精确值/引用、作用域、允差（适用时）、真实确认出处。批准可仅针对某一配色或某一状态。 |
-| verification / gaps | 已验证项记录谁在何环境查看了哪个版本、操作、结果和证据位置。未验证、未完成分别写原因、影响和接手动作。逐项注明四阶段覆盖及排除理由；原型可运行、用户批准和生产验收分别记录。 |
+执行 `.agents/skills/veyra-theme-integration/scripts/integrate-classification.mjs <package-dir>` 完成初筛与映射草稿，然后按以下步骤落地：
 
-## Visual Lock 与重复交接
-
-Draft 为初稿，Calibrating 为正在对照和修改。只有用户明确确认某版本的可见结果及范围，才将基准和对应属性置为 Approved。可用用户看过的实际预览或渲染截图，记录消息原文摘录、时间或可追溯标识。用户未实际看过的状态保留待验。对于字体渲染等环境差异，事先记录比对环境和用户认可的允差。
-
-换组件或重组 CSS 可沿用同一视觉锁，前提是比对通过。需要改锁时提出原因、涉及的属性和状态、候选实现、视觉影响及待确认差异。新 revision 先回到 Calibrating，旧版继续有效。新版本获批后才将被替代的基准或锁标为 Superseded，并互记版本。未受影响的锁按原版本引用。重收相同包跳过已验项；同 ID 同版本但内容不同，先核实版本再集成。
-
-## Codex 接收与验收
-
-1. 对照当前快照、权威规范、安装版本及外观矩阵。清点引用、打开样板、核实来源与用户确认。缺附件就标出受阻的 ID；失去确认依据的锁保持待核验。契约主版本未知时先索取说明。项目版本不匹配时记录差异，复核受影响映射，其余可独立工作。
-2. 将原型部位逐项映射到已有组件、Props/Slots、语义 Token、材质与适配器。原生 select 样板可由 ElSelect 实现。优先调主题变量和配方，保留组件键盘行为与公开 API。新参数先查既有角色；必要新增按现有 Schema 和变更流程处理。
-3. 同一视口、配色、字体环境和状态对照基准：测量锁定值和比例，检查光向、层序、焦点、弹层挂载、窄屏与减少动效。涉及渲染时运行 pnpm check:design-system、pnpm typecheck、pnpm build 和 pnpm check:design-system:browser，检查实际截图。分别记录映射位置、证据、偏差、未验项及结果。构建成功只说明工程检查通过。
-4. 发现冲突先尝试等效实现。无法兼顾时记录「锁 ID / 项目规则 / 影响 / 替代方案 / 谁需确认」，暂停受影响项。确认新的视觉决定后更新交接版本，再做差异验收；原型、外观矩阵提议或验收截图均不会自动取得生产批准。
-
-[最小模拟交接](DESIGN_HANDOFF_EXAMPLE.md)
+1. **校验分类唯一性与来源真实性**：确认每项资产具有唯一主归属与可追溯定位；将 `REFERENCE_ONLY` / `UNKNOWN` 与 `STANDALONE` / `EMBEDDED` 严格区分。
+2. **盘点现有工程能力**：读取 `packages/shared-capabilities/registry.json` 与 `apps/showcase/package.json`（参见 [AGENT_ROUTING.md](AGENT_ROUTING.md)），不重复造轮子。
+3. **共享能力等价性分析**：按分类、触发器（`triggers`）、运动模型（`motionModel`）与参数契约（`parameterContract`）比对，禁止仅按名称判定等价；决策复用、兼容扩展、新增共享能力或保留主题专属。
+4. **双维度来源登记**：在主题 `theme-manifest.json` 中独立记录 `designSource`（`reconstructed` / `adapted` / `derived`）与 `implementationSource`（`shared` / `theme-specific`）。
+5. **按需内联构建**：在 `capabilities.config.json` 写入主题参数，运行 `node scripts/build-theme-capabilities.mjs` 将所需共享能力及传递依赖打包至主题 `dist/`，确保最终消费者无需安装 `@veyra-ui/shared-capabilities`。
+6. **Showcase 集成与组合校验**：由主题 `theme-manifest.json` 动态驱动六大分类目录（空类省略），同步运行外观矩阵与组合冲突校验。
+7. **全链路验收**：通过 `pnpm check:design-system`、`pnpm typecheck`、`pnpm build`、离线 `npm` 包消费者测试及 Chrome 浏览器实测。

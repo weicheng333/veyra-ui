@@ -1,0 +1,511 @@
+{
+  "$schema": "../core/schemas/theme-manifest.schema.json",
+  "schemaVersion": "2.0.0",
+  "taxonomyAuthority": "ui-theme-classification",
+  "themeId": "flat-glass",
+  "themeName": {
+    "zh": "极简深色玻璃（Flat Glass）",
+    "en": "Dark Minimal Glass"
+  },
+  "categories": [
+    "foundations",
+    "materials",
+    "interaction-motion",
+    "components",
+    "layouts-blocks",
+    "page-templates"
+  ],
+  "assets": [
+    {
+      "id": "foundations.color",
+      "anchorId": "foundation-colors",
+      "name": { "zh": "色彩", "en": "Color" },
+      "category": "foundations",
+      "subcategoryId": "color",
+      "subcategory": { "zh": "色彩", "en": "Color" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "品牌主色、语义状态色、表面底色与文字边界 Token（Smoked / Rose / Polar Lavender 三套平级配色）", "en": "Accent, semantic, surface and text/border tokens across the three peer palettes." },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css", "packages/theme-flat-glass/css/palettes/"]
+    },
+    {
+      "id": "foundations.typography",
+      "anchorId": "foundation-typography",
+      "name": { "zh": "字体", "en": "Typography" },
+      "category": "foundations",
+      "subcategoryId": "typography",
+      "subcategory": { "zh": "字体", "en": "Typography" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "八级排版尺度与主字体回退栈", "en": "Eight-step type scale and UI font fallback stack." },
+      "implementationRefs": ["packages/core/css/index.css"]
+    },
+    {
+      "id": "foundations.icon",
+      "anchorId": "foundation-icons",
+      "name": { "zh": "图标", "en": "Iconography" },
+      "category": "foundations",
+      "subcategoryId": "icon",
+      "subcategory": { "zh": "图标", "en": "Iconography" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "复用 Element Plus Icons 语义图标、尺寸与 currentColor 规范", "en": "Element Plus Icons sizing, semantics and currentColor rules." },
+      "implementationRefs": ["apps/showcase/src/components/foundations/FoundationGeometry.vue"]
+    },
+    {
+      "id": "foundations.spacing",
+      "anchorId": "foundation-spacing",
+      "name": { "zh": "间距", "en": "Spacing" },
+      "category": "foundations",
+      "subcategoryId": "spacing",
+      "subcategory": { "zh": "间距", "en": "Spacing" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "基础间距标尺（--uds-space-* / --fg-space-*）与间隙规则", "en": "Base spacing scale (--uds-space-* / --fg-space-*) and gap rhythm." },
+      "implementationRefs": ["packages/core/css/index.css", "packages/theme-flat-glass/css/index.css"]
+    },
+    {
+      "id": "foundations.sizing",
+      "anchorId": "foundation-sizing",
+      "name": { "zh": "尺寸", "en": "Sizing" },
+      "category": "foundations",
+      "subcategoryId": "sizing",
+      "subcategory": { "zh": "尺寸", "en": "Sizing" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "控件高度、字段高度与三档密度尺寸尺度（compact / standard / comfortable）", "en": "Control and field height scales across compact, standard and comfortable densities." },
+      "implementationRefs": ["packages/core/css/index.css"]
+    },
+    {
+      "id": "foundations.radius",
+      "anchorId": "foundation-radius",
+      "name": { "zh": "圆角", "en": "Radius" },
+      "category": "foundations",
+      "subcategoryId": "radius",
+      "subcategory": { "zh": "圆角", "en": "Radius" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "紧凑、标准、卡片、面板与胶囊五档通用圆角角色", "en": "Compact, standard, card, panel and pill radius roles." },
+      "implementationRefs": ["packages/core/css/index.css", "packages/theme-flat-glass/css/index.css"]
+    },
+    {
+      "id": "foundations.border",
+      "anchorId": "foundation-borders",
+      "name": { "zh": "边框", "en": "Borders" },
+      "category": "foundations",
+      "subcategoryId": "border",
+      "subcategory": { "zh": "边框", "en": "Borders" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "1px 实线分隔线、安静表面边界、控件边界与聚焦描边", "en": "1px solid dividers, quiet borders, control borders and focus rings." },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css"]
+    },
+    {
+      "id": "foundations.shadow",
+      "anchorId": "foundation-shadows",
+      "name": { "zh": "阴影", "en": "Shadows" },
+      "category": "foundations",
+      "subcategoryId": "shadow",
+      "subcategory": { "zh": "阴影", "en": "Shadows" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "短浮层基础投影（--fg-popper-shadow）与焦点光晕参数", "en": "Short popper lift shadow (--fg-popper-shadow) and focus halo tokens." },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css"]
+    },
+    {
+      "id": "foundations.opacity",
+      "anchorId": "foundation-effects",
+      "name": { "zh": "透明度与基础效果参数", "en": "Opacity & Base Effect Tokens" },
+      "category": "foundations",
+      "subcategoryId": "opacity",
+      "subcategory": { "zh": "透明度", "en": "Opacity" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "禁用态透明度、半透明强调叠色、浮层遮罩与环境光参数", "en": "Disabled opacity, translucent accent tint, overlay mask and ambient glow tokens." },
+      "implementationRefs": ["packages/core/css/index.css", "packages/theme-flat-glass/css/index.css"]
+    },
+    {
+      "id": "foundations.spatial-responsive",
+      "anchorId": "foundation-grid",
+      "name": { "zh": "空间与响应式", "en": "Spatial & Responsive" },
+      "category": "foundations",
+      "subcategoryId": "spatial-responsive",
+      "subcategory": { "zh": "空间与响应式", "en": "Spatial & Responsive" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "容器最大宽度、边距、列数、间隙与 820px 响应式断点参数", "en": "Container max-width, padding, columns, gutters and 820px breakpoint." },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css"]
+    },
+    {
+      "id": "foundations.motion-params",
+      "anchorId": "foundation-motion",
+      "name": { "zh": "动效参数", "en": "Motion Parameters" },
+      "category": "foundations",
+      "subcategoryId": "motion-params",
+      "subcategory": { "zh": "动效参数", "en": "Motion Parameters" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "120ms/180ms 基础时长、标准缓动曲线与减弱动效原则", "en": "120ms/180ms base durations, standard easing and reduced-motion rules." },
+      "implementationRefs": ["packages/core/css/index.css"]
+    },
+    {
+      "id": "materials.glass.v5-surface",
+      "anchorId": "component-surface",
+      "name": { "zh": "V5 Glass 独立玻璃表面", "en": "V5 Glass Surface" },
+      "category": "materials",
+      "subcategoryId": "glass",
+      "subcategory": { "zh": "玻璃", "en": "Glass" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "七层无模糊扁平玻璃（A 级独立物件）静态表面配方、对角光照与柔和深度", "en": "Seven-layer blur-free flat glass (A-tier object) static recipe, diagonal lighting and soft depth." },
+      "tags": ["static-surface", "no-blur", "diagonal-lighting"],
+      "tokens": [
+        "--fg-glass-background",
+        "--fg-edge-inner",
+        "--fg-shadow-v5",
+        "--fg-hover-glow",
+        "--fg-focus-glow",
+        "--fg-overlay-shadow",
+        "--fg-border-start",
+        "--fg-border-end"
+      ],
+      "references": {
+        "foundations": ["colors", "radius", "borders", "effects"]
+      },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css", "packages/theme-flat-glass/tokens/theme.tokens.json"],
+      "carriers": ["Card", "Dialog", "Drawer", "Button"]
+    },
+    {
+      "id": "materials.flat.quiet-surface",
+      "anchorId": "component-flat-surface",
+      "name": { "zh": "安静表面与凹槽实底", "en": "Quiet Solid & Inset Surface" },
+      "category": "materials",
+      "subcategoryId": "flat",
+      "subcategory": { "zh": "平面", "en": "Flat / Solid" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "B 级嵌套安静轻表面（.fg-surface）与 C 级控件凹槽/平面表面（.fg-input / .fg-button--flat）", "en": "B-tier quiet nested surface (.fg-surface) and C-tier inset/flat control surfaces." },
+      "tags": ["static-surface", "solid", "inset"],
+      "tokens": [
+        "--fg-surface-tint-start",
+        "--fg-surface-deep",
+        "--fg-surface-base"
+      ],
+      "references": {
+        "foundations": ["colors", "radius", "borders"]
+      },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css"],
+      "carriers": ["Input", "Select", "Button", "Alert", "Skeleton"]
+    },
+    {
+      "id": "materials.metallic.highlight",
+      "anchorId": "component-metallic",
+      "name": { "zh": "金属高光", "en": "Metallic Highlight" },
+      "category": "materials",
+      "subcategoryId": "metallic",
+      "subcategory": { "zh": "金属", "en": "Metallic" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "独立物理金属材质质感（金 / 玫瑰金 / 拉丝银），不随强调色偏移", "en": "Physical metallic sheen (gold, rose gold, brushed silver) decoupled from accent hues." },
+      "tags": ["static-surface", "physical-color", "metallic"],
+      "tokens": [
+        "--fg-card-chip-face",
+        "--fg-card-chip-edge",
+        "--fg-card-chip-line"
+      ],
+      "references": {
+        "foundations": ["colors", "radius", "effects"]
+      },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css"],
+      "carriers": ["PaymentCard", "Badge"]
+    },
+    {
+      "id": "interaction-motion.physics.magnetic",
+      "anchorId": "component-magnetic",
+      "name": { "zh": "磁吸动效（克制极简预设）", "en": "Magnetic Pull (Restrained Preset)" },
+      "category": "interaction-motion",
+      "subcategoryId": "physics-motion",
+      "subcategory": { "zh": "物理动效", "en": "Physics Motion" },
+      "designSource": "derived",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.physics.magnetic",
+      "purpose": { "zh": "引用共享磁吸物理引擎，按 Dark Minimal Glass 克制语言配置 4px 最大偏移与高阻尼参数", "en": "References the shared magnetic physics engine tuned with a restrained 4px max travel and crisp damping." },
+      "tags": ["pointer-driven", "spring", "reduced-motion-safe"],
+      "tokens": [],
+      "references": {
+        "foundations": ["motion"],
+        "materials": ["surface"]
+      },
+      "implementationRefs": ["packages/theme-flat-glass/capabilities.config.json", "packages/theme-flat-glass/dist/capabilities.mjs"],
+      "carriers": ["Button", "IconButton"]
+    },
+    {
+      "id": "interaction-motion.lighting.scan-light",
+      "anchorId": "component-scan",
+      "name": { "zh": "扫描光", "en": "Scan Light" },
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": { "zh": "光影特效", "en": "Lighting Effects" },
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.lighting.scan-light",
+      "purpose": { "zh": "3.4s 循环纵向/横向扫描光线，颜色跟随当前配色，减弱动效时隐藏", "en": "3.4s looping vertical or horizontal scan beam following the active palette, hidden under reduced motion." },
+      "tags": ["time-driven", "lighting", "loop", "reduced-motion-safe"],
+      "tokens": ["--fg-scan-line", "--fg-scan-glow"],
+      "references": {
+        "foundations": ["colors", "effects", "motion"],
+        "materials": ["surface"]
+      },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css", "packages/theme-flat-glass/dist/capabilities.mjs"],
+      "carriers": ["Card", "DeviceStatusBlock", "PaymentCardBlock"],
+      "legacyAliases": ["materials/scan"]
+    },
+    {
+      "id": "interaction-motion.lighting.laser-glow",
+      "anchorId": "component-laser",
+      "name": { "zh": "激光高光", "en": "Laser Glow" },
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": { "zh": "光影特效", "en": "Lighting Effects" },
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.lighting.laser-glow",
+      "purpose": { "zh": "悬停或键盘聚焦触发 0.55s 单次倾斜白色激光高光扫过", "en": "0.55s single diagonal white laser sheen triggered on hover or keyboard focus." },
+      "tags": ["pointer-driven", "focus-driven", "lighting", "reduced-motion-safe"],
+      "tokens": [],
+      "references": {
+        "foundations": ["effects", "motion"],
+        "materials": ["surface"]
+      },
+      "implementationRefs": ["packages/theme-flat-glass/css/index.css", "packages/theme-flat-glass/dist/capabilities.mjs"],
+      "carriers": ["Card", "Button", "Panel"],
+      "legacyAliases": ["materials/laser"]
+    },
+    {
+      "id": "interaction-motion.lighting.pointer-glow",
+      "anchorId": "component-pointer-glow",
+      "name": { "zh": "指针跟随流光（中性烟熏预设）", "en": "Pointer Glow (Smoked Specular Preset)" },
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": { "zh": "光影特效", "en": "Lighting Effects" },
+      "designSource": "derived",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.lighting.pointer-glow",
+      "purpose": { "zh": "引用共享指针跟随流光引擎，采用中性烟熏色与低强度 160px 半径，兼容无模糊 V5 玻璃材质", "en": "References the shared pointer glow engine with neutral smoked tint and low-intensity 160px radius." },
+      "tags": ["pointer-driven", "lighting", "reduced-motion-safe"],
+      "tokens": ["--fg-text-primary"],
+      "references": {
+        "foundations": ["colors", "effects", "motion"],
+        "materials": ["surface"]
+      },
+      "implementationRefs": ["packages/theme-flat-glass/capabilities.config.json", "packages/theme-flat-glass/dist/capabilities.mjs"],
+      "carriers": ["Card", "Panel"]
+    },
+    {
+      "id": "components.catalog.element-plus",
+      "anchorId": "components",
+      "name": { "zh": "标准组件目录（78 项实景预览，按 14 类标准组件子类归类）", "en": "Standard Component Catalog (78 live previews across official component subcategories)" },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": { "zh": "基础", "en": "Basic" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "Element Plus 2.14.7 全量主题适配与 Native CSS 对照，逐项映射至官方组件二级分类", "en": "Element Plus 2.14.7 theme adapter coverage with Native CSS comparisons grouped by official component subcategories." },
+      "references": {
+        "foundations": ["colors", "typography", "icons", "spacing", "radius", "borders", "grid", "motion"],
+        "materials": ["surface"]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "packages/theme-flat-glass/components/coverage.json",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ]
+    },
+    {
+      "id": "components.system.theme-switcher",
+      "anchorId": "component-theme-switcher",
+      "name": { "zh": "主题配色切换器", "en": "Theme Palette Switcher" },
+      "category": "components",
+      "subcategoryId": "system",
+      "subcategory": { "zh": "系统功能", "en": "System" },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "基于 Flat Glass 三档表面构建的系统级配色切换组件，引用共享磁吸能力", "en": "System palette switcher component built on Flat Glass surfaces referencing shared magnetic pull." },
+      "references": {
+        "foundations": ["colors", "spacing", "motion"],
+        "materials": ["surface"],
+        "interactionMotion": ["magnetic"]
+      },
+      "implementationRefs": ["apps/showcase/src/components/FlatGlassDerivedComponents.vue", "packages/theme-flat-glass/dist/capabilities.mjs"]
+    },
+    {
+      "id": "components.business.device-control-panel",
+      "anchorId": "component-device-control-panel",
+      "name": { "zh": "流光设备控制面板", "en": "Specular Device Control Panel" },
+      "category": "components",
+      "subcategoryId": "business",
+      "subcategory": { "zh": "业务", "en": "Business" },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "设备控制复合组件：外层玻璃引用指针流光 + 内层静默控件 + 叶节点按钮引用磁吸能力", "en": "Device control panel referencing outer pointer glow and leaf magnetic pull over quiet nested Element Plus controls." },
+      "references": {
+        "foundations": ["colors", "spacing", "motion"],
+        "materials": ["surface"],
+        "interactionMotion": ["pointer-glow", "magnetic"],
+        "components": ["switch", "slider", "radio"]
+      },
+      "implementationRefs": ["apps/showcase/src/components/FlatGlassDerivedComponents.vue", "packages/theme-flat-glass/dist/capabilities.mjs"]
+    },
+    {
+      "id": "layouts-blocks.spatial.nested-surfaces",
+      "anchorId": "component-nested-surfaces",
+      "name": { "zh": "独立玻璃物件与嵌套表面", "en": "Glass Objects & Nested Surfaces" },
+      "category": "layouts-blocks",
+      "subcategoryId": "spatial-layout",
+      "subcategory": { "zh": "空间布局", "en": "Spatial Layout" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "展示独立玻璃卡片与嵌套安静表面的空间分层组合，避免双层完整玻璃叠加", "en": "Demonstrates spatial layering of standalone glass objects with quiet nested surfaces." },
+      "references": {
+        "foundations": ["grid", "spacing"],
+        "materials": ["surface"],
+        "components": ["card", "statistic"]
+      },
+      "implementationRefs": ["apps/showcase/src/components/GlassObjectsShowcase.vue"],
+      "legacyAliases": ["examples/nested-surfaces", "patterns/nested-surfaces"]
+    },
+    {
+      "id": "layouts-blocks.form.device-filter",
+      "anchorId": "component-device-filter",
+      "name": { "zh": "设备筛选面板", "en": "Device Filter Panel" },
+      "category": "layouts-blocks",
+      "subcategoryId": "form-block",
+      "subcategory": { "zh": "表单区块", "en": "Form Block" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "输入、选择器、单选、操作按钮与提示组合的筛选区块", "en": "Filter block combining inset inputs, select popper, radios, actions and alert feedback." },
+      "references": {
+        "foundations": ["grid", "spacing", "colors"],
+        "materials": ["surface"],
+        "components": ["input", "select", "radio", "button", "alert"]
+      },
+      "implementationRefs": ["apps/showcase/src/components/DeviceFilterShowcase.vue"],
+      "legacyAliases": ["examples/device-filter", "patterns/device-filter"]
+    },
+    {
+      "id": "layouts-blocks.navigation.status-bar",
+      "anchorId": "component-elements",
+      "name": { "zh": "状态与导航区块", "en": "Status & Navigation Block" },
+      "category": "layouts-blocks",
+      "subcategoryId": "navigation-block",
+      "subcategory": { "zh": "导航区块", "en": "Navigation Block" },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "分段导航、弱化信息文本与设备图标状态组合区块", "en": "Block pairing segmented navigation, muted metadata and device icon indicators." },
+      "references": {
+        "foundations": ["icons", "colors", "motion"],
+        "materials": ["surface"],
+        "components": ["segmented"]
+      },
+      "implementationRefs": ["apps/showcase/src/components/DeviceNavigationShowcase.vue"],
+      "legacyAliases": ["examples/elements", "patterns/elements"]
+    },
+    {
+      "id": "layouts-blocks.business.device-status",
+      "anchorId": "component-device-status",
+      "name": { "zh": "设备在线状态区块", "en": "Device Status Block" },
+      "category": "layouts-blocks",
+      "subcategoryId": "business-block",
+      "subcategory": { "zh": "业务区块", "en": "Business Block" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "业务示例区块：以智能家居设备卡验证 V5 Glass 与纵向扫描光的组合表现", "en": "Business showcase block combining V5 Glass with vertical Scan Light on a device status card." },
+      "tags": ["application-example"],
+      "references": {
+        "foundations": ["icons", "colors"],
+        "materials": ["surface"],
+        "interactionMotion": ["scan"]
+      },
+      "implementationRefs": ["apps/showcase/src/components/ScanShowcase.vue"],
+      "legacyAliases": ["examples/device-status"]
+    },
+    {
+      "id": "layouts-blocks.business.payment-card",
+      "anchorId": "component-payment-card",
+      "name": { "zh": "信用卡材质组合区块", "en": "Payment Card Material Block" },
+      "category": "layouts-blocks",
+      "subcategoryId": "business-block",
+      "subcategory": { "zh": "业务区块", "en": "Business Block" },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": { "zh": "业务示例区块：在卡片载体上联合验证 V5 Glass、物理金属高光与横向扫描光", "en": "Business showcase block pairing V5 Glass, physical metallic highlight and horizontal scan light." },
+      "tags": ["application-example"],
+      "references": {
+        "foundations": ["typography", "radius"],
+        "materials": ["surface", "metallic"],
+        "interactionMotion": ["scan"]
+      },
+      "implementationRefs": ["apps/showcase/src/components/VisaCardShowcase.vue"],
+      "legacyAliases": ["examples/payment-card"]
+    }
+  ],
+  "coverage": [
+    {
+      "category": "foundations",
+      "status": "PRESENT",
+      "rationale": "Covers 11 of 12 initial foundation subcategories (color, typography, icon, spacing, sizing, radius, border, shadow, opacity, spatial-responsive, motion-params)."
+    },
+    {
+      "category": "materials",
+      "status": "PRESENT",
+      "rationale": "Covers 3 static material subcategories: glass (V5 Glass), flat (Quiet Solid & Inset) and metallic (Metallic Highlight)."
+    },
+    {
+      "category": "interaction-motion",
+      "status": "PRESENT",
+      "rationale": "Covers physics-motion (Magnetic Pull) and lighting-effects (Scan Light, Laser Glow, Pointer Glow) via shared capabilities."
+    },
+    {
+      "category": "components",
+      "status": "PRESENT",
+      "rationale": "78 live Element Plus 2.14.7 component previews + 2 theme components mapped across 12 of 14 official component subcategories (data-visualization & editor not present)."
+    },
+    {
+      "category": "layouts-blocks",
+      "status": "PRESENT",
+      "rationale": "5 blocks mapped to spatial-layout, form-block, navigation-block and business-block."
+    },
+    {
+      "category": "page-templates",
+      "status": "NOT_PRESENT",
+      "rationale": "No full page template is currently shipped in Flat Glass; empty categories are intentionally omitted rather than fabricated."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel-scan-laser-conflict",
+      "fromAssetId": "interaction-motion.lighting.scan-light",
+      "toAssetId": "interaction-motion.lighting.laser-glow",
+      "type": "MAY_CONFLICT_WITH",
+      "applicability": "RISK",
+      "conditions": ["Applied simultaneously on the same DOM element"],
+      "note": "Both .fg-scan and .fg-laser claim the ::after pseudo-element; stacking them on the same surface causes one animation to override the other."
+    },
+    {
+      "id": "rel-device-status-uses-scan",
+      "fromAssetId": "layouts-blocks.business.device-status",
+      "toAssetId": "interaction-motion.lighting.scan-light",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Device status block applies vertical Scan Light over a V5 Glass card."
+    },
+    {
+      "id": "rel-payment-card-combines-metallic-scan",
+      "fromAssetId": "layouts-blocks.business.payment-card",
+      "toAssetId": "materials.metallic.highlight",
+      "type": "COMPOSED_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Payment card combines V5 Glass surface, physical metallic chip highlight and horizontal Scan Light."
+    }
+  ]
+}

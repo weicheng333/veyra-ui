@@ -53,7 +53,7 @@ function describeAnatomy(entry) {
   if (shortOverlays.has(id)) return { family: 'short', region: 'floating-panels', scopes: [shortOverlays.get(id)] }
   if (pickers.has(id)) return { family: 'picker', region: 'form-controls', scopes: ['trigger', id.includes('date') ? 'calendar popper' : 'options popper'] }
   if (media.has(id)) return { family: 'media', region: 'content-cards', scopes: [media.get(id)] }
-  if (entry.category === 'form' || id === 'button') {
+  if (['input', 'selection', 'form'].includes(entry.category) || id === 'button') {
     const scope = ['checkbox', 'radio', 'switch', 'slider', 'rate'].includes(id) ? 'interactive indicator'
       : id.endsWith('-panel') ? 'inline picker panel' : 'interactive control surface'
     return { family: 'form', region: 'form-controls', scopes: [scope] }

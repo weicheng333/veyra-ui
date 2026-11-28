@@ -1,6 +1,6 @@
 # Flat Glass 页面组合指南
 
-适用于使用 `@veyra-ui/theme-flat-glass` 的项目。全局设计规则、组件要求和验收入口见 [UI Kit Showcase 规范](UI_KIT_SHOWCASE.md)。Flat Glass 的承载层、光效和配色边界见 [材质分层](MATERIAL_TIERS.md)。
+适用于使用 `@veyra-ui/theme-flat-glass` 的项目。全局设计规则、组件要求和验收入口见 [UI Kit Showcase 规范](../../design-system/UI_KIT_SHOWCASE.md)。Flat Glass 的承载层、光效和配色边界见 [材质分层](MATERIAL_TIERS.md)。
 
 ## 组合原语
 
@@ -46,4 +46,4 @@
 - 按实际承载层选择材质，卡片内部的表面和动作遵循 [材质分层](MATERIAL_TIERS.md)。
 - 组合结构需要机器验证时，使用包导出的版本化规则和 Validator。运行 `pnpm check:design-system` 可检查当前规则及其历史兼容。
 
-布局类与节奏变量定义在 [主题 CSS](../../packages/theme-flat-glass/css/index.css)，布局规格见 [layout.json](../../packages/theme-flat-glass/components/specs/layout.json)。[导入和平台接入顺序](../guides/PLATFORM_USAGE.md)
+布局类与节奏变量定义在 [主题 CSS](../../../packages/theme-flat-glass/css/index.css)，布局规格见 [layout.json](../../../packages/theme-flat-glass/components/specs/layout.json)。[导入和平台接入顺序](../../guides/PLATFORM_USAGE.md)

@@ -4,14 +4,23 @@ import { useRoute } from 'vue-router'
 import { foundationModules } from '../data/flatGlassFoundations'
 import catalog from '../data/flatGlassShowcase.json'
 
-defineProps<{ foundations?: string[]; materials?: string[]; components?: string[] }>()
+defineProps<{
+  foundations?: string[]
+  materials?: string[]
+  interactionMotion?: string[]
+  components?: string[]
+}>()
 const { locale } = useI18n()
 const route = useRoute()
 const materialNames: Record<string, [string, string]> = {
-  surface: ['表面配方', 'Surface recipes'],
-  scan: ['扫描光', 'Scan Light'],
+  surface: ['V5 Glass 与表面层级', 'V5 Glass & surface hierarchy'],
   metallic: ['金属高光', 'Metallic Highlight'],
+}
+const interactionNames: Record<string, [string, string]> = {
+  scan: ['扫描光', 'Scan Light'],
   laser: ['激光高光', 'Laser Glow'],
+  magnetic: ['磁吸动效', 'Magnetic Pull'],
+  'pointer-glow': ['指针跟随流光', 'Pointer Glow'],
 }
 </script>
 
@@ -25,6 +34,11 @@ const materialNames: Record<string, [string, string]> = {
     <li v-for="id in materials" :key="'material-' + id">
       <RouterLink :to="{ query: { ...route.query, section: 'materials' }, hash: '#component-' + id }">
         {{ materialNames[id]?.[locale === 'zh-CN' ? 0 : 1] ?? id }}
+      </RouterLink>
+    </li>
+    <li v-for="id in interactionMotion" :key="'interaction-' + id">
+      <RouterLink :to="{ query: { ...route.query, section: 'interaction-motion' }, hash: '#component-' + id }">
+        {{ interactionNames[id]?.[locale === 'zh-CN' ? 0 : 1] ?? id }}
       </RouterLink>
     </li>
     <li v-for="id in components" :key="'component-' + id">

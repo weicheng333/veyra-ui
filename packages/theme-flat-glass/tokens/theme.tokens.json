@@ -54,9 +54,13 @@
       ],
       "styleMaterials": [
         "surface",
+        "metallic"
+      ],
+      "interactionMotion": [
         "scan",
-        "metallic",
-        "laser"
+        "laser",
+        "magnetic",
+        "pointer-glow"
       ]
     },
     "materialApplicationPolicy": {

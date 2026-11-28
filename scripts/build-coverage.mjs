@@ -8,7 +8,7 @@
  *
  * Outputs:
  *   packages/theme-flat-glass/components/coverage.json  (machinable)
- *   docs/design-system/ADAPTER_COVERAGE.md                            (human)
+ *   docs/themes/flat-glass/ADAPTER_COVERAGE.md                            (human)
  *
  * Run: node scripts/build-coverage.mjs
  */
@@ -302,7 +302,7 @@ Input OTP 需要 2.14+，Color Picker Panel 和 Date Picker Panel 需要 2.11+�
 
 ## Component Appearance Capability Matrix
 
-每个主题的 \`appearanceCapabilities\` 由目录结构、区域策略和实际配方生成，包含默认材质、作用区域、排除原因和验证状态。使用 \`node scripts/build-coverage.mjs --appearance-plan\` 可查看组件生成输入。[适配判断规范](COMPONENT_APPEARANCE.md)
+每个主题的 \`appearanceCapabilities\` 由目录结构、区域策略和实际配方生成，包含默认材质、作用区域、排除原因和验证状态。使用 \`node scripts/build-coverage.mjs --appearance-plan\` 可查看组件生成输入。[适配判断规范](../../design-system/COMPONENT_APPEARANCE.md)
 
 ## 汇总
 
@@ -335,7 +335,7 @@ ${rows
 
 const outputs = new Map([
   ['packages/theme-flat-glass/components/coverage.json', JSON.stringify(out, null, 2) + '\n'],
-  ['docs/design-system/ADAPTER_COVERAGE.md', docs],
+  ['docs/themes/flat-glass/ADAPTER_COVERAGE.md', docs],
 ])
 
 for (const [directory, matrix] of appearanceMatrices) {

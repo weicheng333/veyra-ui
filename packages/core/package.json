@@ -6,12 +6,17 @@
   "files": [
     "tokens/",
     "css/",
-    "schemas/"
+    "schemas/",
+    "taxonomy/"
   ],
   "exports": {
     "./tokens": "./tokens/core.tokens.json",
     "./css": "./css/index.css",
-    "./schema": "./schemas/core.tokens.schema.json"
+    "./taxonomy": "./taxonomy/ui-theme-taxonomy.json",
+    "./schema": "./schemas/core.tokens.schema.json",
+    "./schema/taxonomy": "./schemas/taxonomy.schema.json",
+    "./schema/theme-manifest": "./schemas/theme-manifest.schema.json",
+    "./schema/theme-extension": "./schemas/theme-extension.schema.json"
   },
   "publishConfig": {
     "access": "public"

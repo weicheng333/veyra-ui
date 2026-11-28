@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veyra.dev/schemas/capability-registry.schema.json",
+  "title": "Veyra Shared Design Capability Registry",
+  "description": "Traceable registry of cross-theme shared capabilities, UI-renderable parameter schemas, presets, dependency graph, theme references, constraints and fallbacks.",
+  "type": "object",
+  "required": ["schemaVersion", "taxonomyAuthority", "capabilities"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "2.0.0" },
+    "taxonomyAuthority": { "const": "ui-theme-classification" },
+    "capabilities": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/capability" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "bilingual": {
+      "type": "object",
+      "required": ["zh", "en"],
+      "properties": {
+        "zh": { "type": "string", "minLength": 1 },
+        "en": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "parameterDef": {
+      "type": "object",
+      "required": ["type", "control", "label", "default", "description"],
+      "properties": {
+        "type": { "enum": ["number", "string", "color", "boolean"] },
+        "control": { "enum": ["slider", "number", "color", "select", "segmented", "switch", "text"] },
+        "label": { "$ref": "#/$defs/bilingual" },
+        "default": {},
+        "unit": { "type": "string" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "step": { "type": "number" },
+        "enum": { "type": "array", "minItems": 1 },
+        "enumLabels": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/bilingual" }
+        },
+        "description": { "$ref": "#/$defs/bilingual" },
+        "constraint": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "preset": {
+      "type": "object",
+      "required": ["id", "name", "description", "params"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "name": { "$ref": "#/$defs/bilingual" },
+        "description": { "$ref": "#/$defs/bilingual" },
+        "params": { "type": "object" }
+      },
+      "additionalProperties": false
+    },
+    "capability": {
+      "type": "object",
+      "required": [
+        "id",
+        "category",
+        "subcategoryId",
+        "subcategory",
+        "name",
+        "description",
+        "version",
+        "entrypoints",
+        "triggers",
+        "motionModel",
+        "parameterContract",
+        "presets",
+        "applicableCarriers",
+        "dependencies",
+        "usedByThemes",
+        "compositionConstraints",
+        "fallbackStrategy",
+        "lifecycle",
+        "compatibility"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+        "category": {
+          "enum": [
+            "foundations",
+            "materials",
+            "interaction-motion",
+            "components",
+            "layouts-blocks",
+            "page-templates"
+          ]
+        },
+        "subcategoryId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+        "subcategory": { "$ref": "#/$defs/bilingual" },
+        "name": { "$ref": "#/$defs/bilingual" },
+        "description": { "$ref": "#/$defs/bilingual" },
+        "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "entrypoints": {
+          "type": "object",
+          "properties": {
+            "js": { "type": "string", "minLength": 1 },
+            "css": { "type": "string", "minLength": 1 }
+          },
+          "minProperties": 1,
+          "additionalProperties": false
+        },
+        "triggers": {
+          "type": "array",
+          "items": { "enum": ["pointer", "hover", "focus", "scroll", "state", "time", "gesture"] },
+          "uniqueItems": true
+        },
+        "motionModel": {
+          "enum": ["none", "tween", "spring", "keyframe", "pointer-mapped"]
+        },
+        "parameterContract": {
+          "type": "object",
+          "additionalProperties": { "$ref": "#/$defs/parameterDef" }
+        },
+        "presets": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/preset" }
+        },
+        "applicableCarriers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "minLength": 1 },
+          "uniqueItems": true
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$" },
+          "uniqueItems": true
+        },
+        "usedByThemes": {
+          "type": "array",
+          "items": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+          "uniqueItems": true
+        },
+        "compositionConstraints": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["conflictWith", "kind", "condition", "note"],
+            "properties": {
+              "conflictWith": { "type": "string", "minLength": 1 },
+              "kind": { "enum": ["pseudo-element", "transform-competition", "visual-noise", "clipping", "event-conflict"] },
+              "condition": { "type": "string", "minLength": 1 },
+              "note": { "type": "string", "minLength": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "fallbackStrategy": {
+          "type": "object",
+          "required": ["reducedMotion", "touchDevice", "noJs"],
+          "properties": {
+            "reducedMotion": { "type": "string", "minLength": 1 },
+            "touchDevice": { "type": "string", "minLength": 1 },
+            "noJs": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "lifecycle": {
+          "type": "object",
+          "required": ["attachApi", "cleanupNote"],
+          "properties": {
+            "attachApi": { "type": "string", "minLength": 1 },
+            "cleanupNote": { "$ref": "#/$defs/bilingual" }
+          },
+          "additionalProperties": false
+        },
+        "compatibility": {
+          "type": "object",
+          "required": ["frameworks", "browsers", "externalPeers"],
+          "properties": {
+            "frameworks": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "browsers": { "type": "string", "minLength": 1 },
+            "externalPeers": { "type": "array", "items": { "type": "string" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
