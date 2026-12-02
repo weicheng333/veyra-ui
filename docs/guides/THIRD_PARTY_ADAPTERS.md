@@ -1,52 +1,34 @@
-# Third-party component-library adapters
+# Element Plus 组件封装与主题样式接入
 
 `@veyra-ui/*` packages are installed from the public npm registry (no custom registry or token required).
 
-## Principle
-The design system does not bundle a component library. The consuming app installs its preferred component library and the theme package supplies a separate adapter stylesheet.
+## 原则
+VEYRUI 当前聚焦 Vue 3 + Element Plus 单栈体系。每个 `@veyra-ui/theme-<id>` 主题包直接封装并导出属于自己的 `V*` Vue 组件（保留全部 Element Plus 原生接口），并把该主题的签名 JS 动效与专属逻辑内置到组件生命周期中；不再建设 React/Web 多平台或外部 UI 库适配器。
 
-## Element Plus (V1 adapter)
+## 安装与引入
 
-Install both packages in the consuming Vue app:
+在 Vue 3 应用中安装 Element Plus 与目标主题包（以 `flat-glass` 为例，切换为 `soft-relief` 只需替换包名）：
+
 ```bash
 pnpm add element-plus @veyra-ui/theme-flat-glass
 ```
 
-Import in this order:
+按以下顺序引入样式与组件：
+
 ```ts
 import 'element-plus/dist/index.css'
 import '@veyra-ui/theme-flat-glass/css'
-import '@veyra-ui/theme-flat-glass/element-plus'
+import '@veyra-ui/theme-flat-glass/components'
+import { VButton, VInput, VSegmented, VDialog } from '@veyra-ui/theme-flat-glass'
 ```
 
-Element Plus is the adapter exercised in the showcase. The package declares `>=2.8.0 <3`; the current gallery was verified with 2.14.7. Individual components introduced later require their corresponding library versions. The UI Kit shows Element Plus previews where applicable and keeps the Native CSS recipes as comparisons. Catalog entries, CSS selector evidence and verified browser behavior are separate measures. [Coverage inventory](../themes/flat-glass/ADAPTER_COVERAGE.md)
+在 HTML 根节点初始化一次主题与配色：
 
-The adapter maps palette tokens and applies the [material hierarchy](../themes/flat-glass/MATERIAL_TIERS.md): ordinary actions are flat, inputs are inset, nested cards are quiet, and standalone cards and substantial overlays retain V5. Short feedback and common poppers use opaque light-weight surfaces.
-
-For teleported Select dropdown content, use:
-```vue
-<el-select popper-class="fg-ep-popper">...</el-select>
+```html
+<html data-veyra-theme="flat-glass" data-theme="smoked">
 ```
 
-## Palette-aware colors
-
-Every `--el-*` color in the adapter resolves through a `--fg-*` palette hook declared in `css/index.css` (accent scale, text, borders, table, overlay, popper, switch, placeholder and skeleton). Importing a palette stylesheet after the theme CSS therefore repaints Element Plus too — including the light Polar Lavender palette:
-
-```ts
-import '@veyra-ui/theme-flat-glass/css'
-import '@veyra-ui/theme-flat-glass/element-plus'
-import '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'
-```
-
-Keep `data-palette` on a **container** for Element Plus, never on the component tag: only inner elements read `--el-*`, and teleported overlays cannot see a tag-level scope. Pale surfaces need the adapter's `--fg-text-*` / `--fg-table-*` hooks to stay legible, which is why hard-coded white/grey text was removed from the adapter.
-
-## Important compatibility rules
-- The adapter declares the Element Plus peer range `>=2.8.0 <3`.
-- Element Plus remains an independently installed peer integration.
-- Adapter CSS is imported after the component library's default stylesheet.
-- Teleported poppers render outside the local component subtree. Use the library's popup class API or a global adapter selector.
-- Internal DOM/class changes may occur between library versions. Add screenshots and visual tests when supporting additional versions.
-- Prefer official CSS variables for global semantic changes; use component selectors only for material-specific treatments not expressible through variables.
-
-## Future adapters
-Keep each library in its own directory under a theme package, for example `adapters/ant-design/`. Do not merge unrelated library selectors into the native CSS entry.
+## 配色与浮层作用域
+- `Flat Glass` 平级配色：`smoked` / `rose` / `polar-lavender`；
+- `Soft Relief` 双模式：`light` / `dark`；
+- 在 `<html>` 初始化后，所有传送到 `body` 的浮层（`VDialog`、`VDrawer`、`VSelect`、`VPopover` 等）会自动继承主题与配色；若在同一页面做局部多主题对照预览，可改用 `.veyra-flat-glass` / `.veyra-soft-relief` 容器并显式传入 `append-to` / `popper-class` / `:teleported="false"`。

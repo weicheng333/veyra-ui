@@ -1,7 +1,7 @@
 # 部署与发布契约（Veyra Design System）
 
 > 状态：**部署链路已跑通并实测**（2026-11-09）。站点已实际发布到 ECS，`/`、`/themes/flat-glass/components`、`/explore` 等路由在源站全部 200。
-> 唯一未完成的是外部可达：`cursortrial.top` 未备案，443 的 SNI 被云侧拦截，Cloudflare 回源报 525。备案通过后**服务器侧零改动**。
+> 唯一未完成的是外部可达：`soveyraui.com` 未备案，443 的 SNI 被云侧拦截，Cloudflare 回源报 525。备案通过后**服务器侧零改动**。
 
 ---
 
@@ -11,8 +11,8 @@
 浏览器 → Cloudflare（边缘 TLS + 301 跳 https）
         → 源站 123.56.12.78:443（Cloudflare Origin CA 证书）
         → nginx 按 SNI 分流
-             cursortrial.top / www  → /var/www/veyra/prod/current
-             test.cursortrial.top    → /var/www/veyra/staging/current
+             soveyraui.com / www  → /var/www/veyra/prod/current
+             test.soveyraui.com    → /var/www/veyra/staging/current
              其他 SNI               → 444（default_server）
 ```
 
@@ -31,7 +31,7 @@
 | 当前版本 | `<env>/current` → `releases/<sha>`（符号链接） |
 | 发布日志 | `<env>/deploy.log` |
 | nginx 配置 | `/etc/nginx/conf.d/veyra.conf` |
-| 证书 | `/etc/nginx/ssl/origin.pem`、`origin.key`（Origin CA，SAN `*.cursortrial.top`，至 2041-11） |
+| 证书 | `/etc/nginx/ssl/origin.pem`、`origin.key`（Origin CA，SAN `*.soveyraui.com`，至 2041-11） |
 
 | 密钥 | 位置 | 用途 |
 |---|---|---|
@@ -212,12 +212,12 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 
 | 项 | 阻塞 | 影响 |
 |---|---|---|
-| ICP 备案 `cursortrial.top` | 域名实名认证已完成，目前在**通信管理局审核中**；逐步手册见 `docs/guides/ICP_FILING.md` | 只挡外部 443；通过后零改动 |
+| ICP 备案 `soveyraui.com` | 域名实名认证已完成，目前在**通信管理局审核中**；逐步手册见 `docs/guides/ICP_FILING.md` | 只挡外部 443；通过后零改动 |
 | 首次流水线端到端验证 | ✅ 已完成（2026-11-11）：staging `#9`（`develop` push 自动触发，1m26s）与 prod `#2`（MR `develop → main` 合并触发，1m44s）都跑通 build → rsync → `deploy.sh`；两个环境 `current` 均切到 `9852df58…`、属主分别是 `deploy-staging` / `deploy-prod`，健康检查全 200 | 流水线双环境可用 |
 | 安全组放行构建集群出口 | ✅ 已完成：`sg-2ze068w6mzc6von81gbu` 入方向新增 `47.93.89.246/32`、`47.94.150.17/32` → TCP 22 (SSH)，规则数 8 → 9；旧规则保留 | — |
 | Cloudflare 切 Full (strict) | 可选 | 现在本来就 525，切了也不中断 |
 | JS/CSS 拆包 | — | 首屏 1.27 MB，性能优化项 |
-| 页脚备案号 | 依赖备案通过 | 见 `docs/planning/ROADMAP.md` |
+| 页脚备案号 | 依赖备案通过 | 见 [ICP_FILING.md](ICP_FILING.md) |
 
 ## 9. 实测记录（2026-11-09）
 

@@ -14,16 +14,21 @@ The public site has two presentation layers:
 ```text
 veyra-design-system/
 ├── apps/
-│   └── showcase/                       # Official Vue website
+│   └── showcase/                       # Official Vue website & Interaction/Motion Workbench
 ├── packages/
-│   ├── core/                           # Shared style-independent tokens (@veyra-ui/core)
-│   └── theme-flat-glass/               # First publishable theme
-│       ├── tokens/ + schemas/           # Material + color palette design intent
-│       ├── css/ + css/palettes/        # Framework-agnostic CSS + color palettes
-│       ├── adapters/element-plus/      # Optional Element Plus adapter
-│       └── components/specs/           # Component specifications (drafts)
+│   ├── core/                           # Shared style-independent tokens & authoritative 63-subcategory taxonomy (@veyra-ui/core)
+│   ├── effects/                        # @veyra-ui/effects — independent, tree-shakeable interaction & motion package
+│   ├── theme-flat-glass/               # First publishable theme (Dark Minimal Glass / V5)
+│   │   ├── theme-manifest.json         # Six-category theme asset manifest
+│   │   ├── tokens/ + schemas/          # Material + color palette design intent
+│   │   ├── css/ + css/palettes/        # Framework-agnostic CSS + peer color palettes
+│   │   ├── adapters/element-plus/      # Optional Element Plus CSS adapter
+│   │   └── dist/capabilities.*         # Tree-shaken bundled interaction & motion functions
+│   └── theme-liquid-glass/             # Second reference theme (Liquid Glass)
 ├── docs/
-├── AGENTS.md                           # Coding-agent handoff instructions
+│   ├── specs/                          # Clean, zero-overlap core specifications
+│   └── guides/                         # Local dev, deployment, platform & adapter guides
+├── AGENTS.md                           # Concise AI entry point & spec index
 └── pnpm-workspace.yaml
 ```
 
@@ -49,7 +54,9 @@ The showcase site runs on the Vite development server (normally `http://localhos
 | `/explore` | Internal library overview: product positioning and core capabilities. |
 | `/themes` | Theme catalog inside the documentation shell. |
 | `/themes/flat-glass` | Compatibility redirect to the component gallery. |
-| `/themes/flat-glass/components` | Component gallery for the theme: categorized sidebar, live samples, usage notes, code snippets and Quick Start. Material documentation is linked here in development. |
+| `/themes/flat-glass/components` | UI Kit for Dark Minimal Glass: categorized sidebar, live samples, usage notes, code snippets and Quick Start. |
+| `/themes/liquid-glass/components` | Second reference UI Kit demonstrating multi-theme shared-capability isolation and tree-shaking. |
+| `/interaction-motion` | Public global Shared Interaction & Motion Design Workbench (live previews, Schema-driven parameter tuning, presets and dev code mapping). |
 | `/guides/platforms` | Platform usage guidance. |
 | `/guides/component-adapters` | Third-party component-library adapter guidance. |
 | `/roadmap` | Project roadmap (hidden in production builds). |
@@ -124,18 +131,12 @@ Components do not compose themselves. The theme also ships the outer skeleton �
 </div></div>
 ```
 
-Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) provide shared geometry across palettes. The project instructions point to the common design standard. The composition guide describes Flat Glass primitives and an optional example. [UI Kit Showcase v1.2](docs/design-system/UI_KIT_SHOWCASE.md) · [UI Kit implementation rules](docs/design-system/UI_KIT_IMPLEMENTATION.md) · [Flat Glass composition guide](docs/themes/flat-glass/AI_COMPOSITION.md)
+Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) provide shared geometry across palettes. See the clean core specifications: [Architecture](docs/specs/ARCHITECTURE.md) · [Taxonomy & Showcase](docs/specs/TAXONOMY_AND_SHOWCASE.md) · [Shared Capabilities](docs/specs/SHARED_CAPABILITIES.md) · [Theme Extension](docs/specs/THEME_EXTENSION.md) · [Rebuild Plan](docs/specs/REBUILD_PLAN.md).
 
-## V1 implementation status
+## Documentation index
 
-- Implemented: SpaceX-inspired official landing page, internal library overview, theme catalog/detail pages, platform guide, third-party adapter guide, roadmap page, native CSS theme entry, Element Plus CSS adapter.
-- Implemented color palettes: Smoked (V5 default), Rose and Polar Lavender (light, exact 110deg gradient) are three peer color themes of `theme-flat-glass`, switched with `data-palette`; none is a separate theme, component or page.
-- Element Plus is the optional third-party CSS adapter and is demonstrated in the showcase. Consumer applications install the library separately.
-- The component gallery organizes Native CSS and Element Plus examples in one directory, with one example per component. Quick Start in the gallery offers both integration paths.
-- Verified locally: `pnpm typecheck`, `pnpm build`, production preview, all routes, explore-to-internal navigation, browser back/forward, mobile menu, locale switch, and responsive widths at 1440px, 390px and 320px.
-- Typography: Smiley Sans (self-hosted display), Inter (self-hosted UI/body), DM Mono (self-hosted metadata/code); rebalanced type scale with larger small text and smaller display headings.
-- Draft: many component specifications; component samples are illustrative and still require design review.
-- Not implemented yet: JSON-to-CSS code generation, Figma/SwiftUI/Compose/React Native adapters, npm publishing pipeline, automated visual regression.
-- Deferred by agreement: new-style-from-reference workflow and image-to-code reconstruction history.
+See [docs/README.md](docs/README.md) for architecture specs, local development, deployment and adapter guides.
 
-See the [documentation index](docs/README.md) for architecture, design specifications, guides, plans, and engineering reports.
+## Vue 组件与主题
+
+[安装、可运行示例与主题 CSS 规范](docs/specs/COMPONENTS_AND_THEME_CSS.md)。

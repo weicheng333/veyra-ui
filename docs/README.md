@@ -1,19 +1,23 @@
-# Veyra 文档索引
+# Veyra Design System 文档索引
 
-| 想了解什么 | 从这里开始 |
+## 核心架构与规范（`docs/specs/`）
+
+每份规范承担单一职责，彼此零重叠：
+
+| 文档 | 核心内容 |
 | --- | --- |
-| 开工前该读哪些规范、复用哪些实现 | [按任务查规范与能力](guides/AGENT_ROUTING.md) |
-| 官网、主题包和适配器如何组织 | [设计系统架构](architecture/ARCHITECTURE.md) |
-| UI Kit、Foundations、组件、主题遵循哪些规则 | [UI Kit Showcase v1.2 产物规范](design-system/UI_KIT_SHOWCASE.md) · [实现规则与 Agent 流程](design-system/UI_KIT_IMPLEMENTATION.md) |
-| Flat Glass 主题具体如何设计、组合和适配 | [主题规格](themes/flat-glass/THEME_SPEC.md) · [材质分层](themes/flat-glass/MATERIAL_TIERS.md) · [页面组合指南](themes/flat-glass/AI_COMPOSITION.md) · [适配器覆盖](themes/flat-glass/ADAPTER_COVERAGE.md) |
-| 如何启动项目或部署 | [本地开发](guides/LOCAL_DEVELOPMENT.md) · [部署](guides/DEPLOYMENT.md) |
-| 如何接入不同框架与第三方组件 | [平台接入](guides/PLATFORM_USAGE.md) · [第三方适配器接入](guides/THIRD_PARTY_ADAPTERS.md) |
-| 当前项目状态和后续工作 | [项目上下文](planning/PROJECT_CONTEXT.md) · [路线图](planning/ROADMAP.md) |
-| Flat Glass v1.2 各产物的归属与保留情况 | [逐项迁移审计](reports/UI_KIT_V1_2_MIGRATION.md) |
+| [ARCHITECTURE.md](specs/ARCHITECTURE.md) | Monorepo 分层、包边界、依赖方向、单一数据流与发布交付架构 |
+| [TAXONOMY_AND_SHOWCASE.md](specs/TAXONOMY_AND_SHOWCASE.md) | 5 大一级分类 + 54 个二级分类（已裁剪布局与区块、动效参数）、主题清单契约、统一分组渲染与门禁规则 |
+| [SHARED_CAPABILITIES.md](specs/SHARED_CAPABILITIES.md) | 共享交互与动效引擎、参数 Schema、`/interaction-motion` 实时实验台与按需打包 |
+| [THEME_EXTENSION.md](specs/THEME_EXTENSION.md) | 主题设计语言分析、标准组件适配、发散组件设计、组合冲突校验与已验收视觉锁 |
+| [REBUILD_PLAN.md](specs/REBUILD_PLAN.md) | 旧规范清理记录、有效工程资产盘点与后续三阶段实施计划 |
 
-## 运行与工程验收
+## 工程与运维指南（`docs/guides/`）
 
-- `pnpm check:design-system` 检查设计契约、词元一致性、适配覆盖清单和组合规则；`pnpm check:design-system:browser` 验证生产 Showcase 并生成截图。[验收范围](design-system/UI_KIT_IMPLEMENTATION.md#验证清单) · [复测与人工检查](../tests/fixtures/visual-baseline.md)
-- [部署与发布](guides/DEPLOYMENT.md) · [ICP 备案](guides/ICP_FILING.md)
-- [Token 与组件质量阶段记录](reports/COMPONENT_QUALITY.md)
-- [主题与组合校验验收](reports/DESIGN_SYSTEM_VERIFICATION.md) · [D11 父级材质判断变更](reports/architecture/CHANGE_REQUEST_D11_PARENT_CONTEXT.md)
+| 文档 | 核心内容 |
+| --- | --- |
+| [LOCAL_DEVELOPMENT.md](guides/LOCAL_DEVELOPMENT.md) | 本地环境搭建与开发命令 |
+| [DEPLOYMENT.md](guides/DEPLOYMENT.md) | 云效 Flow 流水线、ECS 原子切换、健康检查与回滚契约 |
+| [ICP_FILING.md](guides/ICP_FILING.md) | 域名备案操作手册 |
+| [PLATFORM_USAGE.md](guides/PLATFORM_USAGE.md) | Web / Vue / React 及多平台使用说明 |
+| [THIRD_PARTY_ADAPTERS.md](guides/THIRD_PARTY_ADAPTERS.md) | 第三方组件库适配器接入说明 |

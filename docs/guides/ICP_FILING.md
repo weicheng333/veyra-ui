@@ -1,8 +1,8 @@
-# ICP 备案操作手册 —— cursortrial.top
+# ICP 备案操作手册 —— soveyraui.com
 
 > 状态：**管局审核中**（截至 2026-11-10）。域名实名认证已完成。
 > 前置四条里「计费方式 / 购买时长 / 公网带宽」三项在控制台未逐项确认，服务码已申请成功说明实际已满足。
-> 唯一卡点：`cursortrial.top` 解析到中国大陆（北京）ECS，未备案 → 443 端口的域名 SNI 被拦截 → Cloudflare 回源报 525。
+> 唯一卡点：`soveyraui.com` 解析到中国大陆（北京）ECS，未备案 → 443 端口的域名 SNI 被拦截 → Cloudflare 回源报 525。
 > 备案通过后**服务器侧零改动**，域名立即对外可用（见 `docs/guides/DEPLOYMENT.md`）。
 
 ## 为什么必须备案
@@ -68,8 +68,8 @@
 | 字段 | 建议填法 | 说明 |
 | --- | --- | --- |
 | 网站名称 | `Veyra 设计系统` | **不要写「官网」「公司」「中国」**。个人备案不得体现单位或组织属性，「官网」二字是常见驳回原因 |
-| 域名 | `cursortrial.top` | 不带 `www` 前缀；`www` 与 `test` 子域自动被根域覆盖，无需单独备案 |
-| 网站首页 URL | 留空或填 `https://cursortrial.top` | 备案期间站点不可访问，填不填不影响审核 |
+| 域名 | `soveyraui.com` | 不带 `www` 前缀；`www` 与 `test` 子域自动被根域覆盖，无需单独备案 |
+| 网站首页 URL | 留空或填 `https://soveyraui.com` | 备案期间站点不可访问，填不填不影响审核 |
 | 网站服务内容 | 个人博客 / 其他（非经营性） | 不要选「企业官网」「电商」等经营性类别 |
 | 网站简介 | 「记录前端设计系统与组件主题的实现与研究，非经营性个人站点」 | 避免「交易」「支付」「商城」「论坛」「新闻」等词 |
 | 前置审批 | 无 | 本项目不涉及新闻、出版、教育、医疗、药品等需前置审批的类别 |
@@ -125,14 +125,14 @@
 1. **验证 https**（在 Mac 上，注意本机有 HTTP 代理，必须加 `--noproxy`）：
 
    ```bash
-   curl -I --noproxy '*' https://cursortrial.top
-   curl -I --noproxy '*' https://test.cursortrial.top
-   curl -I --noproxy '*' http://cursortrial.top   # 应 301/308
+   curl -I --noproxy '*' https://soveyraui.com
+   curl -I --noproxy '*' https://test.soveyraui.com
+   curl -I --noproxy '*' http://soveyraui.com   # 应 301/308
    ```
 
 2. **Cloudflare 切「完全（严格）」**：SSL/TLS → Overview → 配置 → 完全（严格）。源站已装 Origin CA，切换无中断风险。
 
-3. **页脚展示备案号并链接工信部**：`https://beian.miit.gov.cn/`。页脚位置和文案见 `docs/planning/ROADMAP.md` 待办项。
+3. **页脚展示备案号并链接工信部**：`https://beian.miit.gov.cn/`。备案通过后在 Showcase 页脚补充备案号链接。
 
 另外别忘了**公安联网备案**：ICP 备案通过后 30 日内，需到「全国互联网安全管理服务平台」完成公安备案，这是独立于 ICP 的另一项义务，不做可能被警告或停机整顿。
 
