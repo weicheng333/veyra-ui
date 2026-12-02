@@ -54,7 +54,7 @@
   "scripts": {
     "build": "node ../../scripts/build-theme-capabilities.mjs && tsc",
     "typecheck": "tsc --noEmit",
-    "prepack": "node ../../scripts/build-theme-capabilities.mjs && node ../../scripts/build-validator-release.mjs && pnpm build"
+    "prepack": "node ../../scripts/build-theme-capabilities.mjs && pnpm build && node ../../scripts/build-validator-release.mjs"
   },
   "peerDependencies": {
     "element-plus": ">=2.8.0 <3",
