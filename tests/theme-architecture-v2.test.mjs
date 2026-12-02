@@ -1,6 +1,5 @@
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
@@ -10,9 +9,8 @@ import {
   matchCapabilityCandidates,
   resolveCapabilityClosure,
   resolveCapabilityParams,
-} from '../packages/shared-capabilities/src/registry-utils.mjs'
-import { validateCapabilityComposition } from '../packages/shared-capabilities/src/composition-check.mjs'
-import { inspectClassificationPackage } from '../.agents/skills/veyra-theme-integration/scripts/integrate-classification.mjs'
+} from '../packages/effects/src/registry-utils.mjs'
+import { validateCapabilityComposition } from '../packages/effects/src/composition-check.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const readJson = rel => JSON.parse(readFileSync(join(root, rel), 'utf8'))
@@ -20,14 +18,14 @@ const readJson = rel => JSON.parse(readFileSync(join(root, rel), 'utf8'))
 test('Shared capability registry, theme manifests, and extension plan conform to JSON schemas', () => {
   const ajv = new Ajv2020({ allErrors: true })
 
-  const capValidate = ajv.compile(readJson('packages/shared-capabilities/schemas/capability-registry.schema.json'))
-  const registry = readJson('packages/shared-capabilities/registry.json')
+  const capValidate = ajv.compile(readJson('packages/effects/schemas/capability-registry.schema.json'))
+  const registry = readJson('packages/effects/registry.json')
   assert.ok(capValidate(registry), ajv.errorsText(capValidate.errors))
 
   const manifestValidate = ajv.compile(readJson('packages/core/schemas/theme-manifest.schema.json'))
   for (const rel of [
     'packages/theme-flat-glass/theme-manifest.json',
-    'packages/theme-liquid-glass/theme-manifest.json',
+    'packages/theme-soft-relief/theme-manifest.json',
   ]) {
     const manifest = readJson(rel)
     assert.ok(manifestValidate(manifest), rel + ': ' + ajv.errorsText(manifestValidate.errors))
@@ -36,12 +34,16 @@ test('Shared capability registry, theme manifests, and extension plan conform to
   }
 
   const extValidate = ajv.compile(readJson('packages/core/schemas/theme-extension.schema.json'))
-  const extPlan = readJson('packages/theme-flat-glass/theme-extension-plan.json')
-  assert.ok(extValidate(extPlan), ajv.errorsText(extValidate.errors))
+  for (const rel of [
+    'packages/theme-flat-glass/theme-extension-plan.json',
+  ]) {
+    const extPlan = readJson(rel)
+    assert.ok(extValidate(extPlan), rel + ': ' + ajv.errorsText(extValidate.errors))
+  }
 })
 
 test('Shared capability dependency closure, parameter bounds, and conflict checks work accurately', () => {
-  const registry = readJson('packages/shared-capabilities/registry.json')
+  const registry = readJson('packages/effects/registry.json')
 
   // Transitive dependency: magnetic requires pointer-track
   const closure = resolveCapabilityClosure(registry, ['interaction-motion.physics.magnetic'])
@@ -67,51 +69,62 @@ test('Shared capability dependency closure, parameter bounds, and conflict check
   assert.equal(conflicts[0].kind, 'pseudo-element')
 })
 
-test('Multi-theme capability bundles isolate theme presets, inline deps, and tree-shake unused capabilities', async () => {
+test('Multi-theme capability adapters share @veyra-ui/effects without inlining engines while isolating theme presets', async () => {
   const flatBundle = await import('../packages/theme-flat-glass/dist/capabilities.mjs')
-  const liquidBundle = await import('../packages/theme-liquid-glass/dist/capabilities.mjs')
+  const softReliefBundle = await import('../packages/theme-soft-relief/dist/capabilities.mjs')
 
   assert.equal(flatBundle.THEME_ID, 'flat-glass')
-  assert.equal(liquidBundle.THEME_ID, 'liquid-glass')
+  assert.equal(softReliefBundle.THEME_ID, 'soft-relief')
+  assert.equal(flatBundle.EFFECTS_PACKAGE, '@veyra-ui/effects')
+  assert.equal(softReliefBundle.EFFECTS_PACKAGE, '@veyra-ui/effects')
 
-  // Independent presets for the exact same magnetic capability
-  const flatMag = flatBundle.THEME_CAPABILITY_PRESETS['interaction-motion.physics.magnetic']
-  const liquidMag = liquidBundle.THEME_CAPABILITY_PRESETS['interaction-motion.physics.magnetic']
+  // Full theme-adapted card-grid preset maps: 21 for Soft Relief, 20 for Flat Glass (liquid-refraction excluded)
+  assert.equal(Object.keys(softReliefBundle.THEME_ALL_PRESETS).length, 21)
+  assert.equal(Object.keys(flatBundle.THEME_ALL_PRESETS).length, 20)
+  assert.equal(flatBundle.THEME_ALL_PRESETS['interaction-motion.material.liquid-refraction'], undefined)
+
+  // Independent presets for the same capability across themes
+  const flatMag = flatBundle.THEME_ALL_PRESETS['interaction-motion.physics.magnetic']
+  const srMag = softReliefBundle.THEME_ALL_PRESETS['interaction-motion.physics.magnetic']
   assert.equal(flatMag.maxOffset, 4)
-  assert.equal(flatMag.range, 16)
-  assert.equal(liquidMag.maxOffset, 14)
-  assert.equal(liquidMag.range, 36)
+  assert.equal(srMag.maxOffset, 7)
 
-  // Verify physics produces genuinely different outputs from the shared engine
-  const flatTarget = flatBundle.computeMagneticTarget(1, 0, flatMag)
-  const liquidTarget = liquidBundle.computeMagneticTarget(1, 0, liquidMag)
-  assert.ok(liquidTarget.x > flatTarget.x * 2, `Expected liquid travel (${liquidTarget.x}) >> flat travel (${flatTarget.x})`)
+  // Zero-inlining & on-demand subpath import verification for soft-relief
+  const srJs = readFileSync(join(root, 'packages/theme-soft-relief/dist/capabilities.mjs'), 'utf8')
+  const srCss = readFileSync(join(root, 'packages/theme-soft-relief/dist/capabilities.css'), 'utf8')
+  assert.equal(typeof softReliefBundle.attachThemeSpring, 'function')
+  assert.equal(typeof softReliefBundle.attachThemeLumenRim, 'function')
+  assert.equal(softReliefBundle.applyThemeScanLight, undefined)
+  assert.ok(srJs.includes("from \"@veyra-ui/effects/spring\""))
+  assert.ok(srJs.includes("from \"@veyra-ui/effects/lumen-rim\""))
+  assert.ok(!srJs.includes('@veyra-ui/shared-capabilities'))
+  assert.ok(!srJs.includes('function stepHarmonicSpring('), 'theme adapter must not inline engine source')
+  assert.ok(srCss.includes("@import '@veyra-ui/effects/lumen-rim.css';"))
+  assert.ok(srCss.includes("@import '@veyra-ui/effects/press-ripple.css';"))
+  assert.ok(!srCss.includes('@keyframes'), 'theme CSS adapter must not inline effect keyframes')
 
-  // Tree-shaking verification: liquid-glass must NOT bundle spring, scan-light or laser-glow
-  const liquidJs = readFileSync(join(root, 'packages/theme-liquid-glass/dist/capabilities.mjs'), 'utf8')
-  const liquidCss = readFileSync(join(root, 'packages/theme-liquid-glass/dist/capabilities.css'), 'utf8')
-  assert.equal(liquidBundle.attachThemeSpring, undefined)
-  assert.equal(liquidBundle.applyThemeScanLight, undefined)
-  assert.equal(liquidBundle.applyThemeLaserGlow, undefined)
-  assert.ok(!liquidJs.includes('@veyra-ui/shared-capabilities'))
-  assert.ok(!liquidJs.includes('stepHarmonicSpring'))
-  assert.ok(!liquidCss.includes('veyra-scan-sweep'))
-  assert.ok(!liquidCss.includes('veyra-laser-sweep'))
-  assert.ok(liquidCss.includes('[data-veyra-magnetic]'))
-  assert.ok(liquidCss.includes('[data-veyra-pointer-glow]'))
-
-  // Flat Glass bundle must include its 5 resolved capabilities, exclude unreferenced spring, and have zero external shared-capabilities imports
+  // Zero-inlining & on-demand subpath import verification for flat-glass
   const flatJs = readFileSync(join(root, 'packages/theme-flat-glass/dist/capabilities.mjs'), 'utf8')
+  const flatCss = readFileSync(join(root, 'packages/theme-flat-glass/dist/capabilities.css'), 'utf8')
+  assert.ok(flatJs.includes("from \"@veyra-ui/effects/magnetic\""))
+  assert.ok(flatJs.includes("from \"@veyra-ui/effects/goo-indicator\""))
   assert.ok(!flatJs.includes('@veyra-ui/shared-capabilities'))
+  assert.ok(!flatJs.includes('function attachMagnetic('), 'theme adapter must not inline engine source')
   assert.ok(!flatJs.includes('stepHarmonicSpring'))
+  assert.ok(flatCss.includes("@import '@veyra-ui/effects/goo-indicator.css';"))
+  assert.ok(flatCss.includes("@import '@veyra-ui/effects/scan-light.css';"))
+  assert.ok(!flatCss.includes('lumen-rim.css'))
+  assert.ok(!flatCss.includes('@keyframes'), 'theme CSS adapter must not inline effect keyframes')
   assert.equal(flatBundle.attachThemeSpring, undefined)
+  assert.equal(flatBundle.attachThemeLumenRim, undefined)
+  assert.equal(typeof flatBundle.attachThemeGooIndicator, 'function')
   assert.equal(typeof flatBundle.attachThemeMagnetic, 'function')
   assert.equal(typeof flatBundle.attachThemePointerGlow, 'function')
   assert.equal(typeof flatBundle.applyThemeScanLight, 'function')
   assert.equal(typeof flatBundle.applyThemeLaserGlow, 'function')
 
-  // Verify harmonic spring engine math directly from shared-capabilities
-  const { computeDampingRatio, stepHarmonicSpring } = await import('../packages/shared-capabilities/src/spring.mjs')
+  // Verify harmonic spring engine math directly from @veyra-ui/effects
+  const { computeDampingRatio, stepHarmonicSpring } = await import('../packages/effects/src/spring.mjs')
   assert.ok(computeDampingRatio({ mass: 1, stiffness: 260, damping: 24 }) < 1, 'default spring is underdamped')
   assert.ok(computeDampingRatio({ mass: 1, stiffness: 200, damping: 32 }) > 1, 'high damping is overdamped')
   const step1 = stepHarmonicSpring({ position: 0, velocity: 0 }, 32, 1 / 60, { mass: 1, stiffness: 260, damping: 24 })
@@ -119,13 +132,19 @@ test('Multi-theme capability bundles isolate theme presets, inline deps, and tre
 })
 
 test('Composition validator catches same-node ::after, nested magnetic, nested glass, and popper clipping while passing clean derived panels', () => {
-  const registry = readJson('packages/shared-capabilities/registry.json')
+  const registry = readJson('packages/effects/registry.json')
 
-  // Clean derived SpecularDevicePanel: outer glass + pointer-glow -> inner solid -> leaf magnetic button
+  // Clean derived SpecularDevicePanel + new original TelemetryGauge, CommandBar, RefractiveKpiCard, FloatingDock
   const clean = validateCapabilityComposition(registry, [
     { id: 'device-card', material: 'glass', capabilities: ['interaction-motion.lighting.pointer-glow'] },
     { id: 'controls-box', parentId: 'device-card', material: 'solid', capabilities: [] },
     { id: 'sync-btn', parentId: 'controls-box', material: 'glass', capabilities: ['interaction-motion.physics.magnetic'] },
+    { id: 'telemetry-gauge', material: 'glass', capabilities: ['interaction-motion.lighting.pointer-glow'] },
+    { id: 'command-bar', material: 'glass', capabilities: [] },
+    { id: 'command-list', parentId: 'command-bar', material: 'solid', capabilities: [] },
+    { id: 'command-run', parentId: 'command-list', material: 'glass', capabilities: ['interaction-motion.physics.magnetic'] },
+    { id: 'lg-kpi-card', material: 'glass', capabilities: ['interaction-motion.lighting.lumen-rim'] },
+    { id: 'lg-dock', material: 'glass', capabilities: ['interaction-motion.micro.goo-indicator'] },
   ])
   assert.equal(clean.valid, true)
   assert.equal(clean.diagnostics.filter(d => d.severity === 'error').length, 0)
@@ -158,8 +177,8 @@ test('Composition validator catches same-node ::after, nested magnetic, nested g
   assert.ok(ruleIds.has('comp-pointer-glow-popper-clipping'))
 })
 
-test('Handoff intake CLI validates ui-theme-classification packages and matches capabilities by behavior rather than name', t => {
-  const registry = readJson('packages/shared-capabilities/registry.json')
+test('Capability candidate matching matches by behavior, triggers and motion model rather than name', () => {
+  const registry = readJson('packages/effects/registry.json')
 
   // Name-agnostic matching: different name ("OrbitalPull"), same physics triggers/model/params
   const matches = matchCapabilityCandidates(registry, {
@@ -172,7 +191,7 @@ test('Handoff intake CLI validates ui-theme-classification packages and matches 
   assert.equal(matches[0]?.capabilityId, 'interaction-motion.physics.magnetic')
   assert.equal(matches[0]?.recommendation, 'reuse-with-config')
 
-  // Same name ("Magnetic Pull") but totally different trigger/model should NOT auto-reuse
+  // Same name ("Magnetic Pull") but totally different trigger/model should NEVER match magnetic
   const falsePositive = matchCapabilityCandidates(registry, {
     category: 'interaction-motion',
     subcategory: '滚动动效',
@@ -180,85 +199,55 @@ test('Handoff intake CLI validates ui-theme-classification packages and matches 
     motionModel: 'tween',
     parameterKeys: ['scrollStart', 'scrollEnd'],
   })
-  assert.equal(falsePositive.length, 0)
+  assert.ok(!falsePositive.some(m => m.capabilityId === 'interaction-motion.physics.magnetic'))
+  assert.equal(falsePositive[0]?.capabilityId, 'interaction-motion.scroll.scroll-reveal')
 
-  // End-to-end classification package fixture test
-  const fixtureDir = mkdtempSync(join(tmpdir(), 'veyra-classification-intake-'))
-  t.after(() => rmSync(fixtureDir, { recursive: true, force: true }))
+  // Lumen Rim vs Cursor Spotlight distinguish by motion model & parameter contract even though both share pointer triggers
+  const rimMatches = matchCapabilityCandidates(registry, {
+    category: 'interaction-motion',
+    subcategory: '光影特效',
+    triggers: ['pointer', 'hover', 'focus'],
+    motionModel: 'spring',
+    parameterKeys: ['glowColor', 'span', 'haloScale', 'wash', 'restGlow', 'stiffness'],
+  })
+  assert.equal(rimMatches[0]?.capabilityId, 'interaction-motion.lighting.lumen-rim')
+})
 
-  writeFileSync(join(fixtureDir, 'theme-profile.json'), JSON.stringify({
-    id: 'kinetic-amber',
-    name: 'Kinetic Amber',
-    primaryStyles: ['Minimal Dark'],
-  }))
-  writeFileSync(join(fixtureDir, 'source-inventory.json'), JSON.stringify({
-    sources: [{ id: 'src-1', location: './source/demo.html', kind: 'code', accessStatus: 'ACCESSIBLE', inspected: true }],
-  }))
-  writeFileSync(join(fixtureDir, 'manifest.json'), JSON.stringify({
-    schemaVersion: '1.0',
-    themeIds: ['kinetic-amber'],
-    assets: [
-      {
-        id: 'materials.glass.amber-plate',
-        name: 'Amber Plate',
-        category: 'materials',
-        subcategory: '玻璃',
-        purpose: 'Static amber smoked glass plate',
-        implementationStatus: 'STANDALONE',
-        reusePotential: 'IN_THEME_CANDIDATE',
-        implementationRefs: ['./source/demo.html#L10-L40'],
-        evidenceType: 'OBSERVED',
-      },
-      {
-        id: 'interaction-motion.physics.orbital-pull',
-        name: 'Orbital Pull',
-        category: 'interaction-motion',
-        subcategory: '物理动效',
-        purpose: 'Spring attraction following pointer',
-        tags: ['pointer-driven', 'hover-driven', 'spring'],
-        implementationStatus: 'EMBEDDED',
-        reusePotential: 'CROSS_THEME_CANDIDATE',
-        candidateCarriers: ['Button'],
-        details: { motionModel: 'spring', params: { strength: 0.2, maxOffset: 6, stiffness: 0.2, damping: 0.8 } },
-        evidenceType: 'OBSERVED',
-      },
-      {
-        id: 'components.basic.future-knob',
-        name: 'Rotary Knob',
-        category: 'components',
-        subcategory: '输入',
-        purpose: 'Reference-only rotary knob from screenshot',
-        implementationStatus: 'REFERENCE_ONLY',
-        reusePotential: 'CONTEXT_BOUND',
-        evidenceType: 'INFERRED',
-      },
-    ],
-    coverage: [
-      { category: 'materials', status: 'PRESENT', rationale: 'Amber plate present.' },
-      { category: 'interaction-motion', status: 'PRESENT', rationale: 'Orbital pull present.' },
-      { category: 'components', status: 'PARTIAL', rationale: 'Reference only knob.' },
-    ],
-    unresolved: [],
-  }))
-  writeFileSync(join(fixtureDir, 'relationships.json'), JSON.stringify({
-    relationships: [
-      {
-        id: 'rel-1',
-        fromAssetId: 'interaction-motion.physics.orbital-pull',
-        toAssetId: 'materials.glass.amber-plate',
-        type: 'APPLIES_TO',
-        evidenceType: 'OBSERVED',
-        note: 'Orbital pull moves the amber plate on hover.',
-      },
-    ],
-  }))
+test('Motion Studio enforces semantic parameter groups and streamlined 2-module architecture without legacy lab-bundles or ThemeIntegrationMatrix', () => {
+  const registry = readJson('packages/effects/registry.json')
+  const validGroups = new Set(['trigger', 'motion', 'visual', 'timing', 'spatial', 'advanced'])
+  for (const cap of registry.capabilities) {
+    for (const [key, def] of Object.entries(cap.parameterContract)) {
+      assert.ok(validGroups.has(def.group), `${cap.id}.${key}: missing or invalid semantic group "${def.group}"`)
+      assert.equal(typeof def.order, 'number', `${cap.id}.${key}: missing numeric order`)
+    }
+  }
 
-  const report = inspectClassificationPackage(fixtureDir)
-  assert.equal(report.valid, true)
-  assert.equal(report.themeId, 'kinetic-amber')
-  assert.equal(report.assetCount, 3)
-  assert.equal(report.draftCapabilitiesConfig.capabilities.length, 1)
-  assert.equal(report.draftCapabilitiesConfig.capabilities[0].id, 'interaction-motion.physics.magnetic')
-  assert.ok(report.warnings.some(w => w.includes('REFERENCE_ONLY')), 'Must warn about REFERENCE_ONLY asset')
-  assert.equal(report.draftManifest.coverage.find(c => c.category === 'page-templates')?.status, 'NOT_PRESENT')
+  const studioView = readFileSync(join(root, 'apps/showcase/src/views/SharedInteractionMotionView.vue'), 'utf8')
+  assert.ok(!studioView.includes('lab-bundles'), 'Legacy bottom lab-bundles section must stay removed')
+  assert.ok(studioView.includes('EffectsLibrary'), 'Must wire Effects Library module')
+  assert.ok(studioView.includes('CapabilityWorkbench'), 'Must wire Motion Studio module')
+  assert.ok(!studioView.includes('ThemeIntegrationMatrix'), 'Theme Integration Matrix module must stay removed')
+})
+
+test('Theme packages and Showcase specimen components stay strictly decoupled from inline @veyra-ui/effects code', () => {
+  const srEngine = readFileSync(join(root, 'packages/theme-soft-relief/src/lumen-engine.mjs'), 'utf8')
+  assert.ok(srEngine.includes("from '@veyra-ui/effects/lumen-rim'"), 'theme-soft-relief engine must delegate rim lighting to @veyra-ui/effects/lumen-rim')
+  assert.ok(!srEngine.includes('function Follower('), 'theme-soft-relief engine must not duplicate Follower contour rim logic')
+  assert.ok(!srEngine.includes('function perimeter('), 'theme-soft-relief engine must reuse createRoundedPerimeter from @veyra-ui/effects/lumen-rim')
+
+  for (const rel of [
+    'apps/showcase/src/components/original/FgTelemetryGauge.vue',
+    'apps/showcase/src/components/original/FgCommandBar.vue',
+    'apps/showcase/src/components/VisaCardShowcase.vue',
+    'apps/showcase/src/components/ThemePrimitiveExample.vue',
+  ]) {
+    const src = readFileSync(join(root, rel), 'utf8')
+    assert.ok(!src.includes('@veyra-ui/effects'), `${rel} must remain a pure theme component with zero coupled @veyra-ui/effects imports`)
+    assert.ok(!src.includes('packages/theme-'), `${rel} must not contain relative workspace paths`)
+  }
+
+  const portalScene = readFileSync(join(root, 'apps/showcase/src/scenes/margin-portal/MarginPortalScene.vue'), 'utf8')
+  assert.ok(!portalScene.includes('packages/theme-'), 'MarginPortalScene must use clean package specifiers')
+  assert.ok(!portalScene.includes('useSiteTheme'), 'MarginPortalScene theme state must stay decoupled from outer site theme')
 })

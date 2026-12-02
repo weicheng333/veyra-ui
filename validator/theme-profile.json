@@ -1,5 +1,5 @@
 {
-  "themeVersion": "flat-glass@0.3.0",
+  "themeVersion": "flat-glass@0.4.0",
   "activeRuleVersion": "proposal-2",
   "materials": ["glass", "surface", "inset", "flat", "quiet"],
   "adapters": ["native-css", "element-plus"]

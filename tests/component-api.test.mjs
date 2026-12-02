@@ -1,0 +1,418 @@
+import assert from 'node:assert/strict'
+import { createRequire } from 'node:module'
+import { test } from 'node:test'
+import * as ep from '../packages/theme-flat-glass/node_modules/element-plus/es/index.mjs'
+import * as flatGlass from '../packages/theme-flat-glass/dist/components/index.js'
+import * as softRelief from '../packages/theme-soft-relief/dist/components/index.js'
+import { themeComponent } from '../packages/core/src/vue-wrap.mjs'
+
+const require = createRequire(new URL('../packages/theme-flat-glass/package.json', import.meta.url))
+const { createRenderer, createSSRApp, h, nextTick, ref } = require('vue')
+const { renderToString } = require('vue/server-renderer')
+const themes = [
+  ['flat-glass', flatGlass],
+  ['soft-relief', softRelief],
+]
+
+function renderWithIdProvider(vnodeFactory) {
+  const app = createSSRApp({ render: vnodeFactory })
+  app.provide(ep.ID_INJECTION_KEY, { prefix: 100, current: 0 })
+  app.provide(ep.ZINDEX_INJECTION_KEY, { current: 0 })
+  return renderToString(app)
+}
+
+test('both themes extend all installed Vue definitions independently while retaining props and events', () => {
+  const upstream = Object.entries(ep).filter(([key, value]) =>
+    /^El[A-Z]/.test(key) && (value.setup || value.render || value.template || value.__vccOpts || key === 'ElDescriptionsItem'),
+  )
+  assert.ok(upstream.length > 100)
+  for (const [themeId, themeKit] of themes) {
+    for (const [key, original] of upstream) {
+      const wrapped = themeKit[`V${key.slice(2)}`]
+      assert.ok(wrapped, `${themeId}: ${key}`)
+      assert.notEqual(wrapped, original, `${themeId}: ${key}`)
+      if (themeId === 'soft-relief' && key === 'ElInput') {
+        for (const propKey of Object.keys(original.props ?? {})) {
+          assert.equal(wrapped.props[propKey], original.props[propKey], `${themeId}: ${key}.${propKey}`)
+        }
+        assert.deepEqual(wrapped.props.caretGlow, { type: Boolean, default: true })
+      } else {
+        assert.equal(wrapped.props, original.props, `${themeId}: ${key}`)
+      }
+      assert.equal(wrapped.emits, original.emits, `${themeId}: ${key}`)
+      assert.equal(wrapped.name, original.name, `${themeId}: ${key}`)
+    }
+    assert.equal(themeKit.VMessage, ep.ElMessage)
+    assert.equal(themeKit.VLoadingDirective, ep.ElLoadingDirective)
+  }
+  assert.notEqual(flatGlass.VButton, softRelief.VButton)
+  assert.notEqual(flatGlass.VInput, softRelief.VInput)
+  assert.notEqual(flatGlass.VSegmented, softRelief.VSegmented)
+})
+
+test('VButton SSR preserves default slots, attrs and the stable class across both themes', async () => {
+  for (const [themeId, themeKit] of themes) {
+    const html = await renderToString(h(themeKit.VButton, { type: 'primary', id: `test-button-${themeId}` }, () => 'Save'))
+    assert.match(html, /v-button/)
+    assert.match(html, /el-button--primary/)
+    assert.match(html, new RegExp(`id="test-button-${themeId}"`))
+    assert.match(html, /Save/)
+  }
+})
+
+test('definition extension preserves mounted model events, attrs, slot and expose', async () => {
+  const renderer = createRenderer({
+    createElement: (tag) => ({tag, children: [], props: {}}),
+    createText: (text) => ({text}), createComment: (text) => ({text}),
+    insert(node, parent) { node.parent = parent; parent.children.push(node) },
+    remove() {},
+    parentNode: node => node.parent,
+    nextSibling: () => null,
+    setText(node,text) { node.text = text },
+    setElementText(node,text) { node.text = text },
+    patchProp(node,key,_,value) { node.props[key] = value },
+  })
+  const model = ref('initial')
+  const publicRef = ref()
+  const original = {
+    name: 'ElContractFixture', props: ['modelValue'], emits: ['update:modelValue'],
+    setup(props, { slots, emit, expose }) {
+      expose({ current: () => props.modelValue })
+      return () => h('button', { onClick: () => emit('update:modelValue', 'updated') }, slots.default?.())
+    },
+  }
+  const Wrapped = themeComponent(original, 'VContractFixture')
+  const root = { children: [] }
+  renderer.createApp({
+    render: () => h(Wrapped, {
+      ref: publicRef, id: 'contract', modelValue: model.value,
+      'onUpdate:modelValue': value => { model.value = value },
+    }, () => 'slot content'),
+  }).mount(root)
+  assert.equal(root.children.length, 1)
+  const button = root.children[0]
+  assert.equal(button.props.id, 'contract')
+  assert.match(button.props.class, /v-contract-fixture/)
+  assert.equal(button.children[0].text, 'slot content')
+  button.props.onClick()
+  await nextTick()
+  assert.equal(publicRef.value.current(), 'updated')
+})
+
+
+test('floating wrapper retains custom class and explicit teleport target with a stable marker', async () => {
+  const original = {
+    name: 'ElPopoverContract',
+    props: ['popperClass', 'appendTo'],
+    setup(props) {
+      return () => h('aside', { class: props.popperClass, 'data-target': props.appendTo })
+    },
+  }
+  const Wrapped = themeComponent(original, 'VPopover')
+  const html = await renderToString(h(Wrapped, { popperClass: ['user-class', { 'another-class': true }], appendTo: '#custom-host' }))
+  assert.match(html, /user-class another-class v-popover v-overlay/)
+  assert.match(html, /data-target="#custom-host"/)
+})
+
+test('VTable and VTableColumn SSR preserves classes, upstream component metadata and row shell', async () => {
+  for (const [, veyra] of themes) {
+    assert.equal(veyra.VTable.name, 'ElTable')
+    assert.equal(veyra.VTableColumn.name, 'ElTableColumn')
+    assert.equal(veyra.VTable.props, ep.ElTable.props)
+    assert.equal(veyra.VTableColumn.props, ep.ElTableColumn.props)
+
+    const rows = [{ id: 'FG-01', name: 'Gateway' }]
+    const html = await renderWithIdProvider(() => h(
+      veyra.VTable,
+      { data: rows, class: 'custom-table' },
+      {
+        default: () => [
+          h(veyra.VTableColumn, { prop: 'id', label: 'ID' }),
+          h(veyra.VTableColumn, { prop: 'name', label: 'Device' }, {
+            default: ({ row }) => h('span', { class: 'slot-cell' }, `Row:${row.name}`),
+          }),
+        ],
+      },
+    ))
+    assert.match(html, /v-component/)
+    assert.match(html, /v-table/)
+    assert.match(html, /custom-table/)
+    assert.match(html, /el-table__row/)
+  }
+})
+
+test('VForm, VFormItem and VInput SSR preserves model, labels, validation state and classes', async () => {
+  for (const [, veyra] of themes) {
+    assert.equal(veyra.VForm.name, 'ElForm')
+    assert.equal(veyra.VFormItem.name, 'ElFormItem')
+
+    const html = await renderWithIdProvider(() => h(
+      veyra.VForm,
+      { model: { device: 'Gateway' }, labelPosition: 'top', class: 'custom-form' },
+      {
+        default: () => h(
+          veyra.VFormItem,
+          { label: 'Device Name', error: 'Required field', prop: 'device', class: 'custom-form-item' },
+          {
+            default: () => h(veyra.VInput, { modelValue: 'Gateway', class: 'custom-input' }),
+          },
+        ),
+      },
+    ))
+    assert.match(html, /v-form/)
+    assert.match(html, /custom-form/)
+    assert.match(html, /v-form-item/)
+    assert.match(html, /custom-form-item/)
+    assert.match(html, /is-error/)
+    assert.match(html, /Device Name/)
+    assert.match(html, /v-input/)
+    assert.match(html, /custom-input/)
+    assert.match(html, /el-input__inner/)
+  }
+})
+
+test('VSelect, VOption, VSegmented and VDialog preserve compound names, popper/modal classes and appendTo', async () => {
+  for (const [, veyra] of themes) {
+    assert.equal(veyra.VSelect.name, 'ElSelect')
+    assert.equal(veyra.VOption.name, 'ElOption')
+    assert.equal(veyra.VDialog.name, 'ElDialog')
+    assert.equal(veyra.VSegmented.name, 'ElSegmented')
+
+    const selectHtml = await renderWithIdProvider(() => h(
+      veyra.VSelect,
+      { modelValue: 'admin', class: 'custom-select', popperClass: 'user-select-popper', appendTo: '#select-host' },
+      {
+        default: () => [
+          h(veyra.VOption, { label: 'Administrator', value: 'admin' }),
+          h(veyra.VOption, { label: 'Viewer', value: 'viewer', disabled: true }),
+        ],
+      },
+    ))
+    assert.match(selectHtml, /v-select/)
+    assert.match(selectHtml, /custom-select/)
+    assert.match(selectHtml, /el-select/)
+
+    const segmentedHtml = await renderWithIdProvider(() => h(
+      veyra.VSegmented,
+      { modelValue: 'monthly', options: [{ label: 'Monthly', value: 'monthly' }, { label: 'Yearly', value: 'yearly' }] },
+    ))
+    assert.match(segmentedHtml, /v-segmented/)
+    assert.match(segmentedHtml, /Monthly/)
+    assert.match(segmentedHtml, /Yearly/)
+  }
+
+  const SelectRenderContract = themeComponent({
+    name: 'ElSelectRenderContract',
+    props: ['modelValue', 'popperClass', 'appendTo'],
+    setup() {
+      return { roleTag: 'combobox' }
+    },
+    render(_ctx) {
+      return h('div', { class: _ctx.popperClass, 'data-role': _ctx.roleTag, 'data-target': _ctx.appendTo })
+    },
+  }, 'VSelect')
+  const selectRenderHtml = await renderToString(h(
+    SelectRenderContract,
+    { modelValue: 'admin', popperClass: 'caller-render-popper', appendTo: '#render-host' },
+  ))
+  assert.match(selectRenderHtml, /caller-render-popper v-select v-overlay/)
+  assert.match(selectRenderHtml, /data-role="combobox"/)
+  assert.match(selectRenderHtml, /data-target="#render-host"/)
+
+  const SelectContract = themeComponent({
+    name: 'ElSelectContract',
+    props: ['modelValue', 'popperClass', 'appendTo'],
+    emits: ['update:modelValue'],
+    setup(props, { slots }) {
+      return () => h('div', { class: props.popperClass, 'data-target': props.appendTo, 'data-val': props.modelValue }, slots.default?.())
+    },
+  }, 'VSelect')
+  const selectOverlayHtml = await renderToString(h(
+    SelectContract,
+    { modelValue: 'admin', popperClass: 'caller-select-popper', appendTo: '#select-host' },
+    () => h('span', 'Option slot'),
+  ))
+  assert.match(selectOverlayHtml, /caller-select-popper v-select v-overlay/)
+  assert.match(selectOverlayHtml, /data-target="#select-host"/)
+  assert.match(selectOverlayHtml, /Option slot/)
+
+  const DialogContract = themeComponent({
+    name: 'ElDialogContract',
+    props: ['modelValue', 'modalClass', 'appendTo'],
+    emits: ['update:modelValue'],
+    setup(props, { slots, expose }) {
+      expose({ visible: props.modelValue })
+      return () => h('div', { class: props.modalClass, 'data-target': props.appendTo }, [slots.header?.(), slots.default?.()])
+    },
+  }, 'VDialog')
+  const dialogOverlayHtml = await renderToString(h(
+    DialogContract,
+    { modelValue: true, modalClass: ['caller-modal', { active: true }], appendTo: '#modal-host' },
+    {
+      header: () => h('header', 'Dialog Header'),
+      default: () => h('p', 'Dialog Body'),
+    },
+  ))
+  assert.match(dialogOverlayHtml, /caller-modal active v-dialog v-overlay/)
+  assert.match(dialogOverlayHtml, /data-target="#modal-host"/)
+  assert.match(dialogOverlayHtml, /Dialog Header/)
+  assert.match(dialogOverlayHtml, /Dialog Body/)
+})
+
+test('themeComponent enhancer attaches on mount and skips or cleans up when motion is disabled', async () => {
+  let attached = 0
+  let cleaned = 0
+  const renderer = createRenderer({
+    createElement: tag => ({ tag, nodeType: 1, children: [], props: {}, dataset: {} }),
+    createText: text => ({ text, nodeType: 3 }),
+    createComment: text => ({ text, nodeType: 8 }),
+    insert(node, parent) { node.parent = parent; parent.children.push(node) },
+    remove() {},
+    parentNode: node => node.parent,
+    nextSibling: () => null,
+    setText(node, text) { node.text = text },
+    setElementText(node, text) { node.text = text },
+    patchProp(node, key, _, value) { node.props[key] = value },
+  })
+  const prevWindow = globalThis.window
+  globalThis.window = {}
+  try {
+    const MotionButton = themeComponent({
+      name: 'ElMotionFixture',
+      props: ['label'],
+      setup(props) {
+        return () => h('button', props.label)
+      },
+    }, 'VButton', () => {
+      attached += 1
+      return () => { cleaned += 1 }
+    })
+
+    const root = { children: [] }
+    const motion = ref(true)
+    const app = renderer.createApp({
+      render: () => h(MotionButton, { label: 'Go', motion: motion.value }),
+    })
+    app.mount(root)
+    assert.equal(attached, 1)
+    assert.equal(cleaned, 0)
+
+    motion.value = false
+    await nextTick()
+    assert.equal(cleaned, 1)
+
+    motion.value = true
+    await nextTick()
+    assert.equal(attached, 2)
+
+    app.unmount()
+    assert.equal(cleaned, 2)
+  } finally {
+    if (prevWindow === undefined) delete globalThis.window
+    else globalThis.window = prevWindow
+  }
+})
+
+test('themeComponent enhancer config supports reactive extra props for independent toggles like caretGlow', async () => {
+  const events = []
+  const renderer = createRenderer({
+    createElement: tag => ({ tag, nodeType: 1, children: [], props: {}, dataset: {} }),
+    createText: text => ({ text, nodeType: 3 }),
+    createComment: text => ({ text, nodeType: 8 }),
+    insert(node, parent) { node.parent = parent; parent.children.push(node) },
+    remove() {},
+    parentNode: node => node.parent,
+    nextSibling: () => null,
+    setText(node, text) { node.text = text },
+    setElementText(node, text) { node.text = text },
+    patchProp(node, key, _, value) { node.props[key] = value },
+  })
+  const prevWindow = globalThis.window
+  globalThis.window = {}
+  try {
+    const CaretFixture = themeComponent({
+      name: 'ElCaretFixture',
+      props: { modelValue: String },
+      setup(props) {
+        return () => h('div', { 'data-value': props.modelValue })
+      },
+    }, 'VInput', {
+      props: { caretGlow: { type: Boolean, default: true } },
+      mount(_el, ctx) {
+        events.push(`mount:${ctx.props.caretGlow}`)
+        return {
+          update(nextCtx) { events.push(`update:${nextCtx.props.caretGlow}`) },
+          unmount() { events.push('unmount') },
+        }
+      },
+    })
+
+    assert.deepEqual(CaretFixture.props.caretGlow, { type: Boolean, default: true })
+    const root = { children: [] }
+    const caretGlow = ref(true)
+    const app = renderer.createApp({
+      render: () => h(CaretFixture, { modelValue: 'hello', caretGlow: caretGlow.value }),
+    })
+    app.mount(root)
+    assert.deepEqual(events, ['mount:true'])
+    assert.equal(root.children[0].props.caretGlow, undefined)
+
+    caretGlow.value = false
+    await nextTick()
+    assert.deepEqual(events, ['mount:true', 'update:false'])
+
+    caretGlow.value = true
+    await nextTick()
+    assert.deepEqual(events, ['mount:true', 'update:false', 'update:true'])
+
+    app.unmount()
+    assert.deepEqual(events, ['mount:true', 'update:false', 'update:true', 'unmount'])
+  } finally {
+    if (prevWindow === undefined) delete globalThis.window
+    else globalThis.window = prevWindow
+  }
+})
+
+test('VPopover preserves exposed hide and popperRef across both themes', async () => {
+  const renderer = createRenderer({
+    createElement: tag => ({ tag, children: [], props: {}, style: {}, addEventListener() {}, removeEventListener() {}, setAttribute() {} }),
+    createText: text => ({ text }),
+    createComment: text => ({ text }),
+    insert(node, parent) { if (node && parent?.children) { node.parent = parent; parent.children.push(node) } },
+    remove() {},
+    parentNode: node => node?.parent ?? null,
+    nextSibling: () => null,
+    setText(node, text) { node.text = text },
+    setElementText(node, text) { node.text = text },
+    patchProp(node, key, _, value) { node.props[key] = value },
+  })
+  const prevWindow = globalThis.window
+  const prevDocument = globalThis.document
+  globalThis.document = {
+    querySelector: () => null,
+    body: { appendChild() {}, removeChild() {} },
+    addEventListener() {},
+    removeEventListener() {},
+  }
+  globalThis.window = globalThis
+  try {
+    for (const [themeId, themeKit] of themes) {
+      const popRef = ref()
+      const root = { children: [], props: {} }
+      const app = renderer.createApp({
+        render: () => h(themeKit.VPopover, { ref: popRef, trigger: 'click', title: 'Test', virtualTriggering: true, teleported: false }, () => h('span', 'Body')),
+      })
+      app.provide(ep.ID_INJECTION_KEY, { prefix: 100, current: 0 })
+      app.provide(ep.ZINDEX_INJECTION_KEY, { current: 0 })
+      app.mount(root)
+      await nextTick()
+      assert.equal(typeof popRef.value?.hide, 'function', `${themeId}: VPopover.hide()`)
+      assert.ok('popperRef' in popRef.value, `${themeId}: VPopover.popperRef`)
+    }
+  } finally {
+    if (prevWindow === undefined) delete globalThis.window
+    else globalThis.window = prevWindow
+    if (prevDocument === undefined) delete globalThis.document
+    else globalThis.document = prevDocument
+  }
+})

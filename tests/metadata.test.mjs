@@ -22,7 +22,7 @@ test('Dark Minimal Glass publishes its name and aliases under the existing theme
   assert.equal(meta.name, 'Dark Minimal Glass')
   assert.ok(meta.aliases.includes('Flat Glass V5'))
   assert.deepEqual(metadata.assets.identity, { name: meta.name, aliases: meta.aliases })
-  assert.equal(metadata.theme.themeVersion, 'flat-glass@0.3.0')
+  assert.equal(metadata.theme.themeVersion, 'flat-glass@0.4.0')
   assert.equal(themeDesign.primaryLanguage.name, 'Dark Minimalism')
   assert.deepEqual(themeDesign.secondaryLanguages.map(({ name }) => name), ['Glassmorphism'])
   assert.equal(themeDesign.depthTreatment.name, 'Soft Depth')
@@ -55,8 +55,11 @@ test('D10 exposes approved schema leaf outputs for the three Design System tools
   assert.equal(native.packageName, manifest.name)
   assert.equal(elementPlus.packageName, manifest.name)
   assert.equal(Object.hasOwn(native, 'adapterPath'), false)
-  assert.equal(elementPlus.adapterPath, `${manifest.name}/element-plus`)
-  assert.deepEqual(native.peers, [{ name: 'element-plus', range: '>=2.8.0 <3', optional: true }])
+  assert.equal(elementPlus.adapterPath, `${manifest.name}/components`)
+  assert.deepEqual(native.peers, [
+    { name: 'element-plus', range: '>=2.8.0 <3', optional: false },
+    { name: 'vue', range: '^3.5.13', optional: false },
+  ])
   assert.deepEqual(elementPlus.peers, native.peers)
 })
 
@@ -98,9 +101,9 @@ test('D10 keeps peer palettes, their token exports and platform guidance statuse
     assert.deepEqual(mappingGaps, [])
   }
   assert.deepEqual(theme.platforms.filter(({ status }) => status === 'implemented').map(({ platform }) => platform),
-    ['react', 'vue', 'web'])
+    ['vue'])
   assert.deepEqual(theme.platforms.filter(({ status }) => status === 'guidance').map(({ platform }) => platform),
-    ['android-compose', 'figma', 'react-native', 'swiftui'])
+    [])
 })
 
 test('D10 distinguishes modern, draft, and legacy formats and traces mapping gaps', () => {
@@ -141,7 +144,7 @@ test('D10 fails on spec ID mismatch and a missing public export target', (t) => 
   writeFileSync(specPath, original)
 
   rmSync(join(fixture, 'adapters/element-plus/index.css'))
-  assert.throws(() => buildThemeMetadata(fixture), /Missing export target: .*\/element-plus/)
+  assert.throws(() => buildThemeMetadata(fixture), /Missing export target: .*\/components/)
 })
 
 test('D10 shared registry rejects invalid theme and component projections', () => {
