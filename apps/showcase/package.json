@@ -1,7 +1,7 @@
 {
   "name": "@veyra-ui/showcase",
   "private": true,
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
@@ -13,8 +13,13 @@
     "@element-plus/icons-vue": "^2.3.2",
     "@fontsource/dm-mono": "^5.3.0",
     "@fontsource/inter": "^5.3.0",
+    "@veyra-ui/core": "workspace:*",
+    "@veyra-ui/effects": "workspace:^",
     "@veyra-ui/theme-flat-glass": "workspace:*",
-    "element-plus": "^2.9.7",
+    "@veyra-ui/theme-soft-relief": "workspace:*",
+    "@vueuse/core": "15.0.0",
+    "dayjs": "1.11.23",
+    "element-plus": "2.14.7",
     "vue": "^3.5.13",
     "vue-i18n": "^11.4.18",
     "vue-router": "^4.5.0"

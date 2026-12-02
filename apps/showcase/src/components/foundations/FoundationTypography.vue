@@ -6,13 +6,16 @@ import FoundationSection from './FoundationSection.vue'
 import FoundationTokens from './FoundationTokens.vue'
 import { typeProperties, typeRoles, typeToken, type TypeRole } from '../../data/flatGlassFoundations'
 import { useFoundationShowcase } from '../../composables/useFoundationShowcase'
+import type { ThemeManifestAsset } from '../../data/themeTaxonomy'
 
-const { copy, values } = useFoundationShowcase()
-const firstFamily = computed(() => values.value['--uds-font-family-ui']?.split(',')[0]?.trim().replace(/^["']|["']$/g, ''))
+defineProps<{ asset?: ThemeManifestAsset }>()
+
+const { copy, values, themeId } = useFoundationShowcase()
+const isSoft = computed(() => themeId === 'soft-relief')
+const familyToken = computed(() => isSoft.value ? '--sans' : '--uds-font-family-ui')
+const familyTokens = computed(() => isSoft.value ? ['--sans', '--brand-font', '--mono'] : ['--uds-font-family-ui'])
+const firstFamily = computed(() => values.value[familyToken.value]?.split(',')[0]?.trim().replace(/^["']|["']$/g, ''))
 const loadedFamilies = ref<string[]>([])
-const filter = ref('')
-const rows = computed(() => [{ name: copy('星图工作室', 'Atlas Studio'), updated: copy('今天', 'Today') }]
-  .filter(({ name }) => name.toLowerCase().includes(filter.value.toLowerCase())))
 const scaleTokens = typeRoles.flatMap(([role]) => typeProperties.map(property => typeToken(role, property)))
 
 onMounted(async () => {
@@ -30,9 +33,9 @@ function typeStyle(role: TypeRole): CSSProperties {
 </script>
 
 <template>
-  <FoundationSection id="typography" title="Typography" :description="copy('一套 UI 字体栈，八级字号用于界定信息层级。', 'One UI font stack, with eight type roles for clear hierarchy.')">
-    <div class="fnd-type">
-      <MaterialShowcaseContainer as="section" class="fnd-subitem" data-spec-group="family">
+  <FoundationSection id="typography" :asset="asset" :title="copy('字体与排版尺度', 'Typography Scale')" :description="copy('一套 UI 字体栈，八级字号用于界定信息层级。', 'One UI font stack, with eight type roles for clear hierarchy.')">
+    <div class="fnd-type fnd-type-layout">
+      <MaterialShowcaseContainer as="section" class="fnd-subitem" data-spec-group="family" :spec-label="copy('查看字体 CSS 映射', 'View font CSS mapping')">
         <div class="fnd-type-overview">
           <span class="fnd-aa" aria-hidden="true">Aa</span>
           <div>
@@ -44,11 +47,12 @@ function typeStyle(role: TypeRole): CSSProperties {
           </div>
         </div>
         <template #spec>
-          <p>{{ copy('字段、按钮和表格继承 UI 字体栈，中文使用系统回退。站点品牌展示使用 Smiley Sans。', 'Fields, buttons and tables inherit the UI font stack. Chinese text uses system fallback. The site uses Smiley Sans for brand display.') }}</p>
-          <FoundationTokens :title="copy('字体家族 CSS 映射', 'Font family CSS mapping')" :tokens="['--uds-font-family-ui']" />
+          <p v-if="isSoft">{{ copy('正文与控件使用 Inter / PingFang SC（--sans），品牌标识使用圆润字体 Fredoka（--brand-font），代码值使用等宽字体（--mono）。', 'UI controls use Inter / PingFang SC (--sans), brand marks use Fredoka (--brand-font), and tokens use monospace (--mono).') }}</p>
+          <p v-else>{{ copy('字段、按钮和表格继承主题的 UI 字体栈，中文使用系统回退。', 'Fields, buttons and tables inherit the theme’s UI font stack. Chinese text uses system fallback.') }}</p>
+          <FoundationTokens :title="copy('字体家族 CSS 映射', 'Font family CSS mapping')" :tokens="familyTokens" />
         </template>
       </MaterialShowcaseContainer>
-      <MaterialShowcaseContainer as="section" class="fnd-subitem" data-spec-group="scale">
+      <MaterialShowcaseContainer as="section" class="fnd-subitem" data-spec-group="scale" :spec-label="copy('查看字阶 CSS 映射', 'View type scale CSS mapping')">
         <div class="fnd-type-head" aria-hidden="true"><span>{{ copy('字体层级', 'Type scale') }}</span><span>{{ copy('字号 / 字重 / 行高', 'Size / Weight / Line height') }}</span></div>
         <ul class="fnd-type-scale fnd-list" :aria-label="copy('八级排版标尺', 'Eight-role type scale')">
           <li v-for="[role, label] in typeRoles" :key="role" :data-type-role="role">
@@ -62,21 +66,21 @@ function typeStyle(role: TypeRole): CSSProperties {
         </template>
       </MaterialShowcaseContainer>
     </div>
-    <template #usage>
-      <div class="fnd-stage fnd-stack fnd-type-usage">
-        <div>
-          <h5 :style="typeStyle('h3')">{{ copy('星图工作室 · Atlas Studio', 'Atlas Studio · 星图工作室') }}</h5>
-          <p :style="typeStyle('body')">{{ copy('查看团队空间、更新时间与状态。', 'Review workspace names and their latest updates.') }}</p>
-        </div>
-        <div class="fnd-actions">
-          <ElInput v-model="filter" clearable class="fnd-field" :aria-label="copy('筛选工作室', 'Filter workspaces')" :placeholder="copy('筛选工作室', 'Filter workspaces')" />
-          <ElButton @click="filter = ''">{{ copy('重置', 'Reset') }}</ElButton>
-        </div>
-        <ElTable :data="rows" size="small">
-          <ElTableColumn prop="name" :label="copy('工作室', 'Workspace')" />
-          <ElTableColumn prop="updated" :label="copy('更新', 'Updated')" />
-        </ElTable>
-      </div>
-    </template>
   </FoundationSection>
 </template>
+
+<style scoped>
+.fnd-type-layout {
+  container: type-specimens / inline-size;
+  display: grid;
+  inline-size: 100%;
+  gap: 16px;
+}
+.fnd-type-layout > section { min-inline-size: 0; }
+@container type-specimens (min-width: 690px) {
+  .fnd-type-layout > [data-spec-group="family"] { grid-column: 1; grid-row: 1; }
+  .fnd-type-layout > [data-spec-group="scale"] { grid-column: 2; grid-row: 1; }
+}
+.fnd-type-layout { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+.fnd-type-layout > section { grid-column: 1 / -1; }
+</style>

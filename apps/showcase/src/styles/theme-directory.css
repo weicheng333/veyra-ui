@@ -1,0 +1,24 @@
+/* Shared Flat Glass navigation rows for the catalog and asset detail. */
+.is-flat-glass .theme-directory-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 12px;
+  color: var(--fg-text-secondary);
+  font-family: inherit;
+  font-size: var(--uds-type-small-size, 14px);
+  line-height: var(--uds-type-small-leading, 1.4);
+  text-align: start;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.is-flat-glass .theme-directory-row:is(.active, :hover) {
+  color: var(--fg-text-primary);
+  border-color: var(--fg-divider);
+  background: var(--fg-surface-deep);
+}

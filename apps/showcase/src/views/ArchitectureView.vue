@@ -24,13 +24,16 @@
               <span class="arch-node"><code>packages/core</code><span class="arch-code">{{ t('arch.coreRole') }}</span></span>
             </li>
             <li>
+              <span class="arch-node"><code>packages/effects</code><span class="arch-code">{{ t('arch.effectsRole') }}</span></span>
+            </li>
+            <li>
               <span class="arch-node"><code>packages/theme-flat-glass</code><span class="arch-code">{{ t('arch.themeName') }}</span></span>
               <ul>
                 <li><span class="arch-node"><code>tokens/</code><span class="arch-code">{{ t('arch.tokenRole') }}</span></span></li>
                 <li>
                   <span class="arch-node"><code>css/</code><span class="arch-code">{{ t('arch.cssRole') }}</span></span>
                   <ul>
-                    <li><span class="arch-node"><code>data-palette</code><span class="arch-code">{{ palettes }}</span></span></li>
+                    <li><span class="arch-node"><code>data-theme</code><span class="arch-code">{{ palettes }}</span></span></li>
                   </ul>
                 </li>
                 <li><span class="arch-node"><code>adapters/element-plus/</code><span class="arch-code">{{ t('arch.adapterRole') }}</span></span></li>
@@ -117,40 +120,61 @@ const { t } = useI18n()
 const palettes = THEME_PALETTES.join(' / ')
 const showcaseSections = ['foundations', 'materials', 'components', 'examples'] as const
 
-const nativeSwitchCode = `<!-- one component — attribute on the tag itself -->
-<div class="fg-card" data-palette="rose">…</div>
+const nativeSwitchCode = `<!-- 1. 全页初始化：只在 <html> 根节点设置一次 -->
+<html data-veyra-theme="flat-glass" data-theme="smoked">
 
-<!-- a group — one attribute on a container -->
-<section data-palette="rose">
+<!-- 2. 局部多主题并存预览载体（仅当同页需要对照不同配色时使用） -->
+<div class="veyra-flat-glass fg-card" data-theme="rose">…</div>
+
+<section class="veyra-flat-glass" data-theme="rose">
   <div class="fg-card">…</div>
   <button class="fg-button">…</button>
-</section>
+  <div class="veyra-flat-glass fg-card" data-theme="smoked">…</div>
+</section>`
 
-<!-- back to the default palette inside a rose scope -->
-<section data-palette="rose">
-  <div class="fg-card" data-palette="smoked">…</div>
-</section>
+const epSwitchCode = `<!-- 全页初始化在 <html> 上后，直接使用 V* 组件即可（teleported 浮层自动继承当前主题） -->
+<v-input v-model="name" />
+<v-select v-model="device">
+  <v-option label="Desk lamp" value="lamp" />
+</v-select>
+<v-button type="primary">Save</v-button>
 
-<!-- all three color palettes are peers and use the same scope -->
-<section data-palette="smoked"><div class="fg-card">…</div></section>
-<section data-palette="rose"><div class="fg-card">…</div></section>
-<section data-palette="polar-lavender"><div class="fg-card">…</div></section>`
-
-const epSwitchCode = `<!-- Apply a scoped palette to the Element Plus container -->
-<!-- any of the three peer color palettes works here -->
-<section data-palette="rose">
-  <el-input v-model="name" />
-  <el-select v-model="device" :teleported="false" popper-class="fg-ep-popper">
-    <el-option label="Desk lamp" value="lamp" />
-  </el-select>
-  <el-button type="primary">Save</el-button>
-</section>
-
-// adapter wiring (already shipped in the theme package)
-// :root:root, [data-palette] { --el-bg-color-overlay: var(--fg-surface-base); }`
+<!-- 若仅为局部预览容器切换配色，则将局部弹层挂到当前容器或显式传入 popper-class -->
+<section class="veyra-flat-glass" data-theme="rose">
+  <v-select v-model="device" :teleported="false">
+    <v-option label="Desk lamp" value="lamp" />
+  </v-select>
+</section>`
 </script>
 
 <style scoped>
+.architecture-page {
+  color: var(--fg, var(--site-fg));
+}
+.architecture-page :deep(.breadcrumb),
+.architecture-page :deep(.lead),
+.architecture-page :deep(.docs-section > p),
+.architecture-page :deep(.arch-code),
+.architecture-page :deep(.arch-layer p),
+.architecture-page :deep(.arch-rules p) {
+  color: var(--muted, var(--site-muted));
+}
+.architecture-page :deep(.docs-section) {
+  border-top-color: var(--line, var(--site-border));
+}
+.architecture-page :deep(.arch-layer),
+.architecture-page :deep(.arch-rules li) {
+  background: var(--lk-soft, var(--site-surface));
+  border: 1px solid var(--line, var(--site-border));
+  border-radius: 16px;
+  padding: 16px 18px;
+}
+.architecture-page :deep(.eyebrow),
+.architecture-page :deep(.arch-tag),
+.architecture-page :deep(.text-link),
+.architecture-page :deep(h1 em) {
+  color: var(--accent, var(--site-accent));
+}
 .arch-tree .arch-node { flex-wrap: wrap; min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 @media (max-width: 560px) {
   .arch-tree ul { padding-left: 10px; }

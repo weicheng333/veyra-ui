@@ -1,41 +1,71 @@
 <template>
-  <div class="site-shell">
-    <header class="topbar">
-      <RouterLink class="brand" to="/" :title="t('shell.backToSite')">
-        <span class="brand-mark"><span></span><span></span><span></span></span>
-        <span class="brand-copy"><strong>VEYRA</strong><small>{{ t('brand.subtitle') }}</small></span>
-      </RouterLink>
-      <nav class="topnav" ref="navEl">
-        <GooIndicator :left="indicator.left" :width="indicator.width" :height="32" :switching="switching" />
-        <RouterLink to="/explore" class="topnav-overview" :class="{ active: route.path === '/explore' }" :aria-current="route.path === '/explore' ? 'page' : undefined">{{ t('nav.overview') }}</RouterLink>
-        <RouterLink to="/themes" class="topnav-themes" :class="{ active: route.path === '/themes' || route.path.startsWith('/themes/') }" :aria-current="route.path === '/themes' || route.path.startsWith('/themes/') ? 'page' : undefined">{{ t('nav.themes') }}</RouterLink>
-        <RouterLink to="/interaction-motion" class="topnav-motion" :class="{ active: route.path === '/interaction-motion' }" :aria-current="route.path === '/interaction-motion' ? 'page' : undefined">{{ t('nav.interactionMotion') }}</RouterLink>
-        <RouterLink to="/guides/platforms" class="topnav-platforms" :class="{ active: route.path.startsWith('/guides/platforms') }" :aria-current="route.path.startsWith('/guides/platforms') ? 'page' : undefined">{{ t('nav.platforms') }}</RouterLink>
-        <RouterLink to="/guides/component-adapters" class="topnav-adapters" :class="{ active: route.path.startsWith('/guides/component-adapters') }" :aria-current="route.path.startsWith('/guides/component-adapters') ? 'page' : undefined">{{ t('nav.adapters') }}</RouterLink>
-        <RouterLink v-if="!isProd" to="/architecture" class="topnav-architecture" :class="{ active: route.path === '/architecture' }" :aria-current="route.path === '/architecture' ? 'page' : undefined">{{ t('nav.architecture') }}</RouterLink>
-        <RouterLink v-if="!isProd" to="/roadmap" class="topnav-roadmap" :class="{ active: route.path === '/roadmap' }" :aria-current="route.path === '/roadmap' ? 'page' : undefined">{{ t('nav.roadmap') }}</RouterLink>
-      </nav>
-      <div class="topbar-meta">
-        <div class="lang-switch" role="group" :aria-label="t('lang.label')">
+  <div ref="shellScope" class="mg-scope site-shell" :data-theme="siteThemeMode">
+    <header class="site-header shell-header">
+      <div class="shell-header-inner">
+        <RouterLink class="shell-brand" to="/" :title="t('shell.backToSite')">
+          <span class="shell-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span class="shell-brand-copy">
+            <strong>VEYRA</strong>
+            <small>{{ t('brand.subtitle') }}</small>
+          </span>
+        </RouterLink>
+
+        <!-- Authentic Margin Recessed / Raised Navigation Links with Lumen Active Bar -->
+        <nav class="desktop-links shell-nav" :aria-label="locale === 'zh-CN' ? '主导航' : 'Primary navigation'">
+          <RouterLink
+            to="/themes"
+            class="portal-nav-link"
+            :aria-current="route.path === '/themes' || route.path.startsWith('/themes/') ? 'page' : undefined"
+          >{{ t('nav.themes') }}</RouterLink>
+          <RouterLink
+            to="/interaction-motion"
+            class="portal-nav-link"
+            :aria-current="route.path === '/interaction-motion' ? 'page' : undefined"
+          >{{ t('nav.interactionMotion') }}</RouterLink>
+          <RouterLink
+            to="/guides/integration"
+            class="portal-nav-link"
+            :aria-current="route.path.startsWith('/guides') ? 'page' : undefined"
+          >{{ locale === 'zh-CN' ? '平台与适配器' : 'Platforms & Adapters' }}</RouterLink>
+          <RouterLink
+            v-if="!isProd"
+            to="/architecture"
+            class="portal-nav-link"
+            :aria-current="route.path === '/architecture' ? 'page' : undefined"
+          >{{ t('nav.architecture') }}</RouterLink>
+        </nav>
+
+        <div class="nav-actions shell-actions">
           <button
-            v-for="loc in SUPPORTED_LOCALES"
-            :key="loc"
             type="button"
-            :class="{ active: locale === loc }"
-            :aria-pressed="locale === loc"
-            @click="changeLocale(loc)"
-          >{{ shortLabel(loc) }}</button>
+            data-theme-toggle
+            :aria-checked="siteThemeMode === 'dark'"
+            :aria-label="locale === 'zh-CN' ? '切换官网浅色与深色模式' : 'Toggle site light and dark theme'"
+            @click="toggleSiteTheme"
+          />
+          <div class="billing-toggle shell-lang-seg" role="group" :aria-label="t('lang.label')">
+            <button
+              v-for="loc in SUPPORTED_LOCALES"
+              :key="loc"
+              type="button"
+              :class="{ active: locale === loc }"
+              :aria-pressed="locale === loc"
+              @click="changeLocale(loc)"
+            >{{ shortLabel(loc) }}</button>
+          </div>
         </div>
-        <span class="live-dot"></span><span>{{ t('topbar.foundation') }}</span>
       </div>
     </header>
 
-    <div class="layout">
-      <main id="main-content" class="main-content" tabindex="-1">
+    <main id="main-content" class="shell-main" tabindex="-1">
+      <VeyraConfigProvider>
         <RouterView />
-        <footer class="site-footer"><span>{{ t('footer.left') }}</span><span>{{ t('footer.right') }}</span></footer>
-      </main>
-    </div>
+      </VeyraConfigProvider>
+      <footer class="site-footer shell-footer">
+        <span>{{ t('footer.left') }}</span>
+        <span>{{ t('footer.right') }}</span>
+      </footer>
+    </main>
   </div>
 </template>
 
@@ -43,87 +73,21 @@
 import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, RouterLink, RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import GooIndicator from './GooIndicator.vue'
 import { SUPPORTED_LOCALES, setLocale, type SupportedLocale } from '../i18n'
+import { useSiteTheme } from '../composables/useSiteTheme'
+import VeyraConfigProvider from './VeyraConfigProvider.vue'
+import '@veyra-ui/theme-soft-relief/css'
+import '@veyra-ui/theme-soft-relief/components'
+import '@veyra-ui/effects/lumen-rim.css'
+import { mountSoftReliefLumen } from '@veyra-ui/theme-soft-relief/engine'
 
 const route = useRoute()
 const { t, locale } = useI18n()
+const { siteThemeMode, toggleSiteTheme } = useSiteTheme()
+const shellScope = ref<HTMLElement | null>(null)
+let shellLumen: ReturnType<typeof mountSoftReliefLumen> | null = null
 
 const isProd = import.meta.env.PROD
-
-const navEl = ref<HTMLElement | null>(null)
-const indicator = ref({ left: 0, width: 0 })
-const switching = ref(false)
-// Keep in sync with the `.topnav` horizontal padding in styles/main.css: it
-// reserves this much room on the first/last tab so the pill is never clipped.
-const INDICATOR_PAD_X = 14
-let switchTimer: number | undefined
-
-function measureActive(): void {
-  const nav = navEl.value
-  if (!nav) {
-    indicator.value = { left: 0, width: 0 }
-    return
-  }
-  const active = nav.querySelector<HTMLElement>('a.active')
-  if (!active) {
-    indicator.value = { left: 0, width: 0 }
-    return
-  }
-  // Use float geometry relative to the nav border box instead of the integer
-  // `offsetLeft`/`clientWidth` pair, which used to leave a ~0.4px error and
-  // could round a side down to zero.
-  const navBox = nav.getBoundingClientRect()
-  const activeBox = active.getBoundingClientRect()
-  if (nav.scrollWidth > nav.clientWidth && getComputedStyle(nav).overflowX === 'auto') {
-    if (activeBox.left < navBox.left) nav.scrollLeft += activeBox.left - navBox.left
-    else if (activeBox.right > navBox.right) nav.scrollLeft += activeBox.right - navBox.right
-  }
-  if (activeBox.width === 0) {
-    indicator.value = { left: 0, width: 0 }
-    return
-  }
-  const activeLeft = activeBox.left - navBox.left
-  const activeRight = activeBox.right - navBox.left
-  // Keep the clamp: the pill may grow into the reserved nav padding but must
-  // never leave the nav's box (it is clipped by the goo frame anyway).
-  const left = Math.max(0, activeLeft - INDICATOR_PAD_X)
-  const right = Math.min(navBox.width, activeRight + INDICATOR_PAD_X)
-  indicator.value = {
-    left,
-    width: Math.max(0, right - left),
-  }
-}
-
-function triggerSwitch(): void {
-  switching.value = true
-  if (switchTimer !== undefined) window.clearTimeout(switchTimer)
-  switchTimer = window.setTimeout(() => {
-    switching.value = false
-  }, 900)
-}
-
-function onNavChange(): void {
-  nextTick(() => {
-    measureActive()
-    triggerSwitch()
-  })
-}
-
-let routeWatchInitialized = false
-
-function onRouteChange(_to: string, from: string): void {
-  nextTick(() => {
-    measureActive()
-    if (!routeWatchInitialized) {
-      routeWatchInitialized = true
-      // Skip the initial router resolution (START_LOCATION "/" -> current route).
-      // A first change from an internal route is a real user navigation and should animate.
-      if (from === '/') return
-    }
-    triggerSwitch()
-  })
-}
 
 function shortLabel(loc: SupportedLocale): string {
   return loc === 'zh-CN' ? '中' : 'EN'
@@ -134,17 +98,173 @@ function changeLocale(loc: SupportedLocale): void {
 }
 
 onMounted(() => {
-  nextTick(measureActive)
-  window.addEventListener('resize', measureActive)
-  // Fonts change nav label widths after the first paint; re-measure once ready.
-  document.fonts?.ready.then(() => nextTick(measureActive)).catch(() => undefined)
+  if (shellScope.value) {
+    shellLumen = mountSoftReliefLumen(shellScope.value)
+  }
 })
+
+watch(
+  () => route.fullPath,
+  async () => {
+    await nextTick()
+    shellLumen?.refresh()
+  },
+)
 
 onBeforeUnmount(() => {
-  window.removeEventListener('resize', measureActive)
-  if (switchTimer !== undefined) window.clearTimeout(switchTimer)
+  shellLumen?.destroy()
+  shellLumen = null
 })
-
-watch(() => route.path, onRouteChange)
-watch(() => locale.value, onNavChange)
 </script>
+
+<style scoped>
+.site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  --shell-topbar-h: 72px;
+}
+
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 0 40px;
+}
+
+.shell-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.shell-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.shell-brand-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: var(--lk-raised);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.2 * var(--q) + 0.95 * var(--p))),
+    0 4px 12px rgb(0 0 0 / calc(0.4 * var(--q) + 0.14 * var(--p)));
+}
+
+.shell-brand-mark span {
+  display: block;
+  width: 3px;
+  border-radius: 4px;
+  background: var(--lk-glow);
+  transform: skewX(-16deg);
+}
+.shell-brand-mark span:nth-child(1) { height: 10px; opacity: 0.6; }
+.shell-brand-mark span:nth-child(2) { height: 17px; }
+.shell-brand-mark span:nth-child(3) { height: 13px; opacity: 0.8; }
+
+.shell-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.shell-brand-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--fg);
+}
+
+.shell-brand-copy small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.shell-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.shell-nav .portal-nav-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 14px;
+  font-weight: 550;
+  white-space: nowrap;
+}
+
+.shell-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: none;
+}
+
+.shell-lang-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px !important;
+  border-radius: 13px !important;
+}
+
+.shell-lang-seg button {
+  border: 0;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.shell-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell-footer {
+  margin-top: auto;
+  padding: 22px 0 28px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .shell-header { padding: 0 20px; }
+  .shell-header-inner { gap: 12px; }
+  .shell-nav {
+    flex: 1;
+    min-width: 0;
+    padding-right: 16px;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 18px), transparent);
+  }
+  .shell-main { padding: 0 20px; }
+  .shell-brand-copy small { display: none; }
+}
+</style>

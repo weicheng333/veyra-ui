@@ -1,343 +1,21 @@
-<template>
-  <div ref="root" class="landing-site" @pointermove="onPointerMove">
-    <div class="landing-progress" aria-hidden="true"><span :style="{ transform: `scaleX(${progress})` }"></span></div>
-
-    <header class="landing-nav" :class="{ 'is-solid': scrolled || menuOpen }">
-      <RouterLink class="landing-brand" to="/" :aria-label="t('landing.footerHome')" @click="menuOpen = false">
-        <span class="landing-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="landing-brand-copy">
-          <strong>VEYRA</strong>
-          <small>{{ t('brand.subtitle') }}</small>
-        </span>
-      </RouterLink>
-
-      <nav class="landing-nav-links" :aria-label="t('landing.menu')">
-        <a href="#mission" @click.prevent="scrollTo('mission')">{{ t('landing.navMission') }}</a>
-        <a href="#capabilities" @click.prevent="scrollTo('capabilities')">{{ t('landing.navCapabilities') }}</a>
-      </nav>
-
-      <div class="landing-nav-actions">
-        <div class="lang-switch landing-lang" role="group" :aria-label="t('lang.label')">
-          <button
-            v-for="loc in SUPPORTED_LOCALES"
-            :key="loc"
-            type="button"
-            :class="{ active: locale === loc }"
-            :aria-pressed="locale === loc"
-            @click="changeLocale(loc)"
-          >{{ shortLabel(loc) }}</button>
-        </div>
-        <RouterLink class="landing-nav-cta" to="/explore">
-          {{ t('landing.explore') }} <span aria-hidden="true">↗</span>
-        </RouterLink>
-        <button
-          class="landing-menu-toggle"
-          type="button"
-          :aria-expanded="menuOpen"
-          aria-controls="landing-mobile-menu"
-          :aria-label="menuOpen ? t('landing.close') : t('landing.menu')"
-          @click="menuOpen = !menuOpen"
-        >
-          <span></span><span></span>
-        </button>
-      </div>
-    </header>
-
-    <Transition name="landing-menu">
-      <div v-if="menuOpen" id="landing-mobile-menu" class="landing-mobile-menu">
-        <nav :aria-label="t('landing.menu')">
-          <a href="#mission" @click.prevent="scrollTo('mission')"><span>01</span>{{ t('landing.navMission') }}</a>
-          <a href="#capabilities" @click.prevent="scrollTo('capabilities')"><span>02</span>{{ t('landing.navCapabilities') }}</a>
-          <RouterLink to="/explore" @click="menuOpen = false"><span>03</span>{{ t('landing.explore') }} <i>↗</i></RouterLink>
-        </nav>
-        <div class="landing-mobile-menu-foot">
-          <div class="lang-switch" role="group" :aria-label="t('lang.label')">
-            <button
-              v-for="loc in SUPPORTED_LOCALES"
-              :key="loc"
-              type="button"
-              :class="{ active: locale === loc }"
-              :aria-pressed="locale === loc"
-              @click="changeLocale(loc)"
-            >{{ shortLabel(loc) }}</button>
-          </div>
-          <span>V1 FOUNDATION</span>
-        </div>
-      </div>
-    </Transition>
-
-    <main id="main-content" tabindex="-1">
-      <section id="top" class="landing-hero">
-        <div class="hero-atmosphere" aria-hidden="true">
-          <div class="hero-grid"></div>
-          <div class="hero-stars">
-            <span
-              v-for="(star, index) in stars"
-              :key="index"
-              :style="{
-                left: `${star.left}%`,
-                top: `${star.top}%`,
-                width: `${star.size}px`,
-                height: `${star.size}px`,
-                opacity: star.opacity,
-                animationDelay: `${star.delay}s`,
-              }"
-            ></span>
-          </div>
-          <div class="hero-aura hero-aura--one"></div>
-          <div class="hero-aura hero-aura--two"></div>
-          <div class="hero-orbit hero-orbit--one"></div>
-          <div class="hero-orbit hero-orbit--two"></div>
-          <div class="hero-horizon"></div>
-        </div>
-
-        <div class="landing-shell hero-shell">
-          <div class="hero-copy">
-            <p class="hero-badge">
-              <span class="hero-badge-dot"></span>
-              <span>{{ t('landing.badge') }}</span>
-              <span class="hero-badge-divider"></span>
-              <span class="hero-badge-mono">FSG / V5</span>
-            </p>
-            <h1>{{ t('landing.heroLine1') }} <span class="hero-line--dim">{{ t('landing.heroLine2') }}</span></h1>
-            <p class="hero-lead">{{ t('landing.heroLead') }}</p>
-            <div class="hero-actions">
-              <RouterLink class="landing-btn landing-btn--solid" to="/explore">
-                <span>{{ t('landing.heroPrimary') }}</span>
-                <span class="landing-btn-arrow" aria-hidden="true">→</span>
-              </RouterLink>
-              <RouterLink class="landing-btn landing-btn--ghost" to="/themes">{{ t('landing.heroSecondary') }}</RouterLink>
-            </div>
-          </div>
-
-          <div class="hero-visual" aria-hidden="true">
-            <div class="hero-visual-ring hero-visual-ring--outer"></div>
-            <div class="hero-visual-ring hero-visual-ring--inner"></div>
-            <div class="hero-panel">
-              <div class="hero-panel-ghost fg-glass fg-glass--panel"></div>
-              <div class="hero-panel-surface fg-glass fg-glass--panel">
-                <div class="hero-panel-top">
-                  <span>{{ t('landing.panelCode') }}</span>
-                  <span class="hero-panel-live"><i></i>{{ t('landing.panelLabel') }}</span>
-                </div>
-                <div class="hero-panel-glyph"><span>◈</span></div>
-                <div class="hero-panel-scan"></div>
-                <div class="hero-panel-bottom">
-                  <strong>{{ t('landing.panelTitle') }}</strong>
-                  <small>{{ t('landing.panelMeta') }}</small>
-                </div>
-                <div class="hero-panel-corner">{{ t('landing.panelCorner') }}</div>
-              </div>
-              <span class="hero-panel-callout hero-panel-callout--tl">{{ t('landing.materialCalloutTL') }}</span>
-              <span class="hero-panel-callout hero-panel-callout--br">{{ t('landing.materialCalloutBR') }}</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="hero-scroll" aria-hidden="true">
-          <span>{{ t('landing.scroll') }}</span>
-          <i></i>
-        </div>
-        <div class="hero-index" aria-hidden="true"><span>01</span><i></i><span>06</span></div>
-      </section>
-
-      <section id="mission" class="landing-section mission-section">
-        <div class="landing-shell">
-          <p class="section-label" data-reveal>{{ t('landing.missionIndex') }}</p>
-          <div class="mission-grid">
-            <h2 class="display" data-reveal>
-              {{ t('landing.missionTitleA') }}<br />
-              <span class="display-dim">{{ t('landing.missionTitleB') }}</span>
-            </h2>
-            <div class="mission-copy" data-reveal>
-              <p>{{ t('landing.missionBody1') }}</p>
-              <p class="mission-pull">{{ t('landing.missionBody2') }}</p>
-              <RouterLink class="text-arrow" to="/explore">{{ t('landing.missionLink') }} <span aria-hidden="true">↗</span></RouterLink>
-            </div>
-          </div>
-          <div class="stat-row" data-reveal>
-            <div class="stat-cell"><strong>01</strong><span>{{ t('landing.statThemes') }}</span></div>
-            <div class="stat-cell"><strong>02</strong><span>{{ t('landing.statAdapters') }}</span></div>
-            <div class="stat-cell"><strong>03</strong><span>{{ t('landing.statPlatforms') }}</span></div>
-            <div class="stat-cell"><strong>V1</strong><span>{{ t('landing.statVersion') }}</span></div>
-          </div>
-        </div>
-      </section>
-
-
-      <section id="capabilities" class="landing-section capabilities-section">
-        <div class="landing-shell">
-          <div class="section-heading" data-reveal>
-            <p class="section-label">{{ t('landing.capabilitiesIndex') }}</p>
-            <p class="section-body">{{ t('landing.capabilitiesBody') }}</p>
-          </div>
-
-          <div class="pillar-grid">
-            <article class="pillar" data-reveal>
-              <div class="pillar-visual pillar-visual--tokens" aria-hidden="true">
-                <div class="token-swatches">
-                  <i></i><i></i><i></i><i></i><i></i><i></i>
-                </div>
-                <div class="token-scale"><span>8</span><span>16</span><span>24</span><span>32</span></div>
-              </div>
-              <span class="pillar-id">{{ t('landing.pillar1Id') }}</span>
-              <h3>{{ t('landing.pillar1Title') }}</h3>
-              <p>{{ t('landing.pillar1Body') }}</p>
-              <span class="pillar-tag">{{ t('landing.pillar1Tag') }}</span>
-            </article>
-
-            <article class="pillar" data-reveal>
-              <div class="pillar-visual pillar-visual--theme" aria-hidden="true">
-                <div class="theme-mini theme-mini--back fg-glass"></div>
-                <div class="theme-mini theme-mini--front fg-glass">
-                  <span></span><span></span><span></span>
-                </div>
-              </div>
-              <span class="pillar-id">{{ t('landing.pillar2Id') }}</span>
-              <h3>{{ t('landing.pillar2Title') }}</h3>
-              <p>{{ t('landing.pillar2Body') }}</p>
-              <span class="pillar-tag">{{ t('landing.pillar2Tag') }}</span>
-            </article>
-
-            <article class="pillar" data-reveal>
-              <div class="pillar-visual pillar-visual--adapter" aria-hidden="true">
-                <div class="adapter-code">
-                  <span><i>01</i><b>element-plus.css</b></span>
-                  <span><i>02</i><b>theme / v5.css</b></span>
-                  <span><i>03</i><b>adapter / ep.css</b></span>
-                  <span class="adapter-cursor"><i>›</i><b></b></span>
-                </div>
-              </div>
-              <span class="pillar-id">{{ t('landing.pillar3Id') }}</span>
-              <h3>{{ t('landing.pillar3Title') }}</h3>
-              <p>{{ t('landing.pillar3Body') }}</p>
-              <span class="pillar-tag">{{ t('landing.pillar3Tag') }}</span>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="landing-quote">
-        <div class="quote-aura" aria-hidden="true"></div>
-        <div class="landing-shell quote-inner" data-reveal>
-          <p class="section-label">{{ t('landing.quoteIndex') }}</p>
-          <blockquote>
-            <p>{{ t('landing.quoteLine1') }} <span class="quote-dim">{{ t('landing.quoteLine2') }}</span></p>
-          </blockquote>
-          <p class="quote-body">{{ t('landing.quoteBody') }}</p>
-          <RouterLink class="text-arrow" to="/guides/component-adapters">{{ t('landing.quoteLink') }} <span aria-hidden="true">↗</span></RouterLink>
-        </div>
-      </section>
-
-
-      <section id="access" class="landing-access">
-        <div class="access-horizon" aria-hidden="true"></div>
-        <div class="landing-shell access-inner" data-reveal>
-          <p class="section-label">{{ t('landing.accessIndex') }}</p>
-          <h2>{{ t('landing.accessTitle') }}</h2>
-          <p class="access-body">{{ t('landing.accessBody') }}</p>
-          <div class="access-actions">
-            <RouterLink class="landing-btn landing-btn--solid" to="/explore">
-              <span>{{ t('landing.accessButton') }}</span>
-              <span class="landing-btn-arrow" aria-hidden="true">→</span>
-            </RouterLink>
-            <RouterLink class="landing-btn landing-btn--ghost" to="/roadmap">{{ t('landing.accessSecondary') }}</RouterLink>
-          </div>
-          <div class="access-hint" aria-hidden="true">
-            <span>VEYRA</span>
-            <span>EXPLORE THE INTERNAL</span>
-            <span>V1</span>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <footer class="landing-footer">
-      <div class="landing-shell footer-grid">
-        <div class="footer-brand">
-          <div class="footer-brand-mark">
-            <span class="landing-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
-            <strong>VEYRA</strong>
-          </div>
-          <p>{{ t('landing.footerTagline') }}</p>
-        </div>
-        <div class="footer-col">
-          <span>{{ t('landing.footerLibrary') }}</span>
-          <RouterLink to="/explore">{{ t('landing.footerOverview') }}</RouterLink>
-          <RouterLink to="/themes">{{ t('landing.footerThemes') }}</RouterLink>
-          <RouterLink to="/themes/flat-glass/components">{{ t('landing.footerMaterial') }}</RouterLink>
-        </div>
-        <div class="footer-col">
-          <span>{{ t('landing.footerDocs') }}</span>
-          <RouterLink to="/guides/platforms">{{ t('landing.footerPlatforms') }}</RouterLink>
-          <RouterLink to="/guides/component-adapters">{{ t('landing.footerAdapters') }}</RouterLink>
-        </div>
-        <div class="footer-col">
-          <span>{{ t('landing.footerProject') }}</span>
-          <RouterLink to="/roadmap">{{ t('landing.footerRoadmap') }}</RouterLink>
-          <RouterLink to="/">{{ t('landing.footerHome') }}</RouterLink>
-        </div>
-      </div>
-      <div class="landing-shell footer-bottom">
-        <span>{{ t('landing.footerRights') }}</span>
-        <div class="footer-bottom-right">
-          <span>{{ t('landing.footerBuilt') }}</span>
-          <button type="button" @click="scrollTop">BACK TO TOP ↑</button>
-        </div>
-      </div>
-      <div class="footer-wordmark" aria-hidden="true">VEYRA</div>
-    </footer>
-  </div>
-</template>
-
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import 'element-plus/theme-chalk/el-icon.css'
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { ArrowRight, Compass, Connection, MagicStick } from '@element-plus/icons-vue'
 import { SUPPORTED_LOCALES, setLocale, type SupportedLocale } from '../i18n'
-
-interface Star {
-  left: number
-  top: number
-  size: number
-  opacity: number
-  delay: number
-}
+import { useSiteTheme } from '../composables/useSiteTheme'
+import '@veyra-ui/theme-soft-relief/css'
+import '@veyra-ui/effects/lumen-rim.css'
+import { mountSoftReliefLumen } from '@veyra-ui/theme-soft-relief/engine'
 
 const { t, locale } = useI18n()
-const root = ref<HTMLElement | null>(null)
-const scrolled = ref(false)
-const menuOpen = ref(false)
-const progress = ref(0)
-const reduceMotion = ref(false)
+const { siteThemeMode, toggleSiteTheme } = useSiteTheme()
+const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
 
-let revealObserver: IntersectionObserver | undefined
-let pointerFrame = 0
-let previousOverflow = ''
-const SNAP_PEEK = 100
-const SNAP_MIN_DELTA = 100
-const SNAP_LOCK_MS = 800
-let snapLockTimer: number | undefined
-let snapLocked = false
-let lastSnapY = 0
-let snapFrame = 0
-
-function makeStars(count: number): Star[] {
-  let seed = 20260214
-  const random = () => {
-    seed = (seed * 1664525 + 1013904223) % 4294967296
-    return seed / 4294967296
-  }
-  return Array.from({ length: count }, () => ({
-    left: Number((random() * 100).toFixed(2)),
-    top: Number((random() * 100).toFixed(2)),
-    size: Number((random() * 1.6 + 0.6).toFixed(2)),
-    opacity: Number((random() * 0.55 + 0.2).toFixed(2)),
-    delay: Number((random() * 8).toFixed(2)),
-  }))
-}
-
-const stars = makeStars(96)
+const landingScope = ref<HTMLElement | null>(null)
+let lumenHandle: ReturnType<typeof mountSoftReliefLumen> | null = null
 
 function shortLabel(loc: SupportedLocale): string {
   return loc === 'zh-CN' ? '中' : 'EN'
@@ -347,176 +25,552 @@ function changeLocale(loc: SupportedLocale): void {
   setLocale(loc)
 }
 
-function scrollTo(id: string): void {
-  menuOpen.value = false
-  const target = document.getElementById(id)
-  if (!target) return
-  lastSnapY = target.getBoundingClientRect().top + window.scrollY
-  lockSnap()
-  target.scrollIntoView({ behavior: reduceMotion.value ? 'auto' : 'smooth', block: 'start' })
-}
-
 function scrollTop(): void {
-  lastSnapY = 0
-  lockSnap()
-  window.scrollTo({ top: 0, behavior: reduceMotion.value ? 'auto' : 'smooth' })
-}
-
-function onScroll(): void {
-  const scrollY = window.scrollY
-  scrolled.value = scrollY > 20
-  const height = document.documentElement.scrollHeight - window.innerHeight
-  progress.value = height > 0 ? Math.min(1, Math.max(0, scrollY / height)) : 0
-  if (!reduceMotion.value && !menuOpen.value && !snapLocked && !snapFrame) {
-    snapFrame = requestAnimationFrame(() => {
-      snapFrame = 0
-      maybeSnap()
-    })
-  }
-}
-
-function onPointerMove(event: PointerEvent): void {
-  if (reduceMotion.value || event.pointerType === 'touch' || !root.value) return
-  if (pointerFrame) return
-  pointerFrame = requestAnimationFrame(() => {
-    pointerFrame = 0
-    if (!root.value) return
-    const x = event.clientX / window.innerWidth - 0.5
-    const y = event.clientY / window.innerHeight - 0.5
-    root.value.style.setProperty('--mx', `${(x * 24).toFixed(2)}px`)
-    root.value.style.setProperty('--my', `${(y * 18).toFixed(2)}px`)
-    root.value.style.setProperty('--ry', `${(x * 7).toFixed(2)}deg`)
-    root.value.style.setProperty('--rx', `${(-y * 5).toFixed(2)}deg`)
-  })
-}
-
-function onKeydown(event: KeyboardEvent): void {
-  if (event.key === 'Escape') menuOpen.value = false
-}
-
-watch(menuOpen, (open) => {
-  if (open) {
-    previousOverflow = document.body.style.overflow
-    document.body.style.overflow = 'hidden'
-  } else {
-    document.body.style.overflow = previousOverflow
-  }
-})
-
-function getSnapSections(): HTMLElement[] {
-  if (!root.value) return []
-  return Array.from(root.value.querySelectorAll<HTMLElement>('main > section, .landing-footer'))
-}
-
-function sectionTop(element: HTMLElement): number {
-  return element.getBoundingClientRect().top + window.scrollY
-}
-
-function lockSnap(ms: number = SNAP_LOCK_MS): void {
-  snapLocked = true
-  if (snapLockTimer !== undefined) window.clearTimeout(snapLockTimer)
-  snapLockTimer = window.setTimeout(() => {
-    snapLocked = false
-  }, ms)
-}
-
-function snapToY(top: number): void {
-  const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
-  const target = Math.min(Math.max(0, top), maxScroll)
-  lastSnapY = target
-  lockSnap()
-  window.scrollTo({
-    top: target,
-    behavior: reduceMotion.value ? 'auto' : 'smooth',
-  })
-}
-
-/**
- * Content-aware snapping: a section only becomes the target once its content
- * has entered the viewport by 100px (and the user has scrolled at least 100px
- * from the previous snap). This keeps tall sections readable and treats any
- * group of short sections already filling the viewport as one block.
- */
-function maybeSnap(): void {
-  if (reduceMotion.value || menuOpen.value || snapLocked) return
-  const y = window.scrollY
-  const vh = window.innerHeight
-  const sections = getSnapSections()
-  if (sections.length < 2) return
-  const delta = y - lastSnapY
-  if (Math.abs(delta) < SNAP_MIN_DELTA) return
-  // Scrollbar drags / Home / End / long flings should not be converted into
-  // section snaps; only deliberate incremental scrolling triggers snapping.
-  if (Math.abs(delta) > vh * 1.5) {
-    lastSnapY = y
-    return
-  }
-
-  if (delta > 0) {
-    // Next block = the first section that was not fully visible at the last
-    // snap point. It becomes the target once 100px of it enters the viewport.
-    const lastViewportBottom = lastSnapY + vh
-    let target: HTMLElement | undefined
-    for (const section of sections) {
-      const top = sectionTop(section)
-      if (top <= lastSnapY + 2) continue
-      if (top + section.offsetHeight <= lastViewportBottom + 2) continue
-      target = section
-      break
-    }
-    if (target && sectionTop(target) <= y + vh - SNAP_PEEK) {
-      snapToY(sectionTop(target))
-    }
-    return
-  }
-
-  // Previous block = the closest section whose top is above the last snap
-  // point. It becomes the target once 100px of it is visible at the top edge.
-  let target: HTMLElement | undefined
-  for (const section of sections) {
-    const top = sectionTop(section)
-    if (top < lastSnapY - 2) target = section
-  }
-  if (target && sectionTop(target) + target.offsetHeight >= y + SNAP_PEEK) {
-    snapToY(sectionTop(target))
-  }
+  window.scrollTo({ top: 0, behavior: 'smooth' })
 }
 
 onMounted(() => {
-  document.body.classList.add('has-landing')
-  reduceMotion.value = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  lastSnapY = window.scrollY
-  onScroll()
-  window.addEventListener('scroll', onScroll, { passive: true })
-  document.addEventListener('keydown', onKeydown)
-
-  const revealTargets = root.value?.querySelectorAll<HTMLElement>('[data-reveal]') ?? []
-  if (reduceMotion.value || !('IntersectionObserver' in window)) {
-    revealTargets.forEach((element) => element.classList.add('is-visible'))
-    return
+  if (landingScope.value) {
+    lumenHandle = mountSoftReliefLumen(landingScope.value)
   }
-
-  revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-        entry.target.classList.add('is-visible')
-        revealObserver?.unobserve(entry.target)
-      }
-    },
-    { threshold: 0.15, rootMargin: '0px 0px -6% 0px' },
-  )
-  revealTargets.forEach((element) => revealObserver?.observe(element))
 })
 
 onBeforeUnmount(() => {
-  document.body.classList.remove('has-landing')
-  document.body.style.overflow = previousOverflow
-  window.removeEventListener('scroll', onScroll)
-  document.removeEventListener('keydown', onKeydown)
-  if (snapFrame) cancelAnimationFrame(snapFrame)
-  if (snapLockTimer !== undefined) window.clearTimeout(snapLockTimer)
-  revealObserver?.disconnect()
-  if (pointerFrame) cancelAnimationFrame(pointerFrame)
+  lumenHandle?.destroy()
+  lumenHandle = null
 })
 </script>
+
+<template>
+  <div ref="landingScope" class="mg-scope mg-landing" :data-theme="siteThemeMode">
+    <!-- Authentic Margin Sticky Header -->
+    <header class="site-header mg-landing-header">
+      <div class="mg-landing-header-inner">
+        <RouterLink class="mg-landing-brand" to="/">
+          <span class="mg-landing-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+          <div class="mg-landing-brand-copy">
+            <strong>VEYRA</strong>
+            <small>{{ t('brand.subtitle') }}</small>
+          </div>
+        </RouterLink>
+
+        <nav class="desktop-links mg-landing-nav" :aria-label="t('landing.menu')">
+          <RouterLink class="portal-nav-link" to="/themes">{{ t('nav.themes') }}</RouterLink>
+          <RouterLink class="portal-nav-link" to="/interaction-motion">{{ t('nav.interactionMotion') }}</RouterLink>
+          <RouterLink class="portal-nav-link" to="/guides/integration">{{ copy('平台与适配器', 'Platforms & Adapters') }}</RouterLink>
+        </nav>
+
+        <div class="nav-actions mg-landing-actions">
+          <button
+            type="button"
+            data-theme-toggle
+            :aria-checked="siteThemeMode === 'dark'"
+            :aria-label="copy('切换浅色与深色模式', 'Toggle light and dark theme')"
+            @click="toggleSiteTheme"
+          />
+          <div class="billing-toggle mg-landing-lang" role="group" :aria-label="t('lang.label')">
+            <button
+              v-for="loc in SUPPORTED_LOCALES"
+              :key="loc"
+              type="button"
+              :class="{ active: locale === loc }"
+              :aria-pressed="locale === loc"
+              @click="changeLocale(loc)"
+            >{{ shortLabel(loc) }}</button>
+          </div>
+          <RouterLink class="button button-primary mg-landing-cta" to="/themes">
+            <span>{{ copy('进入主题库', 'Explore Themes') }}</span>
+            <i class="el-icon" style="font-size: 14px" aria-hidden="true"><ArrowRight /></i>
+          </RouterLink>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="mg-landing-main" tabindex="-1">
+      <!-- Flagship Margin / Lumen Hero -->
+      <section class="mg-landing-hero">
+        <div class="mg-landing-hero-copy">
+          <span class="eyebrow">VEYRA MULTI-THEME DESIGN SYSTEM · V0.3</span>
+          <h1>
+            {{ t('landing.heroLine1') }}
+            <em>{{ t('landing.heroLine2') }}</em>
+          </h1>
+          <p class="mg-landing-lead">{{ t('landing.heroLead') }}</p>
+
+          <div class="mg-landing-cta-row">
+            <RouterLink class="button button-primary mg-hero-btn" to="/themes">
+              <span>{{ copy('进入主题目录', 'Explore Themes') }}</span>
+              <i class="el-icon" style="font-size: 15px" aria-hidden="true"><ArrowRight /></i>
+            </RouterLink>
+            <RouterLink class="button mg-hero-btn" to="/interaction-motion">
+              <span>{{ copy('共享交互与动效工作台', 'Open Motion Studio') }}</span>
+            </RouterLink>
+          </div>
+        </div>
+
+        <!-- Live Interactive Margin Tactile Showcase Specimen -->
+        <div class="mg-landing-showcase">
+          <article class="portal-card mg-specimen-card">
+            <div class="portal-cover mg-specimen-stage">
+              <div class="mg-specimen-top">
+                <span class="series-category">SOFT RELIEF</span>
+                <span class="portal-price" data-price-state="membership">{{ siteThemeMode === 'light' ? 'WARM AMBER' : 'INDIGO DARK' }}</span>
+              </div>
+              <div class="mg-specimen-center">
+                <button type="button" class="button button-primary mg-specimen-pill">
+                  <i class="el-icon" style="font-size: 15px" aria-hidden="true"><MagicStick /></i>
+                  <span>{{ copy('移动指针体验 4 层轮廓流光', 'Hover to feel 4-layer Lumen Rim') }}</span>
+                </button>
+              </div>
+              <div class="mg-specimen-bottom">
+                <span>Soft Raised · Recessed Well</span>
+                <span>Canvas Rim Flow</span>
+              </div>
+            </div>
+            <div class="portal-card-info mg-specimen-foot">
+              <div>
+                <strong>{{ copy('多主题架构 · 独立动效引擎 · 框架无关', 'Multi-Theme DNA · Shared Effects · Framework-Agnostic') }}</strong>
+                <p>{{ copy('每个主题独立成包，共享同一套 @veyra-ui/effects 物理与光影原语。', 'Independent theme packages powered by shared @veyra-ui/effects physics & lighting.') }}</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3x5 Dot-Matrix Capability Stat Strip -->
+      <section class="mg-landing-stats" aria-label="System metrics">
+        <div class="capability">
+          <div class="capability-copy">
+            <strong>{{ copy('精选主题包', 'Curated Themes') }}</strong>
+            <span>02 THEMES</span>
+          </div>
+        </div>
+        <div class="capability">
+          <div class="capability-copy">
+            <strong>{{ copy('共享交互动效', 'Shared Effects') }}</strong>
+            <span>21 EFFECTS</span>
+          </div>
+        </div>
+        <div class="capability">
+          <div class="capability-copy">
+            <strong>{{ copy('权威分类子类', 'Taxonomy Subcats') }}</strong>
+            <span>54 SUBCATS</span>
+          </div>
+        </div>
+        <div class="capability">
+          <div class="capability-copy">
+            <strong>{{ copy('架构分层体系', 'Layered Contract') }}</strong>
+            <span>04 LAYERS</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Pillars using Authentic Margin Cards -->
+      <section class="mg-landing-section">
+        <div class="mg-section-head">
+          <div>
+            <span class="eyebrow">{{ t('landing.capabilitiesIndex') }}</span>
+            <h2>{{ t('landing.missionTitleA') }} · {{ t('landing.missionTitleB') }}</h2>
+          </div>
+          <p>{{ t('landing.capabilitiesBody') }}</p>
+        </div>
+
+        <div class="mg-pillar-grid">
+          <RouterLink to="/themes" class="portal-card mg-pillar-card">
+            <div class="portal-cover mg-pillar-visual">
+              <i class="el-icon" style="font-size: 28px" aria-hidden="true"><Compass /></i>
+              <span>L1 · VISUAL DNA &amp; MATERIALS</span>
+            </div>
+            <div class="portal-card-info mg-pillar-body">
+              <span class="series-category">{{ t('landing.pillar1Id') }}</span>
+              <h3>{{ t('landing.pillar1Title') }}</h3>
+              <p>{{ t('landing.pillar1Body') }}</p>
+            </div>
+          </RouterLink>
+
+          <RouterLink to="/interaction-motion" class="portal-card mg-pillar-card">
+            <div class="portal-cover mg-pillar-visual">
+              <i class="el-icon" style="font-size: 28px" aria-hidden="true"><MagicStick /></i>
+              <span>L2 · @veyra-ui/effects</span>
+            </div>
+            <div class="portal-card-info mg-pillar-body">
+              <span class="series-category">{{ t('landing.pillar2Id') }}</span>
+              <h3>{{ copy('独立共享交互与物理动效包', 'Shared Physics & Lighting Effects') }}</h3>
+              <p>{{ copy('零外部依赖、支持按需 Tree Shaking 的 21 项物理、微交互与轮廓流光引擎，可在 Motion Studio 实时调参。', 'Zero-dependency tree-shakeable physics, micro-interactions, and Canvas contour rim lighting with live Motion Studio.') }}</p>
+            </div>
+          </RouterLink>
+
+          <RouterLink to="/guides/integration" class="portal-card mg-pillar-card">
+            <div class="portal-cover mg-pillar-visual">
+              <i class="el-icon" style="font-size: 28px" aria-hidden="true"><Connection /></i>
+              <span>L3 · NATIVE &amp; ADAPTERS</span>
+            </div>
+            <div class="portal-card-info mg-pillar-body">
+              <span class="series-category">{{ t('landing.pillar3Id') }}</span>
+              <h3>{{ t('landing.pillar3Title') }}</h3>
+              <p>{{ t('landing.pillar3Body') }}</p>
+            </div>
+          </RouterLink>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer mg-landing-footer">
+      <div class="mg-landing-footer-inner">
+        <span>{{ t('landing.footerRights') }} · {{ t('landing.footerBuilt') }}</span>
+        <button type="button" class="button mg-top-pill" @click="scrollTop">BACK TO TOP ↑</button>
+      </div>
+    </footer>
+  </div>
+</template>
+
+<style scoped>
+.mg-landing {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mg-landing-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 0 40px;
+}
+
+.mg-landing-header-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.mg-landing-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mg-landing-mark {
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  background: var(--lk-raised);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.2 * var(--q) + 0.95 * var(--p))),
+    0 5px 14px rgb(0 0 0 / calc(0.4 * var(--q) + 0.16 * var(--p)));
+}
+
+.mg-landing-mark span {
+  display: block;
+  width: 3px;
+  border-radius: 4px;
+  background: var(--lk-glow);
+  transform: skewX(-16deg);
+}
+.mg-landing-mark span:nth-child(1) { height: 10px; opacity: 0.6; }
+.mg-landing-mark span:nth-child(2) { height: 18px; }
+.mg-landing-mark span:nth-child(3) { height: 13px; opacity: 0.8; }
+
+.mg-landing-brand-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mg-landing-brand-copy strong {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--fg);
+}
+
+.mg-landing-brand-copy small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mg-landing-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mg-landing-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mg-landing-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px !important;
+  border-radius: 13px !important;
+}
+
+.mg-landing-lang button {
+  border: 0;
+  background: transparent;
+  padding: 5px 11px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mg-landing-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.mg-landing-main {
+  flex: 1;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 56px 40px 80px;
+  display: grid;
+  gap: 56px;
+}
+
+.mg-landing-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+  gap: 44px;
+  align-items: center;
+}
+
+.mg-landing-hero-copy h1 {
+  margin: 14px 0 18px;
+  font-size: clamp(38px, 4.8vw, 62px);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  color: var(--fg);
+}
+
+.mg-landing-hero-copy h1 em {
+  display: block;
+  font-style: normal;
+  color: var(--accent);
+}
+
+.mg-landing-lead {
+  margin: 0 0 28px;
+  max-width: 56ch;
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.mg-landing-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.mg-hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 15px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+
+.mg-specimen-card {
+  padding: 12px 12px 16px !important;
+}
+
+.mg-specimen-stage {
+  min-height: 248px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.mg-specimen-top,
+.mg-specimen-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.mg-specimen-center {
+  display: grid;
+  place-items: center;
+  padding: 20px 0;
+}
+
+.mg-specimen-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 16px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mg-specimen-foot {
+  padding: 14px 10px 2px !important;
+}
+
+.mg-specimen-foot strong {
+  display: block;
+  font-size: 15px;
+  color: var(--fg);
+  margin-bottom: 4px;
+}
+
+.mg-specimen-foot p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.mg-landing-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mg-landing-stats .capability {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mg-landing-section {
+  display: grid;
+  gap: 28px;
+}
+
+.mg-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mg-section-head h2 {
+  margin: 8px 0 0;
+  font-size: clamp(24px, 2.8vw, 34px);
+  color: var(--fg);
+}
+
+.mg-section-head p {
+  margin: 0;
+  max-width: 52ch;
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.mg-pillar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.mg-pillar-card {
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 16px !important;
+}
+
+.mg-pillar-visual {
+  height: 148px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.mg-pillar-body {
+  padding: 14px 10px 0 !important;
+  display: grid;
+  gap: 8px;
+}
+
+.mg-pillar-body h3 {
+  margin: 4px 0 0;
+  font-size: 18px;
+  color: var(--fg);
+}
+
+.mg-pillar-body p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.mg-landing-footer {
+  padding: 20px 40px 28px;
+}
+
+.mg-landing-footer-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.mg-top-pill {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 11px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 1040px) {
+  .mg-landing-hero { grid-template-columns: 1fr; }
+  .mg-landing-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mg-pillar-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .mg-landing-header, .mg-landing-main, .mg-landing-footer { padding-inline: 20px; }
+  .mg-landing-nav, .mg-landing-cta { display: none; }
+  .mg-landing-stats { grid-template-columns: 1fr; }
+}
+</style>

@@ -1,15 +1,162 @@
-/* Smiley Sans (得意黑) by atelierAnchor — SIL OFL 1.1. See assets/fonts/SmileySans-OFL.txt. */
-@font-face {
-  font-family: "Smiley Sans";
-  src: url("../assets/fonts/SmileySans-Oblique.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+/* ==========================================================================
+   Veyra Showcase Site Shell Theme (Margin / Lumen Dual-Mode Semantic Tokens)
+   Defaults to Warm Porcelain ('light') with instant Obsidian ('dark') switch,
+   while keeping individual full-screen theme stages strictly isolated.
+   ========================================================================== */
+:root,
+:root[data-site-theme="light"] {
+  --site-bg: #e3e0db;
+  --site-bg-radial: radial-gradient(120% 90% at 50% 0%, #ece9e5 0%, #ddd9d4 58%, #d0ccc6 100%);
+  --site-topbar-bg: rgba(227, 224, 219, 0.78);
+  --site-surface: #ece9e5;
+  --site-surface-soft: rgba(70, 58, 45, 0.06);
+  --site-fg: #3a3531;
+  --site-muted: #675e56;
+  --site-border: rgba(70, 58, 45, 0.15);
+  --site-border-strong: rgba(70, 58, 45, 0.36);
+  --site-accent: #9a5a00;
+  --site-accent-soft: rgba(255, 158, 18, 0.16);
+  --site-glow-rgb: 255 158 18;
+  color-scheme: light;
 }
-:root { color-scheme: dark; --font-display: "Smiley Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Inter, sans-serif; font-family: var(--font-display); background:var(--fg-canvas, #171719); color:var(--fg-text-primary, #e7e7e9); font-synthesis:none; text-rendering:optimizeLegibility; }
-* { box-sizing:border-box; }
-html { background:var(--fg-canvas, #171719); }
-body { margin:0; min-width:320px; min-height:100vh; background:radial-gradient(ellipse at 78% -10%, rgba(91,72,60,.16), transparent 36%), var(--fg-canvas, #171719); }
+
+:root[data-site-theme="dark"] {
+  --site-bg: #0c0d11;
+  --site-bg-radial: radial-gradient(120% 90% at 50% 0%, #181920 0%, #0c0d11 58%, #060609 100%);
+  --site-topbar-bg: rgba(12, 13, 17, 0.76);
+  --site-surface: #14151b;
+  --site-surface-soft: rgba(255, 255, 255, 0.045);
+  --site-fg: #eef0f7;
+  --site-muted: #a3a7b6;
+  --site-border: rgba(255, 255, 255, 0.1);
+  --site-border-strong: rgba(255, 255, 255, 0.24);
+  --site-accent: #b4bbff;
+  --site-accent-soft: rgba(108, 120, 255, 0.16);
+  --site-glow-rgb: 108 120 255;
+  color-scheme: dark;
+}
+
+/* Keep Showcase site pages and teleported Element Plus overlays strictly on Soft Relief tokens
+   (Amber Light / Indigo Dark) unless an isolated Flat Glass canvas (.fg-canvas) or Veyra theme root ([data-veyra-theme]) is active. */
+:root:root:not(.fg-canvas):not([data-veyra-theme]) {
+  --el-color-primary: rgb(var(--site-glow-rgb, 255 158 18));
+  --el-color-primary-light-3: color-mix(in srgb, rgb(var(--site-glow-rgb, 255 158 18)) 74%, var(--site-bg, #e3e0db));
+  --el-color-primary-light-5: color-mix(in srgb, rgb(var(--site-glow-rgb, 255 158 18)) 52%, var(--site-bg, #e3e0db));
+  --el-color-primary-light-7: color-mix(in srgb, rgb(var(--site-glow-rgb, 255 158 18)) 32%, var(--site-bg, #e3e0db));
+  --el-color-primary-light-8: color-mix(in srgb, rgb(var(--site-glow-rgb, 255 158 18)) 20%, var(--site-bg, #e3e0db));
+  --el-color-primary-light-9: rgb(var(--site-glow-rgb, 255 158 18) / 0.14);
+  --el-color-primary-dark-2: color-mix(in srgb, rgb(var(--site-glow-rgb, 255 158 18)) 84%, #000);
+  --el-input-focus-border-color: rgb(var(--site-glow-rgb, 255 158 18));
+  --el-select-input-focus-border-color: rgb(var(--site-glow-rgb, 255 158 18));
+  --el-bg-color: var(--site-surface, #ece9e5);
+  --el-bg-color-page: var(--site-bg, #e3e0db);
+  --el-bg-color-overlay: var(--site-surface, #ece9e5);
+  --el-text-color-primary: var(--site-fg, #3a3531);
+  --el-text-color-regular: var(--site-fg, #3a3531);
+  --el-text-color-secondary: var(--site-muted, #675e56);
+  --el-border-color: var(--site-border, rgba(70, 58, 45, 0.15));
+  --el-border-color-light: var(--site-border, rgba(70, 58, 45, 0.15));
+  --el-fill-color: var(--site-surface-soft, rgba(70, 58, 45, 0.06));
+  --el-fill-color-light: var(--site-surface-soft, rgba(70, 58, 45, 0.06));
+  --el-fill-color-lighter: var(--site-surface-soft, rgba(70, 58, 45, 0.04));
+}
+
+html:not(.fg-canvas):not([data-veyra-theme]) .site-shell {
+  --fg-accent-primary: rgb(var(--site-glow-rgb, 255 158 18));
+  --fg-accent-light-3: rgb(var(--site-glow-rgb, 255 158 18));
+  --fg-accent-light-5: var(--site-accent, #9a5a00);
+  --fg-text-primary: var(--site-fg, #3a3531);
+  --fg-text-regular: var(--site-fg, #3a3531);
+  --fg-text-secondary: var(--site-muted, #675e56);
+  --fg-text-muted: var(--site-muted, #675e56);
+  --fg-surface-base: var(--site-surface, #ece9e5);
+  --fg-surface-deep: var(--site-bg, #e3e0db);
+  --fg-surface-border: var(--site-border, rgba(70, 58, 45, 0.15));
+  --fg-divider: var(--site-border, rgba(70, 58, 45, 0.15));
+}
+
+html:not(.fg-canvas):not([data-veyra-theme]) .el-popper:not(.fg-ep-popper) {
+  --el-bg-color-overlay: var(--site-surface, #ece9e5);
+  --el-text-color-regular: var(--site-fg, #3a3531);
+  border: 1px solid var(--site-border, rgba(70, 58, 45, 0.15)) !important;
+  border-radius: 18px !important;
+  background: var(--site-surface, #ece9e5) !important;
+  color: var(--site-fg, #3a3531) !important;
+}
+
+html:not(.fg-canvas):not([data-veyra-theme]) .el-popper:not(.fg-ep-popper) .el-select-dropdown__wrap,
+html:not(.fg-canvas):not([data-veyra-theme]) .el-popper:not(.fg-ep-popper) .el-select-dropdown__list {
+  background: var(--site-surface, #ece9e5) !important;
+}
+
+html:not(.fg-canvas):not([data-veyra-theme]) .el-popper:not(.fg-ep-popper) .el-select-dropdown__item {
+  border-radius: 10px;
+  color: var(--site-fg, #3a3531) !important;
+}
+
+html:not(.fg-canvas):not([data-veyra-theme]) .el-popper:not(.fg-ep-popper) .el-select-dropdown__item.is-selected {
+  color: var(--site-accent, #9a5a00) !important;
+  background: rgb(var(--site-glow-rgb, 255 158 18) / 0.16) !important;
+  font-weight: 600;
+}
+
+/* Keep Flat Glass & Liquid Glass full-screen theme pages cleanly on their own dark stage canvases,
+   independent of outer data-site-theme. */
+.theme-components-page,
+.lg-page,
+.lg-viewport {
+  --site-bg: #171719;
+  --site-surface: #202024;
+  --site-surface-soft: rgba(255, 255, 255, 0.05);
+  --site-fg: #e7e7e9;
+  --site-muted: #9999a2;
+  --site-border: rgba(255, 255, 255, 0.1);
+  --site-border-strong: rgba(255, 255, 255, 0.24);
+  --site-accent: #f56a1c;
+  --site-accent-soft: rgba(245, 106, 28, 0.14);
+  color-scheme: dark;
+}
+
+.lg-page,
+.lg-viewport {
+  --site-accent: #5cd4ff;
+  --site-accent-soft: rgba(92, 212, 255, 0.16);
+}
+
+/* Ensure Margin theme page integrates edge-to-edge cleanly without dark gutters */
+.mg-page-seamless {
+  background: transparent !important;
+}
+.mg-page-seamless::before {
+  display: none !important;
+}
+
+:root {
+  --font-display: 'Inter', 'PingFang SC', 'SF Pro Text', 'Microsoft YaHei', system-ui, sans-serif;
+  font-family: var(--font-display);
+  background: var(--site-bg, #e3e0db);
+  color: var(--site-fg, #3a3531);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+* { box-sizing: border-box; }
+html { background: var(--site-bg, #e3e0db); }
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--site-bg-radial, var(--site-bg, #e3e0db));
+  color: var(--site-fg, #3a3531);
+}
+html.fg-canvas {
+  color-scheme: dark;
+  background: var(--fg-canvas, #171719);
+  color: var(--fg-text-primary, #e7e7e9);
+}
+html.fg-canvas body {
+  background: radial-gradient(ellipse at 78% -10%, rgba(91, 72, 60, 0.16), transparent 36%), var(--fg-canvas, #171719);
+  color: var(--fg-text-primary, #e7e7e9);
+}
 a { color:inherit; text-decoration:none; }
 button { font:inherit; }
 /* The header contributes no height on immersive routes (it is not rendered),
@@ -24,15 +171,6 @@ button { font:inherit; }
    Keep it equal to INDICATOR_PAD_X in components/SiteShell.vue; the negative
    margin cancels the padding so the tab text does not shift. */
 .topnav { position:relative; display:flex; align-items:center; gap:30px; height:100%; padding:0 14px; margin:0 -14px; }.topnav a { font-size:14px; color:var(--fg-text-secondary, #9999a2); height:100%; display:flex; align-items:center; position:relative; z-index:2; transition:color .2s; }.topnav a:hover,.topnav a.active { color:var(--fg-text-primary, #e7e7e9); }
-.goo-indicator { position:absolute; inset:0; z-index:0; pointer-events:none; }
-.goo-defs { position:absolute; width:0; height:0; overflow:hidden; }
-.goo-clip { position:absolute; left:0; right:0; top:50%; transform:translateY(-50%); border-radius:999px; overflow:hidden; clip-path:inset(0 round 999px); pointer-events:none; }
-.goo-liquid { position:absolute; inset:0; opacity:0; transition:opacity .3s ease; }
-.goo-indicator.is-switching .goo-liquid { opacity:1; }
-.goo-blob { position:absolute; top:50%; border-radius:999px; background:var(--fg-accent-light-3, #f89155); transform:translateY(-50%); transition:left .5s cubic-bezier(.22,1,.36,1), width .5s cubic-bezier(.22,1,.36,1); }
-.goo-blob--tail { transition-duration:.75s; transition-delay:.12s; }
-.goo-surface { position:absolute; top:50%; transform:translateY(-50%); --fg-instance-radius:999px; border-color:var(--fg-surface-border, rgba(255,255,255,.09)); transition:left .5s cubic-bezier(.22,1,.36,1), width .5s cubic-bezier(.22,1,.36,1); pointer-events:none; }
-@media (prefers-reduced-motion: reduce) { .goo-liquid,.goo-indicator.is-switching .goo-liquid { opacity:0 !important; transition:none; } .goo-blob,.goo-blob--tail,.goo-surface { transition:none; } .goo-blob--tail { display:none; } .goo-liquid { filter:none !important; } }
 .topbar-meta { display:flex; align-items:center; gap:8px; color:var(--fg-text-muted, #85858e); font:14px var(--font-display); letter-spacing:1px; min-width:150px; justify-content:flex-end; margin-left:36px; }.live-dot { width:6px;height:6px;border-radius:50%;background:#59c69c;box-shadow:0 0 10px rgba(89,198,156,.6); }
 .lang-switch { display:flex; align-items:center; border:1px solid var(--fg-surface-border, rgba(255,255,255,.09)); border-radius:99px; overflow:hidden; }.lang-switch button { appearance:none; -webkit-appearance:none; background:transparent; border:0; color:var(--fg-text-secondary, #9999a2); font:14px var(--font-display); letter-spacing:.5px; padding:5px 9px; cursor:pointer; transition:color .2s,background .2s; }.lang-switch button:hover { color:var(--fg-text-primary, #e7e7e9); }.lang-switch button.active { color:var(--fg-canvas, #171719); background:var(--fg-accent-light-3, #f89155); }
 .layout { display:block; }.eyebrow,.breadcrumb,.sample-id,.sample-type,.visual-label,.visual-corner,.preview-kicker,.preview-foot,.theme-category,.count-pill,.principle-number,.phase-meta,.status-label { font:14px var(--font-display); letter-spacing:1.1px; }
@@ -61,12 +199,8 @@ button { font:inherit; }
 .adapter-rules { display:grid; grid-template-columns:1fr; gap:14px; margin-top:16px; }
 .adapter-rules .platform-card p { flex:initial; }
 .site-footer { border-top:1px solid var(--fg-divider, rgba(255,255,255,.08));padding:18px 0 22px;display:flex;justify-content:space-between;color:var(--fg-text-muted, #85858e);font:14px var(--font-display);letter-spacing:1px; }
-/* Element Plus dark adaptation is imported from the theme package. Showcase-only adjustments. */
-.el-drawer__header { margin-bottom:0;padding-bottom:18px; }.el-drawer__body { padding:20px; }.drawer-demo-content h3 { font-size:18px;margin:12px 0 4px;color:var(--fg-text-primary, #e7e7e9); }.drawer-demo-content p { color:var(--fg-text-muted, #85858e);font-size:14px;margin:0 0 18px; }.drawer-node-icon { width:42px;height:42px;border-radius:12px;border:1px solid var(--fg-surface-border, rgba(255,255,255,.09));display:grid;place-items:center;color:var(--fg-accent-light-5, #fab18a);font-size:20px; }.drawer-demo-content .demo-label { margin:15px 0 6px; }.drawer-actions { display:flex;justify-content:flex-end;gap:8px;margin-top:25px; }
-.el-input__wrapper,.el-select__wrapper { min-height:34px; }.el-input__inner { font-size:14px; }.el-textarea__inner { font-size:14px; }.el-select-dropdown__item { font-size:14px; }.el-table { font-size:14px; }.el-table tr { background:transparent!important; }
-/* Follow the theme's palette hook: a hard-coded white wash disappears on the
-   light polar-lavender palette, while --fg-table-row-hover adapts per palette. */
-.el-table__body tr:hover>td.el-table__cell { background:var(--fg-table-row-hover, var(--fg-divider, rgba(255,255,255,.08)))!important; }
+/* Element Plus dark adaptation is imported from the theme package. Showcase-only demo shell adjustments. */
+.drawer-demo-content h3 { font-size:18px;margin:12px 0 4px;color:var(--fg-text-primary, #e7e7e9); }.drawer-demo-content p { color:var(--fg-text-muted, #85858e);font-size:14px;margin:0 0 18px; }.drawer-node-icon { width:42px;height:42px;border-radius:12px;border:1px solid var(--fg-surface-border, rgba(255,255,255,.09));display:grid;place-items:center;color:var(--fg-accent-light-5, #fab18a);font-size:20px; }.drawer-demo-content .demo-label { margin:15px 0 6px; }.drawer-actions { display:flex;justify-content:flex-end;gap:8px;margin-top:25px; }
 .detail-body { display:flex; gap:28px; align-items:flex-start; }
 .theme-components-page .components-hero { padding-bottom:28px; }
 .theme-components-page .components-body { margin-top:8px; scroll-margin-top:96px; }
@@ -95,7 +229,7 @@ button { font:inherit; }
 @media(max-width:560px) { .topbar{height:64px}.brand{min-width:auto}.brand-copy small{display:none}.topnav{gap:12px}.topnav a{font-size:14px}.main-content{padding:0 16px}.page-wrap{padding-top:24px}.hero-copy h1,.detail-hero h1,.docs-hero h1{font-size:42px;letter-spacing:-2.5px}.hero-stats{gap:18px}.hero-stats strong{font-size:18px}.hero-stats span{font-size:14px}.mini-pill{min-width:0;width:55%;padding:0 10px;font-size:14px}.mini-card{width:105px}.principles-strip{grid-template-columns:1fr;gap:15px}.sample-grid{grid-template-columns:1fr}.sample-wide{grid-column:span 1}.platform-grid,.adapter-demo-grid{grid-template-columns:1fr}.architecture-flow{grid-template-columns:1fr;}.architecture-flow>b{transform:rotate(90deg)}.flow-box{min-height:80px}.adapter-row{grid-template-columns:1fr;gap:6px}.roadmap-summary{grid-template-columns:1fr 1fr}.phase-content ul{grid-template-columns:1fr}.next-step-card{align-items:flex-start;flex-direction:column}.site-footer{font-size:14px}.detail-actions{flex-wrap:wrap}.preview-foot{font-size:14px} }
 @media(max-width:380px) { .brand-copy{display:none} }
 
-/* Smiley Sans (得意黑) display headings for the documentation shell. */
+/* Display headings for the documentation shell. */
 .hero-copy h1, .detail-hero h1, .docs-hero h1 {
   font-family: var(--font-display);
   font-weight: 400;
@@ -103,7 +237,7 @@ button { font:inherit; }
 }
 
 /* ==========================================================================
-   Typography scale — Smiley Sans for all UI/body text; DM Mono kept for code.
+   Typography scale — Soft Relief UI font stack and DM Mono for code.
    Rebalanced against the original 8–12px labels (14px floor, code 12px).
    ========================================================================== */
 h1, h2, h3, .display {
@@ -216,7 +350,7 @@ h1, h2, h3, .display {
 .fg-sidebar-label,
 .site-footer { font-size: 14px; }
 
-/* Code stays monospace at 12px even though all UI text uses Smiley Sans. */
+/* Code uses the monospace stack at 12px. */
 pre,
 code,
 kbd,
@@ -357,7 +491,6 @@ button:focus-visible,
 
 /* First gallery sample: bare material card + button examples in a sequential flow. */
 .sample-material-stage { flex-direction: column; align-items: flex-start; gap: 18px; }
-.empty-material-card { width: 100%; max-width: 360px; height: 104px; }
 .button-flow { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 
 /* Class hint shown under each gallery sample. */
@@ -422,13 +555,6 @@ button:focus-visible,
 /* Layer headings inside the sample grid. */
 .sample-group-title { grid-column: 1 / -1; margin: 12px 0 0; padding-bottom: 10px; border-bottom: 1px solid var(--fg-divider, rgba(255,255,255,.08)); color: var(--fg-text-primary, #e7e7e9); font-size: 18px; letter-spacing: -.3px; }
 .sample-group-title:first-child { margin-top: 0; }
-
-/* Scan sample: vertical-scan status card + horizontal-scan Visa card. */
-.scan-showcase { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 20px; }
-.scan-status-card { width: 280px; max-width: 100%; min-height: 92px; display: flex; align-items: center; gap: 12px; }
-.scan-status-copy { flex: 1; display: flex; flex-direction: column; gap: 3px; }
-.scan-status-copy strong { font-size: 14px; }
-.scan-status-copy small { font-size: 12px; }
 
 /* Material page: naming reasons. */
 .material-reasons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 20px; }
@@ -533,7 +659,7 @@ button:focus-visible,
     padding-inline: 8px;
     overflow-x: auto;
   }
-  .topbar:has(:is(.topnav-architecture, .topnav-roadmap).active) .topnav .goo-indicator {
+  .topbar:has(:is(.topnav-architecture, .topnav-roadmap).active) .topnav [data-veyra-goo] {
     display: none;
   }
   .topbar:has(:is(.topnav-architecture, .topnav-roadmap).active) .topnav a.active {

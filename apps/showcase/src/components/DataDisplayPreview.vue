@@ -1,10 +1,42 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, ref } from 'vue'
-import { ElMessage, ElNotification } from 'element-plus'
+import * as flatGlass from '@veyra-ui/theme-flat-glass'
+import * as softRelief from '@veyra-ui/theme-soft-relief'
 import { useI18n } from 'vue-i18n'
 
-defineProps<{ id: string; appearanceClass?: string; mode: 'native' | 'element-plus' }>()
-
+const props = defineProps<{ id: string; softReliefMode?: 'light' | 'dark' }>()
+const ui = computed(() => (props.softReliefMode ? softRelief : flatGlass))
+const {
+  VAlert,
+  VBadge,
+  VBreadcrumb,
+  VBreadcrumbItem,
+  VCheckbox,
+  VCollapse,
+  VCollapseItem,
+  VDescriptions,
+  VDescriptionsItem,
+  VDivider,
+  VEmpty,
+  VInputNumber,
+  VPagination,
+  VProgress,
+  VRadio,
+  VRadioGroup,
+  VResult,
+  VSkeleton,
+  VSkeletonItem,
+  VSlider,
+  VStatistic,
+  VStep,
+  VSteps,
+  VTabPane,
+  VTabs,
+  VTag,
+  VTimeline,
+  VTimelineItem,
+  VTree,
+} = flatGlass
 const { locale } = useI18n()
 const labels = computed(() => locale.value.startsWith('zh')
   ? { online: '在线', inbox: '收件箱', unread: '3 条未读消息', details: '设备详情', location: '位置', room: '客厅', connected: '已连接', synced: '已同步', devices: '设备数', empty: '暂无设备', progress: '同步进度' }
@@ -36,17 +68,17 @@ const panels = computed(() => [
 ])
 
 const alertTypes = ['info', 'success', 'warning', 'error'] as const
-let message: ReturnType<typeof ElMessage> | undefined
-let notification: ReturnType<typeof ElNotification> | undefined
+let message: ReturnType<typeof flatGlass.VMessage> | undefined
+let notification: ReturnType<typeof flatGlass.VNotification> | undefined
 
 function showMessage(): void {
   message?.close()
-  message = ElMessage.success({ message: feedback.value.success, showClose: true })
+  message = ui.value.VMessage.success({ message: feedback.value.success, showClose: true })
 }
 
 function showNotification(): void {
   notification?.close()
-  notification = ElNotification.success({ title: feedback.value.title, message: feedback.value.message, position: 'bottom-right' })
+  notification = ui.value.VNotification.success({ title: feedback.value.title, message: feedback.value.message, position: 'bottom-right' })
 }
 
 onBeforeUnmount(() => {
@@ -59,91 +91,70 @@ onBeforeUnmount(() => {
   <div class="data-display-preview">
     <div v-if="id === 'skeleton'" class="skeleton-preview" aria-hidden="true">
       <div v-for="variant in ['lines', 'leading']" :key="variant" class="fg-surface fg-surface--compact skeleton-surface" :class="`skeleton-surface--${variant}`">
-        <el-skeleton v-if="mode === 'element-plus'" animated>
+        <v-skeleton animated>
           <template #template>
-            <el-skeleton-item v-if="variant === 'leading'" variant="rect" class="fg-skeleton-dot" />
-            <el-skeleton-item v-for="width in variant === 'lines' ? ['42%', '100%', '70%'] : ['72%']" :key="width" class="fg-skeleton-line" :style="{ width }" />
+            <v-skeleton-item v-if="variant === 'leading'" variant="rect" class="fg-skeleton-dot" />
+            <v-skeleton-item v-for="width in variant === 'lines' ? ['42%', '100%', '70%'] : ['72%']" :key="width" class="fg-skeleton-line" :style="{ width }" />
           </template>
-        </el-skeleton>
-        <template v-else>
-          <span v-if="variant === 'leading'" class="fg-skeleton-dot"></span>
-          <span v-for="width in variant === 'lines' ? ['42%', '100%', '70%'] : ['72%']" :key="width" class="fg-skeleton-line" :style="{ width }"></span>
-        </template>
+        </v-skeleton>
       </div>
     </div>
-    <template v-else-if="mode === 'element-plus'">
-      <div v-if="id === 'checkbox'" class="checkbox-preview">
-        <el-checkbox v-model="enabled" :label="controls.notifications" />
-        <el-checkbox :label="controls.offline" disabled />
-      </div>
-      <el-radio-group v-else-if="id === 'radio'" v-model="operationMode">
-        <el-radio value="auto">{{ controls.auto }}</el-radio>
-        <el-radio value="manual">{{ controls.manual }}</el-radio>
-      </el-radio-group>
-      <el-slider v-else-if="id === 'slider'" v-model="brightness" tooltip-class="fg-ep-popper" :aria-label="controls.brightness" />
-      <el-input-number v-else-if="id === 'input-number'" v-model="quantity" :min="1" :max="10" :aria-label="controls.count" />
-      <el-segmented v-else-if="id === 'segmented'" v-model="activePanel" :options="panels" :aria-label="navigation.overview" />
-      <el-result v-else-if="id === 'result'" icon="success" :title="feedback.title" :sub-title="feedback.message" />
-      <el-breadcrumb v-else-if="id === 'breadcrumb'" separator="/">
-        <el-breadcrumb-item><RouterLink to="/themes">{{ controls.themes }}</RouterLink></el-breadcrumb-item>
-        <el-breadcrumb-item>Flat Glass</el-breadcrumb-item>
-      </el-breadcrumb>
-      <div v-else-if="id === 'alert'" class="alert-preview">
-        <el-alert v-for="type in alertTypes" :key="type" :type="type" :title="feedback[type]" show-icon :closable="false" />
-      </div>
-      <el-button v-else-if="id === 'message'" @click="showMessage">{{ feedback.showMessage }}</el-button>
-      <el-button v-else-if="id === 'notification'" @click="showNotification">{{ feedback.showNotification }}</el-button>
-      <el-tree v-else-if="id === 'tree'" :data="devices" node-key="id" highlight-current default-expand-all />
-      <el-pagination v-else-if="id === 'pagination'" :aria-label="navigation.pages" layout="prev, pager, next" :total="80" :page-size="10" :pager-count="5" />
-      <el-steps v-else-if="id === 'steps'" :active="1">
-        <el-step :title="navigation.connect" />
-        <el-step :title="navigation.configure" />
-        <el-step :title="navigation.finish" />
-      </el-steps>
-      <el-tabs v-else-if="id === 'tabs'">
-        <el-tab-pane :label="navigation.overview">{{ labels.room }}</el-tab-pane>
-        <el-tab-pane :label="navigation.activity">{{ labels.synced }}</el-tab-pane>
-      </el-tabs>
-      <el-collapse v-else-if="id === 'collapse'">
-        <el-collapse-item name="device" :title="labels.details">{{ labels.room }}</el-collapse-item>
-      </el-collapse>
-      <el-descriptions v-else-if="id === 'descriptions'" border :column="1">
-        <el-descriptions-item :label="labels.location">{{ labels.room }}</el-descriptions-item>
-      </el-descriptions>
-      <el-progress v-else-if="id === 'progress'" :aria-label="labels.progress" :percentage="64" />
-      <el-timeline v-else-if="id === 'timeline'">
-        <el-timeline-item>{{ labels.connected }}</el-timeline-item>
-        <el-timeline-item>{{ labels.synced }}</el-timeline-item>
-      </el-timeline>
-      <el-statistic v-else-if="id === 'statistic'" :title="labels.devices" :value="24" />
-      <el-empty v-else-if="id === 'empty'" :description="labels.empty" :image-size="48" />
-      <el-card v-else-if="id === 'card'" :class="appearanceClass" :header="labels.connected">{{ labels.room }}</el-card>
-      <el-tag v-else-if="id === 'tag'">{{ labels.online }}</el-tag>
-      <el-badge v-else-if="id === 'badge'" :value="3" :aria-label="labels.unread">{{ labels.inbox }}</el-badge>
-      <div v-else-if="id === 'button'" class="kit-button-variants">
-        <el-button size="small">{{ locale.startsWith('zh') ? '小号' : 'Small' }}</el-button>
-        <el-button type="primary">{{ locale.startsWith('zh') ? '主要' : 'Primary' }}</el-button>
-        <el-button size="large" plain>{{ locale.startsWith('zh') ? '大号' : 'Large' }}</el-button>
-        <el-button disabled>{{ locale.startsWith('zh') ? '禁用' : 'Disabled' }}</el-button>
-        <el-button loading>{{ locale.startsWith('zh') ? '加载中' : 'Loading' }}</el-button>
-      </div>
-      <el-divider v-else-if="id === 'divider'" content-position="left">{{ locale.startsWith('zh') ? '近期活动' : 'Recent activity' }}</el-divider>
-    </template>
-
-    <template v-else>
-      <div v-if="id === 'collapse'" class="fg-collapse">
-        <details><summary>{{ labels.details }}</summary><div>{{ labels.room }}</div></details>
-      </div>
-      <dl v-else-if="id === 'descriptions'" class="fg-descriptions"><div><dt>{{ labels.location }}</dt><dd>{{ labels.room }}</dd></div></dl>
-      <div v-else-if="id === 'progress'" class="progress-preview">
-        <progress class="fg-progress" :aria-label="labels.progress" value="64" max="100">64%</progress><span aria-hidden="true">64%</span>
-      </div>
-      <ol v-else-if="id === 'timeline'" class="fg-timeline"><li>{{ labels.connected }}</li><li>{{ labels.synced }}</li></ol>
-      <div v-else-if="id === 'statistic'" class="fg-stat">{{ labels.devices }} <strong class="fg-stat-value">24</strong></div>
-      <div v-else-if="id === 'empty'" class="fg-state-empty">{{ labels.empty }}</div>
-      <span v-else-if="id === 'tag'" class="fg-tag">{{ labels.online }}</span>
-      <span v-else-if="id === 'badge'">{{ labels.inbox }} <span class="fg-badge" :aria-label="labels.unread">3</span></span>
-    </template>
+    <div v-else-if="id === 'checkbox'" class="checkbox-preview">
+      <v-checkbox v-model="enabled" :label="controls.notifications" />
+      <v-checkbox :label="controls.offline" disabled />
+    </div>
+    <v-radio-group v-else-if="id === 'radio'" v-model="operationMode">
+      <v-radio value="auto">{{ controls.auto }}</v-radio>
+      <v-radio value="manual">{{ controls.manual }}</v-radio>
+    </v-radio-group>
+    <v-slider v-else-if="id === 'slider'" v-model="brightness" :aria-label="controls.brightness" />
+    <v-input-number v-else-if="id === 'input-number'" v-model="quantity" :min="1" :max="10" :aria-label="controls.count" />
+    <component :is="ui.VSegmented" v-else-if="id === 'segmented'" v-model="activePanel" :options="panels" :aria-label="navigation.overview" />
+    <v-result v-else-if="id === 'result'" icon="success" :title="feedback.title" :sub-title="feedback.message" />
+    <v-breadcrumb v-else-if="id === 'breadcrumb'" separator="/">
+      <v-breadcrumb-item><RouterLink to="/themes">{{ controls.themes }}</RouterLink></v-breadcrumb-item>
+      <v-breadcrumb-item>Flat Glass</v-breadcrumb-item>
+    </v-breadcrumb>
+    <div v-else-if="id === 'alert'" class="alert-preview">
+      <v-alert v-for="type in alertTypes" :key="type" :type="type" :title="feedback[type]" show-icon :closable="false" />
+    </div>
+    <component :is="ui.VButton" v-else-if="id === 'message'" @click="showMessage">{{ feedback.showMessage }}</component>
+    <component :is="ui.VButton" v-else-if="id === 'notification'" @click="showNotification">{{ feedback.showNotification }}</component>
+    <v-tree v-else-if="id === 'tree'" :data="devices" node-key="id" highlight-current default-expand-all />
+    <v-pagination v-else-if="id === 'pagination'" :aria-label="navigation.pages" layout="prev, pager, next" :total="80" :page-size="10" :pager-count="5" />
+    <v-steps v-else-if="id === 'steps'" :active="1">
+      <v-step :title="navigation.connect" />
+      <v-step :title="navigation.configure" />
+      <v-step :title="navigation.finish" />
+    </v-steps>
+    <v-tabs v-else-if="id === 'tabs'">
+      <v-tab-pane :label="navigation.overview">{{ labels.room }}</v-tab-pane>
+      <v-tab-pane :label="navigation.activity">{{ labels.synced }}</v-tab-pane>
+    </v-tabs>
+    <v-collapse v-else-if="id === 'collapse'">
+      <v-collapse-item name="device" :title="labels.details">{{ labels.room }}</v-collapse-item>
+    </v-collapse>
+    <v-descriptions v-else-if="id === 'descriptions'" border :column="1">
+      <v-descriptions-item :label="labels.location">{{ labels.room }}</v-descriptions-item>
+    </v-descriptions>
+    <v-progress v-else-if="id === 'progress'" :aria-label="labels.progress" :percentage="64" />
+    <v-timeline v-else-if="id === 'timeline'">
+      <v-timeline-item>{{ labels.connected }}</v-timeline-item>
+      <v-timeline-item>{{ labels.synced }}</v-timeline-item>
+    </v-timeline>
+    <v-statistic v-else-if="id === 'statistic'" :title="labels.devices" :value="24" />
+    <v-empty v-else-if="id === 'empty'" :description="labels.empty" :image-size="48" />
+    <component :is="ui.VCard" v-else-if="id === 'card'" :header="labels.connected">{{ labels.room }}</component>
+    <v-tag v-else-if="id === 'tag'">{{ labels.online }}</v-tag>
+    <v-badge v-else-if="id === 'badge'" :value="3" :aria-label="labels.unread">{{ labels.inbox }}</v-badge>
+    <div v-else-if="id === 'button'" class="kit-button-variants">
+      <component :is="ui.VButton" size="small">{{ locale.startsWith('zh') ? '小号' : 'Small' }}</component>
+      <component :is="ui.VButton" type="primary">{{ locale.startsWith('zh') ? '主要' : 'Primary' }}</component>
+      <component :is="ui.VButton" size="large" plain>{{ locale.startsWith('zh') ? '大号' : 'Large' }}</component>
+      <component :is="ui.VButton" disabled>{{ locale.startsWith('zh') ? '禁用' : 'Disabled' }}</component>
+      <component :is="ui.VButton" loading>{{ locale.startsWith('zh') ? '加载中' : 'Loading' }}</component>
+    </div>
+    <v-divider v-else-if="id === 'divider'" content-position="left">{{ locale.startsWith('zh') ? '近期活动' : 'Recent activity' }}</v-divider>
   </div>
 </template>
 
@@ -154,7 +165,6 @@ onBeforeUnmount(() => {
 .checkbox-preview { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .checkbox-preview :deep(.el-checkbox) { margin: 0; }
 .alert-preview { display: grid; gap: 8px; }
-.progress-preview { display: flex; align-items: center; gap: 12px; }
 .skeleton-preview { display: grid; gap: 14px; }
 .skeleton-surface { width: 100%; max-width: 360px; }
 .skeleton-surface, .skeleton-surface :deep(.el-skeleton) { display: flex; }

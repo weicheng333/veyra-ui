@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
+import { VStatistic } from '@veyra-ui/theme-flat-glass'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'
 import ShowcaseReferences from './ShowcaseReferences.vue'
 const { locale } = useI18n()
@@ -16,7 +17,7 @@ const copy = (cn: string, en: string) => locale.value === 'zh-CN' ? cn : en
       </template>
     </MaterialShowcaseContainer>
     <MaterialShowcaseContainer as="section" data-spec-group="glass-panel">
-      <div class="fg-panel fg-stack"><strong>Glass Panel</strong><ElStatistic :title="copy('在线设备', 'Online devices')" :value="2" /></div>
+      <div class="fg-panel fg-stack"><strong>Glass Panel</strong><VStatistic :title="copy('在线设备', 'Online devices')" :value="2" /></div>
       <template #spec>
         <p>{{ copy('使用 .fg-panel 承载汇总数据，用 Element Plus Statistic 表达数值。', 'Use .fg-panel to contain a summary and Element Plus Statistic to present its value.') }}</p>
         <ShowcaseReferences :components="['statistic']" :materials="['surface']" :foundations="['grid']" />

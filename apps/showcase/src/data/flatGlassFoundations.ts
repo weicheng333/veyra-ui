@@ -1,15 +1,3 @@
-export const foundationModules = [
-  ['colors', '颜色', 'Colors'],
-  ['typography', '排版', 'Typography'],
-  ['icons', '图标', 'Iconography'],
-  ['spacing', '间距与尺寸', 'Spacing & Sizing'],
-  ['radius', '圆角与形状', 'Radius & Shapes'],
-  ['borders', '边框与阴影', 'Borders & Shadows'],
-  ['effects', '视觉效果', 'Effects'],
-  ['grid', '布局与栅格', 'Layout & Grid'],
-  ['motion', '动效', 'Motion'],
-] as const
-
 export const colorGroups = [
   {
     id: 'accent', title: ['品牌主色', 'Brand / Accent'],
@@ -55,6 +43,49 @@ export const colorGroups = [
   },
 ] as const
 
+export const softReliefColorGroups = [
+  {
+    id: 'accent', title: ['品牌主色与轮廓光', 'Accent & Contour Lumen'],
+    colors: [
+      ['--accent', '交互强调色', 'Interactive accent'],
+      ['--lk-glow', '物理轮廓光色', 'Contour glow'],
+      ['--el-color-primary-light-3', '浅色 3 · 悬停映射', 'Light 3 · Hover mapping'],
+      ['--el-color-primary-light-5', '浅色 5', 'Light 5'],
+      ['--el-color-primary-light-7', '浅色 7 · 轻染色', 'Light 7 · Tint'],
+      ['--el-color-primary-dark-2', '深色 2 · 按压映射', 'Dark 2 · Active mapping'],
+      ['--lk-edge', '焦点光环色', 'Focus rim color'],
+    ],
+  },
+  {
+    id: 'semantic', title: ['语义状态', 'Semantic Colors'],
+    colors: [
+      ['--el-color-success', '成功', 'Success'],
+      ['--el-color-warning', '提示', 'Warning'],
+      ['--el-color-danger', '错误', 'Danger'],
+      ['--el-color-info', '信息', 'Info'],
+    ],
+  },
+  {
+    id: 'surface', title: ['画布与表面层级', 'Canvas & Surface Hierarchy'],
+    colors: [
+      ['--bg', '画布', 'Canvas'],
+      ['--lk-panel', '实色面板 / 浮层', 'Solid panel / Popper'],
+      ['--surface', '柔和表面', 'Soft surface'],
+      ['--soft', '浅填充 / 轨道底色', 'Soft fill / Track'],
+      ['--el-mask-color', '浮层遮罩', 'Overlay mask'],
+    ],
+  },
+  {
+    id: 'text', title: ['文字与边界', 'Text & Border'],
+    colors: [
+      ['--fg', '主文字', 'Text primary'],
+      ['--muted', '次级弱化文字', 'Muted text'],
+      ['--strong-line', '控件强边框', 'Control border'],
+      ['--line', '发丝分隔线', 'Hairline divider'],
+    ],
+  },
+] as const
+
 export const typeRoles = [
   ['display', 'Display'], ['h1', 'H1'], ['h2', 'H2'], ['h3', 'H3'],
   ['body-lg', 'Body LG'], ['body', 'Body'], ['small', 'Small'], ['caption', 'Caption'],
@@ -66,6 +97,7 @@ export const typeToken = (role: TypeRole, property: typeof typeProperties[number
 const coreSpacingSteps = ['1', '2', '3', '4', '5', '6', '8']
 export const coreSpacingTokens = coreSpacingSteps.map(step => `--uds-space-${step}`)
 export const spacingTokens = [...coreSpacingSteps, '10'].map(step => `--fg-space-${step}`)
+export const softReliefSpacingTokens = [...coreSpacingTokens, '--sr-space-10']
 export const densityRoles = [
   ['compact', 'small', '紧凑', 'Compact'],
   ['standard', 'default', '标准', 'Standard'],
@@ -84,32 +116,28 @@ export const borderSamples = [
   ['--fg-focus-light', '聚焦描边', 'Focus ring'],
 ] as const
 
-export const shadowSamples = [
-  ['--fg-popper-shadow', '短时浮层', 'Popper lift', '菜单与短时提示', 'Menus and brief feedback'],
+export const softReliefBorderSamples = [
+  ['--line', '分隔线 / 发丝边', 'Divider / Hairline'],
+  ['--strong-line', '控件边界', 'Control boundary'],
+  ['--lk-edge', '2px 焦点轮廓', '2px focus rim'],
 ] as const
-
-export const effectSamples = [
-  ['gradient', '--fg-accent-gradient', '强调渐变', 'Accent gradient', '强调片段', 'Accent details'],
-  ['tint', '--fg-accent-soft', '半透明叠色', 'Translucent tint', '轻量选中反馈', 'Quiet selected states'],
-  ['glow', '--fg-canvas-glow', '画布光晕', 'Canvas glow', '背景环境光', 'Ambient canvas light'],
-  ['opacity', '--uds-state-disabled-opacity', '透明度', 'Opacity', '减弱非活动内容', 'Subdue inactive content'],
-  ['mask', '--fg-overlay-mask', '浮层遮罩', 'Overlay mask', '弱化浮层背后的页面', 'Dim content behind an overlay'],
-] as const
-
-export const layoutTokens = [
-  '--fg-container-max', '--fg-page-pad-x', '--fg-space-5', '--fg-grid-gap',
-  '--fg-stack-gap', '--fg-flow-gap', '--fg-section-gap',
-]
-export const motionTokens = ['--uds-motion-fast', '--uds-motion-standard', '--uds-easing-standard'] as const
 
 export const foundationTokens = [...new Set([
   ...colorGroups.flatMap(group => group.colors.map(([token]) => token)),
-  '--uds-font-family-ui', ...typeRoles.flatMap(([role]) => typeProperties.map(property => typeToken(role, property))),
+  '--uds-font-family-ui', '--fg-accent-gradient', '--fg-canvas-glow', '--fg-focus-halo',
+  ...typeRoles.flatMap(([role]) => typeProperties.map(property => typeToken(role, property))),
   ...spacingTokens, ...coreSpacingTokens,
   ...densityRoles.flatMap(([role]) => densityProperties.map(property => `--uds-${property}-${role}`)),
   ...radiusRoles.map(([role]) => `--fg-radius-${role}`),
-  ...borderSamples.map(([token]) => token), ...shadowSamples.map(([token]) => token),
-  ...effectSamples.map(([, token]) => token),
-  '--fg-focus-halo',
-  ...layoutTokens, ...motionTokens,
+  ...borderSamples.map(([token]) => token),
+])]
+
+export const softReliefFoundationTokens = [...new Set([
+  ...softReliefColorGroups.flatMap(group => group.colors.map(([token]) => token)),
+  '--sans', '--brand-font', '--mono', '--lk-raised', '--lk-well',
+  ...typeRoles.flatMap(([role]) => typeProperties.map(property => typeToken(role, property))),
+  ...softReliefSpacingTokens,
+  ...densityRoles.flatMap(([role]) => densityProperties.map(property => `--uds-${property}-${role}`)),
+  ...radiusRoles.map(([role]) => `--sr-radius-${role}`),
+  ...softReliefBorderSamples.map(([token]) => token),
 ])]

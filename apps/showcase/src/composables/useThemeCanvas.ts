@@ -30,22 +30,20 @@ export const PALETTE_STORAGE_KEY = 'veyra:palette'
 export const isThemePalette = (value: string | null): value is ThemePalette =>
   value !== null && THEME_PALETTES.includes(value as ThemePalette)
 
-/**
- * Paint the palette. `smoked` is the V5 default, so it is expressed by removing
- * the attribute; the glass layers then resolve from the :root variables.
- *
- * The attribute has to sit on `<html>` (not a subtree): the glass background is
- * composed from `:root` variables, and overlays teleport to `<body>`.
- */
+/** Theme family and palette live on html so teleported overlays inherit them. */
 export function applyThemePalette(value: ThemePalette): void {
   const root = document.documentElement
-  if (value === 'smoked') delete root.dataset.palette
-  else root.dataset.palette = value
+  root.dataset.veyraTheme = 'flat-glass'
+  root.dataset.theme = value
 }
 
 /** Drop the palette back to the default, in the DOM and in storage. */
 export function resetThemePalette(): void {
-  delete document.documentElement.dataset.palette
+  const root = document.documentElement
+  if (root.dataset.veyraTheme === 'flat-glass') {
+    delete root.dataset.veyraTheme
+    delete root.dataset.theme
+  }
   try {
     localStorage.removeItem(PALETTE_STORAGE_KEY)
   } catch {

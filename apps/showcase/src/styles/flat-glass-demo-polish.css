@@ -1,0 +1,65 @@
+/* Theme-specific Showcase polish. No layout or component API changes. */
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example {
+  background: var(--fg-surface-base);
+  border-color: var(--fg-code-border);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg-text-primary) 7%, transparent);
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example-heading {
+  color: var(--fg-text-primary);
+  background: var(--fg-code-head-bg);
+  border-radius: 11px 11px 0 0;
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example-preview {
+  background: var(--fg-surface-deep);
+  border-radius: 0 0 11px 11px;
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .code-block {
+  --cb-bg: var(--fg-code-bg);
+  --cb-fg: var(--fg-code-text);
+  --cb-muted: var(--fg-text-secondary);
+  --cb-line: var(--fg-code-border);
+  --cb-accent: var(--fg-accent-light-5);
+  background: var(--fg-code-bg);
+  border-color: var(--fg-code-border);
+  color: var(--fg-code-text);
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .code-head {
+  --cb-bg: var(--fg-code-bg);
+  --cb-fg: var(--fg-code-text);
+  --cb-muted: var(--fg-text-secondary);
+  --cb-line: var(--fg-code-border);
+  --cb-accent: var(--fg-accent-light-5);
+  background: var(--fg-code-head-bg);
+  box-shadow: none;
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .code-block pre {
+  font-size: 13px;
+  line-height: 1.75;
+  tab-size: 2;
+  font-variant-ligatures: none;
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .code-copy {
+  background: color-mix(in srgb, var(--fg-code-text) 8%, var(--fg-code-bg));
+  color: var(--fg-accent-light-5);
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .code-copy:hover {
+  background: color-mix(in srgb, var(--fg-code-text) 14%, var(--fg-code-bg));
+  color: var(--fg-code-text);
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .code-copy:focus-visible {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 2px;
+}
+
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .code-block code::selection {
+  background: color-mix(in srgb, var(--cb-accent) 28%, transparent);
+  color: var(--cb-fg);
+}

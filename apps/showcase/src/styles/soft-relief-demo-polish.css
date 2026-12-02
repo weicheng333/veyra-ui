@@ -1,0 +1,78 @@
+/* Theme-specific Showcase polish. No layout or component API changes. */
+/* Excluded page: Appearance Mode. */
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .showcase-example {
+  background: var(--lk-raised);
+  border-color: var(--line);
+  box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg) 4%, var(--surface)), 0 4px 10px color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .showcase-example-heading {
+  color: var(--fg);
+  background: var(--lk-raised);
+  border-radius: 11px 11px 0 0;
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .showcase-example-preview {
+  background: var(--lk-panel);
+  border-radius: 0 0 11px 11px;
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .showcase-example-preview {
+  box-shadow: inset 0 2px 5px color-mix(in srgb, var(--fg) 5%, transparent);
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .code-block {
+  --cb-bg: var(--lk-well);
+  --cb-fg: var(--fg);
+  --cb-muted: var(--muted);
+  --cb-line: var(--line);
+  --cb-accent: var(--accent);
+  background: var(--lk-well);
+  border-color: var(--line);
+  color: var(--fg);
+  box-shadow: inset 0 2px 5px color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .code-head {
+  --cb-bg: var(--lk-well);
+  --cb-fg: var(--fg);
+  --cb-muted: var(--muted);
+  --cb-line: var(--line);
+  --cb-accent: var(--accent);
+  background: var(--lk-raised);
+  box-shadow: none;
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .code-block pre {
+  font-size: 13px;
+  line-height: 1.75;
+  tab-size: 2;
+  font-variant-ligatures: none;
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .code-copy {
+  background: var(--lk-raised);
+  color: var(--accent);
+  box-shadow: 0 2px 4px color-mix(in srgb, var(--fg) 10%, transparent);
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .code-copy:hover {
+  background: var(--lk-panel);
+  color: var(--fg);
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .code-tab.active {
+  background: var(--lk-panel);
+  color: var(--fg);
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .code-copy:focus-visible {
+  outline: 2px solid var(--cb-accent);
+  outline-offset: 2px;
+}
+
+html[data-veyra-theme="soft-relief"] [data-detail-anchor]:not([data-detail-anchor="components-theme-switch"]) .code-block code::selection {
+  background: color-mix(in srgb, var(--cb-accent) 28%, transparent);
+  color: var(--cb-fg);
+}

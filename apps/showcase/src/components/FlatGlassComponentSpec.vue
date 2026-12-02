@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { TopRight } from '@element-plus/icons-vue'
+import { VIcon } from '@veyra-ui/theme-flat-glass'
 import catalog from '../data/flatGlassShowcase.json'
 import { getSubcategoryLabel } from '../data/themeTaxonomy'
 import { appearanceLabel, componentAppearance } from '../data/componentAppearances'
@@ -148,7 +149,7 @@ const adapterLabel = computed(() => {
     <p v-if="id === 'card'">{{ copy('Card 是静态内容容器。需要操作时，在内容或页脚放置真实按钮或链接。', 'Card is a static container. Use a real button or link in its content or footer for actions.') }}</p>
     <ul v-if="spec?.rules?.length"><li v-for="rule in spec.rules" :key="rule">{{ rule }}</li></ul>
     <p v-if="spec?.paletteScopeWarning">{{ spec.paletteScopeWarning }}</p>
-    <a :href="entry.href" target="_blank" rel="noopener noreferrer">Element Plus · {{ entry.name }} <ElIcon aria-hidden="true"><TopRight /></ElIcon></a>
+    <a :href="entry.href" target="_blank" rel="noopener noreferrer">Element Plus · {{ entry.name }} <VIcon aria-hidden="true"><TopRight /></VIcon></a>
   </div>
 </template>
 

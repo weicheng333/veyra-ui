@@ -1,36 +1,11 @@
-<template>
-  <span
-    class="goo-indicator"
-    :class="{ 'is-switching': switching }"
-    aria-hidden="true"
-  >
-    <svg class="goo-defs" aria-hidden="true" focusable="false">
-      <defs>
-        <filter :id="filterId" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur" />
-          <feColorMatrix
-            in="blur"
-            mode="matrix"
-            values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 18 -7"
-            result="goo"
-          />
-          <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-        </filter>
-      </defs>
-    </svg>
-    <span class="goo-clip" :style="clipStyle">
-      <span class="goo-liquid" :style="liquidStyle">
-        <span class="goo-blob" :style="blobStyle"></span>
-        <span class="goo-blob goo-blob--tail" :style="blobStyle"></span>
-      </span>
-    </span>
-    <span class="goo-surface fg-glass" :style="geoStyle"></span>
-  </span>
-</template>
-
 <script setup lang="ts">
-import { computed, useId } from 'vue'
+import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { mountGooIndicator } from '@veyra-ui/effects/goo-indicator'
+import '@veyra-ui/effects/goo-indicator.css'
+import { THEME_CAPABILITY_PRESETS } from '@veyra-ui/theme-flat-glass/capabilities'
 
+// Thin Vue adapter: the indicator itself is the shared capability
+// `interaction-motion.micro.goo-indicator`, configured by the Flat Glass theme preset.
 const props = withDefaults(
   defineProps<{
     left?: number
@@ -46,25 +21,23 @@ const props = withDefaults(
   },
 )
 
-const filterId = `goo-${useId()}`
+const root = ref<HTMLElement>()
+let handle: ReturnType<typeof mountGooIndicator> | undefined
+const preset = () => THEME_CAPABILITY_PRESETS['interaction-motion.micro.goo-indicator'] ?? {}
 
-const geoStyle = computed(() => ({
-  left: `${props.left}px`,
-  width: `${props.width}px`,
-  height: `${props.height}px`,
-}))
+onMounted(() => {
+  if (!root.value) return
+  handle = mountGooIndicator(root.value, { ...preset(), height: props.height })
+  handle.setGeometry({ left: props.left, width: props.width })
+  handle.setSwitching(props.switching)
+})
 
-const liquidStyle = computed(() => ({ filter: `url(#${filterId})` }))
-
-// The back liquid is inset on every side relative to the glass pill: it reads
-// as a smaller layer behind the surface and never peeks past the pill edge.
-const blobStyle = computed(() => ({
-  left: `${props.left + 2}px`,
-  width: `${Math.max(props.width - 4, 0)}px`,
-  height: `${Math.max(props.height - 4, 0)}px`,
-}))
-
-// The clipping frame matches the inset liquid so the goo filter output cannot
-// spill above or below the smoked-glass surface.
-const clipStyle = computed(() => ({ height: `${Math.max(props.height - 4, 0)}px` }))
+watch(() => [props.left, props.width], () => handle?.setGeometry({ left: props.left, width: props.width }))
+watch(() => props.switching, on => handle?.setSwitching(on))
+watch(() => props.height, height => handle?.updateConfig?.({ height }))
+onBeforeUnmount(() => handle?.())
 </script>
+
+<template>
+  <span ref="root" />
+</template>

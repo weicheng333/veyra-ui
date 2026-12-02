@@ -1,10 +1,59 @@
 {
   "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@veyra-ui/core/vue": [
+        "../../packages/core/src/vue-wrap.d.mts"
+      ],
+      "@veyra-ui/core/element-plus": [
+        "../../packages/core/src/element-plus.d.mts"
+      ],
+      "@veyra-ui/core/taxonomy": [
+        "../../packages/core/taxonomy/ui-theme-taxonomy.json"
+      ],
+      "@veyra-ui/theme-flat-glass": [
+        "../../packages/theme-flat-glass/src/index.ts"
+      ],
+      "@veyra-ui/theme-flat-glass/capabilities": [
+        "../../packages/theme-flat-glass/dist/capabilities.d.mts"
+      ],
+      "@veyra-ui/theme-flat-glass/capabilities/manifest": [
+        "../../packages/theme-flat-glass/dist/capabilities-manifest.json"
+      ],
+      "@veyra-ui/theme-flat-glass/manifest": [
+        "../../packages/theme-flat-glass/theme-manifest.json"
+      ],
+      "@veyra-ui/theme-flat-glass/tokens": [
+        "../../packages/theme-flat-glass/tokens/theme.tokens.json"
+      ],
+      "@veyra-ui/theme-flat-glass/coverage": [
+        "../../packages/theme-flat-glass/components/coverage.json"
+      ],
+      "@veyra-ui/theme-soft-relief": [
+        "../../packages/theme-soft-relief/src/index.ts"
+      ],
+      "@veyra-ui/theme-soft-relief/engine": [
+        "../../packages/theme-soft-relief/src/lumen-engine.d.mts"
+      ],
+      "@veyra-ui/theme-soft-relief/capabilities": [
+        "../../packages/theme-soft-relief/dist/capabilities.d.mts"
+      ],
+      "@veyra-ui/theme-soft-relief/capabilities/manifest": [
+        "../../packages/theme-soft-relief/dist/capabilities-manifest.json"
+      ],
+      "@veyra-ui/theme-soft-relief/manifest": [
+        "../../packages/theme-soft-relief/theme-manifest.json"
+      ]
+    }
+  },
   "include": [
     "src/**/*.ts",
     "src/**/*.vue"
   ],
   "exclude": [
-    "vite.config.ts"
+    "vite.config.ts",
+    "src/components/official/upstream/**",
+    "src/components/official/generated/**"
   ]
 }

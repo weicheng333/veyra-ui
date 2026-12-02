@@ -47,7 +47,7 @@
   {
     "id": "layout",
     "name": "Layout",
-    "category": "layout",
+    "category": "basic",
     "href": "https://element-plus.org/en-US/component/layout",
     "kind": "component",
     "anatomy": "Row holding a column with adjustable span offset",
@@ -56,7 +56,7 @@
   {
     "id": "layout-container",
     "name": "Layout Container",
-    "category": "layout",
+    "category": "basic",
     "href": "https://element-plus.org/en-US/component/container",
     "kind": "component",
     "anatomy": "Header, main content and footer regions",
@@ -65,7 +65,7 @@
   {
     "id": "space",
     "name": "Space",
-    "category": "layout",
+    "category": "basic",
     "href": "https://element-plus.org/en-US/component/space",
     "kind": "component",
     "anatomy": "Items in a horizontal or vertical flow",
@@ -74,7 +74,7 @@
   {
     "id": "scrollbar",
     "name": "Scrollbar",
-    "category": "layout",
+    "category": "basic",
     "href": "https://element-plus.org/en-US/component/scrollbar",
     "kind": "component",
     "anatomy": "Scrollable viewport, rail and thumb",
@@ -83,7 +83,7 @@
   {
     "id": "splitter",
     "name": "Splitter",
-    "category": "layout",
+    "category": "basic",
     "href": "https://element-plus.org/en-US/component/splitter",
     "kind": "component",
     "anatomy": "Panels and draggable separator",
@@ -92,7 +92,7 @@
   {
     "id": "divider",
     "name": "Divider",
-    "category": "layout",
+    "category": "others",
     "href": "https://element-plus.org/en-US/component/divider",
     "kind": "component",
     "anatomy": "Separator with a label slot and content alignment",
@@ -119,7 +119,7 @@
   {
     "id": "auto-complete",
     "name": "Autocomplete",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/autocomplete",
     "kind": "component",
     "anatomy": "Input, suggestions popper and option",
@@ -128,7 +128,7 @@
   {
     "id": "cascader",
     "name": "Cascader",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/cascader",
     "kind": "component",
     "anatomy": "Trigger, levels of options and selection",
@@ -137,7 +137,7 @@
   {
     "id": "checkbox",
     "name": "Checkbox",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/checkbox",
     "kind": "component",
     "anatomy": "Indicator and label",
@@ -146,7 +146,7 @@
   {
     "id": "color-picker-panel",
     "name": "Color Picker Panel",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/color-picker-panel",
     "kind": "component",
     "anatomy": "Color selector and channel input",
@@ -155,7 +155,7 @@
   {
     "id": "color-picker",
     "name": "Color Picker",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/color-picker",
     "kind": "component",
     "anatomy": "Trigger swatch and color panel",
@@ -164,7 +164,7 @@
   {
     "id": "date-picker-panel",
     "name": "Date Picker Panel",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/date-picker-panel",
     "kind": "component",
     "anatomy": "Month controls, weekdays and day grid",
@@ -173,7 +173,7 @@
   {
     "id": "date-picker",
     "name": "Date Picker",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/date-picker",
     "kind": "component",
     "anatomy": "Trigger, calendar popper and day",
@@ -182,7 +182,7 @@
   {
     "id": "datetime-picker",
     "name": "DateTime Picker",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/datetime-picker",
     "kind": "component",
     "anatomy": "Date grid, time field and confirmation",
@@ -200,7 +200,7 @@
   {
     "id": "input",
     "name": "Input",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/input",
     "kind": "component",
     "anatomy": "Input wrapper, editable control and label",
@@ -209,7 +209,7 @@
   {
     "id": "input-number",
     "name": "Input Number",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/input-number",
     "kind": "component",
     "anatomy": "Numeric field and increment controls",
@@ -218,7 +218,7 @@
   {
     "id": "input-tag",
     "name": "Input Tag",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/input-tag",
     "kind": "component",
     "anatomy": "Tag list, text field and remove action",
@@ -227,7 +227,7 @@
   {
     "id": "input-otp",
     "name": "Input OTP",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/input-otp",
     "kind": "component",
     "anatomy": "Ordered code cells",
@@ -236,7 +236,7 @@
   {
     "id": "mention",
     "name": "Mention",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/mention",
     "kind": "component",
     "anatomy": "Text field, suggestion list and options",
@@ -245,7 +245,7 @@
   {
     "id": "radio",
     "name": "Radio",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/radio",
     "kind": "component",
     "anatomy": "Mutually exclusive indicators and labels",
@@ -254,7 +254,7 @@
   {
     "id": "rate",
     "name": "Rate",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/rate",
     "kind": "component",
     "anatomy": "Rating marks and selected value",
@@ -263,7 +263,7 @@
   {
     "id": "select",
     "name": "Select",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/select",
     "kind": "component",
     "anatomy": "Inset trigger, option list and selection",
@@ -272,7 +272,7 @@
   {
     "id": "virtualized-select",
     "name": "Virtualized Select",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/select-v2",
     "kind": "component",
     "anatomy": "Trigger and virtualized option viewport",
@@ -281,7 +281,7 @@
   {
     "id": "slider",
     "name": "Slider",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/slider",
     "kind": "component",
     "anatomy": "Track, thumb and value tooltip",
@@ -290,7 +290,7 @@
   {
     "id": "switch",
     "name": "Switch",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/switch",
     "kind": "component",
     "anatomy": "Track, thumb and state label",
@@ -299,7 +299,7 @@
   {
     "id": "time-picker",
     "name": "Time Picker",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/time-picker",
     "kind": "component",
     "anatomy": "Trigger, time scroller and confirmation",
@@ -308,7 +308,7 @@
   {
     "id": "time-select",
     "name": "Time Select",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/time-select",
     "kind": "component",
     "anatomy": "Trigger and discrete time options",
@@ -317,7 +317,7 @@
   {
     "id": "transfer",
     "name": "Transfer",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/transfer",
     "kind": "component",
     "anatomy": "Available and selected lists with move actions",
@@ -326,7 +326,7 @@
   {
     "id": "tree-select",
     "name": "TreeSelect",
-    "category": "selection",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/tree-select",
     "kind": "component",
     "anatomy": "Trigger and hierarchical options",
@@ -335,7 +335,7 @@
   {
     "id": "upload",
     "name": "Upload",
-    "category": "input",
+    "category": "form",
     "href": "https://element-plus.org/en-US/component/upload",
     "kind": "component",
     "anatomy": "File-selection action and local file list",
@@ -344,7 +344,7 @@
   {
     "id": "avatar",
     "name": "Avatar",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/avatar",
     "kind": "component",
     "anatomy": "Avatar surface and initials",
@@ -353,7 +353,7 @@
   {
     "id": "badge",
     "name": "Badge",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/badge",
     "kind": "component",
     "anatomy": "Host content and count bubble",
@@ -362,7 +362,7 @@
   {
     "id": "calendar",
     "name": "Calendar",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/calendar",
     "kind": "component",
     "anatomy": "Month toolbar and date grid",
@@ -371,7 +371,7 @@
   {
     "id": "card",
     "name": "Card",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/card",
     "kind": "component",
     "anatomy": "Header, body and independent glass surface",
@@ -380,7 +380,7 @@
   {
     "id": "carousel",
     "name": "Carousel",
-    "category": "media",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/carousel",
     "kind": "component",
     "anatomy": "Viewport, content slides and controls",
@@ -389,7 +389,7 @@
   {
     "id": "collapse",
     "name": "Collapse",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/collapse",
     "kind": "component",
     "anatomy": "Expandable headers and details areas",
@@ -398,7 +398,7 @@
   {
     "id": "descriptions",
     "name": "Descriptions",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/descriptions",
     "kind": "component",
     "anatomy": "Labeled rows and values",
@@ -407,7 +407,7 @@
   {
     "id": "empty",
     "name": "Empty",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/empty",
     "kind": "component",
     "anatomy": "Empty-state indicator and description",
@@ -416,7 +416,7 @@
   {
     "id": "image",
     "name": "Image",
-    "category": "media",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/image",
     "kind": "component",
     "anatomy": "Image container and media",
@@ -425,7 +425,7 @@
   {
     "id": "infinite-scroll",
     "name": "Infinite Scroll",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/infinite-scroll",
     "kind": "behavior",
     "anatomy": "Scrollable region, visible items and end-reached handler",
@@ -434,7 +434,7 @@
   {
     "id": "progress",
     "name": "Progress",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/progress",
     "kind": "component",
     "anatomy": "Track, filled indicator and value",
@@ -443,7 +443,7 @@
   {
     "id": "result",
     "name": "Result",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/result",
     "kind": "component",
     "anatomy": "Status icon, title and supporting text",
@@ -452,7 +452,7 @@
   {
     "id": "skeleton",
     "name": "Skeleton",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/skeleton",
     "kind": "component",
     "anatomy": "Text and leading placeholder shapes",
@@ -461,7 +461,7 @@
   {
     "id": "table",
     "name": "Table",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/table",
     "kind": "component",
     "anatomy": "Header, sortable column and data rows",
@@ -470,7 +470,7 @@
   {
     "id": "virtualized-table",
     "name": "Virtualized Table",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/table-v2",
     "kind": "component",
     "anatomy": "Column headers and bounded scrolling rows",
@@ -479,7 +479,7 @@
   {
     "id": "tag",
     "name": "Tag",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/tag",
     "kind": "component",
     "anatomy": "Status label and background",
@@ -488,7 +488,7 @@
   {
     "id": "timeline",
     "name": "Timeline",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/timeline",
     "kind": "component",
     "anatomy": "Milestone markers, line and content",
@@ -497,7 +497,7 @@
   {
     "id": "tree",
     "name": "Tree",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/tree",
     "kind": "component",
     "anatomy": "Expandable nodes, children and current row",
@@ -506,7 +506,7 @@
   {
     "id": "virtualized-tree",
     "name": "Virtualized Tree",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/tree-v2",
     "kind": "component",
     "anatomy": "Bounded viewport and virtualized nodes",
@@ -515,7 +515,7 @@
   {
     "id": "statistic",
     "name": "Statistic",
-    "category": "data-display",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/statistic",
     "kind": "component",
     "anatomy": "Label and number",
@@ -605,7 +605,7 @@
   {
     "id": "pagination",
     "name": "Pagination",
-    "category": "navigation",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/pagination",
     "kind": "component",
     "anatomy": "Previous and next actions with page numbers",
@@ -614,7 +614,7 @@
   {
     "id": "segmented",
     "name": "Segmented",
-    "category": "navigation",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/segmented",
     "kind": "component",
     "anatomy": "Option labels and selected segment",
@@ -632,7 +632,7 @@
   {
     "id": "dialog",
     "name": "Dialog",
-    "category": "overlay",
+    "category": "feedback",
     "href": "https://element-plus.org/en-US/component/dialog",
     "kind": "component",
     "anatomy": "Trigger, overlay, dialog heading and body",
@@ -641,7 +641,7 @@
   {
     "id": "drawer",
     "name": "Drawer",
-    "category": "overlay",
+    "category": "feedback",
     "href": "https://element-plus.org/en-US/component/drawer",
     "kind": "component",
     "anatomy": "Trigger, side surface, form and actions",
@@ -686,7 +686,7 @@
   {
     "id": "popconfirm",
     "name": "Popconfirm",
-    "category": "overlay",
+    "category": "feedback",
     "href": "https://element-plus.org/en-US/component/popconfirm",
     "kind": "component",
     "anatomy": "Trigger, popper and decision actions",
@@ -695,7 +695,7 @@
   {
     "id": "popover",
     "name": "Popover",
-    "category": "overlay",
+    "category": "feedback",
     "href": "https://element-plus.org/en-US/component/popover",
     "kind": "component",
     "anatomy": "Trigger, short title and content",
@@ -704,7 +704,7 @@
   {
     "id": "tooltip",
     "name": "Tooltip",
-    "category": "overlay",
+    "category": "feedback",
     "href": "https://element-plus.org/en-US/component/tooltip",
     "kind": "component",
     "anatomy": "Trigger, tooltip text and placement arrow",
@@ -713,7 +713,7 @@
   {
     "id": "tour",
     "name": "Tour",
-    "category": "overlay",
+    "category": "data",
     "href": "https://element-plus.org/en-US/component/tour",
     "kind": "component",
     "anatomy": "Trigger and step card",
@@ -722,7 +722,7 @@
   {
     "id": "config-provider",
     "name": "Config Provider",
-    "category": "system",
+    "category": "configuration",
     "href": "https://element-plus.org/en-US/component/config-provider",
     "kind": "behavior",
     "anatomy": "Inherited configuration with a compact action",
@@ -731,7 +731,7 @@
   {
     "id": "watermark",
     "name": "Watermark",
-    "category": "system",
+    "category": "others",
     "href": "https://element-plus.org/en-US/component/watermark",
     "kind": "behavior",
     "anatomy": "Repeated text layer and content region",

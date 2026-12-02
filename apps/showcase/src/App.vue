@@ -1,21 +1,22 @@
 <template>
   <a class="skip-link" href="#main-content">{{ t('a11y.skip') }}</a>
-  <el-config-provider :locale="epLocale">
-    <RouterView v-if="isLanding" />
-    <SiteShell v-else />
-  </el-config-provider>
+  <RouterView v-if="isLanding" />
+  <SiteShell v-else-if="routerReady" />
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
-import { useRoute, RouterView } from 'vue-router'
+import { computed, defineAsyncComponent, ref } from 'vue'
+import { useRoute, useRouter, RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import zhCn from 'element-plus/es/locale/lang/zh-cn'
-import en from 'element-plus/es/locale/lang/en'
-import SiteShell from './components/SiteShell.vue'
 
-const { locale, t } = useI18n()
+const SiteShell = defineAsyncComponent(() => import('./components/SiteShell.vue'))
+
+const { t } = useI18n()
 const route = useRoute()
-const epLocale = computed(() => (locale.value === 'zh-CN' ? zhCn : en))
+const router = useRouter()
+const routerReady = ref(false)
+void router.isReady().then(() => {
+  routerReady.value = true
+})
 const isLanding = computed(() => route.meta.layout === 'landing')
 </script>

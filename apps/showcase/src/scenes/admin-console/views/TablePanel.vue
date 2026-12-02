@@ -10,8 +10,8 @@
       </button>
     </header>
 
-    <el-table :data="rows" size="small" class="panel-table" :border="false">
-      <el-table-column
+    <v-table :data="rows" size="small" class="panel-table" border>
+      <v-table-column
         v-for="column in columns"
         :key="column.key"
         :label="column.label"
@@ -38,12 +38,13 @@
             </span>
           </span>
         </template>
-      </el-table-column>
-    </el-table>
+      </v-table-column>
+    </v-table>
   </section>
 </template>
 
 <script setup lang="ts">
+import { VTable, VTableColumn } from '@veyra-ui/theme-flat-glass'
 import type { TableColumn, TableRow, Tone } from '../types'
 
 defineProps<{
@@ -86,6 +87,10 @@ const toneClass = (tone?: Tone): string =>
   color: var(--fg-text-muted);
 }
 .panel-table {
+  width: min(100%, 680px);
+  margin-inline-start: 14px;
+  max-width: calc(100% - 28px);
+  margin-block-end: 14px;
   font-size: 13px;
 }
 .panel-table :deep(.el-table__cell) {
@@ -94,9 +99,6 @@ const toneClass = (tone?: Tone): string =>
 .panel-table :deep(.cell) {
   padding: 0 14px;
   line-height: 1.45;
-}
-.panel-table :deep(.el-table__inner-wrapper::before) {
-  display: none;
 }
 .cell-actions {
   display: inline-flex;

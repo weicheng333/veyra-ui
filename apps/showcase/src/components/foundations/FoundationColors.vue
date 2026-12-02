@@ -1,69 +1,35 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
-import { Check, CloseBold, CopyDocument, InfoFilled, WarningFilled } from '@element-plus/icons-vue'
-import { ElMessage } from 'element-plus'
+import { Check, CopyDocument } from '@element-plus/icons-vue'
+import { VIcon, VMessage as flatGlassMessage } from '@veyra-ui/theme-flat-glass'
+import { VMessage as softReliefMessage } from '@veyra-ui/theme-soft-relief'
 import FoundationSection from './FoundationSection.vue'
 import MaterialShowcaseContainer from '../MaterialShowcaseContainer.vue'
 import FoundationTokens from './FoundationTokens.vue'
-import { colorGroups } from '../../data/flatGlassFoundations'
+import { colorGroups as fgColorGroups, softReliefColorGroups } from '../../data/flatGlassFoundations'
 import { useFoundationShowcase } from '../../composables/useFoundationShowcase'
+import type { ThemeManifestAsset } from '../../data/themeTaxonomy'
 
-const { copy, values } = useFoundationShowcase()
-const tokens = colorGroups.flatMap(group => group.colors.map(([token]) => token))
+defineProps<{ asset?: ThemeManifestAsset }>()
+
+const { copy, values, themeId } = useFoundationShowcase()
+const isSoft = computed(() => themeId === 'soft-relief')
+const activeGroups = computed(() => (isSoft.value ? softReliefColorGroups : fgColorGroups))
+const tokens = computed(() => activeGroups.value.flatMap(group => group.colors.map(([token]) => token)))
 const swatchId = useId()
-const colorsRoot = ref<HTMLElement>()
-const copyFeedback = ref('')
 const copiedField = ref('')
-const accentApplied = ref(false)
-const statusIcons = {
-  '--fg-status-success': Check,
-  '--fg-status-warning': WarningFilled,
-  '--fg-status-danger': CloseBold,
-  '--fg-accent-cyan': InfoFilled,
-}
+const copyFeedback = ref('')
+
+type Color = [number, number, number, number]
+
 function hexValue(color: Color) {
   const channels = color[3] < 1 ? color : color.slice(0, 3)
   return '#' + channels.map(channel => Math.round(channel * 255).toString(16).padStart(2, '0')).join('')
 }
-const swatches = computed(() => {
-  const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
-  if (!context) return {}
-  const canvas = readColor(context, values.value['--fg-canvas'] ?? '')
-  return Object.fromEntries(tokens.map(token => {
-    const css = values.value[token] ?? ''
-    const color = readColor(context, css)
-    const value = css.startsWith('#') || !color ? css : hexValue(color)
-    // Choose the higher-contrast ink over the composited swatch (including its canvas for alpha).
-    const ink = color && canvas && luminance(over(color, canvas)) > Math.sqrt(0.0525) - 0.05 ? '#000' : '#fff'
-    return [token, { value, ink }]
-  }))
-})
-const contrastGroups = {
-  accent: [['action', '按钮文字 / 主按钮底色', 'Action label / Primary button']],
-  text: [
-    ['primary', '主文字 / 画布', 'Primary text / Canvas'],
-    ['secondary', '次级文字 / 表面', 'Secondary text / Surface'],
-    ['muted', '弱化文字 / 表面', 'Muted text / Surface'],
-  ],
-} as const
-const ratios = ref<Record<string, number>>({})
-const specNotes = {
-  accent: ['主色和深浅色阶映射到 Element Plus 的 --el-color-primary 及其别名。实心主按钮的底色由适配器混合。', 'The accent and its scale map to --el-color-primary and its Element Plus aliases. The adapter mixes the fill for solid primary buttons.'],
-  semantic: ['成功、提示和错误分别用于对应的状态反馈，并配合文字或图标。Element Plus 的 Warning Alert 使用提示色。', 'Pair success, warning and error colors with text or icons. Element Plus warning alerts use the warning token.'],
-  surface: ['画布与表面提供层级。Element Plus 输入框和短浮层使用 --fg-surface-base，遮罩使用 --el-mask-color。', 'Canvas and surface colors establish layers. Element Plus fields and short poppers use --fg-surface-base. The overlay mask uses --el-mask-color.'],
-  text: ['主文字、常规文字与次级文字映射到 Element Plus 的 --el-text-color-*。控件边框映射到 --el-border-color，分隔线使用 --fg-divider。', 'Primary, regular and secondary text map to the Element Plus --el-text-color-* variables. Control borders map to --el-border-color, and dividers use --fg-divider.'],
-} as const
-
-function contrastPairs(group: typeof colorGroups[number]['id']) {
-  return group === 'accent' || group === 'text' ? contrastGroups[group] : []
-}
-
-type Color = [number, number, number, number]
 
 function readColor(context: CanvasRenderingContext2D, css: string): Color | undefined {
-  if (!CSS.supports('color', css)) return
+  if (!css || !CSS.supports('color', css)) return
   context.fillStyle = css
-  // Read the canonical RGBA channels before rasterization can round premultiplied RGB.
   const rgba = /^rgba\((.+)\)$/.exec(context.fillStyle)?.[1]
   if (rgba) {
     const [r, g, b, alpha] = rgba.split(',').map(Number)
@@ -87,29 +53,87 @@ function luminance(color: Color) {
   return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-function readContrast() {
+function contrastRatio(fgColor: Color | undefined, bgColor: Color | undefined): number | undefined {
+  if (!fgColor || !bgColor) return
+  const composed = over(fgColor, bgColor)
+  const l1 = luminance(bgColor)
+  const l2 = luminance(composed)
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05)
+}
+
+const canvasToken = computed(() => isSoft.value ? '--bg' : '--fg-canvas')
+const surfaceToken = computed(() => isSoft.value ? '--lk-panel' : '--fg-surface-base')
+
+const swatches = computed(() => {
   const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
-  if (!context) return
-  const canvas = readColor(context, values.value['--fg-canvas'] ?? '')
-  if (!canvas || canvas[3] !== 1) return
-  const measured: Record<string, number> = {}
-  for (const [id] of [...contrastGroups.accent, ...contrastGroups.text]) {
-    const node = colorsRoot.value?.querySelector('[data-contrast="' + id + '"]')
-    if (!node) continue
-    const style = getComputedStyle(node)
-    const base = readColor(context, style.backgroundColor)
-    const text = readColor(context, style.color)
-    if (!base || !text) continue
-    const background = over(base, canvas)
-    const lum = [luminance(background), luminance(over(text, background))]
-    measured[id] = (Math.max(...lum) + 0.05) / (Math.min(...lum) + 0.05)
-  }
-  ratios.value = measured
+  if (!context) return {}
+  const canvas = readColor(context, values.value[canvasToken.value] ?? '')
+  return Object.fromEntries(tokens.value.map(token => {
+    const css = values.value[token] ?? ''
+    const color = readColor(context, css)
+    const value = css.startsWith('#') || !color ? css : hexValue(color)
+    const ink = color && canvas && luminance(over(color, canvas)) > Math.sqrt(0.0525) - 0.05 ? '#000' : '#fff'
+    return [token, { value, ink }]
+  }))
+})
+
+const contrastGroups = {
+  accent: [['action', '操作文字 / 强调色底', 'Action label / Accent fill']],
+  text: [
+    ['primary', '主文字 / 画布', 'Primary text / Canvas'],
+    ['secondary', '次级文字 / 面板', 'Secondary text / Surface'],
+    ['muted', '弱化文字 / 面板', 'Muted text / Surface'],
+  ],
+} as const
+
+const ratios = computed<Record<string, number>>(() => {
+  const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })
+  if (!context) return {}
+  const canvas = readColor(context, values.value[canvasToken.value] ?? '')
+  const surface = readColor(context, values.value[surfaceToken.value] ?? '')
+  if (!canvas) return {}
+  const bg = surface ? over(surface, canvas) : canvas
+  const accent = readColor(context, values.value[isSoft.value ? '--accent' : '--fg-accent-primary'] ?? '')
+  const textPrimary = readColor(context, values.value[isSoft.value ? '--fg' : '--fg-text-primary'] ?? '')
+  const textSecondary = readColor(context, values.value[isSoft.value ? '--muted' : '--fg-text-secondary'] ?? '')
+  const textMuted = readColor(context, values.value[isSoft.value ? '--muted' : '--fg-text-muted'] ?? '')
+  const whiteInk: Color = [1, 1, 1, 1]
+  const actionInk = isSoft.value
+    ? (readColor(context, values.value['--bg'] ?? '') ?? whiteInk)
+    : whiteInk
+
+  const out: Record<string, number> = {}
+  const actionRatio = accent ? contrastRatio(actionInk, over(accent, canvas)) : undefined
+  const primaryRatio = contrastRatio(textPrimary, canvas)
+  const secondaryRatio = contrastRatio(textSecondary, bg)
+  const mutedRatio = contrastRatio(textMuted, bg)
+  if (actionRatio !== undefined) out.action = actionRatio
+  if (primaryRatio !== undefined) out.primary = primaryRatio
+  if (secondaryRatio !== undefined) out.secondary = secondaryRatio
+  if (mutedRatio !== undefined) out.muted = mutedRatio
+  return out
+})
+
+const specNotes = computed(() => isSoft.value
+  ? {
+      accent: ['--accent 与 Element Plus --el-color-primary 联动；--lk-glow 提供明/暗动态物理轮廓光色（琥珀金 / 靛蓝）。', '--accent maps to --el-color-primary while --lk-glow switches physical rim lighting between Amber Light and Indigo Dark.'],
+      semantic: ['成功、提示、错误与信息色直接采用适配器语义映射，并始终配合文字或图标共同表达状态。', 'Success, warning, danger and info map through the theme adapter and always pair with labels or icons.'],
+      surface: ['--bg 为连续插值画布，--lk-panel 专用于高可读实底面板与浮层，--soft 用于轨道与次级填充。', '--bg provides the interpolated canvas while --lk-panel serves opaque poppers and --soft fills recessed tracks.'],
+      text: ['主文字（--fg）与次级文字（--muted）映射至 --el-text-color-*；--line 用于发丝分隔线，--strong-line 用于控件边框。', 'Primary (--fg) and muted (--muted) text feed --el-text-color-*; --line forms hairlines and --strong-line marks control borders.'],
+    }
+  : {
+      accent: ['主色和深浅色阶映射到 Element Plus 的 --el-color-primary 及其别名。实心主按钮的底色由适配器混合。', 'The accent and its scale map to --el-color-primary and its Element Plus aliases. The adapter mixes the fill for solid primary buttons.'],
+      semantic: ['成功、提示和错误分别用于对应的状态反馈，并配合文字或图标。Element Plus 的 Warning Alert 使用提示色。', 'Pair success, warning and error colors with text or icons. Element Plus warning alerts use the warning token.'],
+      surface: ['画布与表面提供层级。Element Plus 输入框和短浮层使用 --fg-surface-base，遮罩使用 --el-mask-color。', 'Canvas and surface colors establish layers. Element Plus fields and short poppers use --fg-surface-base. The overlay mask uses --el-mask-color.'],
+      text: ['主文字、常规文字与次级文字映射到 Element Plus 的 --el-text-color-*。控件边框映射到 --el-border-color，分隔线使用 --fg-divider。', 'Primary, regular and secondary text map to the Element Plus --el-text-color-* variables. Control borders map to --el-border-color, and dividers use --fg-divider.'],
+    })
+
+function contrastPairs(group: string) {
+  return group === 'accent' || group === 'text' ? contrastGroups[group] : []
 }
 
 watch(values, () => {
   copiedField.value = ''
-  readContrast()
 }, { flush: 'post' })
 
 async function copyColor(field: string, text: string) {
@@ -119,20 +143,23 @@ async function copyColor(field: string, text: string) {
     copyFeedback.value = copy('已复制 ', 'Copied ') + text
   } catch {
     copyFeedback.value = copy('无法访问剪贴板，请手动选择文字。', 'Clipboard unavailable. Select the text to copy it.')
-    ElMessage.warning(copyFeedback.value)
+    const message = isSoft.value ? softReliefMessage : flatGlassMessage
+    message.warning(copyFeedback.value)
   }
 }
 </script>
 
 <template>
-  <FoundationSection id="colors" :title="copy('颜色', 'Colors')" :description="copy('按用途选色。在当前配色中对照主色、状态、表面与文字。', 'Choose by role. Compare accent, status, surface and text in the current palette.')">
-    <div ref="colorsRoot" class="fnd-color-groups">
+  <FoundationSection id="color" :asset="asset" :title="copy('色彩体系', 'Color System')" :description="copy('按用途选色。在当前配色中对照主色、状态、表面与文字，点击色卡可复制色值。', 'Choose by role. Compare accent, status, surface and text tokens in the current palette; click any swatch to copy.')">
+    <div class="fnd-color-groups">
       <p class="sr-only" role="status">{{ copyFeedback }}</p>
       <MaterialShowcaseContainer
-        v-for="group in colorGroups"
+        v-for="group in activeGroups"
         :key="group.id"
         as="div"
         class="fnd-color-group"
+        controls-in-heading
+        :spec-label="copy(group.title[0] + ' CSS 映射', group.title[1] + ' CSS mapping')"
         :data-color-group="group.id"
         :data-spec-group="group.id"
       >
@@ -150,7 +177,7 @@ async function copyColor(field: string, text: string) {
             >
               <span class="fnd-swatch-fill" :style="{ backgroundColor: 'var(' + token + ')', color: swatches[token]?.ink }">
                 <code data-color-value>{{ swatches[token]?.value || '—' }}</code>
-                <ElIcon :size="16" aria-hidden="true"><Check v-if="copiedField === token" /><CopyDocument v-else /></ElIcon>
+                <VIcon :size="16" aria-hidden="true"><Check v-if="copiedField === token" /><CopyDocument v-else /></VIcon>
                 <code :id="swatchId + token" class="fnd-swatch-token">{{ token }}</code>
               </span>
             </button>
@@ -172,34 +199,56 @@ async function copyColor(field: string, text: string) {
                 </dd>
               </div>
             </dl>
-            <p class="fnd-note">{{ copy('按样例的计算颜色和实色底测量。结果适用于默认状态。渐变与玻璃需要按实际背景复核。', 'Measured from sample styles over solid fills in the default state. Review gradients and glass against their actual backgrounds.') }} <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG AA · 4.5:1</a></p>
+            <p class="fnd-note">{{ copy('按实时解析颜色和实色底测算，适用默认阅读状态。', 'Measured from live resolved theme tokens against solid surfaces.') }} <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG AA · 4.5:1</a></p>
           </template>
-          <p>{{ copy(specNotes[group.id][0], specNotes[group.id][1]) }}</p>
+          <p>{{ copy(specNotes[group.id as keyof typeof specNotes][0], specNotes[group.id as keyof typeof specNotes][1]) }}</p>
           <FoundationTokens :title="copy(group.title[0] + ' CSS 映射', group.title[1] + ' CSS mapping')" :tokens="group.colors.map(([token]) => token)" />
         </template>
-        <template #usage>
-          <div v-if="group.id === 'accent'" class="fnd-color-use">
-            <ElButton type="primary" data-contrast="action" :aria-pressed="accentApplied" @click="accentApplied = !accentApplied">{{ accentApplied ? copy('已设为首选', 'Preferred') : copy('设为首选', 'Mark preferred') }}</ElButton>
-            <ElButton disabled>{{ copy('不可用', 'Unavailable') }}</ElButton>
-            <p class="fnd-note">{{ copy('深浅色阶提供通用状态映射。实心主按钮由适配器混合底色，使用实际按压与悬停样式。', 'The scale supplies state aliases. The solid primary button uses the adapter’s mixed fill for hover and press.') }}</p>
-          </div>
-          <div v-else-if="group.id === 'semantic'" class="fnd-color-use">
-            <span v-for="[token, zh, en] in group.colors" :key="token" class="fnd-status" :style="{ '--sample-status': 'var(' + token + ')' }"><ElIcon aria-hidden="true"><component :is="statusIcons[token]" /></ElIcon>{{ copy(zh, en) }}</span>
-            <ElAlert :title="copy('网络连接不稳定，稍后重试。', 'Connection unstable. Try again shortly.')" type="warning" show-icon :closable="false" />
-          </div>
-          <div v-else-if="group.id === 'surface'" class="fnd-color-use">
-            <ElInput :aria-label="copy('凹槽输入示例', 'Inset field example')" :model-value="copy('工作室', 'Studio')" readonly class="fnd-field" />
-            <ElPopover trigger="click" placement="top" :content="copy('普通短浮层使用不透明表面。', 'Short poppers use an opaque surface.')">
-              <template #reference><ElButton>{{ copy('查看浮层', 'Open popper') }}</ElButton></template>
-            </ElPopover>
-          </div>
-          <div v-else class="fnd-color-use fnd-text-use">
-            <span class="fnd-text-primary" data-contrast="primary">{{ copy('项目名称', 'Project name') }}</span>
-            <span class="fnd-text-secondary" data-contrast="secondary">{{ copy('上次更新于今天', 'Updated today') }}</span>
-            <span class="fnd-text-muted" data-contrast="muted">{{ copy('内部使用', 'Internal use') }}</span>
-          </div>
+      </MaterialShowcaseContainer>
+
+      <MaterialShowcaseContainer as="div" class="fnd-color-group" controls-in-heading
+        :spec-label="copy('表面渐变 CSS 映射', 'Gradient CSS mapping')" data-color-group="gradient-ambient" data-spec-group="gradient-ambient">
+        <template #heading><h4>{{ isSoft ? copy('表面光影渐变色板（归入色彩规范）', 'Surface & Rim Gradient Palette (Color Tokens)') : copy('强调渐变与画布环境光色值（V2.2 归入色彩规范）', 'Accent Gradient & Canvas Ambient Tint (V2.2 Color Tokens)') }}</h4></template>
+        <div class="fnd-gradient-pair">
+          <template v-if="isSoft">
+            <div class="fnd-gradient-card">
+              <div class="fnd-gradient-chip" style="background: var(--lk-raised)" aria-hidden="true" />
+              <strong>{{ copy('凸起表面渐变', 'Raised surface gradient') }}</strong>
+              <code>--lk-raised</code>
+            </div>
+            <div class="fnd-gradient-card">
+              <div class="fnd-gradient-chip" style="background: var(--lk-well)" aria-hidden="true" />
+              <strong>{{ copy('凹槽底色渐变', 'Recessed well gradient') }}</strong>
+              <code>--lk-well</code>
+            </div>
+          </template>
+          <template v-else>
+            <div class="fnd-gradient-card">
+              <div class="fnd-gradient-chip" style="background: var(--fg-accent-gradient)" aria-hidden="true" />
+              <strong>{{ copy('强调渐变色', 'Accent gradient') }}</strong>
+              <code>--fg-accent-gradient</code>
+            </div>
+            <div class="fnd-gradient-card">
+              <div class="fnd-gradient-chip fg-canvas" aria-hidden="true" />
+              <strong>{{ copy('画布环境光色值', 'Canvas ambient tint') }}</strong>
+              <code>--fg-canvas-glow</code>
+            </div>
+          </template>
+        </div>
+        <template #spec>
+          <p v-if="isSoft">{{ copy('明暗模式下通过 --p (0→1) 与 color-mix 连续插值计算凸面与凹面渐变，不作为独立视觉材质另建分类。', 'Continuously interpolated via --p (0→1) and color-mix across Light and Dark modes without duplicating visual materials.') }}</p>
+          <p v-else>{{ copy('VEYRUI 分类字典，普通强调渐变与画布环境光属于色彩基础参数，不构成独立的可复用渐变材质配方。', 'Under the VEYRUI taxonomy, accent color gradients and canvas ambient tints are Foundation Color tokens rather than independent gradient surface materials.') }}</p>
+          <FoundationTokens :title="copy('表面渐变 CSS 映射', 'Gradient CSS mapping')" :tokens="isSoft ? ['--lk-raised', '--lk-well'] : ['--fg-accent-gradient', '--fg-canvas-glow']" />
         </template>
       </MaterialShowcaseContainer>
     </div>
   </FoundationSection>
 </template>
+
+<style scoped>
+.fnd-color-group .fnd-swatches { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+.fnd-gradient-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px; max-width: 520px; }
+.fnd-gradient-card { display: grid; gap: 6px; padding: 12px; border: 1px solid var(--fg-divider); border-radius: var(--fg-radius-standard); }
+.fnd-gradient-card code { font-size: 12px; color: var(--fg-text-secondary); }
+.fnd-gradient-chip { height: 64px; border-radius: var(--fg-radius-compact); border: 1px solid var(--fg-divider); }
+</style>

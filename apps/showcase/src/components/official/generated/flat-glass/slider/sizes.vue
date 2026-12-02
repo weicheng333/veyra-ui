@@ -1,0 +1,28 @@
+<template>
+  <div class="slider-demo-block">
+    <v-slider v-model="value" show-input size="large" />
+    <v-slider v-model="value" show-input />
+    <v-slider v-model="value" show-input size="small" />
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { VSlider } from '@veyra-ui/theme-flat-glass'
+import { ref } from 'vue'
+
+const value = ref(0)
+</script>
+
+<style scoped>
+.slider-demo-block {
+  max-width: 600px;
+}
+
+.el-slider {
+  margin-top: 20px;
+}
+
+.el-slider:first-child {
+  margin-top: 0;
+}
+</style>

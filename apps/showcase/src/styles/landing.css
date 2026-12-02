@@ -2363,7 +2363,7 @@
   }
 }
 
-/* Smiley Sans (得意黑) display headings for the landing page. */
+/* Display headings for the landing page. */
 .landing-site .hero-copy h1,
 .landing-site .display,
 .landing-site .access-inner h2 {
@@ -2373,8 +2373,7 @@
 }
 
 /* ==========================================================================
-   Typography scale — Smiley Sans display headings, Inter body/nav,
-   DM Mono metadata. Reduce oversized display type, raise small utility text.
+   Typography scale — Soft Relief UI font stack and DM Mono metadata.
    ========================================================================== */
 .landing-site { font-size: 15px; }
 .landing-brand-copy strong { font-size: 14px; }

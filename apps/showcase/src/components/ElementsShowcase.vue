@@ -10,7 +10,7 @@
     </MaterialShowcaseContainer>
     <MaterialShowcaseContainer as="section" class="elements-group" data-spec-group="device-icon">
       <template #heading><span class="elements-label">{{ t('samples.elementIcon') }}</span></template>
-      <span class="fg-device-icon" aria-hidden="true"><ElIcon><House /></ElIcon></span>
+      <span class="fg-device-icon" aria-hidden="true"><VIcon><House /></VIcon></span>
       <template #spec>
         <p>{{ copy('设备图标使用 Element Plus Icons，图标容器使用 .fg-device-icon。', 'Use Element Plus Icons inside .fg-device-icon for the device glyph.') }}</p>
         <ShowcaseReferences :foundations="['icons']" />
@@ -21,6 +21,7 @@
 
 <script setup lang="ts">
 import { House } from '@element-plus/icons-vue'
+import { VIcon } from '@veyra-ui/theme-flat-glass'
 import { useI18n } from 'vue-i18n'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'
 import ShowcaseReferences from './ShowcaseReferences.vue'

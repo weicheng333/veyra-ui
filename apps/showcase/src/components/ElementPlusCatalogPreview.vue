@@ -1,14 +1,77 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { ElMessageBox } from 'element-plus'
-import { Check } from '@element-plus/icons-vue'
+import { computed, ref } from 'vue'
+import * as flatGlass from '@veyra-ui/theme-flat-glass'
+import * as softRelief from '@veyra-ui/theme-soft-relief'
 import { useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { ensureVeyraDirectives } from '../composables/useVeyraDirectives'
 
-defineProps<{ id: string }>()
+ensureVeyraDirectives()
+const props = defineProps<{ id: string; softReliefMode?: 'light' | 'dark' }>()
+const ui = computed(() => (props.softReliefMode ? softRelief : flatGlass))
+const {
+  VAffix,
+  VAnchor,
+  VAnchorLink,
+  VAutoResizer,
+  VAutocomplete,
+  VAvatar,
+  VBacktop,
+  VButton,
+  VCalendar,
+  VCarousel,
+  VCarouselItem,
+  VCascader,
+  VCheckbox,
+  VCol,
+  VColorPicker,
+  VColorPickerPanel,
+  VConfigProvider,
+  VContainer,
+  VDatePicker,
+  VDatePickerPanel,
+  VDropdown,
+  VDropdownItem,
+  VDropdownMenu,
+  VFooter,
+  VForm,
+  VFormItem,
+  VHeader,
+  VImage,
+  VInputOtp,
+  VInputTag,
+  VLink,
+  VMention,
+  VMenu,
+  VMenuItem,
+  VPageHeader,
+  VPopconfirm,
+  VPopover,
+  VRate,
+  VRow,
+  VScrollbar,
+  VSelectV2,
+  VSpace,
+  VSplitter,
+  VSplitterPanel,
+  VSwitch,
+  VTableV2,
+  VTag,
+  VText,
+  VTimePicker,
+  VTimeSelect,
+  VTooltip,
+  VTour,
+  VTourStep,
+  VTransfer,
+  VTreeSelect,
+  VTreeV2,
+  VUpload,
+  VWatermark,
+} = flatGlass
 const router = useRouter()
 const { locale } = useI18n()
-const copy = (zh: string, en: string) => locale.value === 'zh-CN' ? zh : en
+const copy = (zh: string, en: string) => locale.value.startsWith('zh') ? zh : en
 const text = ref('')
 const tags = ref(['Local'])
 const color = ref('#f56a1c')
@@ -49,7 +112,10 @@ function back(): void {
 }
 
 function confirm(): void {
-  void ElMessageBox.confirm('Remove this device?', 'Confirm removal').catch(() => {})
+  void ui.value.VMessageBox.confirm(
+    copy('确认移除此设备？', 'Remove this device?'),
+    copy('确认移除', 'Confirm removal'),
+  ).catch(() => {})
 }
 </script>
 
@@ -60,168 +126,168 @@ function confirm(): void {
     :tabindex="['date-picker-panel', 'color-picker-panel'].includes(id) ? 0 : undefined"
   >
     <template v-if="id === 'layout-container'">
-      <el-container direction="vertical" class="fg-surface fg-surface--compact">
-        <el-header height="auto">{{ copy('页头', 'Header') }}</el-header>
+      <v-container direction="vertical" class="fg-surface fg-surface--compact">
+        <v-header height="auto">{{ copy('页头', 'Header') }}</v-header>
         <section style="padding: var(--fg-space-4)">{{ copy('内容区域', 'Main content') }}</section>
-        <el-footer height="auto">{{ copy('页脚', 'Footer') }}</el-footer>
-      </el-container>
+        <v-footer height="auto">{{ copy('页脚', 'Footer') }}</v-footer>
+      </v-container>
     </template>
     <template v-else-if="id === 'layout'">
-      <el-checkbox v-model="offsetColumn">{{ copy('偏移六列', 'Offset by six columns') }}</el-checkbox>
-      <el-row>
-        <el-col :span="12" :offset="offsetColumn ? 6 : 0">
+      <v-checkbox v-model="offsetColumn">{{ copy('偏移六列', 'Offset by six columns') }}</v-checkbox>
+      <v-row>
+        <v-col :span="12" :offset="offsetColumn ? 6 : 0">
           <div class="fg-surface fg-surface--compact">{{ copy('栅格列', 'Column') }}</div>
-        </el-col>
-      </el-row>
+        </v-col>
+      </v-row>
     </template>
     <template v-else-if="id === 'link'">
-      <el-link href="/themes" type="primary">Themes</el-link>
+      <v-link href="/themes" type="primary">{{ copy('主题目录', 'Themes') }}</v-link>
     </template>
     <template v-else-if="id === 'text'">
       <div class="fg-stack fg-stack--tight">
-        <el-checkbox v-model="truncateText">{{ copy('单行截断', 'Truncate to one line') }}</el-checkbox>
-        <el-text type="info" :truncated="truncateText" style="align-self: start; max-inline-size: min(100%, 12rem)">
+        <v-checkbox v-model="truncateText">{{ copy('单行截断', 'Truncate to one line') }}</v-checkbox>
+        <v-text type="info" :truncated="truncateText" style="align-self: start; max-inline-size: min(100%, 12rem)">
           {{ copy('客厅智能网关 · 最近一次连接在今天上午，设备当前在线', 'Living room gateway · Last connected this morning') }}
-        </el-text>
+        </v-text>
       </div>
     </template>
     <template v-else-if="id === 'scrollbar'">
-      <el-scrollbar height="90px"><p v-for="n in 6" :key="n">Device {{ n }}</p></el-scrollbar>
+      <v-scrollbar height="90px"><p v-for="n in 6" :key="n">{{ copy(`设备 ${n}`, `Device ${n}`) }}</p></v-scrollbar>
     </template>
     <template v-else-if="id === 'space'">
       <div class="fg-stack fg-stack--tight">
-        <el-checkbox v-model="verticalSpace">{{ copy('纵向排列', 'Stack items vertically') }}</el-checkbox>
-        <el-space :direction="verticalSpace ? 'vertical' : 'horizontal'" alignment="start" wrap>
-          <el-tag>Online</el-tag>
-          <el-tag>Local</el-tag>
-        </el-space>
+        <v-checkbox v-model="verticalSpace">{{ copy('纵向排列', 'Stack items vertically') }}</v-checkbox>
+        <v-space :direction="verticalSpace ? 'vertical' : 'horizontal'" alignment="start" wrap>
+          <v-tag>{{ copy('在线', 'Online') }}</v-tag>
+          <v-tag>{{ copy('本地', 'Local') }}</v-tag>
+        </v-space>
       </div>
     </template>
     <template v-else-if="id === 'splitter'">
-      <el-splitter style="height:90px"><el-splitter-panel :min="40"><div class="fg-surface">Left</div></el-splitter-panel><el-splitter-panel :min="40"><div class="fg-surface">Right</div></el-splitter-panel></el-splitter>
+      <v-splitter style="height:90px"><v-splitter-panel :min="40"><div class="fg-surface">{{ copy('左侧', 'Left') }}</div></v-splitter-panel><v-splitter-panel :min="40"><div class="fg-surface">{{ copy('右侧', 'Right') }}</div></v-splitter-panel></v-splitter>
     </template>
     <template v-else-if="id === 'config-provider'">
-      <el-config-provider size="small"><el-button>Compact button</el-button></el-config-provider>
+      <v-config-provider size="small"><component :is="ui.VButton">{{ copy('紧凑按钮', 'Compact button') }}</component></v-config-provider>
     </template>
     <template v-else-if="id === 'auto-complete'">
-      <el-autocomplete v-model="text" :fetch-suggestions="suggest" placeholder="Search devices" popper-class="fg-ep-popper" />
+      <v-autocomplete v-model="text" :fetch-suggestions="suggest" :placeholder="copy('搜索设备', 'Search devices')" />
     </template>
     <template v-else-if="id === 'cascader'">
-      <el-cascader :options="nodes" popper-class="fg-ep-popper" placeholder="Choose a device" />
+      <v-cascader :options="nodes" :placeholder="copy('选择设备', 'Choose a device')" />
     </template>
     <template v-else-if="id === 'color-picker-panel'">
-      <el-color-picker-panel v-model="color" />
+      <v-color-picker-panel v-model="color" />
     </template>
     <template v-else-if="id === 'color-picker'">
-      <el-color-picker v-model="color" popper-class="fg-ep-popper" />
+      <v-color-picker v-model="color" />
     </template>
     <template v-else-if="id === 'date-picker-panel'">
-      <el-date-picker-panel />
+      <v-date-picker-panel />
     </template>
     <template v-else-if="id === 'date-picker'">
-      <el-date-picker type="date" placeholder="Choose a date" popper-class="fg-ep-popper" />
+      <v-date-picker type="date" :placeholder="copy('选择日期', 'Choose a date')" />
     </template>
     <template v-else-if="id === 'datetime-picker'">
-      <el-date-picker type="datetime" placeholder="Choose date and time" popper-class="fg-ep-popper" />
+      <v-date-picker type="datetime" :placeholder="copy('选择日期和时间', 'Choose date and time')" />
     </template>
     <template v-else-if="id === 'form'">
-      <el-form label-position="top"><el-form-item label="Device name"><el-input v-model="text" /></el-form-item></el-form>
+      <v-form label-position="top"><v-form-item :label="copy('设备名称', 'Device name')"><component :is="ui.VInput" v-model="text" /></v-form-item></v-form>
     </template>
     <template v-else-if="id === 'input-tag'">
-      <el-input-tag v-model="tags" placeholder="Add a tag" />
+      <v-input-tag v-model="tags" :placeholder="copy('添加标签', 'Add a tag')" />
     </template>
     <template v-else-if="id === 'input-otp'">
-      <el-input-otp v-model="text" :length="4" />
+      <v-input-otp v-model="text" :length="4" />
     </template>
     <template v-else-if="id === 'mention'">
-      <el-mention v-model="text" :options="options" placeholder="Type an at sign" popper-class="fg-ep-popper" />
+      <v-mention v-model="text" :options="options" :placeholder="copy('输入 @ 提及设备', 'Type an at sign')" />
     </template>
     <template v-else-if="id === 'rate'">
-      <el-rate v-model="rating" />
+      <v-rate v-model="rating" />
     </template>
     <template v-else-if="id === 'virtualized-select'">
-      <el-select-v2 :options="options" placeholder="Choose a room" popper-class="fg-ep-popper" />
+      <v-select-v2 :options="options" :placeholder="copy('选择房间', 'Choose a room')" />
     </template>
     <template v-else-if="id === 'switch'">
-      <el-switch v-model="on" active-text="Online" />
+      <v-switch v-model="on" :active-text="copy('在线', 'Online')" />
     </template>
     <template v-else-if="id === 'time-picker'">
-      <el-time-picker placeholder="Choose a time" popper-class="fg-ep-popper" />
+      <v-time-picker :placeholder="copy('选择时间', 'Choose a time')" />
     </template>
     <template v-else-if="id === 'time-select'">
-      <el-time-select start="09:00" end="18:00" step="01:00" placeholder="Choose a time" />
+      <v-time-select start="09:00" end="18:00" step="01:00" :placeholder="copy('选择时间', 'Choose a time')" />
     </template>
     <template v-else-if="id === 'transfer'">
-      <el-transfer v-model="transferred" :data="transferItems" :titles="['Available', 'Selected']" />
+      <v-transfer v-model="transferred" :data="transferItems" :titles="[copy('可选', 'Available'), copy('已选', 'Selected')]" />
     </template>
     <template v-else-if="id === 'tree-select'">
-      <el-tree-select :data="nodes" placeholder="Choose a device" popper-class="fg-ep-popper" />
+      <v-tree-select :data="nodes" :placeholder="copy('选择设备', 'Choose a device')" />
     </template>
     <template v-else-if="id === 'upload'">
-      <el-upload action="#" :auto-upload="false"><el-button>Select a local file</el-button></el-upload>
+      <v-upload action="#" :auto-upload="false"><v-button>{{ copy('选择本地文件', 'Select a local file') }}</v-button></v-upload>
     </template>
     <template v-else-if="id === 'avatar'">
-      <el-avatar>VG</el-avatar>
+      <v-avatar>VG</v-avatar>
     </template>
     <template v-else-if="id === 'calendar'">
-      <el-calendar v-model="date" />
+      <v-calendar v-model="date" />
     </template>
     <template v-else-if="id === 'carousel'">
-      <el-carousel height="84px" :autoplay="false"><el-carousel-item v-for="n in 2" :key="n"><div class="fg-surface slide">View {{ n }}</div></el-carousel-item></el-carousel>
+      <v-carousel height="84px" :autoplay="false"><v-carousel-item v-for="n in 2" :key="n"><div class="fg-surface slide">{{ copy(`视图 ${n}`, `View ${n}`) }}</div></v-carousel-item></v-carousel>
     </template>
     <template v-else-if="id === 'image'">
-      <el-image :src="imageSrc" style="width:100%;max-width:240px" fit="contain" alt="Blue and violet landscape illustration" />
+      <v-image :src="imageSrc" style="width:100%;max-width:240px" fit="contain" :alt="copy('蓝紫风景插画', 'Blue and violet landscape illustration')" />
     </template>
     <template v-else-if="id === 'infinite-scroll'">
-      <el-scrollbar height="95px" @end-reached="loadMore"><ul><li v-for="n in count" :key="n">Device {{ n }}</li></ul></el-scrollbar>
+      <v-scrollbar height="95px" @end-reached="loadMore"><ul><li v-for="n in count" :key="n">{{ copy(`设备 ${n}`, `Device ${n}`) }}</li></ul></v-scrollbar>
     </template>
     <template v-else-if="id === 'virtualized-table'">
-      <el-auto-resizer style="height:132px"><template #default="{ width, height }"><el-table-v2 :width="width" :height="height" :columns="columns" :data="rows" :row-height="36" /></template></el-auto-resizer>
+      <v-auto-resizer style="width:min(100%, 480px); height:132px"><template #default="{ width, height }"><v-table-v2 :width="width" :height="height" :columns="columns" :data="rows" :row-height="36" /></template></v-auto-resizer>
     </template>
     <template v-else-if="id === 'virtualized-tree'">
-      <el-tree-v2 :data="nodes" :height="110" :item-size="30" highlight-current />
+      <v-tree-v2 :data="nodes" :height="110" :item-size="30" highlight-current />
     </template>
     <template v-else-if="id === 'tour'">
-      <el-button @click="on = true">Start tour</el-button><el-tour v-model="on"><el-tour-step title="Device gallery" description="Preview the Flat Glass theme." /></el-tour>
+      <v-button @click="on = true">{{ copy('开始引导', 'Start tour') }}</v-button><v-tour v-model="on"><v-tour-step :title="copy('设备画廊', 'Device gallery')" :description="copy('预览当前主题交互。', 'Preview the current theme.')" /></v-tour>
     </template>
     <template v-else-if="id === 'affix'">
-      <div id="catalog-affix-target" class="fg-surface affix-target"><el-affix target="#catalog-affix-target" :offset="72"><el-tag>Sticky label</el-tag></el-affix></div>
+      <div id="catalog-affix-target" class="fg-surface affix-target"><v-affix target="#catalog-affix-target" :offset="72"><v-tag>{{ copy('吸顶标签', 'Sticky label') }}</v-tag></v-affix></div>
     </template>
     <template v-else-if="id === 'anchor'">
-      <el-anchor :offset="90"><el-anchor-link href="#component-anchor" title="Anchor example" /></el-anchor>
+      <v-anchor :offset="90"><v-anchor-link href="#component-anchor" :title="copy('锚点示例', 'Anchor example')" /></v-anchor>
     </template>
     <template v-else-if="id === 'backtop'">
-      <div class="scroll-box catalog-backtop"><p v-for="n in 12" :key="n">Device {{ n }}</p><el-backtop target=".catalog-backtop" :visibility-height="24" :right="22" :bottom="94" /></div>
+      <div class="scroll-box catalog-backtop"><p v-for="n in 12" :key="n">{{ copy(`设备 ${n}`, `Device ${n}`) }}</p><v-backtop target=".catalog-backtop" :visibility-height="24" :right="22" :bottom="94" /></div>
     </template>
     <template v-else-if="id === 'dropdown'">
-      <el-dropdown trigger="click" popper-class="fg-ep-popper"><el-button>Actions</el-button><template #dropdown><el-dropdown-menu><el-dropdown-item>Rename</el-dropdown-item><el-dropdown-item>Duplicate</el-dropdown-item></el-dropdown-menu></template></el-dropdown>
+      <v-dropdown trigger="click"><v-button>{{ copy('操作', 'Actions') }}</v-button><template #dropdown><v-dropdown-menu><v-dropdown-item>{{ copy('重命名', 'Rename') }}</v-dropdown-item><v-dropdown-item>{{ copy('创建副本', 'Duplicate') }}</v-dropdown-item></v-dropdown-menu></template></v-dropdown>
     </template>
     <template v-else-if="id === 'menu'">
-      <el-menu default-active="overview" mode="horizontal" :ellipsis="false"><el-menu-item index="overview">Overview</el-menu-item><el-menu-item index="activity">Activity</el-menu-item></el-menu>
+      <v-menu default-active="overview" mode="horizontal" :ellipsis="false"><v-menu-item index="overview">{{ copy('概览', 'Overview') }}</v-menu-item><v-menu-item index="activity">{{ copy('动态', 'Activity') }}</v-menu-item></v-menu>
     </template>
     <template v-else-if="id === 'page-header'">
-      <el-page-header content="Device settings" @back="back" />
+      <v-page-header :content="copy('设备设置', 'Device settings')" @back="back" />
     </template>
     <template v-else-if="id === 'dialog'">
-      <el-button @click="on = true">Open dialog</el-button><el-dialog v-model="on" append-to-body title="Device settings" width="min(90vw, 380px)"><p>Manage device settings.</p></el-dialog>
+      <component :is="ui.VButton" @click="on = true">{{ copy('打开弹窗', 'Open dialog') }}</component><component :is="ui.VDialog" v-model="on" append-to-body :title="copy('设备设置', 'Device settings')" width="min(90vw, 380px)"><p>{{ copy('管理当前设备的主题与连接设置。', 'Manage device settings.') }}</p></component>
     </template>
     <template v-else-if="id === 'loading'">
-      <div v-loading="on" class="fg-surface loading-content">Loading preview</div><el-button @click="on = !on">Toggle loading</el-button>
+      <div v-loading="on" class="fg-surface loading-content">{{ copy('加载预览', 'Loading preview') }}</div><component :is="ui.VButton" @click="on = !on">{{ copy('切换加载状态', 'Toggle loading') }}</component>
     </template>
     <template v-else-if="id === 'message-box'">
-      <el-button @click="confirm">Open confirmation</el-button>
+      <component :is="ui.VButton" @click="confirm">{{ copy('打开确认弹窗', 'Open confirmation') }}</component>
     </template>
     <template v-else-if="id === 'popconfirm'">
-      <el-popconfirm title="Remove this device?" popper-class="fg-ep-popper"><template #reference><el-button>Remove</el-button></template></el-popconfirm>
+      <v-popconfirm :title="copy('移除此设备？', 'Remove this device?')"><template #reference><component :is="ui.VButton">{{ copy('移除', 'Remove') }}</component></template></v-popconfirm>
     </template>
     <template v-else-if="id === 'popover'">
-      <el-popover trigger="click" title="Device status" content="Connected" popper-class="fg-ep-popper"><template #reference><el-button>Show details</el-button></template></el-popover>
+      <v-popover trigger="click" :title="copy('设备状态', 'Device status')" :content="copy('已连接', 'Connected')"><template #reference><component :is="ui.VButton">{{ copy('查看详情', 'Show details') }}</component></template></v-popover>
     </template>
     <template v-else-if="id === 'tooltip'">
-      <el-tooltip content="Device details" popper-class="fg-ep-popper"><el-button>Device details</el-button></el-tooltip>
+      <v-tooltip :content="copy('设备详情', 'Device details')"><component :is="ui.VButton">{{ copy('设备详情', 'Device details') }}</component></v-tooltip>
     </template>
     <template v-else-if="id === 'watermark'">
-      <el-watermark content="VEYRA"><div class="fg-surface watermark-content">Preview document</div></el-watermark>
+      <v-watermark content="VEYRA"><div class="fg-surface watermark-content">{{ copy('预览文档', 'Preview document') }}</div></v-watermark>
     </template>
   </div>
 </template>

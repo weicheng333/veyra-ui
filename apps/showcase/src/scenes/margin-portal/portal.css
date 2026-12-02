@@ -1,0 +1,85 @@
+/* portal.css — Source-faithful reproduction of portal.css (sha256:4fbdaf32b76fc6af) */
+.mg-scope .portal-page { padding-top: 52px; }
+.mg-scope .portal-heading { margin-bottom: 26px; }
+.mg-scope .portal-heading > p { max-width: 520px; color: var(--muted); margin-top: 8px; font-size: 15px; }
+.mg-scope .portal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.mg-scope .portal-cover { aspect-ratio: 16 / 9; border-radius: 15px; background: var(--soft); border: 0; padding: 0; position: relative; width: 100%; overflow: hidden; }
+.mg-scope .portal-cover-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.mg-scope .portal-cover-preview { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 12px; background: linear-gradient(180deg, transparent 40%, rgba(12, 13, 17, 0.72)); color: #fff; font-size: 11px; opacity: 0; transition: opacity 180ms ease; pointer-events: none; }
+.mg-scope .portal-cover.is-playing .portal-cover-preview { opacity: 1; }
+.mg-scope .portal-card-info { padding-top: 10px; min-width: 0; }
+.mg-scope .portal-title-row { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.mg-scope .portal-card-title { flex: 1; min-width: 0; font: 600 14px/1.45 var(--sans); margin: 0; letter-spacing: 0; overflow-wrap: anywhere; }
+.mg-scope .portal-card-title a, .mg-scope .portal-card-title button { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; width: 100%; min-height: 28px; padding: 0; text-align: left; font: inherit; line-height: inherit; }
+.mg-scope .portal-title-row .save-button, .mg-scope .portal-skill-detail .save-button { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 32px; min-height: 34px; padding: 6px; border-radius: 8px; color: var(--muted); }
+.mg-scope .portal-title-row .save-button svg, .mg-scope .portal-skill-detail .save-button svg { width: 17px; height: 19px; stroke: currentColor; stroke-width: 1.7; fill: none; }
+.mg-scope .portal-title-row .save-button[aria-pressed=true] svg, .mg-scope .portal-skill-detail .save-button[aria-pressed=true] svg { fill: currentColor; }
+.mg-scope .skill-free-badge { position: absolute; left: 10px; top: 10px; z-index: 2; padding: 3px 8px; border-radius: 7px; background: var(--surface); color: var(--fg); font: 600 10px/1.4 var(--sans); pointer-events: none; }
+.mg-scope .portal-controls { flex-wrap: wrap; gap: 14px; }
+.mg-scope .portal-controls .input-search { min-width: 200px; }
+.mg-scope .portal-pagination { gap: 16px; }
+.mg-scope .portal-pagination[hidden] { display: none; }
+.mg-scope #portal-nav { display: flex; align-items: center; gap: 6px; }
+.mg-scope .portal-nav-group { position: relative; min-width: 0; }
+.mg-scope .portal-nav-button, .mg-scope .portal-nav-link { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; font: 400 14px/1.5 var(--sans); padding: 8px 14px; white-space: nowrap; }
+.mg-scope .portal-nav-button[aria-current=page], .mg-scope .portal-nav-link[aria-current=page] { font-weight: 600; color: var(--fg); }
+.mg-scope .portal-ai-menu { position: absolute; left: -12px; top: calc(100% + 10px); width: 350px; max-width: calc(100vw - 40px); max-height: min(620px, 75dvh); overflow-y: auto; padding: 8px; border: 1px solid var(--line); border-radius: 20px; background: var(--surface); z-index: 60; }
+.mg-scope .portal-ai-menu[hidden] { display: none; }
+.mg-scope .portal-ai-menu > a { display: flex; flex-direction: column; gap: 3px; padding: 11px 13px; border-radius: 13px; font: 400 13px/1.5 var(--sans); color: var(--fg); }
+.mg-scope .portal-ai-menu > a strong { font-weight: 600; }
+.mg-scope .portal-ai-menu > a span { font-size: 11px; color: var(--muted); white-space: normal; }
+.mg-scope #portal-mobile-nav { display: flex; flex-direction: column; gap: 5px; }
+.mg-scope #portal-mobile-nav .portal-nav-button, .mg-scope #portal-mobile-nav .portal-nav-link { width: 100%; text-align: left; justify-content: space-between; }
+.mg-scope #portal-mobile-nav .portal-ai-menu { position: static; width: 100%; max-width: 100%; margin: 3px 0 10px; max-height: 50dvh; }
+.mg-scope #portal-footer-links { display: contents; }
+
+.mg-scope .portal-card-pricing { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.mg-scope .portal-price { margin-left: auto; font: 500 11px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+.mg-scope .portal-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; min-width: 0; }
+.mg-scope .portal-card-reactions { display: flex; align-items: center; gap: 5px; min-width: 0; }
+.mg-scope .portal-card-reactions .like-button, .mg-scope .portal-card-reactions .save-button { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 32px; padding: 4px 6px; border-radius: 8px; color: var(--muted); font: 400 11px/1.5 var(--sans); white-space: nowrap; }
+.mg-scope .portal-card-reactions svg { width: 15px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.mg-scope .portal-card-reactions [aria-pressed=true] { color: var(--accent); }
+.mg-scope .portal-card-reactions [aria-pressed=true] svg { fill: currentColor; }
+.mg-scope .portal-card-reactions button:hover { background: var(--soft); }
+
+/* Product / Detail Split */
+.mg-scope .portal-product-viewer { overflow: hidden; border-radius: 18px; background: var(--soft); }
+.mg-scope .portal-product-demo { margin: 0; border: 0; aspect-ratio: 16 / 9; border-radius: 18px; position: relative; overflow: hidden; background: var(--lk-well, var(--soft)); display: grid; place-items: center; }
+.mg-scope .portal-product-demo[hidden] { display: none; }
+.mg-scope .portal-media-choices { display: flex; gap: 10px; margin-top: 13px; }
+.mg-scope .portal-media-choice { display: flex; flex-direction: column; gap: 5px; min-width: 112px; padding: 8px 12px; border-radius: 12px; text-align: left; font: 500 12px/1.5 var(--sans); }
+.mg-scope .portal-media-choice[aria-pressed=true] { box-shadow: inset 0 0 0 1.5px var(--accent); color: var(--accent); }
+.mg-scope .portal-product-copyright { font-size: 12px; color: var(--muted); margin: 14px 0 0; line-height: 1.7; }
+.mg-scope .portal-product-info, .mg-scope .portal-split-info { padding: 26px; border-radius: 24px; }
+.mg-scope .portal-product-heading { display: flex; align-items: flex-start; gap: 12px; }
+.mg-scope .portal-product-heading > div { min-width: 0; flex: 1; }
+.mg-scope .portal-product-heading h2 { font: 600 28px/1.25 var(--display); margin: 10px 0 0; overflow-wrap: anywhere; }
+.mg-scope .portal-product-heading :is(.save-button, .mg-scope .portal-share-button) { border: 1px solid var(--line); background: var(--bg); border-radius: 50%; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; color: var(--muted); }
+.mg-scope .portal-product-intro { font: 400 14px/1.8 var(--sans); color: var(--muted); margin-top: 14px; }
+.mg-scope .portal-product-price { font: 600 30px/1.15 var(--sans); font-variant-numeric: tabular-nums; }
+.mg-scope .portal-product-price-note { display: block; margin-top: 5px; color: var(--muted); font: 400 12px/1.5 var(--sans); }
+.mg-scope .portal-product-included { padding: 17px 18px; border-radius: 16px; margin-top: 18px; }
+.mg-scope .portal-product-included strong { font: 600 14px/1.5 var(--sans); }
+.mg-scope .portal-product-included p { font: 400 12px/1.75 var(--sans); color: var(--muted); margin-top: 5px; }
+.mg-scope .portal-product-downloads { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.mg-scope .portal-product-downloads > .button { flex: 1 1 140px; justify-content: center; text-align: center; font-size: 13px; padding-inline: 12px; }
+.mg-scope .portal-product-files { margin-top: 20px; border-top: 1px solid var(--line); }
+.mg-scope .portal-product-files > summary { padding: 16px 0; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; list-style: none; }
+.mg-scope .portal-product-files > summary::-webkit-details-marker { display: none; }
+.mg-scope .portal-file-list { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.mg-scope .portal-file-list li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.mg-scope .portal-file-list code { font: 400 12px/1.5 var(--mono); overflow-wrap: anywhere; }
+.mg-scope .portal-content-section { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line); }
+.mg-scope .portal-content-section h3 { font: 600 17px/1.4 var(--sans); margin-bottom: 8px; }
+.mg-scope .portal-content-note { font-size: 13px; color: var(--muted); line-height: 1.75; }
+.mg-scope .portal-content-text { font: 400 12px/1.8 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; border-radius: 16px; padding: 16px; margin: 12px 0; color: var(--fg); max-height: 34vh; overflow: auto; }
+.mg-scope .portal-content-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.mg-scope .portal-source-stats { margin: 16px 0 0; color: var(--muted); font: 400 11px/1.7 var(--sans); opacity: .85; }
+.mg-scope .portal-detail-facts { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+.mg-scope .portal-detail-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; }
+.mg-scope .kit-preview-card { padding: 24px; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; text-align: left; }
+.mg-scope .kit-preview-tree { font: 400 12px/1.7 var(--mono); color: var(--muted); margin: 12px 0 0; }
+
+@media (max-width: 1023px) { #portal-nav { display: none; } }
+@media (max-width: 767px) { .portal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } .portal-page { padding-top: 32px; } .portal-controls .input-search { flex-basis: 100%; } }

@@ -58,6 +58,7 @@
 </template>
 
 <script setup lang="ts">
+import '../styles/flat-glass'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 

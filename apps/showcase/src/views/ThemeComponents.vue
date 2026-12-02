@@ -1,246 +1,265 @@
 <template>
-  <div class="page-wrap theme-components-page">
-    <div class="breadcrumb">
-      <RouterLink to="/themes">{{ t('detail.breadcrumbThemes') }}</RouterLink>
-      <span>/</span>
-      {{ t('detail.breadcrumbName') }}
-      <span>/</span>
-      {{ t('detail.componentsBreadcrumb') }}
-    </div>
+  <VeyraConfigProvider>
+    <div class="fg-global-kit theme-components-page">
+    <header ref="toolbar" class="fg-kit-topbar">
+      <div class="fg-kit-topbar-inner">
+        <div class="fg-kit-brand">
+          <RouterLink to="/themes" class="fg-button fg-control--compact fg-back-link">
+            ← {{ t('detail.breadcrumbThemes') }}
+          </RouterLink>
+          <strong class="fg-kit-name">{{ kitCopy('极简深色玻璃', 'Dark Minimal Glass') }}</strong>
+        </div>
 
-    <header class="kit-hero">
-      <div>
-        <h1 class="fg-page-title">{{ t('catalog.themeTitle') }} <em>UI Kit</em></h1>
-        <p class="fg-lead">{{ kitCopy('极简主义 · 玻璃拟态 · 柔和深度 · 三套配色', 'Dark Minimalism · Glassmorphism · Soft Depth · Three palettes') }}</p>
-        <button type="button" class="fg-button fg-button--flat fg-control--compact" :aria-pressed="showQuickStart" @click="showQuickStart = !showQuickStart">{{ t('quick.title') }}</button>
-      </div>
-      <div class="kit-hero-swatch fg-card" aria-hidden="true">
-        <span class="kit-hero-palette">{{ paletteName }}</span>
-        <span class="kit-hero-material">V5 Glass</span>
+        <nav ref="sectionNav" class="fg-segmented kit-sections-seg" :aria-label="kitCopy('UI Kit 分类导航', 'UI Kit taxonomy sections')">
+          <RouterLink
+            v-for="entry in sections"
+            :key="entry.id"
+            class="fg-segmented-item"
+            :class="{ 'is-active': section === entry.id }"
+            :to="{ name: 'theme-components', query: sectionQuery(entry.id), hash: '' }"
+            :aria-current="section === entry.id ? 'page' : undefined"
+          >
+            <span>{{ kitCopy(entry.cn, entry.en) }}</span>
+            <small class="kit-section-count">{{ entry.count }}</small>
+          </RouterLink>
+          <RouterLink
+            class="fg-segmented-item"
+            :class="{ 'is-active': section === 'quick-start' }"
+            :to="{ name: 'theme-components', query: sectionQuery('quick-start'), hash: '' }"
+            :aria-current="section === 'quick-start' ? 'page' : undefined"
+          >
+            <span>{{ kitCopy('快速开始', 'Quick Start') }}</span>
+          </RouterLink>
+        </nav>
+
+        <div class="fg-kit-right">
+          <div class="fg-segmented palette-toggle" role="group" :aria-label="t('palette.label')">
+            <button v-for="option in THEME_PALETTES" :key="option" type="button" class="fg-segmented-item" :aria-pressed="palette === option" :class="{ 'is-active': palette === option }" @click="setPalette(option)">{{ t(PALETTE_LABEL_KEYS[option]) }}</button>
+          </div>
+          <button type="button" class="fg-button fg-control--compact" @click="setLocale(locale === 'zh-CN' ? 'en-US' : 'zh-CN')">{{ kitCopy('EN', '中') }}</button>
+        </div>
       </div>
     </header>
 
-    <div ref="toolbar" class="kit-toolbar">
-      <nav class="kit-sections" :aria-label="kitCopy('UI Kit 目录', 'UI Kit sections')">
-        <RouterLink
-          v-for="entry in sections" :key="entry.id"
-          :to="{ name: 'theme-components', query: { ...route.query, section: entry.id }, hash: '' }"
-          :aria-current="section === entry.id && !showQuickStart ? 'page' : undefined"
-          @click="showQuickStart = false"
-        >{{ kitCopy(entry.cn, entry.en) }}</RouterLink>
-      </nav>
-      <div class="fg-segmented palette-toggle" role="group" :aria-label="t('palette.label')">
-        <button v-for="option in THEME_PALETTES" :key="option" type="button" class="fg-segmented-item" :aria-pressed="palette === option" :class="{ 'is-active': palette === option }" @click="setPalette(option)">{{ t(PALETTE_LABEL_KEYS[option]) }}</button>
-      </div>
-      <button type="button" class="kit-mobile-language fg-button fg-button--flat" :aria-label="kitCopy('切换为英语', 'Switch to Chinese')" @click="setLocale(locale === 'zh-CN' ? 'en-US' : 'zh-CN')">{{ kitCopy('EN', '中文') }}</button>
-    </div>
-
-    <ThemeQuickStart v-if="showQuickStart" />
-    <div v-else class="kit-layout" :class="{ 'kit-sidebar-collapsed': collapsed }" :style="{ '--kit-toolbar-height': toolbarHeight + 'px' }">
-      <ThemeDetailSidebar v-model:collapsed="collapsed" v-model:search="search" :section="section" :groups="sidebarGroups" :active-id="activeId" @navigate="scrollToMaterial" />
-      <div ref="content" class="kit-content">
-        <FlatGlassFoundations v-if="section === 'foundations'" :palette="palette" />
-        <FlatGlassMaterials v-else-if="section === 'materials'" />
-        <FlatGlassInteractionMotion v-else-if="section === 'interaction-motion'" :palette="palette" />
-        <FlatGlassPatterns v-else-if="section === 'layouts-blocks'" />
-        <div v-else id="components">
-          <h2 class="kit-directory-heading">{{ kitCopy('组件', 'Components') }}</h2>
-        <p v-if="!visibleSamples.length" class="fg-state-empty">{{ kitCopy('未找到匹配的组件。', 'No matching components.') }}</p>
-        <div class="sample-grid">
-          <template v-for="group in sampleGroups" :key="group.category">
-            <h2 class="sample-group-title">{{ getSubcategoryLabel('components', group.category, locale) }}</h2>
-            <template v-for="sample in group.samples" :key="sample.id">
-              <GallerySample
-                v-if="sample.id === 'button' || sample.id === 'card'"
-                :id="sample.id"
-                :title="t(sample.nameKey)"
-                :usage="usageFor(sample)"
-                :code-title="snippetLabel(sample)"
-                :code="codeWithPalette(sample.id)"
-                :native-code="sample.epCode ? codeWithPalette(sample.id, true) : undefined"
-              >
-                <template v-if="sample.id === 'button'" #comparison><DataDisplayPreview id="button" mode="element-plus" /></template>
-                <template #default="{ appearanceClass }">
-                  <ButtonAppearancePreview v-if="sample.id === 'button'" :appearance-class="appearanceClass" />
-                  <DataDisplayPreview v-else id="card" mode="element-plus" :appearance-class="appearanceClass" />
-                </template>
-                <template v-if="sample.nativeCode" #native>
-                  <ButtonShowcase v-if="sample.id === 'button'" />
-                  <div v-else class="fg-card empty-material-card" aria-hidden="true"></div>
-                </template>
-              </GallerySample>
-              <GallerySample
-                v-else-if="sample.id === 'input'"
-                id="input"
-                :title="t('detail.sampleInputTitle')"
-                :usage="t('samples.usage.input')"
-                :note="t('detail.sampleInputNote')"
-                :code-title="snippetLabel(sample)"
-                :code="codeWithPalette('input')"
-              >
-                <div class="sample-stage form-stage">
-                  <label for="gallery-workspace-name" class="demo-label">{{ t('detail.workspaceName') }}</label>
-                  <el-input id="gallery-workspace-name" v-model="workspaceName" :placeholder="t('detail.enterName')" />
-                  <label for="gallery-workspace-description" class="demo-label">{{ t('detail.description') }}</label>
-                  <el-input
-                    id="gallery-workspace-description"
-                    v-model="description"
-                    type="textarea"
-                    :rows="2"
-                    :placeholder="t('detail.shortDescription')"
-                  />
-                  <div class="kit-field-states">
-                    <ElInput size="small" :aria-label="kitCopy('小号输入', 'Small input')" :placeholder="kitCopy('小号', 'Small')" />
-                    <ElInput size="large" :aria-label="kitCopy('大号输入', 'Large input')" :placeholder="kitCopy('大号', 'Large')" />
-                    <ElInput disabled :aria-label="kitCopy('禁用输入', 'Disabled input')" :placeholder="kitCopy('禁用', 'Disabled')" />
-                  </div>
-                  <ElForm label-position="top"><ElFormItem :label="t('detail.workspaceName')" :error="kitCopy('请输入有效名称', 'Enter a valid name')">
-                    <ElInput model-value="??" />
-                  </ElFormItem></ElForm>
-                </div>
-              </GallerySample>
-
-              <GallerySample
-                v-else-if="sample.id === 'select'"
-                id="select"
-                :title="t('detail.sampleSelectTitle')"
-                :usage="t('samples.usage.select')"
-                :note="t('detail.sampleSelectNote')"
-                :code-title="snippetLabel(sample)"
-                :code="codeWithPalette('select')"
-              >
-                <div class="sample-stage form-stage">
-                  <label for="gallery-device" class="demo-label">{{ t('detail.chooseDevice') }}</label>
-                  <el-select
-                    id="gallery-device"
-                    v-model="selectedDevice"
-                    class="full-width"
-                    popper-class="fg-ep-popper"
-                    :placeholder="t('detail.selectDevice')"
-                  >
-                    <el-option :label="t('detail.optLivingRoom')" value="living" />
-                    <el-option :label="t('detail.optBedroom')" value="bedroom" />
-                    <el-option :label="t('detail.optStudio')" value="studio" />
-                  </el-select>
-                  <div class="kit-field-states">
-                    <ElSelect size="small" :aria-label="kitCopy('小号选择', 'Small select')" :placeholder="kitCopy('小号', 'Small')" popper-class="fg-ep-popper"><ElOption :label="t('detail.optLivingRoom')" value="living" /></ElSelect>
-                    <ElSelect size="large" :aria-label="kitCopy('大号选择', 'Large select')" :placeholder="kitCopy('大号', 'Large')" popper-class="fg-ep-popper"><ElOption :label="t('detail.optStudio')" value="studio" /></ElSelect>
-                    <ElSelect disabled :aria-label="kitCopy('禁用选择', 'Disabled select')" :placeholder="kitCopy('禁用', 'Disabled')" />
-                  </div>
-                </div>
-              </GallerySample>
-
-              <GallerySample
-                v-else-if="sample.id === 'table'"
-                id="table"
-                class="sample-wide"
-                :title="t('detail.sampleTableTitle')"
-                :usage="t('samples.usage.table')"
-                :note="t('detail.sampleTableNote')"
-                :code-title="snippetLabel(sample)"
-                :code="codeWithPalette('table')"
-              >
-                <div class="table-stage">
-                  <el-table :data="tableData" size="small" style="width: 100%">
-                    <el-table-column prop="name" :label="t('detail.colDevice')" sortable />
-                    <el-table-column prop="type" :label="t('detail.colType')" />
-                    <el-table-column prop="status" :label="t('detail.colStatus')">
-                      <template #default="{ row }">
-                        <span class="table-status">{{ row.status }}</span>
-                      </template>
-                    </el-table-column>
-                  </el-table>
-                </div>
-              </GallerySample>
-
-              <GallerySample
-                v-else-if="sample.id === 'drawer'"
-                id="drawer"
-                :title="t('detail.sampleDrawerTitle')"
-                :usage="t('samples.usage.drawer')"
-                :note="t('detail.sampleDrawerNote')"
-                :code-title="snippetLabel(sample)"
-                :code="codeWithPalette('drawer')"
-              >
-                <div class="sample-stage stage-center">
-                  <el-button @click="drawerVisible = true">{{ t('detail.openInspector') }}</el-button>
-                </div>
-              </GallerySample>
-
-              <GallerySample
-                v-else
-                :id="sample.id"
-                :class="{ 'sample-wide': wideExamples.has(sample.id) }"
-                :title="t(sample.nameKey)"
-                :usage="usageFor(sample)"
-                :code-title="snippetLabel(sample)"
-                :code="codeWithPalette(sample.id)"
-                :native-code="sample.epCode ? codeWithPalette(sample.id, true) : undefined"
-              >
-                <div class="sample-stage">
-                  <ElementPlusCatalogPreview v-if="elementPlusCatalogIds.has(sample.id)" :id="sample.id" />
-                  <DataDisplayPreview v-else :id="sample.id" mode="element-plus" />
-                </div>
-                <template v-if="sample.nativeCode" #native>
-                  <DataDisplayPreview :id="sample.id" mode="native" />
-                </template>
-              </GallerySample>
-            </template>
-          </template>
+    <main id="main-content" class="fg-kit-main" tabindex="-1">
+      <header class="kit-hero">
+        <div>
+          <h1 class="fg-page-title title-nowrap">{{ kitCopy('极简深色玻璃', 'Dark Minimal Glass') }}</h1>
+          <p class="fg-lead">{{ kitCopy('极简主义 · 平面玻璃拟态', 'Dark Minimalism · Flat Glassmorphism') }}</p>
         </div>
-        <FlatGlassDerivedComponents v-if="!search.trim()" :palette="palette" @update:palette="setPalette" />
-      </div>
-    </div>
+      </header>
 
-    </div>
+      <ThemeQuickStart v-if="section === 'quick-start'" theme-id="flat-glass" variant="flat-glass" />
+      <ThemeDetailSidebar
+        v-else
+        v-model:search="search"
+        v-model:subcategory="subcategory"
+        variant="flat-glass"
+        :groups="sidebarGroups"
+        :section="section"
+        :style="{ '--kit-sticky-top': toolbarHeight + 'px' }"
+      >
+        <div class="kit-content">
+          <FlatGlassFoundations v-if="section === 'foundations'" :manifest="manifest" :palette="palette" :search="search" />
+          <FlatGlassMaterials v-else-if="section === 'materials'" :manifest="manifest" :search="search" />
+          <FlatGlassInteractionMotion v-else-if="section === 'interaction-motion'" :manifest="manifest" :palette="palette" :search="search" />
+          <FlatGlassPageTemplates v-else-if="section === 'page-templates'" :manifest="manifest" :search="search" :palette="palette" />
 
-    <el-drawer v-model="drawerVisible" :title="t('detail.nodeInspector')" size="min(380px, 100vw)" direction="rtl">
+          <div v-else id="components">
+            <ThemeTaxonomySection
+              :manifest="manifest"
+            category="components"
+            :search="search"
+            :search-aliases="searchAliases"
+            lead-zh="组件按 Element Plus 官方七组与 VEYRUI 自定义三组组织。"
+            lead-en="Components are organized into seven Element Plus groups and three VEYRUI groups."
+          >
+            <template #asset-components.system.theme-switcher="{ asset, relations }">
+              <FlatGlassThemeComponents :asset="asset" :relations="relations" :palette="palette" @update:palette="setPalette" />
+            </template>
+
+            <template #asset-components.system.command-bar="{ asset, relations }">
+              <FlatGlassThemeComponents :asset="asset" :relations="relations" :palette="palette" @update:palette="setPalette" />
+            </template>
+
+            <template #asset-components.data-visualization.telemetry-gauge="{ asset, relations }">
+              <FlatGlassThemeComponents :asset="asset" :relations="relations" :palette="palette" @update:palette="setPalette" />
+            </template>
+
+            <template #asset-components.business.credit-card="{ asset, relations }">
+              <FlatGlassThemeComponents :asset="asset" :relations="relations" :palette="palette" @update:palette="setPalette" />
+            </template>
+
+            <template #asset-components.input.input="{ asset }">
+              <MaterialShowcaseContainer :id="asset.anchorId" :data-asset-id="asset.id" :detail-asset="asset">
+                <section class="pilot-examples" :aria-label="kitCopy('输入框示例', 'Input examples')">
+                  <ShowcaseExample v-for="example in inputExamples" :key="example.title[0]" :title="kitCopy(example.title[0], example.title[1])">
+                    <div class="pilot-demo"><component :is="example.view" :english="locale !== 'zh-CN'" /></div>
+                    <template #source><CodeBlock :code="example.source" /></template>
+                  </ShowcaseExample>
+                </section>
+              </MaterialShowcaseContainer>
+            </template>
+
+            <template #asset-components.data-display.table="{ asset }">
+              <MaterialShowcaseContainer :id="asset.anchorId" :data-asset-id="asset.id" :detail-asset="asset">
+                <ShowcaseExample :title="kitCopy('设备表格与排序', 'Sortable device table')">
+                  <div class="pilot-demo pilot-demo--table"><SortableTable :english="locale !== 'zh-CN'" /></div>
+                  <template #source><CodeBlock :code="sortableTableSource" /></template>
+                </ShowcaseExample>
+              </MaterialShowcaseContainer>
+            </template>
+
+            <template #asset="{ asset }">
+              <template v-if="sampleForAsset(asset)">
+                <GallerySample
+                  v-if="slugFor(asset) === 'button' || slugFor(asset) === 'card'"
+                  :id="slugFor(asset)"
+                  :data-asset-id="asset.id"
+                  :title="t(sampleForAsset(asset)!.nameKey)"
+                  :usage="usageFor(sampleForAsset(asset)!)"
+                  :code-title="snippetLabel"
+                  :code="componentCode(slugFor(asset))"
+                >
+                  <DataDisplayPreview :id="slugFor(asset)" />
+                </GallerySample>
+
+                <GallerySample
+                  v-else-if="slugFor(asset) === 'select'"
+                  id="select"
+                  :data-asset-id="asset.id"
+                  :title="t(sampleForAsset(asset)!.nameKey)"
+                  :usage="t('samples.usage.select')"
+                  :note="t('detail.sampleSelectNote')"
+                  :code-title="snippetLabel"
+                  :code="componentCode('select')"
+                >
+                  <div class="sample-stage form-stage">
+                    <label for="gallery-device" class="demo-label">{{ t('detail.chooseDevice') }}</label>
+                    <v-select id="gallery-device" v-model="selectedDevice" class="full-width" :placeholder="t('detail.selectDevice')">
+                      <v-option :label="t('detail.optLivingRoom')" value="living" />
+                      <v-option :label="t('detail.optBedroom')" value="bedroom" />
+                      <v-option :label="t('detail.optStudio')" value="studio" />
+                    </v-select>
+                    <div class="kit-field-states">
+                      <VSelect size="small" :aria-label="kitCopy('小号选择', 'Small select')" :placeholder="kitCopy('小号', 'Small')"><VOption :label="t('detail.optLivingRoom')" value="living" /></VSelect>
+                      <VSelect size="large" :aria-label="kitCopy('大号选择', 'Large select')" :placeholder="kitCopy('大号', 'Large')"><VOption :label="t('detail.optStudio')" value="studio" /></VSelect>
+                      <VSelect disabled :aria-label="kitCopy('禁用选择', 'Disabled select')" :placeholder="kitCopy('禁用', 'Disabled')" />
+                    </div>
+                  </div>
+                </GallerySample>
+
+                <GallerySample
+                  v-else-if="slugFor(asset) === 'drawer'"
+                  id="drawer"
+                  :data-asset-id="asset.id"
+                  :title="t(sampleForAsset(asset)!.nameKey)"
+                  :usage="t('samples.usage.drawer')"
+                  :note="t('detail.sampleDrawerNote')"
+                  :code-title="snippetLabel"
+                  :code="componentCode('drawer')"
+                >
+                  <div class="sample-stage stage-center">
+                    <v-button @click="drawerVisible = true">{{ t('detail.openInspector') }}</v-button>
+                  </div>
+                </GallerySample>
+
+                <GallerySample
+                  v-else
+                  :id="slugFor(asset)"
+                  :data-asset-id="asset.id"
+                  :class="{ 'sample-wide': wideExamples.has(slugFor(asset)) }"
+                  :title="t(sampleForAsset(asset)!.nameKey)"
+                  :usage="usageFor(sampleForAsset(asset)!)"
+                  :code-title="snippetLabel"
+                  :code="componentCode(slugFor(asset))"
+                >
+                  <div class="sample-stage">
+                    <ElementPlusCatalogPreview v-if="elementPlusCatalogIds.has(slugFor(asset))" :id="slugFor(asset)" />
+                    <DataDisplayPreview v-else :id="slugFor(asset)" />
+                  </div>
+                </GallerySample>
+              </template>
+            </template>
+            </ThemeTaxonomySection>
+          </div>
+        </div>
+      </ThemeDetailSidebar>
+    </main>
+
+    <v-drawer v-model="drawerVisible" :title="t('detail.nodeInspector')" size="min(380px, 100vw)" direction="rtl">
       <div class="drawer-demo-content">
-        <div class="drawer-node-icon" aria-hidden="true"><ElIcon><House /></ElIcon></div>
+        <div class="drawer-node-icon" aria-hidden="true"><VIcon><House /></VIcon></div>
         <h3>{{ t('detail.homeHub') }}</h3>
         <p>{{ t('detail.primaryDevice') }}</p>
-        <el-divider />
+        <v-divider />
         <label for="gallery-node-name" class="demo-label">{{ t('detail.nodeName') }}</label>
-        <el-input id="gallery-node-name" v-model="nodeName" />
+        <v-input id="gallery-node-name" v-model="nodeName" />
         <label for="gallery-node-type" class="demo-label">{{ t('detail.nodeType') }}</label>
-        <el-select id="gallery-node-type" v-model="nodeType" class="full-width" popper-class="fg-ep-popper">
-          <el-option :label="t('detail.optContainer')" value="container" />
-          <el-option :label="t('detail.optComponent')" value="component" />
-          <el-option :label="t('detail.optAction')" value="action" />
-        </el-select>
+        <v-select id="gallery-node-type" v-model="nodeType" class="full-width">
+          <v-option :label="t('detail.optContainer')" value="container" />
+          <v-option :label="t('detail.optComponent')" value="component" />
+          <v-option :label="t('detail.optAction')" value="action" />
+        </v-select>
         <div class="drawer-actions">
-          <el-button @click="drawerVisible = false">{{ t('detail.cancel') }}</el-button>
-          <el-button type="primary" @click="drawerVisible = false">{{ t('detail.saveChanges') }}</el-button>
+          <v-button @click="drawerVisible = false">{{ t('detail.cancel') }}</v-button>
+          <v-button type="primary" @click="drawerVisible = false">{{ t('detail.saveChanges') }}</v-button>
         </div>
       </div>
-    </el-drawer>
-  </div>
+    </v-drawer>
+    </div>
+  </VeyraConfigProvider>
 </template>
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, onMounted, ref, watch, nextTick } from 'vue'
-import { RouterLink, useRoute } from 'vue-router'
+import '../styles/flat-glass'
+import '../styles/flat-glass-demo-polish.css'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { RouterLink, useRoute, useRouter } from 'vue-router'
+import { attachThemeGooIndicator } from '@veyra-ui/theme-flat-glass/capabilities'
+import { VButton, VDivider, VDrawer, VIcon, VInput, VOption, VSelect } from '@veyra-ui/theme-flat-glass'
 import { House } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { setLocale } from '../i18n'
-import ThemeQuickStart from '../components/ThemeQuickStart.vue'
+import { provideTaxonomySelection } from '../composables/useTaxonomySelection'
 import ThemeDetailSidebar from '../components/ThemeDetailSidebar.vue'
-import ElementPlusCatalogPreview from '../components/ElementPlusCatalogPreview.vue'
+import ThemeTaxonomySection from '../components/ThemeTaxonomySection.vue'
+import VeyraConfigProvider from '../components/VeyraConfigProvider.vue'
 import { elementPlusCatalog, elementPlusCatalogIds } from '../data/elementPlusCatalog'
-import DataDisplayPreview from '../components/DataDisplayPreview.vue'
-import GallerySample from '../components/GallerySample.vue'
-import ButtonShowcase from '../components/ButtonShowcase.vue'
-import FlatGlassFoundations from '../components/FlatGlassFoundations.vue'
-import FlatGlassMaterials from '../components/FlatGlassMaterials.vue'
-import FlatGlassInteractionMotion from '../components/FlatGlassInteractionMotion.vue'
-import FlatGlassPatterns from '../components/FlatGlassPatterns.vue'
-import FlatGlassDerivedComponents from '../components/FlatGlassDerivedComponents.vue'
-import ButtonAppearancePreview from '../components/ButtonAppearancePreview.vue'
+import basicInputSource from '../components/examples/flat-glass/BasicInput.vue?raw'
+import sizedInputSource from '../components/examples/flat-glass/SizedInput.vue?raw'
+import inputStatesSource from '../components/examples/flat-glass/InputStates.vue?raw'
+import sortableTableSource from '../components/examples/flat-glass/SortableTable.vue?raw'
+
+const ShowcaseExample = defineAsyncComponent(() => import('../components/ShowcaseExample.vue'))
+const MaterialShowcaseContainer = defineAsyncComponent(() => import('../components/MaterialShowcaseContainer.vue'))
+const CodeBlock = defineAsyncComponent(() => import('../components/CodeBlock.vue'))
+
+const ThemeQuickStart = defineAsyncComponent(() => import('../components/ThemeQuickStart.vue'))
+const ElementPlusCatalogPreview = defineAsyncComponent(() => import('../components/ElementPlusCatalogPreview.vue'))
+const DataDisplayPreview = defineAsyncComponent(() => import('../components/DataDisplayPreview.vue'))
+const BasicInput = defineAsyncComponent(() => import('../components/examples/flat-glass/BasicInput.vue'))
+const SizedInput = defineAsyncComponent(() => import('../components/examples/flat-glass/SizedInput.vue'))
+const InputStates = defineAsyncComponent(() => import('../components/examples/flat-glass/InputStates.vue'))
+const SortableTable = defineAsyncComponent(() => import('../components/examples/flat-glass/SortableTable.vue'))
+const GallerySample = defineAsyncComponent(() => import('../components/GallerySample.vue'))
+const FlatGlassFoundations = defineAsyncComponent(() => import('../components/FlatGlassFoundations.vue'))
+const FlatGlassMaterials = defineAsyncComponent(() => import('../components/FlatGlassMaterials.vue'))
+const FlatGlassInteractionMotion = defineAsyncComponent(() => import('../components/FlatGlassInteractionMotion.vue'))
+const FlatGlassPageTemplates = defineAsyncComponent(() => import('../components/FlatGlassPageTemplates.vue'))
+const FlatGlassThemeComponents = defineAsyncComponent(() => import('../components/FlatGlassThemeComponents.vue'))
 import catalog from '../data/flatGlassShowcase.json'
-import flatGlassManifest from '../../../../packages/theme-flat-glass/theme-manifest.json'
-import { activeSectionsForManifest, COMPONENT_SUBCATEGORIES, getSubcategoryLabel, resolveSectionForManifest, type ThemeManifest } from '../data/themeTaxonomy'
-import { foundationModules } from '../data/flatGlassFoundations'
-import { componentSamples, type SampleCategory, type ComponentSample } from '../data/componentSamples'
+import flatGlassManifest from '@veyra-ui/theme-flat-glass/manifest'
+import { THEME_ALL_PRESETS as FLAT_GLASS_ALL_PRESETS } from '@veyra-ui/theme-flat-glass/capabilities'
+import { buildSidebarGroupsForAdaptedCapabilities } from '../data/sharedCapabilities'
+import {
+  activeSectionsForManifest, withComponentCatalog,
+  buildSidebarGroupsForCategory,
+  resolveSectionForManifest,
+  type ThemeManifest,
+  type ThemeManifestAsset,
+} from '../data/themeTaxonomy'
+import { componentSamples, type ComponentSample } from '../data/componentSamples'
 import {
   applyThemePalette,
   isThemePalette,
@@ -250,47 +269,55 @@ import {
   type ThemePalette,
 } from '../composables/useThemeCanvas'
 
-const { t, locale } = useI18n()
+const inputExamples = [
+  { title: ['基础用法', 'Basic usage'], view: BasicInput, source: basicInputSource },
+  { title: ['尺寸', 'Sizes'], view: SizedInput, source: sizedInputSource },
+  { title: ['禁用与校验', 'Disabled and validation'], view: InputStates, source: inputStatesSource },
+] as const
 
-// Entering a theme route repaints the whole page shell (backdrop + code slabs)
-// from the theme package; leaving restores the site's own chrome.
+const { t, locale } = useI18n()
 useThemeCanvas()
 
 const route = useRoute()
-const showQuickStart = ref(false)
+const router = useRouter()
 const search = ref('')
-const kitCopy = (cn: string, en: string) => locale.value === 'zh-CN' ? cn : en
-const manifest = flatGlassManifest as ThemeManifest
+const kitCopy = (cn: string, en: string) => (locale.value === 'zh-CN' ? cn : en)
+const manifest = withComponentCatalog(flatGlassManifest as ThemeManifest)
+
+const adaptedMotionCount = Object.keys(FLAT_GLASS_ALL_PRESETS).length
 const sections = activeSectionsForManifest(manifest).map(entry => ({
   id: entry.id,
   cn: entry.zh,
   en: entry.en,
+  count: entry.id === 'interaction-motion' ? adaptedMotionCount : entry.count,
 }))
+
 const section = computed(() =>
-  resolveSectionForManifest(
-    manifest,
-    route.query.section,
-    route.hash,
-    hash => Boolean(catalog.find(entry => '#component-' + entry.id === hash)?.foundation),
-  ),
+  route.query.section === 'quick-start'
+    ? 'quick-start'
+    : resolveSectionForManifest(
+        manifest,
+        route.query.section,
+        route.hash,
+        hash => Boolean(catalog.find(entry => '#component-' + entry.id === hash)?.foundation),
+      ),
 )
 
-const workspaceName = ref(t('detail.workspaceDefault'))
-const description = ref(t('detail.descriptionDefault'))
+function sectionQuery(targetSection: string) {
+  const next: Record<string, string> = {}
+  for (const [k, v] of Object.entries(route.query)) {
+    if (k === 'item' || k === 'capability' || v === undefined || v === null) continue
+    next[k] = Array.isArray(v) ? (v[0] ?? '') : String(v)
+  }
+  next.section = targetSection
+  return next
+}
+
 const selectedDevice = ref('living')
 const drawerVisible = ref(false)
 const nodeName = ref(t('detail.homeHub'))
 const nodeType = ref('container')
 
-const tableData = computed(() => [
-  { name: t('detail.rowHomeHub'), type: t('detail.rowGateway'), status: t('detail.rowOnline') },
-  { name: t('detail.rowDeskLamp'), type: t('detail.rowLight'), status: t('detail.rowOnline') },
-  { name: t('detail.rowAirSensor'), type: t('detail.rowSensor'), status: t('detail.rowStandby') },
-])
-
-// The three peer color palettes of Flat Glass live in the theme-context
-// composable together with the apply/reset rules: the palette is applied on
-// <html> while this page is open and reset to the default on the way out.
 const PALETTE_LABEL_KEYS: Record<ThemePalette, string> = {
   smoked: 'palette.smoked',
   rose: 'palette.rose',
@@ -302,67 +329,37 @@ const catalogSamples: ComponentSample[] = elementPlusCatalog.map(({ id, code }) 
   id, category: 'basic', nameKey: `samples.name.${id}`, usageKey: 'samples.catalogUsage', epCode: code,
 }))
 const samplesById = new Map([...componentSamples, ...catalogSamples].map(sample => [sample.id, sample]))
-const allSamples = catalog.filter(entry => !entry.foundation).flatMap(({ id, category }) => {
-  const sample = samplesById.get(id)
-  return sample ? [{ ...sample, category: category as SampleCategory }] : []
-})
+
 const searchAliases: Record<string, string[]> = {
-  layout: ['grid', 'row', 'col', '栅格布局'], 'layout-container': ['布局容器'],
-  space: ['间距'], divider: ['分割线'], input: ['textfield', '文本框'], select: ['combobox', '下拉框'], 'auto-complete': ['autocomplete', '自动补全'],
+  layout: ['grid', 'row', 'col', '栅格布局'],
+  'layout-container': ['布局容器'],
+  space: ['间距'],
+  divider: ['分割线'],
+  input: ['textfield', '文本框'],
+  select: ['combobox', '下拉框'],
+  'auto-complete': ['autocomplete', '自动补全'],
+  'theme-switcher': ['palette', '配色切换', '主题切换器'],
+  'credit-card': ['visa', 'payment', '信用卡', '支付卡'],
 }
-const sampleGroups = computed(() => {
-  const normalize = (value: string) => value.toLowerCase().replace(/[\s_-]+/g, '')
-  const term = normalize(search.value.trim())
-  const matching = allSamples.filter(sample => !term || [sample.id, t(sample.nameKey, {}, { locale: 'zh-CN' }), t(sample.nameKey, {}, { locale: 'en-US' }),
-    catalog.find(entry => entry.id === sample.id)?.name, ...(searchAliases[sample.id] ?? [])].some(value => value && normalize(value).includes(term)))
-  return COMPONENT_SUBCATEGORIES.map(sub => ({
-    category: sub.id, samples: matching.filter(sample => sample.category === sub.id),
-  })).filter(group => group.samples.length)
-})
-const visibleSamples = computed(() => sampleGroups.value.flatMap(group => group.samples))
+
+function slugFor(asset: ThemeManifestAsset): string {
+  return asset.anchorId.replace(/^component-/, '')
+}
+
+function sampleForAsset(asset: ThemeManifestAsset): ComponentSample | undefined {
+  return samplesById.get(slugFor(asset))
+}
 
 function usageFor(sample: ComponentSample): string {
   return elementPlusCatalogIds.has(sample.id) ? '' : t(sample.usageKey)
 }
 
-// Every sample renders in the active palette, so the snippet names both the
-// component class and the palette that produced the colors on screen.
 const paletteName = computed(() => t(PALETTE_LABEL_KEYS[palette.value]))
-const snippetLabel = (sample: ComponentSample): string =>
-  `${t(sample.epCode ? 'code.elementPlus' : 'code.native')} · ${paletteName.value}`
+const snippetLabel = computed(() => `${t('code.elementPlus')} · ${paletteName.value}`)
 
-// Tags whose colors come from the palette. Neutral atoms (fg-text-muted,
-// fg-device-icon, fg-skeleton-*, fg-scan, fg-laser…) use fixed semantic colors, so
-// adding data-palette to them would be wrong — they inherit from their container.
-const MATERIAL_CLASS = /\bfg-(?:glass|card|button|panel|list-item|surface|collapse|descriptions|progress|timeline|stat|state-empty|divider|tag|badge)\b/
-
-function codeWithPalette(id: string, native = false): string {
-  const sample = allSamples.find(item => item.id === id)
-  const useNative = native || !sample?.epCode
-  const code = useNative ? sample?.nativeCode : sample?.epCode
-  if (!code) return ''
-  const scriptStart = code.indexOf('\n\n<script')
-  const markup = scriptStart === -1 ? code : code.slice(0, scriptStart)
-  const script = scriptStart === -1 ? '' : code.slice(scriptStart)
-  const themed = markup.replace(/<([a-z][a-z0-9]*)([^>]*\bclass="([^"]*)")/g, (m, tag, attrs, classes) =>
-    MATERIAL_CLASS.test(classes) && !attrs.includes('data-palette')
-      ? `<${tag}${attrs} data-palette="${palette.value}"`
-      : m,
-  )
-  // Third-party components are themed through their adapter, so they need a
-  // palette scope on a container rather than an attribute on the tag itself.
-  const body =
-    useNative
-      ? themed
-      : `<section data-palette="${palette.value}">\n${indent(themed)}\n</section>`
-  return `<!-- ${t('samples.paletteHint', { palette: paletteName.value })} -->\n${body}${script}`
+function componentCode(id: string): string {
+  return samplesById.get(id)?.epCode ?? ''
 }
-
-const indent = (code: string): string =>
-  code
-    .split('\n')
-    .map((line) => (line.trim() ? `  ${line}` : line))
-    .join('\n')
 
 const palette = ref<ThemePalette>('smoked')
 try {
@@ -382,155 +379,191 @@ function setPalette(next: ThemePalette): void {
   }
 }
 
-// The glass background is composed from the color variables on :root, so the
-// palette must be applied on <html> (not a subtree) for the layers to re-resolve.
 watch(palette, (value) => applyThemePalette(value), { immediate: true })
 
 const toolbar = ref<HTMLElement>()
-const content = ref<HTMLElement>()
+const sectionNav = ref<HTMLElement>()
+let detachSectionIndicator: ReturnType<typeof attachThemeGooIndicator> | undefined
 const toolbarHeight = ref(64)
-const collapsed = ref(false)
-try { collapsed.value = localStorage.getItem('pg.theme-detail.sidebar-collapsed') === '1' } catch {}
-watch(collapsed, value => {
-  try { localStorage.setItem('pg.theme-detail.sidebar-collapsed', value ? '1' : '0') } catch {}
+const subcategory = ref('all')
+const selectedAnchorId = computed(() => {
+  if (section.value === 'quick-start' || section.value === 'interaction-motion') return ''
+  const raw = Array.isArray(route.query.item) ? route.query.item[0] : route.query.item
+  if (typeof raw === 'string' && raw.trim()) return raw.trim()
+  if (route.hash && route.hash.startsWith('#')) return route.hash.slice(1)
+  return ''
 })
-const activeId = ref('')
-const materialGroups = ref<{ id: string; label?: string; items: { id: string; label: string }[] }[]>([])
-const sidebarGroups = computed(() => {
-  if (section.value === 'components') return sampleGroups.value.map(group => ({
-    id: group.category, label: getSubcategoryLabel('components', group.category, locale.value),
-    items: group.samples.map(sample => ({ id: 'component-' + sample.id, label: t(sample.nameKey) })),
-  }))
-  if (section.value === 'foundations') return [{
-    id: 'foundations', items: foundationModules.map(([id, zh, en]) => ({ id: 'foundation-' + id, label: kitCopy(zh, en) })),
-  }]
-  return materialGroups.value
+function selectAsset(anchorId: string) {
+  const nextQuery = sectionQuery(section.value)
+  if (anchorId) nextQuery.item = anchorId
+  router.replace({ name: 'theme-components', query: nextQuery, hash: '' })
+}
+
+function clearSelection() {
+  selectAsset('')
+}
+
+provideTaxonomySelection({
+  selectedAnchorId,
+  subcategory,
+  selectAsset,
+  clearSelection,
 })
 
-function readMaterialHeadings() {
-  const groups = new Map<string, (typeof materialGroups.value)[number]>()
-  for (const article of content.value?.querySelectorAll<HTMLElement>('.component-anchor[id]') ?? []) {
-    const label = article.querySelector('h3,h4')?.textContent?.trim()
-    if (!label) continue
-    const heading = article.previousElementSibling
-    const groupLabel = (section.value === 'layouts-blocks' || section.value === 'interaction-motion')
-      ? (heading?.matches('h3') ? heading.textContent?.trim() : [...groups.keys()].at(-1))
-      : undefined
-    const id = groupLabel ?? section.value
-    if (!groups.has(id)) groups.set(id, { id, label: groupLabel, items: [] })
-    groups.get(id)?.items.push({ id: article.id, label })
+const sidebarGroups = computed(() =>
+  section.value === 'quick-start'
+    ? []
+    : section.value === 'interaction-motion'
+      ? buildSidebarGroupsForAdaptedCapabilities(FLAT_GLASS_ALL_PRESETS, locale.value)
+      : buildSidebarGroupsForCategory(manifest, section.value, locale.value),
+)
+
+let resize: ResizeObserver | undefined
+let mobileNavMql: MediaQueryList | undefined
+const syncMobileSectionIndicator = () => {
+  if (mobileNavMql?.matches) {
+    detachSectionIndicator?.()
+    detachSectionIndicator = undefined
+  } else if (!detachSectionIndicator && sectionNav.value) {
+    detachSectionIndicator = attachThemeGooIndicator(sectionNav.value, { padX: 0 })
   }
-  materialGroups.value = [...groups.values()]
 }
-
-function scrollToMaterial(id: string) {
-  const target = document.getElementById(id)
-  if (!target) return
-  target.scrollIntoView({ block: 'start', behavior: 'instant' })
-  activeId.value = id
-  const heading = target.querySelector<HTMLElement>('h3,h4')
-  heading?.setAttribute('tabindex', '-1')
-  heading?.focus({ preventScroll: true })
-  history.replaceState(history.state, '', '#' + id)
-}
-
-let frame = 0
-function onScroll() {
-  if (frame) return
-  frame = requestAnimationFrame(() => {
-    frame = 0
-    const ids = sidebarGroups.value.flatMap(group => group.items.map(item => item.id))
-    const mobileToggle = document.querySelector('.kit-mobile-toggle')
-    const offset = Math.max(toolbar.value?.getBoundingClientRect().bottom ?? 140, mobileToggle?.getBoundingClientRect().bottom ?? 0) + 24
-    const current = [...ids].reverse().find(id => (document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= offset)
-    activeId.value = current ?? ids[0] ?? ''
-  })
-}
-
-let resize: ResizeObserver
 onMounted(() => {
   resize = new ResizeObserver(() => {
     toolbarHeight.value = toolbar.value?.offsetHeight ?? 64
-    onScroll()
   })
   if (toolbar.value) resize.observe(toolbar.value)
-  window.addEventListener('scroll', onScroll, { passive: true })
+  mobileNavMql = window.matchMedia('(max-width: 820px)')
+  mobileNavMql.addEventListener('change', syncMobileSectionIndicator)
+  syncMobileSectionIndicator()
 })
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', onScroll)
   resize?.disconnect()
-  cancelAnimationFrame(frame)
+  mobileNavMql?.removeEventListener('change', syncMobileSectionIndicator)
+  detachSectionIndicator?.()
 })
-watch([section, locale, showQuickStart, search], async () => {
-  await nextTick()
-  if (section.value === 'materials' || section.value === 'interaction-motion' || section.value === 'layouts-blocks') readMaterialHeadings()
-  onScroll()
-}, { immediate: true })
+watch(section, () => {
+  search.value = ''
+  subcategory.value = 'all'
+})
 
 watch(locale, () => {
-  workspaceName.value = t('detail.workspaceDefault')
-  description.value = t('detail.descriptionDefault')
   nodeName.value = t('detail.homeHub')
 })
 </script>
 
 <style scoped>
-.sample-grid { gap: 0; }
-.kit-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  gap: var(--fg-space-6);
-  align-items: stretch;
-  margin: var(--fg-space-5) 0 var(--fg-space-6);
+.pilot-examples { display: grid; gap: 16px; min-width: 0; }
+.pilot-demo--table { max-inline-size: 648px; box-sizing: border-box; }
+.pilot-demo { padding: 12px clamp(12px, 2vw, 22px) 16px; min-width: 0; }
+
+.fg-global-kit {
+  min-height: 100vh;
+  width: 100%;
+  background: var(--fg-canvas, #171719);
+  color: var(--fg-text-primary, #e7e7e9);
+  --shell-topbar-h: 0px;
 }
-.kit-hero h1 { margin: 0; white-space: nowrap; }
-.kit-hero .fg-button { margin-top: var(--fg-space-4); }
-.kit-hero-swatch {
-  min-height: 168px;
+.fg-kit-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding: 0 36px;
+  background: color-mix(in srgb, var(--fg-canvas, #171719) 86%, transparent);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--fg-divider);
+}
+.fg-kit-topbar-inner {
+  max-width: 1440px;
+  margin: 0 auto;
+  min-height: 68px;
   display: flex;
-  flex-direction: column;
-  align-items: start;
-  justify-content: end;
-  padding: var(--fg-space-5);
-  overflow: hidden;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding-block: 8px;
 }
-.kit-hero-palette { color: var(--fg-text-secondary); }
-.kit-hero-material { font-size: clamp(1.25rem, 3vw, 2.15rem); font-weight: 600; letter-spacing: -.03em; }
+.fg-kit-brand,
+.fg-kit-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.fg-kit-name {
+  font-size: 15px;
+  color: var(--fg-text-primary);
+}
+.kit-sections-seg:deep(a.is-active) {
+  color: var(--fg-text-primary);
+  background: transparent;
+}
+.kit-sections-seg a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fg-kit-main {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 36px 64px;
+}
+.kit-hero {
+  margin: 8px 0 28px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--fg-divider);
+}
+.kit-hero h1 {
+  margin: 0;
+  font-size: clamp(26px, 3.2vw, 38px);
+  line-height: 1.15;
+}
+.kit-hero .fg-lead { margin: 8px 0 0; }
+.kit-sections-seg {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.kit-sections-seg a { flex: none; }
 .kit-toolbar { position: sticky; top: var(--shell-topbar-h); z-index: 25; background: var(--fg-canvas); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--fg-space-4); border-block: 1px solid var(--fg-divider); margin-bottom: var(--fg-space-4); padding: var(--fg-space-2) 0; }
 .kit-sections { display: flex; flex-wrap: wrap; align-items: center; gap: var(--fg-space-3); }
-.kit-sections a { padding: var(--fg-space-2); color: var(--fg-text-secondary); border-block-end: 2px solid transparent; }
+.kit-sections a { display: inline-flex; align-items: center; gap: 6px; padding: var(--fg-space-2); color: var(--fg-text-secondary); border-block-end: 2px solid transparent; }
 .kit-sections a[aria-current] { color: var(--fg-text-primary); border-color: var(--fg-accent-primary); }
+.kit-section-count { font-size: 11px; color: var(--fg-text-muted); }
 .kit-toolbar .palette-toggle { margin: 0; max-width: 100%; flex-wrap: wrap; }
 .kit-field-states { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); gap: var(--fg-space-3); align-items: center; }
 .kit-field-states :deep(.el-input--small .el-input__wrapper),
 .kit-field-states :deep(.el-select__wrapper.is-small) { min-height: var(--uds-field-height-compact); }
 .kit-field-states :deep(.el-input--large .el-input__wrapper),
 .kit-field-states :deep(.el-select__wrapper.is-large) { min-height: var(--uds-field-height-comfortable); }
-.kit-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--fg-space-5); align-items: start; --kit-sticky-top: calc(var(--shell-topbar-h) + var(--kit-toolbar-height)); }
-.kit-sidebar-collapsed { grid-template-columns: 40px minmax(0, 1fr); }
-@media (min-width: 961px) { .kit-layout { transition: grid-template-columns .34s cubic-bezier(.34, 1.56, .64, 1); } }
-@media (prefers-reduced-motion: reduce) { .kit-layout { transition: none; } }
 .kit-content { min-width: 0; }
 .kit-content :deep(.component-anchor), .kit-content :deep(.fnd-section) { scroll-margin-top: calc(var(--kit-sticky-top) + 12px); }
 @media (max-width: 960px) {
-  .kit-layout, .kit-sidebar-collapsed { grid-template-columns: minmax(0, 1fr); gap: var(--fg-space-2); }
-  .kit-layout { --kit-mobile-offset: 52px; }
-  .kit-content :deep(.component-anchor), .kit-content :deep(.fnd-section) { scroll-margin-top: calc(var(--kit-sticky-top) + var(--kit-mobile-offset) + 12px); }
 }
 @media (max-width: 560px) { .theme-components-page { --shell-topbar-h: 64px; } }
 .kit-mobile-language { display: none; }
 @media (max-width: 820px) {
+  .fg-kit-topbar {
+    padding: 0 16px;
+  }
+  .fg-kit-main {
+    padding: 20px 16px 48px;
+  }
+  .kit-sections-seg {
+    order: 3;
+    width: 100%;
+    flex-wrap: wrap;
+    overflow: visible;
+    justify-content: flex-start;
+    gap: 4px;
+    border-radius: var(--fg-radius-md);
+  }
+  .kit-sections-seg:deep(a.is-active) {
+    background: var(--fg-fill);
+    box-shadow: inset 0 0 0 1px var(--fg-stroke);
+  }
   .kit-mobile-language { display: inline-flex; min-height: 40px; }
 }
-.kit-directory-heading { margin-top: 0; }
-@media (max-width: 960px) {
-  .kit-hero h1 { white-space: normal; }
-}
 @media (max-width: 680px) {
-  .kit-hero { grid-template-columns: 1fr; gap: var(--fg-space-4); }
-  .kit-hero h1 { font-size: clamp(28px, 8vw, 44px); }
-  .kit-hero-swatch { min-height: 92px; }
   .kit-sections { gap: 0 var(--fg-space-2); }
 }
-
 </style>

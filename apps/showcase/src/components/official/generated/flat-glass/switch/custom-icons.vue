@@ -1,0 +1,25 @@
+<template>
+  <v-switch v-model="value1" :active-icon="Check" :inactive-icon="Close" />
+  <br />
+  <v-switch
+    v-model="value2"
+    class="mt-2"
+    style="margin-left: 24px"
+    inline-prompt
+    :active-icon="Check"
+    :inactive-icon="Close"
+  />
+</template>
+
+<script setup lang="ts">
+import { VSwitch } from '@veyra-ui/theme-flat-glass'
+import { ref } from 'vue'
+import { Check, Close } from '@element-plus/icons-vue'
+
+const value1 = ref(true)
+const value2 = ref(true)
+</script>
+
+<style scoped>
+.mt-2 { margin-block-start: 8px; }
+</style>

@@ -1,2 +1,2 @@
-export const materialPanels = ['spec', 'code', 'usage'] as const
+export const materialPanels = ['spec', 'api', 'adapter', 'code'] as const
 export type MaterialPanel = typeof materialPanels[number]

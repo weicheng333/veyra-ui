@@ -1,0 +1,50 @@
+<template>
+  <div>
+    <v-segmented v-model="value" :options="options" :props="props" />
+  </div>
+</template>
+
+<script lang="ts" setup>
+import { VSegmented } from '@veyra-ui/theme-flat-glass'
+import { ref } from 'vue'
+
+const value = ref('Mon')
+const props = {
+  label: 'myLabel',
+  value: 'myValue',
+  disabled: 'myDisabled',
+}
+const options = [
+  {
+    myLabel: 'Mon',
+    myValue: 'Mon',
+    myDisabled: true,
+  },
+  {
+    myLabel: 'Tue',
+    myValue: 'Tue',
+  },
+  {
+    myLabel: 'Wed',
+    myValue: 'Wed',
+    myDisabled: true,
+  },
+  {
+    myLabel: 'Thu',
+    myValue: 'Thu',
+  },
+  {
+    myLabel: 'Fri',
+    myValue: 'Fri',
+    myDisabled: true,
+  },
+  {
+    myLabel: 'Sat',
+    myValue: 'Sat',
+  },
+  {
+    myLabel: 'Sun',
+    myValue: 'Sun',
+  },
+]
+</script>

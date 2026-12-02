@@ -1,56 +1,108 @@
-<template>
-  <div class="page-wrap">
-    <div class="breadcrumb"><RouterLink to="/explore">{{ t('shell.library') }}</RouterLink> <span>/</span> {{ t('catalog.breadcrumbThemes') }}</div>
-    <section class="section-head"><div><div class="eyebrow">{{ t('catalog.curatedThemes') }}</div><h1>{{ t('catalog.chooseTitle') }}</h1><p>{{ t('catalog.chooseBody') }}</p></div><span class="count-pill">{{ t('catalog.countPill') }}</span></section>
-
-    <section class="theme-grid">
-      <article class="theme-card featured-theme">
-        <div class="theme-card-visual">
-          <div class="visual-label">{{ t('catalog.themeSlot') }} <span>{{ t('common.available') }}</span></div>
-          <div class="mini-showcase">
-            <div class="mini-pill"><b class="mini-alexa">alexa</b><span>{{ t('catalog.alexaAction') }}</span></div>
-            <div class="mini-card"><div>{{ t('catalog.connected') }}</div><strong>{{ t('catalog.livingRoom') }}</strong><small>{{ t('catalog.deviceOverview') }}</small></div>
-            <div class="mini-chip">{{ t('catalog.v5Material') }}</div>
-          </div>
-          <div class="visual-corner">{{ t('catalog.cornerLabel') }}</div>
-        </div>
-        <div class="theme-card-body">
-          <div class="theme-meta"><span class="theme-category">{{ t('catalog.themeCategory') }}</span><span>v0.2.0</span></div>
-          <h3>{{ t('catalog.themeTitle') }}</h3>
-          <p>{{ t('catalog.themeDesc') }}</p>
-          <div class="theme-tags"><span>{{ t('catalog.tagFlat') }}</span><span>{{ t('catalog.tagDiagonal') }}</span><span>{{ t('catalog.tagDark') }}</span></div>
-          <RouterLink class="text-link" to="/themes/flat-glass/components">{{ t('common.explore') }} <span>↗</span></RouterLink>
-        </div>
-      </article>
-      <article class="theme-card liquid-theme">
-        <div class="theme-card-visual liquid-visual">
-          <div class="visual-label">{{ locale === 'zh-CN' ? '参考主题 02' : 'Theme 02' }} <span>{{ t('common.available') }}</span></div>
-          <div class="mini-showcase">
-            <div class="mini-card"><div>{{ locale === 'zh-CN' ? '共享能力验证' : 'Shared capabilities' }}</div><strong>Liquid Glass</strong><small>{{ locale === 'zh-CN' ? '弹性磁吸 · 青白流光' : 'Elastic magnetic · Cyan pointer glow' }}</small></div>
-          </div>
-          <div class="visual-corner">16px Blur · Screen Glow</div>
-        </div>
-        <div class="theme-card-body">
-          <div class="theme-meta"><span class="theme-category">{{ locale === 'zh-CN' ? '液态玻璃参考主题' : 'Liquid Glass Reference' }}</span><span>v0.1.0</span></div>
-          <h3>{{ locale === 'zh-CN' ? '液态玻璃' : 'Liquid Glass' }}</h3>
-          <p>{{ locale === 'zh-CN' ? '基于同一套共享磁吸与指针流光底层引擎，通过独立参数与按需构建呈现柔和弹性的液态玻璃语言。' : 'Shares the same magnetic and pointer-glow engines with independent elastic presets and tree-shaken npm delivery.' }}</p>
-          <div class="theme-tags"><span>{{ locale === 'zh-CN' ? '弹性磁吸 14px' : 'Magnetic 14px' }}</span><span>{{ locale === 'zh-CN' ? '指针流光 260px' : 'Pointer Glow 260px' }}</span><span>{{ locale === 'zh-CN' ? '按需内联打包' : 'Tree-shaken bundle' }}</span></div>
-          <RouterLink class="text-link" to="/themes/liquid-glass/components">{{ t('common.explore') }} <span>↗</span></RouterLink>
-        </div>
-      </article>
-    </section>
-
-  </div>
-</template>
-
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+
 const { t, locale } = useI18n()
+const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
 </script>
 
+<template>
+  <div class="mg-catalog-page">
+    <section class="mg-cat-head">
+      <div>
+        <span class="eyebrow">{{ t('catalog.curatedThemes') }}</span>
+        <h1>{{ t('catalog.chooseTitle') }}</h1>
+        <p>{{ copy('每个主题独立发包、视觉语言自洽且内部状态隔离。', 'Independent theme packages with self-contained visual languages and isolated state.') }}</p>
+      </div>
+      <span class="portal-free-tag" style="margin: 0">2 CURATED THEMES</span>
+    </section>
+
+    <section class="mg-cat-grid">
+      <!-- 1. Soft Relief -->
+      <RouterLink to="/themes/soft-relief/components" class="portal-card mg-theme-card">
+        <div class="portal-card-info mg-theme-body">
+          <h3>{{ copy('柔感浮雕', 'Soft Relief') }}</h3>
+          <p>{{ copy('温润主义 · 微浮雕拟物', 'Warm Minimalism · Tactile Micro-Relief') }}</p>
+        </div>
+      </RouterLink>
+
+      <!-- 2. Dark Minimal Glass -->
+      <RouterLink to="/themes/flat-glass/components" class="portal-card mg-theme-card">
+        <div class="portal-card-info mg-theme-body">
+          <h3>{{ copy('极简深色玻璃', 'Dark Minimal Glass') }}</h3>
+          <p>{{ copy('极简主义 · 平面玻璃拟态', 'Dark Minimalism · Flat Glassmorphism') }}</p>
+        </div>
+      </RouterLink>
+    </section>
+  </div>
+</template>
+
 <style scoped>
-@media (max-width: 560px) {
-  .section-head { flex-direction: column; align-items: flex-start; }
-  }
+.mg-catalog-page {
+  padding: 40px 0 64px;
+  display: grid;
+  gap: 32px;
+}
+
+.mg-cat-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mg-cat-head h1 {
+  margin: 10px 0 10px;
+  font-size: clamp(32px, 3.8vw, 46px);
+  color: var(--fg);
+}
+
+.mg-cat-head p {
+  margin: 0;
+  max-width: 64ch;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.mg-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.mg-theme-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 132px;
+  padding: 24px 26px !important;
+}
+
+.mg-theme-body {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mg-theme-body h3 {
+  margin: 0;
+  font-size: 20px;
+  color: var(--fg);
+}
+
+.mg-theme-body p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+@media (max-width: 960px) {
+  .mg-cat-grid { grid-template-columns: 1fr; }
+}
 </style>

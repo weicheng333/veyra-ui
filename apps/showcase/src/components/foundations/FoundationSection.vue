@@ -1,20 +1,50 @@
 <script setup lang="ts">
 import MaterialShowcaseContainer from '../MaterialShowcaseContainer.vue'
+import AssetMetaBadges from '../AssetMetaBadges.vue'
+import type { ThemeManifestAsset } from '../../data/themeTaxonomy'
 
-defineProps<{ id: string; title: string; description: string }>()
+defineProps<{
+  id: string
+  title: string
+  description: string
+  asset?: ThemeManifestAsset
+}>()
 </script>
 
 <template>
-  <MaterialShowcaseContainer as="section" :id="'foundation-' + id" class="fnd-section" :aria-labelledby="'foundation-title-' + id" tabindex="-1">
+  <MaterialShowcaseContainer
+    as="section"
+    :id="'foundation-' + id"
+    class="fnd-section component-anchor"
+    :data-asset-id="asset?.id"
+    :aria-labelledby="'foundation-title-' + id"
+    tabindex="-1"
+  >
     <template #heading>
       <header class="fnd-header">
-        <h3 :id="'foundation-title-' + id">{{ title }}</h3>
+        <div class="fnd-header-row">
+          <h4 :id="'foundation-title-' + id">{{ title }}</h4>
+          <AssetMetaBadges v-if="asset" :asset="asset" />
+        </div>
         <p>{{ description }}</p>
       </header>
     </template>
     <slot />
-    <template v-if="$slots.usage" #usage><slot name="usage" /></template>
     <template v-if="$slots.implementation" #spec><slot name="implementation" /></template>
     <template v-if="$slots.code" #code><slot name="code" /></template>
   </MaterialShowcaseContainer>
 </template>
+
+<style scoped>
+.fnd-header-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fnd-header-row h4 {
+  margin: 0;
+  font-size: 16px;
+}
+</style>

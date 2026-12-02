@@ -1,18 +1,4 @@
-export type ComponentSubcategoryId =
-  | 'basic'
-  | 'layout'
-  | 'input'
-  | 'selection'
-  | 'form'
-  | 'navigation'
-  | 'data-display'
-  | 'data-visualization'
-  | 'feedback'
-  | 'overlay'
-  | 'media'
-  | 'editor'
-  | 'system'
-  | 'business'
+export type ComponentSubcategoryId = 'basic' | 'configuration' | 'form' | 'data' | 'navigation' | 'feedback' | 'others' | 'theme-essentials' | 'interaction-patterns' | 'signature-components'
 
 export type SampleCategory = ComponentSubcategoryId | 'snippet-only'
 
@@ -42,27 +28,27 @@ export const componentSamples: ComponentSample[] = [
     nameKey: 'samples.name.elements',
     usageKey: 'samples.usage.elements',
     nativeCode:
-      '<span class="fg-text-muted">主设备 · EL-0401</span>\n<span class="fg-device-icon" aria-hidden="true"><ElIcon><House /></ElIcon></span>\n\n<script setup>\nimport { House } from \'@element-plus/icons-vue\'\n</script>',
+      '<span class="fg-text-muted">主设备 · EL-0401</span>\n<span class="fg-device-icon" aria-hidden="true"><VIcon><House /></VIcon></span>\n\n<script setup>\nimport { House } from \'@element-plus/icons-vue\'\n</script>',
   },
 
   // ── 组件 Components (categories resolved from flatGlassShowcase.json) ──
   {
     id: 'checkbox',
-    category: 'selection',
+    category: 'form',
     nameKey: 'samples.name.checkbox',
     usageKey: 'samples.usage.checkbox',
-    epCode: `<el-checkbox label="Notifications" checked />
-<el-checkbox label="Offline sync" disabled />`,
+    epCode: `<v-checkbox label="Notifications" checked />
+<v-checkbox label="Offline sync" disabled />`,
   },
   {
     id: 'radio',
-    category: 'selection',
+    category: 'form',
     nameKey: 'samples.name.radio',
     usageKey: 'samples.usage.radio',
-    epCode: `<el-radio-group v-model="mode">
-  <el-radio value="auto">Auto</el-radio>
-  <el-radio value="manual">Manual</el-radio>
-</el-radio-group>
+    epCode: `<v-radio-group v-model="mode">
+  <v-radio value="auto">Auto</v-radio>
+  <v-radio value="manual">Manual</v-radio>
+</v-radio-group>
 
 <script setup>
 import { ref } from 'vue'
@@ -71,10 +57,10 @@ const mode = ref('auto')
   },
   {
     id: 'slider',
-    category: 'input',
+    category: 'form',
     nameKey: 'samples.name.slider',
     usageKey: 'samples.usage.slider',
-    epCode: `<el-slider v-model="level" tooltip-class="fg-ep-popper" aria-label="Brightness" />
+    epCode: `<v-slider v-model="level" aria-label="Brightness" />
 
 <script setup>
 import { ref } from 'vue'
@@ -83,10 +69,10 @@ const level = ref(64)
   },
   {
     id: 'input-number',
-    category: 'input',
+    category: 'form',
     nameKey: 'samples.name.inputNumber',
     usageKey: 'samples.usage.inputNumber',
-    epCode: `<el-input-number v-model="quantity" :min="1" :max="10" aria-label="Device count" />
+    epCode: `<v-input-number v-model="quantity" :min="1" :max="10" aria-label="Device count" />
 
 <script setup>
 import { ref } from 'vue'
@@ -95,10 +81,10 @@ const quantity = ref(3)
   },
   {
     id: 'segmented',
-    category: 'navigation',
+    category: 'data',
     nameKey: 'samples.name.segmented',
     usageKey: 'samples.usage.segmented',
-    epCode: `<el-segmented v-model="view" :options="['Overview', 'Activity']" />
+    epCode: `<v-segmented v-model="view" :options="['Overview', 'Activity']" />
 
 <script setup>
 import { ref } from 'vue'
@@ -107,40 +93,40 @@ const view = ref('Overview')
   },
   {
     id: 'result',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.result',
     usageKey: 'samples.usage.result',
-    epCode: `<el-result icon="success" title="Sync complete" sub-title="All devices are up to date." />`,
+    epCode: `<v-result icon="success" title="Sync complete" sub-title="All devices are up to date." />`,
   },
   {
     id: 'breadcrumb',
     category: 'navigation',
     nameKey: 'samples.name.breadcrumb',
     usageKey: 'samples.usage.breadcrumb',
-    epCode: `<el-breadcrumb separator="/">
-  <el-breadcrumb-item><RouterLink to="/themes">Themes</RouterLink></el-breadcrumb-item>
-  <el-breadcrumb-item>Flat Glass</el-breadcrumb-item>
-</el-breadcrumb>`,
+    epCode: `<v-breadcrumb separator="/">
+  <v-breadcrumb-item><RouterLink to="/themes">Themes</RouterLink></v-breadcrumb-item>
+  <v-breadcrumb-item>Flat Glass</v-breadcrumb-item>
+</v-breadcrumb>`,
   },
   {
     id: 'alert',
     category: 'feedback',
     nameKey: 'samples.name.alert',
     usageKey: 'samples.usage.alert',
-    epCode: `<el-alert title="Connection interrupted" type="warning" show-icon />`,
+    epCode: `<v-alert title="Connection interrupted" type="warning" show-icon />`,
   },
   {
     id: 'message',
     category: 'feedback',
     nameKey: 'samples.name.message',
     usageKey: 'samples.usage.message',
-    epCode: `<el-button @click="save">Show message</el-button>
+    epCode: `<v-button @click="save">Show message</v-button>
 
 <script setup>
-import { ElMessage } from 'element-plus'
+import { VMessage } from '@veyra-ui/theme-flat-glass'
 
 function save() {
-  ElMessage.success({ message: 'Settings saved', showClose: true })
+  VMessage.success({ message: 'Settings saved', showClose: true })
 }
 </script>`,
   },
@@ -149,13 +135,13 @@ function save() {
     category: 'feedback',
     nameKey: 'samples.name.notification',
     usageKey: 'samples.usage.notification',
-    epCode: `<el-button @click="notify">Show notification</el-button>
+    epCode: `<v-button @click="notify">Show notification</v-button>
 
 <script setup>
-import { ElNotification } from 'element-plus'
+import { VNotification } from '@veyra-ui/theme-flat-glass'
 
 function notify() {
-  ElNotification.success({
+  VNotification.success({
     title: 'Sync complete',
     message: 'All devices are up to date.',
     position: 'bottom-right',
@@ -165,10 +151,10 @@ function notify() {
   },
   {
     id: 'tree',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.tree',
     usageKey: 'samples.usage.tree',
-    epCode: `<el-tree :data="devices" node-key="id" highlight-current default-expand-all />
+    epCode: `<v-tree :data="devices" node-key="id" highlight-current default-expand-all />
 
 <script setup>
 const devices = [
@@ -179,185 +165,168 @@ const devices = [
   },
   {
     id: 'pagination',
-    category: 'navigation',
+    category: 'data',
     nameKey: 'samples.name.pagination',
     usageKey: 'samples.usage.pagination',
-    epCode: `<el-pagination layout="prev, pager, next" :total="80" :page-size="10" :pager-count="5" />`,
+    epCode: `<v-pagination layout="prev, pager, next" :total="80" :page-size="10" :pager-count="5" />`,
   },
   {
     id: 'steps',
     category: 'navigation',
     nameKey: 'samples.name.steps',
     usageKey: 'samples.usage.steps',
-    epCode: `<el-steps :active="1">
-  <el-step title="Connect" />
-  <el-step title="Configure" />
-  <el-step title="Finish" />
-</el-steps>`,
+    epCode: `<v-steps :active="1">
+  <v-step title="Connect" />
+  <v-step title="Configure" />
+  <v-step title="Finish" />
+</v-steps>`,
   },
   {
     id: 'tabs',
     category: 'navigation',
     nameKey: 'samples.name.tabs',
     usageKey: 'samples.usage.tabs',
-    epCode: `<el-tabs>
-  <el-tab-pane label="Overview">Living room</el-tab-pane>
-  <el-tab-pane label="Activity">Synced</el-tab-pane>
-</el-tabs>`,
+    epCode: `<v-tabs>
+  <v-tab-pane label="Overview">Living room</v-tab-pane>
+  <v-tab-pane label="Activity">Synced</v-tab-pane>
+</v-tabs>`,
   },
   {
     id: 'collapse',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.collapse',
     usageKey: 'samples.usage.collapse',
-    nativeCode: "<div class=\"fg-collapse\"><details><summary>Device details</summary><div>Living room</div></details></div>",
-    epCode: "<el-collapse><el-collapse-item name=\"device\" title=\"Device details\">Living room</el-collapse-item></el-collapse>",
+    epCode: "<v-collapse><v-collapse-item name=\"device\" title=\"Device details\">Living room</v-collapse-item></v-collapse>",
   },
   {
     id: 'descriptions',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.descriptions',
     usageKey: 'samples.usage.descriptions',
-    nativeCode: "<dl class=\"fg-descriptions\"><div><dt>Location</dt><dd>Living room</dd></div></dl>",
-    epCode: "<el-descriptions border :column=\"1\"><el-descriptions-item label=\"Location\">Living room</el-descriptions-item></el-descriptions>",
+    epCode: "<v-descriptions border :column=\"1\"><v-descriptions-item label=\"Location\">Living room</v-descriptions-item></v-descriptions>",
   },
   {
     id: 'progress',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.progress',
     usageKey: 'samples.usage.progress',
-    nativeCode: "<progress class=\"fg-progress\" aria-label=\"Sync progress\" value=\"64\" max=\"100\">64%</progress>",
-    epCode: "<el-progress :percentage=\"64\" />",
+    epCode: "<v-progress :percentage=\"64\" />",
   },
   {
     id: 'timeline',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.timeline',
     usageKey: 'samples.usage.timeline',
-    nativeCode: "<ol class=\"fg-timeline\"><li>Connected</li><li>Synced</li></ol>",
-    epCode: "<el-timeline><el-timeline-item>Connected</el-timeline-item><el-timeline-item>Synced</el-timeline-item></el-timeline>",
+    epCode: "<v-timeline><v-timeline-item>Connected</v-timeline-item><v-timeline-item>Synced</v-timeline-item></v-timeline>",
   },
   {
     id: 'statistic',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.statistic',
     usageKey: 'samples.usage.statistic',
-    nativeCode: "<div class=\"fg-stat\">Devices <strong class=\"fg-stat-value\">24</strong></div>",
-    epCode: "<el-statistic title=\"Devices\" :value=\"24\" />",
+    epCode: "<v-statistic title=\"Devices\" :value=\"24\" />",
   },
   {
     id: 'tag',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.tag',
     usageKey: 'samples.usage.tag',
-    nativeCode: "<span class=\"fg-tag\">Online</span>",
-    epCode: "<el-tag>Online</el-tag>",
+    epCode: "<v-tag>Online</v-tag>",
   },
   {
     id: 'badge',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.badge',
     usageKey: 'samples.usage.badge',
-    nativeCode: "<span>Inbox <span class=\"fg-badge\">3</span></span>",
-    epCode: "<el-badge :value=\"3\">Inbox</el-badge>",
+    epCode: "<v-badge :value=\"3\">Inbox</v-badge>",
   },
   {
     id: 'empty',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.empty',
     usageKey: 'samples.usage.empty',
-    nativeCode: "<div class=\"fg-state-empty\">No devices</div>",
-    epCode: "<el-empty description=\"No devices\" />",
+    epCode: "<v-empty description=\"No devices\" />",
   },
   {
     id: 'card',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.card',
     usageKey: 'samples.usage.card',
-    nativeCode:
-      '<div class="fg-card" style="width:360px;height:104px"></div>',
     epCode:
-      '<el-card>\n  <template #header>Connected</template>\n  Living room\n</el-card>',
+      '<v-card>\n  <template #header>Connected</template>\n  Living room\n</v-card>',
   },
   {
     id: 'button',
     category: 'basic',
     nameKey: 'samples.name.button',
     usageKey: 'samples.usage.button',
-    nativeCode: `<button class="fg-button fg-button--primary" type="button">Save</button>
-<button class="fg-button fg-button--flat" type="button">Preview</button>
-<button class="fg-button fg-button--quiet fg-control--compact" type="button">Cancel</button>
-
-<button class="fg-button fg-button--v5" type="button">Glass button</button>`,
-    epCode: `<el-button size="small">Small</el-button>
-<el-button type="primary">Primary</el-button>
-<el-button size="large" plain>Large</el-button>
-<el-button disabled>Disabled</el-button>
-<el-button loading>Loading</el-button>`,
+    epCode: `<v-button size="small">Small</v-button>
+<v-button type="primary">Primary</v-button>
+<v-button size="large" plain>Large</v-button>
+<v-button disabled>Disabled</v-button>
+<v-button loading>Loading</v-button>`,
   },
   {
     id: 'skeleton',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.skeleton',
     usageKey: 'samples.usage.skeleton',
-    nativeCode:
-      '<div class="fg-surface fg-surface--compact" style="display:flex;flex-direction:column;gap:9px">\n  <span class="fg-skeleton-line" style="width:42%"></span>\n  <span class="fg-skeleton-line"></span>\n  <span class="fg-skeleton-line" style="width:70%"></span>\n</div>\n<div class="fg-surface fg-surface--compact" style="display:flex;align-items:center;gap:10px">\n  <span class="fg-skeleton-dot"></span>\n  <span class="fg-skeleton-line" style="width:72%"></span>\n</div>',
     epCode: `<div class="fg-surface fg-surface--compact">
-  <el-skeleton animated style="display:flex;flex-direction:column;gap:9px">
+  <v-skeleton animated style="display:flex;flex-direction:column;gap:9px">
     <template #template>
-      <el-skeleton-item class="fg-skeleton-line" style="width:42%" />
-      <el-skeleton-item class="fg-skeleton-line" />
-      <el-skeleton-item class="fg-skeleton-line" style="width:70%" />
+      <v-skeleton-item class="fg-skeleton-line" style="width:42%" />
+      <v-skeleton-item class="fg-skeleton-line" />
+      <v-skeleton-item class="fg-skeleton-line" style="width:70%" />
     </template>
-  </el-skeleton>
+  </v-skeleton>
 </div>
 <div class="fg-surface fg-surface--compact">
-  <el-skeleton animated style="display:flex;align-items:center;gap:10px">
+  <v-skeleton animated style="display:flex;align-items:center;gap:10px">
     <template #template>
-      <el-skeleton-item variant="rect" class="fg-skeleton-dot" />
-      <el-skeleton-item class="fg-skeleton-line" style="width:72%" />
+      <v-skeleton-item variant="rect" class="fg-skeleton-dot" />
+      <v-skeleton-item class="fg-skeleton-line" style="width:72%" />
     </template>
-  </el-skeleton>
+  </v-skeleton>
 </div>`,
   },
   {
     id: 'input',
-    category: 'input',
+    category: 'form',
     nameKey: 'samples.name.input',
     usageKey: 'samples.usage.input',
     epCode:
-      '<el-input v-model="name" placeholder="Enter a name" />\n<el-input v-model="desc" type="textarea" :rows="2" placeholder="Add a short description" />',
+      '<v-input v-model="name" placeholder="Enter a name" />\n<v-input v-model="desc" type="textarea" :rows="2" placeholder="Add a short description" />',
   },
   {
     id: 'select',
-    category: 'selection',
+    category: 'form',
     nameKey: 'samples.name.select',
     usageKey: 'samples.usage.select',
     epCode:
-      '<el-select v-model="device" popper-class="fg-ep-popper">\n  <el-option label="Living room" value="living" />\n  <el-option label="Bedroom" value="bedroom" />\n</el-select>',
+      '<v-select v-model="device">\n  <v-option label="Living room" value="living" />\n  <v-option label="Bedroom" value="bedroom" />\n</v-select>',
   },
   {
     id: 'table',
-    category: 'data-display',
+    category: 'data',
     nameKey: 'samples.name.table',
     usageKey: 'samples.usage.table',
     epCode:
-      '<el-table :data="rows" size="small">\n  <el-table-column prop="name" label="Device" />\n  <el-table-column prop="type" label="Type" />\n  <el-table-column prop="status" label="Status" />\n</el-table>',
+      '<v-table :data="rows" size="small">\n  <v-table-column prop="name" label="Device" />\n  <v-table-column prop="type" label="Type" />\n  <v-table-column prop="status" label="Status" />\n</v-table>',
   },
   {
     id: 'divider',
-    category: 'layout',
+    category: 'others',
     nameKey: 'samples.name.divider',
     usageKey: 'samples.usage.divider',
-    epCode: '<el-divider content-position="left">Recent activity</el-divider>',
+    epCode: '<v-divider content-position="left">Recent activity</v-divider>',
   },
   {
     id: 'drawer',
-    category: 'overlay',
+    category: 'feedback',
     nameKey: 'samples.name.drawer',
     usageKey: 'samples.usage.drawer',
     epCode:
-      '<el-drawer v-model="visible" title="Node inspector" direction="rtl" size="min(380px, 100vw)">\n  <el-input v-model="name" />\n</el-drawer>',
+      '<v-drawer v-model="visible" title="Node inspector" direction="rtl" size="min(380px, 100vw)">\n  <v-input v-model="name" />\n</v-drawer>',
   },
 
   // ── Interaction & Motion snippet helpers ──────────────────────
@@ -367,7 +336,7 @@ const devices = [
     nameKey: 'samples.name.scan',
     usageKey: 'samples.usage.scan',
     nativeCode:
-      '<div class="fg-card fg-scan">\n  <!-- vertical scan: line sweeps down -->\n</div>\n\n<div class="fg-card fg-scan fg-scan--horizontal">\n  <!-- horizontal scan: line sweeps right -->\n</div>',
+      `import '@veyra-ui/effects/scan-light.css'\nimport { applyScanLightConfig } from '@veyra-ui/effects/scan-light'\n\nconst detach = applyScanLightConfig(cardEl, { direction: 'vertical' })\n// Horizontal variant:\n// applyScanLightConfig(cardEl, { direction: 'horizontal' })`,
   },
   {
     id: 'laser',
@@ -375,7 +344,7 @@ const devices = [
     nameKey: 'samples.name.laser',
     usageKey: 'samples.usage.laser',
     nativeCode:
-      '<div class="fg-card fg-laser" style="width:360px;max-width:100%;height:180px" role="img" tabindex="0" aria-label="Laser highlight specimen"></div>',
+      `import '@veyra-ui/effects/laser-glow.css'\nimport { applyLaserGlowConfig } from '@veyra-ui/effects/laser-glow'\n\nconst detach = applyLaserGlowConfig(cardEl)\n// Optional imperative trigger:\n// detach.trigger?.()`,
   },
 ]
 

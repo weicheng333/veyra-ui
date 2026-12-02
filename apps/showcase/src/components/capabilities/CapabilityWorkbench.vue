@@ -1,19 +1,31 @@
 <script setup lang="ts">
-import { computed, ref, watch } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, reactive, ref, watch } from 'vue'
+import WorkbenchDirectory from '../WorkbenchDirectory.vue'
 import { useI18n } from 'vue-i18n'
-import { CopyDocument, RefreshLeft, CollectionTag } from '@element-plus/icons-vue'
-import CapabilityPreviewStage from './CapabilityPreviewStage.vue'
-import ParameterSchemaForm from './ParameterSchemaForm.vue'
-import MaterialShowcaseContainer from '../MaterialShowcaseContainer.vue'
-import CodeBlock from '../CodeBlock.vue'
 import {
-  THEME_CAPABILITY_BUNDLES,
+  CopyDocument,
+  RefreshLeft,
+  Switch,
+  Expand,
+  Fold,
+  Search,
+} from '@element-plus/icons-vue'
+import { VButton, VIcon, VInput, VOption, VSelect } from '@veyra-ui/theme-flat-glass'
+import CapabilityPreviewStage, { type StageStyleId } from './CapabilityPreviewStage.vue'
+import ParameterSchemaForm from './ParameterSchemaForm.vue'
+import CodeBlock from '../CodeBlock.vue'
+import { useSiteTheme } from '../../composables/useSiteTheme'
+import { INTERACTION_SUBCATEGORIES } from '../../data/themeTaxonomy'
+import {
+  SHARED_CAPABILITIES,
+  applyColorOverrideToParams,
   buildParameterInterfaceCode,
-  buildThemeConfigPatch,
+  buildStandaloneUsageCode,
   buildUsageCode,
   getDefaultParams,
-  getThemeReferencesForCapability,
+  getEffectSubpath,
+  getThemeAdaptedParams,
+  isColorParameter,
   type SharedCapabilityRecord,
 } from '../../data/sharedCapabilities'
 
@@ -23,27 +35,197 @@ interface SavedCustomPreset {
   params: Record<string, unknown>
 }
 
+type ThemeStyleChoice =
+  | 'site-auto'
+  | 'sr-light'
+  | 'sr-dark'
+  | 'fg-smoked'
+  | 'fg-rose'
+  | 'fg-lavender'
+
 const props = defineProps<{
   capability: SharedCapabilityRecord
+  initialStyle?: ThemeStyleChoice
+}>()
+
+const emit = defineEmits<{
+  selectCapability: [id: string]
 }>()
 
 const { locale } = useI18n()
+const { siteThemeMode } = useSiteTheme()
 const lang = computed(() => (locale.value === 'zh-CN' ? 'zh' : 'en'))
-const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
+const copy = (zh: string, en: string) => (lang.value === 'zh' ? zh : en)
 
-const activeParams = ref<Record<string, unknown>>(getDefaultParams(props.capability))
-const activePresetId = ref<string>('default')
+type PanelId = 'A' | 'B'
+const panelIds = ['A', 'B'] as const
+const selectedPanel = ref<PanelId>('A')
+
+function createPanel(theme: ThemeStyleChoice) {
+  return {
+    theme,
+    params: buildParamsForTheme(theme),
+    preset: 'default',
+    carrier: props.capability.applicableCarriers[0] ?? 'Button',
+  }
+}
+
+const initialStyle = props.initialStyle ?? 'site-auto'
+const panels = reactive({ A: createPanel(initialStyle), B: createPanel(initialStyle) })
+const editing = computed(() => panels[selectedPanel.value])
+const activeParams = computed({
+  get: () => editing.value.params,
+  set: params => { editing.value.params = params },
+})
+const activeBehaviorPresetId = computed({
+  get: () => editing.value.preset,
+  set: preset => { editing.value.preset = preset },
+})
+const activeThemeChoice = computed(() => editing.value.theme)
 const customPresetName = ref('')
 const customPresets = ref<SavedCustomPreset[]>([])
-const targetThemeId = ref<string>('flat-glass')
+
+const dirSearch = ref('')
+
+// Studio layout & modes (Fullscreen & duplicate Dev Mapping button removed!)
+const leftCollapsed = ref(false)
+const rightCollapsed = ref(false)
+const compareMode = ref(false)
+watch(compareMode, enabled => { if (!enabled) selectedPanel.value = 'A' })
+const activeDocTab = ref<'overview' | 'development'>('overview')
 const copiedConfig = ref(false)
 const saveFeedback = ref('')
 
 const storageKey = computed(() => `veyra:cap-sandbox-presets:${props.capability.id}`)
-const themeRefs = computed(() => getThemeReferencesForCapability(props.capability.id))
-const previewSurface = computed<'flat-glass' | 'liquid-glass'>(() =>
-  targetThemeId.value === 'liquid-glass' ? 'liquid-glass' : 'flat-glass',
+const effectSubpath = computed(() => getEffectSubpath(props.capability.id))
+const isFlatGlassExcluded = computed(
+  () => props.capability.id === 'interaction-motion.material.liquid-refraction',
 )
+
+type ThemeFamilyId = 'soft-relief' | 'flat-glass'
+
+interface ThemePaletteOption {
+  id: Exclude<ThemeStyleChoice, 'site-auto'>
+  zh: string
+  en: string
+  dot: string
+}
+
+const themeFamilies = computed<Array<{
+  id: ThemeFamilyId
+  zh: string
+  en: string
+  palettes: ThemePaletteOption[]
+}>>(() => {
+  const families: Array<{ id: ThemeFamilyId; zh: string; en: string; palettes: ThemePaletteOption[] }> = [
+    {
+      id: 'soft-relief',
+      zh: '柔感浮雕 (Soft Relief)',
+      en: 'Soft Relief',
+      palettes: [
+        { id: 'sr-light', zh: '浅色 · 暖珀', en: 'Light · Amber', dot: '#ff9e12' },
+        { id: 'sr-dark', zh: '深色 · 蓝紫', en: 'Dark · Indigo', dot: '#6c78ff' },
+      ],
+    },
+  ]
+  if (!isFlatGlassExcluded.value) {
+    families.push({
+      id: 'flat-glass',
+      zh: '极简玻璃 (Flat Glass)',
+      en: 'Flat Glass',
+      palettes: [
+        { id: 'fg-smoked', zh: '烟熏', en: 'Smoked', dot: '#f56a1c' },
+        { id: 'fg-rose', zh: '玫瑰', en: 'Rose', dot: '#e07a9a' },
+        { id: 'fg-lavender', zh: '薰衣草', en: 'Lavender', dot: '#7b86c9' },
+      ],
+    })
+  }
+  return families
+})
+
+const siteAutoDot = computed(() => (siteThemeMode.value === 'dark' ? '#6c78ff' : '#ff9e12'))
+
+const activeThemeFamily = computed<ThemeFamilyId | null>(() => {
+  if (activeThemeChoice.value === 'site-auto') return null
+  return activeThemeChoice.value.startsWith('fg-') ? 'flat-glass' : 'soft-relief'
+})
+
+const selectedFamilyPalettes = computed<ThemePaletteOption[]>(() => {
+  const familyId: ThemeFamilyId = activeThemeFamily.value ?? 'soft-relief'
+  return themeFamilies.value.find(group => group.id === familyId)?.palettes ?? []
+})
+
+function selectThemeFamily(familyId: ThemeFamilyId | '') {
+  if (!familyId) {
+    selectThemeStyle('site-auto')
+    return
+  }
+  if (familyId === 'soft-relief') {
+    selectThemeStyle(siteThemeMode.value === 'dark' ? 'sr-dark' : 'sr-light')
+    return
+  }
+  const family = themeFamilies.value.find(group => group.id === familyId)
+  if (family?.palettes[0]) selectThemeStyle(family.palettes[0].id)
+}
+
+function stageStyle(choice: ThemeStyleChoice): StageStyleId {
+  switch (choice) {
+    case 'site-auto':
+      return siteThemeMode.value === 'dark' ? 'soft-relief-dark' : 'soft-relief-light'
+    case 'sr-light':
+      return 'soft-relief-light'
+    case 'sr-dark':
+      return 'soft-relief-dark'
+    case 'fg-smoked':
+      return 'flat-glass-smoked'
+    case 'fg-rose':
+      return 'flat-glass-rose'
+    case 'fg-lavender':
+      return 'flat-glass-lavender'
+  }
+}
+
+const targetThemeId = computed(() =>
+  stageStyle(activeThemeChoice.value).startsWith('flat-glass') ? 'flat-glass' : 'soft-relief',
+)
+
+function resolveThemeColors(choice: ThemeStyleChoice): { primary: string; secondary: string; themeId: 'soft-relief' | 'flat-glass' } {
+  const effective = choice === 'site-auto' ? (siteThemeMode.value === 'dark' ? 'sr-dark' : 'sr-light') : choice
+  switch (effective) {
+    case 'sr-dark':
+      return { primary: '#6c78ff', secondary: '#c5ccff', themeId: 'soft-relief' }
+    case 'fg-smoked':
+      return { primary: '#f56a1c', secondary: '#fab18a', themeId: 'flat-glass' }
+    case 'fg-rose':
+      return { primary: '#e07a9a', secondary: '#f5b8cb', themeId: 'flat-glass' }
+    case 'fg-lavender':
+      return { primary: '#7b86c9', secondary: '#bcc5ee', themeId: 'flat-glass' }
+    case 'sr-light':
+    default:
+      return { primary: '#ff9e12', secondary: '#ffe2ad', themeId: 'soft-relief' }
+  }
+}
+
+const groupedDirectory = computed(() => {
+  const term = dirSearch.value.trim().toLowerCase()
+  return INTERACTION_SUBCATEGORIES
+    .map(sub => ({
+      subcategory: sub,
+      items: SHARED_CAPABILITIES.filter(cap => {
+        if (cap.subcategoryId !== sub.id) return false
+        if (!term) return true
+        return [cap.name.zh, cap.name.en, cap.id, sub.name.zh, sub.name.en].some(t =>
+          t.toLowerCase().includes(term),
+        )
+      }),
+    }))
+    .filter(group => group.items.length > 0)
+    .map(({ subcategory, items }) => ({
+      id: subcategory.id,
+      label: subcategory.name[lang.value],
+      items: items.map(item => ({ id: item.id, label: item.name[lang.value] })),
+    }))
+})
 
 function loadCustomPresets() {
   try {
@@ -62,39 +244,79 @@ function persistCustomPresets() {
   }
 }
 
+function buildParamsForTheme(choice: ThemeStyleChoice): Record<string, unknown> {
+  const { primary, secondary, themeId } = resolveThemeColors(choice)
+  if (themeId) {
+    const adapted = getThemeAdaptedParams(themeId, props.capability, primary, secondary)
+    if (adapted) return adapted
+  }
+  return applyColorOverrideToParams(props.capability, getDefaultParams(props.capability), primary, secondary)
+}
+
+/** Row 1: Behavior / Intensity preset — modifies ONLY non-color parameters, preserving current theme colors! */
+function applyBehaviorPreset(presetId: string, motionParams?: Record<string, unknown>) {
+  const current = { ...activeParams.value }
+  const baseDefaults = getDefaultParams(props.capability)
+  const next: Record<string, unknown> = {}
+
+  for (const [key, field] of Object.entries(props.capability.parameterContract)) {
+    if (isColorParameter(key, field)) {
+      next[key] = current[key] ?? baseDefaults[key]
+    } else if (key === 'surfaceClass') {
+      next[key] = current[key] ?? baseDefaults[key]
+    } else if (motionParams && key in motionParams) {
+      next[key] = motionParams[key]
+    } else {
+      next[key] = baseDefaults[key]
+    }
+  }
+  activeParams.value = next
+  activeBehaviorPresetId.value = presetId
+  saveFeedback.value = ''
+}
+
+/** Row 2: Theme Style & Canvas preset — switches stage theme + theme color while keeping chosen behavior preset! */
+function selectThemeStyle(choice: ThemeStyleChoice, panel = editing.value) {
+  panel.theme = choice
+  const { primary, secondary, themeId } = resolveThemeColors(choice)
+
+  if (panel.preset === 'default') {
+    panel.params = buildParamsForTheme(choice)
+  } else {
+    const next = applyColorOverrideToParams(props.capability, panel.params, primary, secondary)
+    if ('surfaceClass' in props.capability.parameterContract) {
+      next.surfaceClass = themeId === 'flat-glass' ? 'fg-glass' : (themeId === 'soft-relief' ? 'mg-soft-raised' : '')
+    }
+    panel.params = next
+  }
+  saveFeedback.value = ''
+}
+
 function resetToDefault() {
-  activeParams.value = getDefaultParams(props.capability)
-  activePresetId.value = 'default'
-  saveFeedback.value = ''
-}
-
-function applyBuiltInPreset(presetId: string, params: Record<string, unknown>) {
-  activeParams.value = { ...getDefaultParams(props.capability), ...params }
-  activePresetId.value = presetId
-  saveFeedback.value = ''
-}
-
-function applyThemePreset(themeId: string, params: Record<string, unknown>) {
-  targetThemeId.value = themeId
-  activeParams.value = { ...getDefaultParams(props.capability), ...params }
-  activePresetId.value = `theme:${themeId}`
+  activeBehaviorPresetId.value = 'default'
+  activeParams.value = buildParamsForTheme(activeThemeChoice.value)
   saveFeedback.value = ''
 }
 
 function saveCustomPreset() {
-  const name = customPresetName.value.trim() || `${copy('自定义预设', 'Custom')} ${customPresets.value.length + 1}`
+  const name = customPresetName.value.trim() || `${copy('自定义', 'Custom')} ${customPresets.value.length + 1}`
   const id = `custom-${Date.now()}`
   customPresets.value = [...customPresets.value, { id, name, params: { ...activeParams.value } }]
   persistCustomPresets()
-  activePresetId.value = id
+  activeBehaviorPresetId.value = id
   customPresetName.value = ''
-  saveFeedback.value = copy(`已保存实验预设「${name}」（仅保存在本地实验台，不修改共享默认值与已有主题）`, `Saved "${name}" locally (defaults and theme configs remain untouched).`)
+  saveFeedback.value = copy(`已保存「${name}」（仅保存在本地工作台）`, `Saved "${name}" locally.`)
+}
+
+function applyCustomPreset(custom: SavedCustomPreset) {
+  activeParams.value = { ...getDefaultParams(props.capability), ...custom.params }
+  activeBehaviorPresetId.value = custom.id
 }
 
 function removeCustomPreset(id: string) {
   customPresets.value = customPresets.value.filter(item => item.id !== id)
   persistCustomPresets()
-  if (activePresetId.value === id) activePresetId.value = 'custom'
+  for (const panel of Object.values(panels)) if (panel.preset === id) panel.preset = 'custom'
 }
 
 async function copyCurrentConfig() {
@@ -109,277 +331,731 @@ async function copyCurrentConfig() {
 }
 
 const tsInterfaceCode = computed(() => buildParameterInterfaceCode(props.capability))
-const usageCode = computed(() => buildUsageCode(props.capability, activeParams.value, targetThemeId.value))
+const standaloneUsageCode = computed(() => buildStandaloneUsageCode(props.capability, activeParams.value))
+const themeUsageCode = computed(() => buildUsageCode(props.capability, activeParams.value, targetThemeId.value))
 const activeConfigJson = computed(() => JSON.stringify(activeParams.value, null, 2))
-const themePatchCode = computed(() => buildThemeConfigPatch(props.capability, activeParams.value, targetThemeId.value))
+
+watch(siteThemeMode, () => {
+  for (const panel of Object.values(panels)) {
+    if (panel.theme === 'site-auto') selectThemeStyle('site-auto', panel)
+  }
+})
+
+watch(() => props.initialStyle, style => {
+  if (!style) return
+  for (const panel of Object.values(panels)) selectThemeStyle(style, panel)
+})
 
 watch(
   () => props.capability.id,
   () => {
-    resetToDefault()
     loadCustomPresets()
-    const firstRef = themeRefs.value.find(item => item.mode === 'direct')
-    if (firstRef) targetThemeId.value = firstRef.themeId
+    for (const id of panelIds) {
+      const choice = panels[id].theme
+      panels[id] = createPanel(isFlatGlassExcluded.value && choice.startsWith('fg-') ? 'site-auto' : choice)
+    }
+    selectedPanel.value = 'A'
+    saveFeedback.value = ''
   },
   { immediate: true },
 )
 </script>
 
 <template>
-  <div class="workbench" :data-workbench-capability="capability.id">
-    <header class="wb-header">
-      <div>
-        <div class="wb-badges">
-          <span class="fg-tag">{{ capability.subcategory[lang] }}</span>
-          <span class="fg-tag">v{{ capability.version }}</span>
-          <span class="fg-tag">{{ capability.motionModel }}</span>
-          <span v-for="trigger in capability.triggers" :key="trigger" class="fg-tag">{{ trigger }}</span>
+  <div class="studio-shell" :data-workbench-capability="capability.id" data-studio-module="studio">
+    <!-- Clean Studio Top Bar (No Fullscreen button, no duplicate Dev Mapping button!) -->
+    <header class="studio-topbar mg-soft-raised">
+      <div class="studio-topbar-left">
+        <button
+          type="button"
+          class="studio-icon-btn"
+          :title="leftCollapsed ? copy('展开目录栏', 'Expand directory') : copy('折叠目录栏', 'Collapse directory')"
+          @click="leftCollapsed = !leftCollapsed"
+        >
+          <VIcon aria-hidden="true"><component :is="leftCollapsed ? Expand : Fold" /></VIcon>
+        </button>
+        <div class="studio-title-group">
+          <h2>{{ capability.name[lang] }}</h2>
+          <span class="studio-sub-badge">{{ capability.subcategory[lang] }}</span>
         </div>
-        <h2>{{ capability.name[lang] }}</h2>
-        <code class="wb-id">{{ capability.id }}</code>
-        <p class="wb-desc">{{ capability.description[lang] }}</p>
+      </div>
+
+      <div class="studio-topbar-actions">
+        <button
+          type="button"
+          class="studio-tool-btn"
+          :class="{ 'is-on': compareMode }"
+          data-studio-action="compare"
+          @click="compareMode = !compareMode"
+        >
+          <VIcon aria-hidden="true"><Switch /></VIcon>
+          <span>{{ copy('A/B 对比', 'A/B Compare') }}</span>
+        </button>
+        <button
+          type="button"
+          class="studio-icon-btn"
+          :title="rightCollapsed ? copy('展开参数检查器', 'Expand inspector') : copy('折叠参数检查器', 'Collapse inspector')"
+          @click="rightCollapsed = !rightCollapsed"
+        >
+          <VIcon aria-hidden="true"><component :is="rightCollapsed ? Fold : Expand" /></VIcon>
+        </button>
       </div>
     </header>
 
-    <div class="wb-grid">
-      <div class="wb-left">
-        <CapabilityPreviewStage
-          :capability="capability"
-          :params="activeParams"
-          :surface-variant="previewSurface"
-        />
+    <!-- 3-Column Studio Layout -->
+    <div
+      class="studio-grid"
+      :class="{ 'is-left-collapsed': leftCollapsed, 'is-right-collapsed': rightCollapsed }"
+    >
+      <!-- Left Column: Dedicated 21-Capability Categorized Directory -->
+      <aside v-show="!leftCollapsed" class="studio-left mg-soft-raised">
+        <section class="studio-rail-block studio-dir-block">
+          <h3 class="studio-directory-title">{{ copy(`能力目录 (${SHARED_CAPABILITIES.length})`, `Effects Directory (${SHARED_CAPABILITIES.length})`) }}</h3>
+          <VInput
+            v-model="dirSearch"
+            size="small"
+            clearable
+            :aria-label="copy('搜索动效能力', 'Search effects')"
+            :prefix-icon="Search"
+            :placeholder="copy('搜索动效能力…', 'Search effects…')"
+          />
+          <WorkbenchDirectory :groups="groupedDirectory" :active-id="capability.id" :searching="!!dirSearch.trim()"
+            :empty-label="copy('没有匹配的能力', 'No matching effects')" capability-directory
+            @select="emit('selectCapability', $event)" />
+        </section>
+      </aside>
 
-        <div class="wb-presets fg-surface fg-surface--compact">
-          <div class="wb-presets-head">
-            <strong><ElIcon aria-hidden="true"><CollectionTag /></ElIcon> {{ copy('预设与实验配置', 'Presets & Sandbox Config') }}</strong>
-            <div class="wb-preset-actions">
-              <button type="button" class="wb-btn" data-wb-action="reset" @click="resetToDefault">
-                <ElIcon aria-hidden="true"><RefreshLeft /></ElIcon>{{ copy('恢复默认', 'Reset default') }}
+      <!-- Center Column: Stage (with embedded Carrier HUD) + 2-Tier Orthogonal Presets + Single Dev Mapping Tab -->
+      <main class="studio-center">
+        <div v-if="!compareMode" class="studio-canvas-wrap">
+          <CapabilityPreviewStage
+            v-model:carrier="panels.A.carrier"
+            :capability="capability"
+            :params="activeParams"
+            :stage-style="stageStyle(panels.A.theme)"
+            spacious
+          />
+        </div>
+
+        <div v-else class="studio-compare-grid" data-studio-compare-grid>
+          <div
+            v-for="id in panelIds" :key="id"
+            class="studio-compare-pane" :class="{ 'is-editing': selectedPanel === id }"
+            @pointerdown.capture="selectedPanel = id" @click.capture="selectedPanel = id" @focusin="selectedPanel = id"
+          >
+            <CapabilityPreviewStage
+              v-model:carrier="panels[id].carrier"
+              :capability="capability" :params="panels[id].params"
+              :stage-style="stageStyle(panels[id].theme)" compact
+            >
+              <template #bar-label>
+                <span class="studio-stage-badge" :class="{ 'is-active': selectedPanel === id }">
+                  {{ copy(`样板 ${id}`, `Panel ${id}`) }}{{ selectedPanel === id ? copy(' · 当前编辑', ' · Editing') : '' }}
+                </span>
+              </template>
+            </CapabilityPreviewStage>
+          </div>
+        </div>
+
+        <!-- Orthogonal 2-Tier Presets Panel -->
+        <section class="studio-presets mg-soft-raised">
+          <div class="studio-presets-head">
+            <strong>{{ copy('正交预设 · Presets', 'Orthogonal Presets') }} {{ compareMode ? copy(`· 样板 ${selectedPanel}`, `· Panel ${selectedPanel}`) : '' }}</strong>
+            <div class="studio-presets-utils">
+              <button type="button" class="studio-mini-btn" @click="resetToDefault">
+                <VIcon aria-hidden="true"><RefreshLeft /></VIcon>
+                {{ copy('重置', 'Reset') }}
               </button>
-              <button type="button" class="wb-btn" data-wb-action="copy-json" @click="copyCurrentConfig">
-                <ElIcon aria-hidden="true"><CopyDocument /></ElIcon>{{ copiedConfig ? copy('已复制 JSON', 'Copied JSON') : copy('复制当前配置', 'Copy JSON') }}
+              <button type="button" class="studio-mini-btn" @click="copyCurrentConfig">
+                <VIcon aria-hidden="true"><CopyDocument /></VIcon>
+                {{ copiedConfig ? copy('已复制', 'Copied') : copy('复制 JSON', 'Copy JSON') }}
               </button>
             </div>
           </div>
 
-          <div class="wb-preset-chips">
-            <button
-              type="button"
-              class="wb-chip"
-              :class="{ 'is-active': activePresetId === 'default' }"
-              data-preset-id="default"
-              @click="resetToDefault"
-            >{{ copy('默认配置', 'Default') }}</button>
-
-            <button
-              v-for="preset in capability.presets"
-              :key="preset.id"
-              type="button"
-              class="wb-chip"
-              :class="{ 'is-active': activePresetId === preset.id }"
-              :data-preset-id="preset.id"
-              :title="preset.description[lang]"
-              @click="applyBuiltInPreset(preset.id, preset.params)"
-            >{{ preset.name[lang] }}</button>
-
-            <button
-              v-for="refTheme in themeRefs.filter(r => r.params)"
-              :key="'theme-' + refTheme.themeId"
-              type="button"
-              class="wb-chip is-theme"
-              :class="{ 'is-active': activePresetId === 'theme:' + refTheme.themeId }"
-              :data-preset-id="'theme:' + refTheme.themeId"
-              @click="applyThemePreset(refTheme.themeId, refTheme.params!)"
-            >{{ copy('主题', 'Theme') }} · {{ refTheme.themeId }}</button>
-
-            <span v-for="custom in customPresets" :key="custom.id" class="wb-custom-chip">
+          <!-- Row 1: Behavior / Intensity / Mode Presets (color-agnostic!) -->
+          <div class="studio-preset-tier" data-preset-tier="behavior">
+            <span class="studio-tier-label">{{ copy('行为与程度', 'Behavior') }}</span>
+            <div class="studio-preset-chips">
               <button
                 type="button"
-                class="wb-chip"
-                :class="{ 'is-active': activePresetId === custom.id }"
-                :data-preset-id="custom.id"
-                @click="applyBuiltInPreset(custom.id, custom.params)"
-              >{{ custom.name }}</button>
-              <button type="button" class="wb-chip-del" :aria-label="copy('删除预设', 'Delete preset')" @click="removeCustomPreset(custom.id)">×</button>
-            </span>
+                class="studio-preset-pill"
+                :class="{ 'is-active': activeBehaviorPresetId === 'default' }"
+                data-preset-id="default"
+                @click="applyBehaviorPreset('default')"
+              >
+                {{ copy('默认均衡', 'Default') }}
+              </button>
+              <button
+                v-for="preset in capability.presets"
+                :key="preset.id"
+                type="button"
+                class="studio-preset-pill"
+                :class="{ 'is-active': activeBehaviorPresetId === preset.id }"
+                :data-preset-id="preset.id"
+                :title="preset.description[lang]"
+                @click="applyBehaviorPreset(preset.id, preset.params)"
+              >
+                {{ preset.name[lang] }}
+              </button>
+              <span v-for="custom in customPresets" :key="custom.id" class="studio-custom-wrap">
+                <button
+                  type="button"
+                  class="studio-preset-pill is-custom"
+                  :class="{ 'is-active': activeBehaviorPresetId === custom.id }"
+                  @click="applyCustomPreset(custom)"
+                >
+                  {{ custom.name }}
+                </button>
+                <button type="button" class="studio-custom-del" :aria-label="copy('删除预设', 'Remove preset')" @click="removeCustomPreset(custom.id)">×</button>
+              </span>
+            </div>
           </div>
 
-          <div class="wb-save-row">
-            <ElInput
+          <!-- Row 2: Cascaded Theme Family Filter + Inline Palette Swatches -->
+          <div class="studio-preset-tier" data-preset-tier="theme">
+            <span class="studio-tier-label">{{ copy('主题风格', 'Theme Style') }}</span>
+            <div class="studio-theme-cascade">
+              <button
+                type="button"
+                class="studio-preset-pill"
+                :class="{ 'is-active': activeThemeChoice === 'site-auto' }"
+                data-theme-choice="site-auto"
+                @click="selectThemeStyle('site-auto')"
+              >
+                <span class="studio-color-dot" :style="{ background: siteAutoDot }" />
+                {{ copy('跟随官网', 'Site Auto') }}
+              </button>
+
+              <VSelect
+                :model-value="activeThemeFamily ?? undefined"
+                filterable
+                clearable
+                size="small"
+                :popper-class="siteThemeMode === 'dark' ? 'mg-popper mg-popper--dark' : 'mg-popper'"
+                :placeholder="copy('筛选主题系列…', 'Filter theme family…')"
+                :aria-label="copy('筛选主题系列', 'Filter theme family')"
+                style="width: min(100%, 205px)"
+                @update:model-value="selectThemeFamily(($event ?? '') as ThemeFamilyId | '')"
+              >
+                <VOption
+                  v-for="fam in themeFamilies"
+                  :key="fam.id"
+                  :value="fam.id"
+                  :label="copy(fam.zh, fam.en)"
+                />
+              </VSelect>
+
+              <div class="studio-preset-chips" role="group" :aria-label="copy('主题配色与模式', 'Theme palettes')">
+                <button
+                  v-for="palette in selectedFamilyPalettes"
+                  :key="palette.id"
+                  type="button"
+                  class="studio-preset-pill"
+                  :class="{ 'is-active': activeThemeChoice === palette.id }"
+                  :data-theme-choice="palette.id"
+                  @click="selectThemeStyle(palette.id)"
+                >
+                  <span class="studio-color-dot" :style="{ background: palette.dot }" />
+                  {{ copy(palette.zh, palette.en) }}
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-save-row">
+            <VInput
               v-model="customPresetName"
               size="small"
-              :placeholder="copy('输入预设名称，保存当前实验参数…', 'Name current config to save custom preset…')"
+              :placeholder="copy('命名并保存当前组合为本地自定义预设…', 'Name & save current params locally…')"
             />
-            <ElButton size="small" data-wb-action="save-preset" @click="saveCustomPreset">{{ copy('保存自定义预设', 'Save preset') }}</ElButton>
+            <VButton size="small" data-wb-action="save-preset" @click="saveCustomPreset">{{ copy('保存预设', 'Save') }}</VButton>
           </div>
-          <p v-if="saveFeedback" class="wb-feedback" role="status">{{ saveFeedback }}</p>
-        </div>
+          <p v-if="saveFeedback" class="studio-feedback" role="status">{{ saveFeedback }}</p>
+        </section>
 
-        <div class="wb-themes fg-surface fg-surface--compact">
-          <div class="wb-presets-head">
-            <strong>{{ copy('主题引用关系与参数隔离', 'Theme References & Target Theme Export') }}</strong>
-            <ElSelect v-model="targetThemeId" size="small" popper-class="fg-ep-popper" style="width: 180px" :aria-label="copy('选择目标主题', 'Target theme')">
-              <ElOption
-                v-for="bundle in THEME_CAPABILITY_BUNDLES"
-                :key="bundle.themeId"
-                :label="bundle.name[lang]"
-                :value="bundle.themeId"
-              />
-            </ElSelect>
+        <!-- Single Clean Info & Dev Mapping Panel (zero duplicate Dev Mapping buttons!) -->
+        <section class="studio-info-panel mg-soft-raised">
+          <nav class="billing-toggle studio-info-tabs" role="tablist">
+            <button
+              type="button"
+              role="tab"
+              :aria-selected="activeDocTab === 'overview'"
+              :class="{ active: activeDocTab === 'overview' }"
+              @click="activeDocTab = 'overview'"
+            >
+              {{ copy('概览与组合边界', 'Semantics & Constraints') }}
+            </button>
+            <button
+              type="button"
+              role="tab"
+              data-doc-tab="development"
+              :aria-selected="activeDocTab === 'development'"
+              :class="{ active: activeDocTab === 'development' }"
+              @click="activeDocTab = 'development'"
+            >
+              {{ copy('开发映射与代码', 'Developer Mapping & Code') }}
+            </button>
+          </nav>
+
+          <div v-if="activeDocTab === 'overview'" class="studio-tab-body">
+            <p class="studio-overview-desc">{{ capability.description[lang] }}</p>
+            <p v-if="capability.scenarios" class="studio-overview-scene">
+              <strong>{{ copy('适用场景：', 'Scenarios: ') }}</strong>{{ capability.scenarios[lang] }}
+            </p>
+            <div class="studio-meta-chips">
+              <span>{{ copy('运动模型', 'Model') }}: <code>{{ capability.motionModel }}</code></span>
+              <span>{{ copy('触发方式', 'Triggers') }}: <code>{{ capability.triggers.join(' / ') }}</code></span>
+              <span>{{ copy('版本', 'Version') }}: <code>v{{ capability.version }}</code></span>
+              <span v-if="capability.compositionConstraints.length">
+                {{ copy('同节点互斥', 'Conflicts') }}: <code>{{ capability.compositionConstraints.map(c => c.conflictWith.split('.').pop()).join(', ') }}</code>
+              </span>
+            </div>
           </div>
 
-          <ul v-if="themeRefs.length" class="wb-ref-list">
-            <li v-for="refItem in themeRefs" :key="refItem.themeId">
-              <div>
-                <strong>{{ refItem.name[lang] }}</strong>
-                <span class="fg-tag">{{ refItem.mode === 'direct' ? copy('直接引用', 'Direct') : copy('传递依赖', 'Transitive') }}</span>
-              </div>
-              <RouterLink :to="refItem.route">{{ copy('查看该主题实景配置 →', 'Open theme showcase →') }}</RouterLink>
-            </li>
-          </ul>
-          <p v-else class="wb-empty-ref">
-            {{ copy('当前尚无主题引用此能力；构建时会自动从所有主题包中剔除（Tree-shaking）。', 'No theme currently references this capability; it is automatically excluded from theme bundles.') }}
-          </p>
-          <p class="wb-isolation-note">
-            {{ copy('实验台参数仅影响当前预览与下方目标主题配置片段，绝不直接覆写共享默认值或其他主题。', 'Workbench edits stay isolated to this preview and target theme export snippet — never mutating shared defaults or other themes.') }}
-          </p>
-        </div>
-      </div>
+          <div v-else class="studio-tab-body">
+            <div class="studio-dev-meta">
+              <span>{{ copy('独立包入口', 'Package') }}: <code>@veyra-ui/effects/{{ effectSubpath }}</code></span>
+              <span>{{ copy('接口', 'API') }}: <code>{{ capability.lifecycle.attachApi }}</code></span>
+            </div>
+            <CodeBlock
+              :tabs="[
+                { label: '@veyra-ui/effects', code: standaloneUsageCode },
+                { label: copy(`主题快捷入口 (${targetThemeId})`, `Theme helper (${targetThemeId})`), code: themeUsageCode },
+                { label: copy('当前参数 JSON', 'Active JSON'), code: activeConfigJson },
+                { label: 'TypeScript', code: tsInterfaceCode },
+              ]"
+            />
+          </div>
+        </section>
+      </main>
 
-      <aside class="wb-right fg-surface fg-surface--spec">
-        <div class="wb-panel-head">
-          <h3>{{ copy('参数配置（Schema 自动渲染）', 'Parameters (Schema-driven)') }}</h3>
-          <small>{{ Object.keys(capability.parameterContract).length }} {{ copy('项参数', 'params') }}</small>
+      <!-- Right Column: Grouped Parameter Inspector (accent follows site Light Amber / Dark Indigo!) -->
+      <aside v-show="!rightCollapsed" class="studio-right mg-soft-raised">
+        <div class="studio-inspector-head">
+          <div>
+            <h3>{{ copy('参数检查器', 'Inspector') }}{{ compareMode ? copy(` · 样板 ${selectedPanel}`, ` · Panel ${selectedPanel}`) : '' }}</h3>
+            <small>{{ Object.keys(capability.parameterContract).length }} {{ copy('项参数', 'params') }}</small>
+          </div>
+          <button type="button" class="studio-mini-btn" @click="resetToDefault">
+            <VIcon aria-hidden="true"><RefreshLeft /></VIcon>
+            {{ copy('全部重置', 'Reset all') }}
+          </button>
         </div>
-        <ParameterSchemaForm
-          :schema="capability.parameterContract"
-          :model-value="activeParams"
-          @update:model-value="next => { activeParams = next; activePresetId = 'custom' }"
-        />
+
+        <div class="studio-inspector-scroll">
+          <ParameterSchemaForm
+            :schema="capability.parameterContract"
+            :model-value="activeParams"
+            compact
+            @update:model-value="next => { activeParams = next; activeBehaviorPresetId = 'custom' }"
+          />
+        </div>
       </aside>
     </div>
-
-    <MaterialShowcaseContainer as="section" class="wb-dev-mapping">
-      <template #heading>
-        <h3 class="wb-dev-title">{{ copy('开发映射、规范与生命周期（按需展开）', 'Developer Mapping, Constraints & Lifecycle') }}</h3>
-      </template>
-      <p class="wb-dev-lead">{{ copy('下方代码、类型与主题配置片段与上方实时预览参数 100% 同步。', 'All code snippets, TypeScript types and theme patches below stay synced with the live preview parameters.') }}</p>
-      <template #spec>
-        <dl class="wb-spec-dl">
-          <div><dt>{{ copy('实现入口', 'Entrypoints') }}</dt><dd><code>{{ capability.entrypoints.js }}</code> <code v-if="capability.entrypoints.css">{{ capability.entrypoints.css }}</code></dd></div>
-          <div><dt>{{ copy('调用接口', 'Attach API') }}</dt><dd><code>{{ capability.lifecycle.attachApi }}</code></dd></div>
-          <div><dt>{{ copy('资源释放', 'Lifecycle cleanup') }}</dt><dd>{{ capability.lifecycle.cleanupNote[lang] }}</dd></div>
-          <div><dt>{{ copy('依赖能力', 'Dependencies') }}</dt><dd>{{ capability.dependencies.length ? capability.dependencies.join(', ') : copy('无', 'None') }}</dd></div>
-          <div><dt>{{ copy('减弱动效降级', 'Reduced motion') }}</dt><dd>{{ capability.fallbackStrategy.reducedMotion }}</dd></div>
-          <div><dt>{{ copy('触屏 / 无 JS 降级', 'Touch / No-JS') }}</dt><dd>{{ capability.fallbackStrategy.touchDevice }} / {{ capability.fallbackStrategy.noJs }}</dd></div>
-          <div v-if="capability.compositionConstraints.length">
-            <dt>{{ copy('组合限制', 'Composition constraints') }}</dt>
-            <dd>
-              <ul>
-                <li v-for="c in capability.compositionConstraints" :key="c.conflictWith + c.kind">
-                  <code>{{ c.conflictWith }}</code> ({{ c.kind }}): {{ c.note }}
-                </li>
-              </ul>
-            </dd>
-          </div>
-        </dl>
-      </template>
-      <template #code>
-        <CodeBlock
-          :tabs="[
-            { label: copy('调用示例', 'Usage'), code: usageCode },
-            { label: copy('当前参数 JSON', 'Active JSON'), code: activeConfigJson },
-            { label: copy('参数类型', 'TypeScript'), code: tsInterfaceCode },
-            { label: copy(`目标主题配置 (${targetThemeId})`, `Theme patch (${targetThemeId})`), code: themePatchCode },
-          ]"
-        />
-      </template>
-    </MaterialShowcaseContainer>
   </div>
 </template>
 
 <style scoped>
-.workbench { display: grid; gap: 20px; }
-.wb-badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
-.wb-header h2 { margin: 0 0 4px; font-size: 24px; }
-.wb-id { font-size: 12px; color: var(--fg-accent-light-5, #fab18a); }
-.wb-desc { margin: 8px 0 0; color: var(--fg-text-secondary, #9999a2); font-size: 14px; line-height: 1.7; }
-.wb-grid {
+.studio-compare-pane.is-editing { outline: 2px solid var(--accent, #767cff); outline-offset: 2px; border-radius: 16px; }
+.studio-shell {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(290px, 0.95fr);
-  gap: 20px;
-  align-items: start;
+  gap: 16px;
 }
-.wb-left { display: grid; gap: 16px; min-width: 0; }
-.wb-right { padding: 18px; min-width: 0; }
-.wb-panel-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 14px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--fg-divider, rgba(255, 255, 255, 0.08));
-}
-.wb-panel-head h3 { margin: 0; font-size: 15px; }
-.wb-panel-head small { color: var(--fg-text-muted, #85858e); }
-.wb-presets,
-.wb-themes { padding: 16px; display: grid; gap: 12px; }
-.wb-presets-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-.wb-presets-head strong { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
-.wb-preset-actions,
-.wb-preset-chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.wb-btn,
-.wb-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 11px;
-  border-radius: 999px;
-  border: 1px solid var(--fg-divider, rgba(255, 255, 255, 0.14));
-  background: transparent;
-  color: var(--fg-text-secondary, #9999a2);
-  font-size: 12px;
-  cursor: pointer;
-}
-.wb-chip.is-active {
-  color: var(--fg-text-primary, #e7e7e9);
-  border-color: var(--fg-accent-primary, #f56a1c);
-  background: var(--fg-accent-soft, rgba(245, 106, 28, 0.14));
-}
-.wb-chip.is-theme {
-  border-style: dashed;
-}
-.wb-custom-chip { display: inline-flex; align-items: center; gap: 2px; }
-.wb-chip-del {
-  background: transparent;
-  border: 0;
-  color: var(--fg-text-muted, #85858e);
-  cursor: pointer;
-  padding: 2px 5px;
-}
-.wb-save-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
-.wb-feedback { margin: 0; font-size: 12px; color: var(--fg-status-success, #35d4a0); }
-.wb-ref-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
-.wb-ref-list li {
+
+.studio-topbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  font-size: 13px;
+  gap: 12px;
+  padding: 12px 18px;
 }
-.wb-ref-list li > div { display: flex; align-items: center; gap: 8px; }
-.wb-ref-list a { color: var(--fg-accent-light-5, #fab18a); text-decoration: underline; text-underline-offset: 0.2em; }
-.wb-empty-ref,
-.wb-isolation-note,
-.wb-dev-lead { margin: 0; font-size: 12px; color: var(--fg-text-secondary, #9999a2); line-height: 1.6; }
-.wb-dev-mapping { padding-top: 16px; border-top: 1px solid var(--fg-divider, rgba(255, 255, 255, 0.08)); }
-.wb-dev-title { margin: 0 0 6px; font-size: 15px; }
-.wb-spec-dl { display: grid; gap: 10px; margin: 0; }
-.wb-spec-dl dt { font-size: 11px; color: var(--fg-text-muted, #85858e); text-transform: uppercase; }
-.wb-spec-dl dd { margin: 2px 0 0; font-size: 13px; color: var(--fg-text-secondary, #9999a2); }
-.wb-spec-dl ul { margin: 4px 0 0; padding-inline-start: 18px; }
-@media (max-width: 960px) {
-  .wb-grid { grid-template-columns: 1fr; }
+
+.studio-topbar-left,
+.studio-topbar-actions,
+.studio-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.studio-title-group h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--fg);
+}
+
+.studio-sub-badge {
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--accent);
+  background: rgb(var(--glow, 255 158 18) / 0.14);
+}
+
+.studio-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 0;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  color: var(--muted);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.studio-icon-btn:hover {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 11%, transparent);
+}
+
+.studio-tool-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: 10px;
+  border: 0;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-tool-btn:hover {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 11%, transparent);
+}
+
+.studio-tool-btn.is-on {
+  color: var(--fg);
+  background: rgb(var(--glow, 255 158 18) / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(var(--glow, 255 158 18) / 0.45);
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr) 304px;
+  gap: 16px;
+  align-items: start;
+}
+
+.studio-grid.is-left-collapsed {
+  grid-template-columns: minmax(0, 1fr) 304px;
+}
+
+.studio-grid.is-right-collapsed {
+  grid-template-columns: 236px minmax(0, 1fr);
+}
+
+.studio-grid.is-left-collapsed.is-right-collapsed {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.studio-left,
+.studio-right {
+  padding: 14px;
+  position: sticky;
+  top: 88px;
+  max-height: calc(100vh - 104px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.studio-rail-block {
+  display: grid;
+  gap: 10px;
+  min-height: 0;
+}
+
+.studio-dir-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.studio-directory-title {
+  margin: 0;
+  font-size: var(--uds-type-body-size, 16px);
+  font-weight: 600;
+  line-height: var(--uds-type-body-leading, 1.5);
+  text-align: start;
+}
+
+.studio-rail-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.studio-inspector-scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.studio-center {
+  min-width: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.studio-compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.studio-stage-badge {
+  display: inline-flex;
+  align-items: center;
+  font-size: 11.5px;
+  font-weight: 650;
+  padding: 3px 9px;
+  border-radius: 999px;
+  color: var(--stage-muted, var(--muted));
+  background: color-mix(in srgb, var(--fg) 8%, transparent);
+}
+
+.studio-stage-badge.is-active {
+  color: var(--stage-fg, var(--fg));
+  background: rgb(var(--glow, 255 158 18) / 0.18);
+}
+
+.studio-theme-cascade {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* 2-Tier Orthogonal Presets */
+.studio-presets {
+  padding: 16px 18px;
+  display: grid;
+  gap: 13px;
+}
+
+.studio-presets-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.studio-presets-head strong {
+  font-size: 14px;
+  color: var(--fg);
+}
+
+.studio-presets-utils {
+  display: inline-flex;
+  gap: 8px;
+}
+
+.studio-mini-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  border: 0;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-mini-btn:hover {
+  color: var(--fg);
+  background: color-mix(in srgb, var(--fg) 11%, transparent);
+}
+
+.studio-preset-tier {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  align-items: start;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.studio-tier-label {
+  padding-top: 5px;
+  font-size: 11.5px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.studio-preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.studio-preset-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+}
+
+.studio-preset-pill:hover {
+  color: var(--fg);
+  border-color: var(--strong-line, var(--line));
+}
+
+.studio-preset-pill.is-active {
+  color: var(--fg);
+  font-weight: 650;
+  border-color: rgb(var(--glow, 255 158 18));
+  background: rgb(var(--glow, 255 158 18) / 0.16);
+}
+
+.studio-color-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.studio-custom-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.studio-custom-del {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.studio-save-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+  padding-top: 6px;
+}
+
+.studio-feedback {
+  margin: 0;
+  font-size: 12px;
+  color: var(--accent);
+}
+
+/* Info & Dev Mapping */
+.studio-info-panel {
+  padding: 16px 18px;
+  display: grid;
+  gap: 14px;
+}
+
+.studio-info-tabs {
+  display: inline-flex;
+  justify-self: start;
+  gap: 4px;
+  padding: 4px !important;
+  border-radius: 13px !important;
+}
+
+.studio-info-tabs button {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.studio-tab-body {
+  display: grid;
+  gap: 10px;
+}
+
+.studio-overview-desc,
+.studio-overview-scene {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.studio-overview-scene strong {
+  color: var(--fg);
+}
+
+.studio-meta-chips,
+.studio-dev-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.studio-meta-chips code,
+.studio-dev-meta code {
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+}
+
+.studio-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.studio-inspector-head h3 {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--fg);
+}
+
+.studio-inspector-head small {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+@media (max-width: 1160px) {
+  .studio-grid {
+    grid-template-columns: 1fr;
+  }
+  .studio-left,
+  .studio-right {
+    position: static;
+    max-height: none;
+  }
+  .studio-compare-grid {
+    grid-template-columns: 1fr;
+  }
 }
 </style>

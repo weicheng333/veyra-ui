@@ -1,0 +1,13 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noImplicitAny": false
+  },
+  "include": [
+    "src/components/official/generated/**/*.vue"
+  ],
+  "exclude": [
+    "vite.config.ts",
+    "src/components/official/upstream/**"
+  ]
+}

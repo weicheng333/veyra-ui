@@ -1,8 +1,8 @@
 .foundation-kit {
   --fnd-measure: 34rem;
   --fnd-space: var(--fg-space-4);
-  width: min(100%, var(--fg-container-max));
-  margin-inline: auto;
+  width: 100%;
+  min-width: 0;
   font-family: var(--uds-font-family-ui);
   font-size: var(--uds-type-small-size);
   line-height: var(--uds-type-body-leading);
@@ -166,7 +166,7 @@
 .fnd-type-head, .fnd-type-scale > li { border-block-end: 1px solid var(--fg-divider); padding-block: var(--fg-space-2); }
 .fnd-type-head { color: var(--fg-text-secondary); font-size: var(--uds-type-caption-size); }
 .fnd-type-scale > li > code { color: var(--fg-text-regular); font-variant-numeric: tabular-nums; }
-.fnd-type-usage .el-table { width: 100%; min-width: 0; }
+.fnd-type-usage .el-table { width: min(100%, 480px); min-width: 0; }
 .fnd-stage {
   box-sizing: border-box;
   background: var(--fg-surface-tint-start);

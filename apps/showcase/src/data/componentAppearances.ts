@@ -1,5 +1,5 @@
-import coverage from '../../../../packages/theme-flat-glass/components/coverage.json'
-import theme from '../../../../packages/theme-flat-glass/tokens/theme.tokens.json'
+import coverage from '@veyra-ui/theme-flat-glass/coverage'
+import theme from '@veyra-ui/theme-flat-glass/tokens'
 
 type AppearanceId = keyof typeof theme.themeDesign.surfaceAppearances
 
