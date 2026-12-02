@@ -17,8 +17,8 @@ async function seed(t,validator) {
   const checked=data.run('blueprint_validate',{blueprintRef:ref(draft)})
   const approved=await data.engine.manage('blueprint_approve',{blueprintRef:ref(checked)},{},data.scope)
   return { ...data, input:{
-    blueprintRef:ref(approved),themeVersion:'flat-glass@0.4.0',ruleVersion:'proposal-2',adapterVersion:'native-css@0.4.0',
-    nodes:[{id:'player',role:'card',material:'glass',state:'default',themeVersion:'flat-glass@0.4.0',mountContext:'inline',adapter:'native-css',component:{id:'card',revision:1}}],
+    blueprintRef:ref(approved),themeVersion:'flat-glass@0.5.0',ruleVersion:'proposal-2',adapterVersion:'native-css@0.5.0',
+    nodes:[{id:'player',role:'card',material:'glass',state:'default',themeVersion:'flat-glass@0.5.0',mountContext:'inline',adapter:'native-css',component:{id:'card',revision:1}}],
     mappingGaps:[],implementationNotes:['Music prototype layout'],
   }}
 }
@@ -65,8 +65,8 @@ test('the real stdio entry completes MCP negotiation and serves package metadata
   const messages=[
     {jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'contract-test',version:'1'}}},
     {jsonrpc:'2.0',method:'notifications/initialized'},
-    {jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'theme_get',arguments:{theme:'flat-glass',version:'0.4.0'}}},
-    {jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'rules_get',arguments:{theme:'flat-glass',version:'0.4.0',scope:'proposal-1'}}},
+    {jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'theme_get',arguments:{theme:'flat-glass',version:'0.5.0'}}},
+    {jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'rules_get',arguments:{theme:'flat-glass',version:'0.5.0',scope:'proposal-1'}}},
   ].map(item=>JSON.stringify(item)).join('\n')+'\n'
   const processResult=spawnSync(process.execPath,['prototypes/reference-engine/interfaces/mcp/server.mjs',db,scope.workspaceId,scope.projectId],{
     input:messages,encoding:'utf8',env:{...process.env,VEYRUI_MCP_HOST_ID:'stdio-test',

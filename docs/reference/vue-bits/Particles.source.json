@@ -1,0 +1,9 @@
+{
+  "page": "https://vue-bits.dev/backgrounds/particles",
+  "registry": "https://vue-bits.dev/r/Particles.json",
+  "file": "Particles/Particles.vue",
+  "retrieved": "2026-12-02",
+  "sha256": "bcdefd9d084e08c177ee932487d9acdfddcd51374839b712e0e6f70bae0bf1a3",
+  "runtime": "packages/effects/src/particle-field.mjs",
+  "note": "Official complete Vue source archived for provenance only, not imported into runtime. Four GLSL shaders are identical; adapter replaces Vue lifecycle with attach/cleanup and adds performance/cleanup guards."
+}

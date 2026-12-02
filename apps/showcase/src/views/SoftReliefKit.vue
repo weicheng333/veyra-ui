@@ -4,7 +4,7 @@ import '../styles/soft-relief-demo-polish.css'
 import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { ArrowLeft, CollectionTag, Search, Star } from '@element-plus/icons-vue'
+import { ArrowLeft, CollectionTag, MagicStick, Search, Star } from '@element-plus/icons-vue'
 import { VButton, VIcon, VOption, VSelect } from '@veyra-ui/theme-soft-relief'
 import { setLocale } from '../i18n'
 import '@veyra-ui/theme-soft-relief/css'
@@ -17,9 +17,11 @@ import softReliefCapManifest from '@veyra-ui/theme-soft-relief/capabilities/mani
 import ThemeDetailSidebar from '../components/ThemeDetailSidebar.vue'
 import ThemeTaxonomySection from '../components/ThemeTaxonomySection.vue'
 import VeyraConfigProvider from '../components/VeyraConfigProvider.vue'
-import basicSearchSource from '../components/examples/soft-relief/BasicSearch.vue?raw'
 import submitSearchSource from '../components/examples/soft-relief/SubmitSearch.vue?raw'
 import lumenSearchSource from '../components/examples/soft-relief/LumenSearch.vue?raw'
+import NavTabsExample from '../components/examples/soft-relief/NavTabsExample.vue'
+import navTabsSource from '../components/examples/soft-relief/NavTabsExample.vue?raw'
+import commandPaletteSource from '../components/examples/soft-relief/CommandPaletteExample.vue?raw'
 
 const MaterialShowcaseContainer = defineAsyncComponent(() => import('../components/MaterialShowcaseContainer.vue'))
 const AssetMetaBadges = defineAsyncComponent(() => import('../components/AssetMetaBadges.vue'))
@@ -31,8 +33,9 @@ const SoftReliefFoundations = defineAsyncComponent(() => import('../components/S
 const SoftReliefCatalogExample = defineAsyncComponent(() => import('../components/SoftReliefCatalogExample.vue'))
 const SoftReliefPageTemplates = defineAsyncComponent(() => import('../components/SoftReliefPageTemplates.vue'))
 const ThemeQuickStart = defineAsyncComponent(() => import('../components/ThemeQuickStart.vue'))
-const BasicSearch = defineAsyncComponent(() => import('../components/examples/soft-relief/BasicSearch.vue'))
+const ThemeAiRulesDrawer = defineAsyncComponent(() => import('../components/ThemeAiRulesDrawer.vue'))
 const SubmitSearch = defineAsyncComponent(() => import('../components/examples/soft-relief/SubmitSearch.vue'))
+const CommandPaletteExample = defineAsyncComponent(() => import('../components/examples/soft-relief/CommandPaletteExample.vue'))
 const LumenSearch = defineAsyncComponent(() => import('../components/examples/soft-relief/LumenSearch.vue'))
 const ThemeInteractionMotionSection = defineAsyncComponent(() => import('../components/capabilities/ThemeInteractionMotionSection.vue'))
 import { provideTaxonomySelection } from '../composables/useTaxonomySelection'
@@ -56,7 +59,13 @@ const kitHeaderHeight = ref(90)
 let kitHeaderObserver: ResizeObserver | undefined
 
 // Strictly isolated local theme mode (NEVER mutates outer Showcase siteThemeMode!)
-const themeMode = ref<'light' | 'dark'>('light')
+const themeMode = ref<'light' | 'dark'>('dark')
+const aiRulesOpen = ref(false)
+const aiRulesLoaded = ref(false)
+function openAiRules() {
+  aiRulesLoaded.value = true
+  aiRulesOpen.value = true
+}
 function toggleTheme() {
   themeMode.value = themeMode.value === 'light' ? 'dark' : 'light'
 }
@@ -235,17 +244,7 @@ const mgLanguageSwitchCode = `<button type="button" class="language-toggle" @cli
   ZH
 </button>`
 
-const mgCommandPaletteCode = `<div class="command-dialog">
-  <div class="dialog-top"><h2>Quick Search</h2><span class="eyebrow">⌘K</span></div>
-  <div class="command-search">
-    <input type="search" aria-label="Search commands" placeholder="Jump to skill or component..." />
-  </div>
-  <div role="listbox">
-    <div role="option" aria-selected="true" class="command-result">
-      <span><strong>Soft Relief UI Kit</strong><small>Design Kit</small></span>
-    </div>
-  </div>
-</div>`
+
 
 const mgCapabilityCardCode = `<div class="capability-grid mg-glow-pad">
   <button type="button" class="capability">
@@ -301,6 +300,28 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
         </div>
 
         <!-- Soft Relief Recessed Segmented Category Switcher -->
+
+
+        <div class="nav-actions mg-kit-actions">
+          
+          <span class="mg-mode-pill">{{ themeMode === 'light' ? copy('浅色瓷感', 'Light') : copy('深色暗夜', 'Dark') }}</span>
+          <button
+            type="button"
+            role="switch"
+            data-theme-toggle
+            :aria-checked="themeMode === 'dark'"
+            :aria-label="copy('切换本主题浅色与深色模式', 'Toggle Soft Relief light and dark mode')"
+            @click="toggleTheme"
+          />
+          <VButton size="small" class="language-toggle" @click="toggleGlobalLocale">
+            {{ locale === 'zh-CN' ? 'EN' : '中' }}
+          </VButton>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="mg-kit-container" tabindex="-1">
+      <div class="kit-content-toolbar">
         <nav class="billing-toggle mg-section-segmented" :aria-label="copy('柔感浮雕分类导航', 'Soft Relief taxonomy sections')">
           <button
             v-for="entry in sections"
@@ -322,34 +343,22 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
             <span>{{ copy('快速开始', 'Quick Start') }}</span>
           </button>
         </nav>
-
-        <div class="nav-actions mg-kit-actions">
-          <span class="mg-mode-pill">{{ themeMode === 'light' ? copy('浅色瓷感', 'Light') : copy('深色暗夜', 'Dark') }}</span>
-          <button
-            type="button"
-            role="switch"
-            data-theme-toggle
-            :aria-checked="themeMode === 'dark'"
-            :aria-label="copy('切换本主题浅色与深色模式', 'Toggle Soft Relief light and dark mode')"
-            @click="toggleTheme"
-          />
-          <button type="button" class="language-toggle" @click="toggleGlobalLocale">
-            {{ locale === 'zh-CN' ? 'EN' : '中' }}
-          </button>
-        </div>
+        <VButton size="small" class="mg-ai-rules-btn" @click="openAiRules">
+          <VIcon aria-hidden="true"><MagicStick /></VIcon>
+          <span>{{ copy('AI 接入', 'AI Setup') }}</span>
+        </VButton>
       </div>
-    </header>
 
-    <main id="main-content" class="mg-kit-container" tabindex="-1">
-      <header class="mg-hero">
-        <div class="mg-hero-copy">
-          <h1 class="title-nowrap">{{ copy('柔感浮雕', 'Soft Relief') }}</h1>
-          <p class="mg-lead">
-            {{ copy('温润主义 · 微浮雕拟物', 'Warm Minimalism · Tactile Micro-Relief') }}
-          </p>
-        </div>
-      </header>
 
+      <ThemeAiRulesDrawer
+        v-if="aiRulesLoaded"
+        v-model="aiRulesOpen"
+        theme-id="soft-relief"
+        theme-name-zh="柔感浮雕"
+        theme-name-en="Soft Relief"
+        default-palette="light"
+        :palettes="['light', 'dark']"
+      />
       <ThemeQuickStart v-if="section === 'quick-start'" theme-id="soft-relief" variant="soft-relief" />
       <ThemeDetailSidebar
         v-else
@@ -384,7 +393,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
               lead-en="Pure static surface optical recipes (zero hover motion or streaming rim light): toggle Light/Dark to inspect static specular lips and depth shadows."
             >
               <template #asset-materials.soft-raised="{ asset, relations }">
-                <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
+                <MaterialShowcaseContainer presentation="demo" :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
                   <template #heading>
                     <div class="mg-item-head"><h4>{{ copy(asset.name.zh, asset.name.en) }}</h4><AssetMetaBadges :asset="asset" /></div>
                   </template>
@@ -402,7 +411,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
               </template>
 
               <template #asset-materials.recessed="{ asset, relations }">
-                <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
+                <MaterialShowcaseContainer presentation="demo" :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
                   <template #heading>
                     <div class="mg-item-head"><h4>{{ copy(asset.name.zh, asset.name.en) }}</h4><AssetMetaBadges :asset="asset" /></div>
                   </template>
@@ -420,7 +429,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
               </template>
 
               <template #asset-materials.frosted="{ asset, relations }">
-                <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
+                <MaterialShowcaseContainer presentation="demo" :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
                   <template #heading>
                     <div class="mg-item-head"><h4>{{ copy(asset.name.zh, asset.name.en) }}</h4><AssetMetaBadges :asset="asset" /></div>
                   </template>
@@ -438,7 +447,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
               </template>
 
               <template #asset-materials.panel="{ asset, relations }">
-                <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
+                <MaterialShowcaseContainer presentation="demo" :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
                   <template #heading>
                     <div class="mg-item-head"><h4>{{ copy(asset.name.zh, asset.name.en) }}</h4><AssetMetaBadges :asset="asset" /></div>
                   </template>
@@ -484,6 +493,15 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
               lead-en="Complete standard component examples and original Soft Relief compositions in both modes."
             >
               <!-- Selection: Element Plus Select Adapter -->
+              <template #asset-components.nav-tabs="{ asset }">
+                <MaterialShowcaseContainer :id="asset.anchorId" :detail-asset="asset" :data-asset-id="asset.id">
+                  <ShowcaseExample class="showcase-example--inset" :title="copy('页面导航', 'Page navigation')">
+                    <NavTabsExample :english="locale !== 'zh-CN'" />
+                    <template #source><CodeBlock :code="navTabsSource" /></template>
+                  </ShowcaseExample>
+                </MaterialShowcaseContainer>
+              </template>
+
               <template #asset-components.selection.select="{ asset, relations }">
                 <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id" :detail-asset="asset" :demo-title="copy('主题特色示例 · 下拉选择与按钮', 'Featured · Select & actions')">
                   <div class="mg-row">
@@ -506,10 +524,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
               <template #asset-components.input-search="{ asset }">
                 <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id" :detail-asset="asset">
                   <section class="mg-search-examples" :aria-label="copy('搜索输入框示例', 'Search input examples')">
-                    <ShowcaseExample :title="copy('基础用法', 'Basic usage')">
-                      <div class="mg-search-stage"><BasicSearch embedded :label="copy('搜索', 'Search')" :placeholder="copy('搜索关键词…', 'Search keywords…')" /></div>
-                      <template #source><CodeBlock :code="basicSearchSource" /></template>
-                    </ShowcaseExample>
+
                     <ShowcaseExample :title="copy('复合型输入框', 'Compound input')">
                       <div class="mg-search-stage"><SubmitSearch embedded :label="copy('搜索', 'Search')" :placeholder="copy('搜索关键词…', 'Search keywords…')" /></div>
                       <template #source><CodeBlock :code="submitSearchSource" /></template>
@@ -521,8 +536,8 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
                   </section>
                   <template #api>
                     <ul class="mg-search-reference">
-                      <li><code>input[type="search"]</code> — {{ copy('原生搜索输入。', 'Native search input.') }}</li>
-                      <li><code>.input-search</code> / <code>.hero-search</code> — {{ copy('基础与复合结构。', 'Basic and compound markup.') }}</li>
+                      <li><code>VInput</code> / <code>VButton</code> — {{ copy('复合搜索复用主题组件与 append 插槽。', 'Compound search uses themed components and the append slot.') }}</li>
+                      <li><code>caretGlow</code> — {{ copy('保留可配置焦点追光。', 'Configurable caret tracking remains available.') }}</li>
                     </ul>
                   </template>
                 </MaterialShowcaseContainer>
@@ -629,19 +644,10 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
               <template #asset-components.command-palette="{ asset, relations }">
                 <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
                   <template #heading><div class="mg-item-head"><h4>{{ copy(asset.name.zh, asset.name.en) }}</h4><AssetMetaBadges :asset="asset" /></div></template>
-                  <div class="mg-dialog-inline command-dialog" style="max-width: 540px">
-                    <div class="dialog-top"><h2>{{ copy('快速跳转', 'Quick Search') }}</h2><span class="eyebrow">⌘K</span></div>
-                    <div class="command-search"><VIcon :size="16"><Search /></VIcon><input type="search" :aria-label="copy('快捷指令搜索', 'Search commands')" :placeholder="copy('输入技能名或组件名…', 'Jump to skill or component...')" /></div>
-                    <div class="command-count">{{ copy('3 条匹配结果', '3 results') }}</div>
-                    <div role="listbox">
-                      <div role="option" aria-selected="true" class="command-result"><span><strong>Soft Relief UI Kit</strong><small>Design Kit</small></span></div>
-                      <div role="option" aria-selected="false" class="command-result"><span><strong>Physical Contour Lumen Rim</strong><small>Effects</small></span></div>
-                      <div role="option" aria-selected="false" class="command-result"><span><strong>Catalog Filter Sidebar</strong><small>Navigation</small></span></div>
-                    </div>
-                  </div>
+                  <CommandPaletteExample :english="locale !== 'zh-CN'" @theme-change="themeMode = $event" />
                   <template #spec><AssetRelationshipsList :relations="relations" /></template>
                   <template #code>
-                    <CodeBlock :code="mgCommandPaletteCode" />
+                    <CodeBlock :code="commandPaletteSource" />
                   </template>
                 </MaterialShowcaseContainer>
               </template>
@@ -755,6 +761,11 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
 </template>
 
 <style scoped>
+.kit-content-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block-end: 24px; }
+.kit-content-toolbar > nav { order: 0; min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; scrollbar-width: none; }
+.kit-content-toolbar > :last-child { order: 1; margin-inline-start: auto; flex-shrink: 0; }
+@media (max-width: 640px) { .kit-content-toolbar > nav { flex-basis: 100%; } }
+
 .mg-global-kit {
   min-height: 100vh;
   width: 100%;

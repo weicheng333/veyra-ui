@@ -1,10 +1,11 @@
 <script setup lang="ts">
-import { computed, ref, shallowRef, watch, type Component } from 'vue'
+import { computed, defineAsyncComponent, ref, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import MaterialShowcaseContainer from '../MaterialShowcaseContainer.vue'
 import ShowcaseExample from '../ShowcaseExample.vue'
 import CodeBlock from '../CodeBlock.vue'
 import manifest from './manifest.json'
+import DeferredPreview from './DeferredPreview.vue'
 import { ensureVeyraDirectives } from '../../composables/useVeyraDirectives'
 import type { ThemeManifestAsset } from '../../data/themeTaxonomy'
 
@@ -12,7 +13,7 @@ ensureVeyraDirectives()
 
 const props = withDefaults(defineProps<{
   asset: ThemeManifestAsset
-  theme: 'flat-glass' | 'soft-relief'
+  theme: string
   hasFeatured?: boolean
 }>(), { hasFeatured: false })
 
@@ -21,44 +22,17 @@ const isZh = computed(() => locale.value.startsWith('zh'))
 const copy = (zh: string, en: string) => (isZh.value ? zh : en)
 
 const loaders = import.meta.glob('./generated/**/*.vue', { import: 'default' }) as Record<string, () => Promise<Component>>
-const resolvedViews = shallowRef<Record<string, Component>>({})
-const batchLoading = ref(false)
+const views = new Map<string, Component>()
+function viewFor(key: string) {
+  if (!views.has(key) && loaders[key]) views.set(key, defineAsyncComponent(loaders[key]))
+  return views.get(key)
+}
 const sources = ref<Record<string, string>>({})
 const pendingSources = new Set<string>()
 const sourceLoaders = import.meta.glob('./generated/**/*.vue', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
 
 const componentCases = computed(() =>
   manifest.cases.filter(item => item.component === props.asset.catalogEntryId),
-)
-
-let loadEpoch = 0
-watch(
-  [() => props.asset.catalogEntryId, () => props.theme],
-  async () => {
-    const epoch = ++loadEpoch
-    const entries = componentCases.value
-    const pending = entries.filter(item => {
-      const key = `./generated/${props.theme}/${item.example}.vue`
-      return !resolvedViews.value[key] && Boolean(loaders[key])
-    })
-    if (pending.length === 0) {
-      batchLoading.value = false
-      return
-    }
-    batchLoading.value = true
-    const loaded = await Promise.all(
-      pending.map(async item => {
-        const key = `./generated/${props.theme}/${item.example}.vue`
-        const comp = await loaders[key]()
-        return [key, comp] as const
-      }),
-    )
-    resolvedViews.value = { ...resolvedViews.value, ...Object.fromEntries(loaded) }
-    if (epoch === loadEpoch) {
-      batchLoading.value = false
-    }
-  },
-  { immediate: true },
 )
 
 async function ensureSource(example: string) {
@@ -78,7 +52,7 @@ const cases = computed(() => componentCases.value.map(item => {
   return {
     ...item,
     anchor: 'official-' + item.example.replace('/', '-'),
-    view: resolvedViews.value[key],
+    view: viewFor(key),
     sourceCode: sources.value[key] ?? '',
   }
 }))
@@ -120,12 +94,6 @@ function scrollToCase(anchor: string) {
         </button>
       </nav>
 
-      <div v-if="batchLoading" class="official-batch-placeholder" role="status" :aria-label="copy('正在加载示例', 'Loading examples')">
-        <div class="official-placeholder-card" />
-        <div class="official-placeholder-card" />
-      </div>
-
-      <template v-else>
         <ShowcaseExample
           v-for="item in cases"
           :id="item.anchor"
@@ -138,11 +106,10 @@ function scrollToCase(anchor: string) {
             class="official-preview"
             :class="['official-preview--' + item.component, { 'is-soft-relief-input': theme === 'soft-relief' && item.component === 'input' }]"
           >
-            <component :is="item.view" />
+            <DeferredPreview><component :is="item.view" /></DeferredPreview>
           </div>
           <template #source><CodeBlock :code="item.sourceCode || copy('正在加载示例代码…', 'Loading source code…')" /></template>
         </ShowcaseExample>
-      </template>
     </div>
   </MaterialShowcaseContainer>
 </template>

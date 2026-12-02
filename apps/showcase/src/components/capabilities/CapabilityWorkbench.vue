@@ -10,7 +10,7 @@ import {
   Fold,
   Search,
 } from '@element-plus/icons-vue'
-import { VButton, VIcon, VInput, VOption, VSelect } from '@veyra-ui/theme-flat-glass'
+import { VButton, VIcon, VInput, VOption, VSelect } from '@veyra-ui/theme-soft-relief'
 import CapabilityPreviewStage, { type StageStyleId } from './CapabilityPreviewStage.vue'
 import ParameterSchemaForm from './ParameterSchemaForm.vue'
 import CodeBlock from '../CodeBlock.vue'

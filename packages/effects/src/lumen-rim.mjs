@@ -192,7 +192,8 @@ export function attachLumenRim(element, options = {}) {
   const ctx = cv.getContext('2d')
   const hcv = document.createElement('canvas')
   const hctx = hcv.getContext('2d')
-  element.appendChild(cv)
+  const canvasHost = options.canvasHost ?? element
+  canvasHost.appendChild(cv)
 
   let w = 0
   let h = 0
@@ -233,14 +234,20 @@ export function attachLumenRim(element, options = {}) {
       hcv.width = cw
       hcv.height = ch
     }
+    const itemRect = canvasHost !== element ? element.getBoundingClientRect() : null
+    const hostRect = canvasHost !== element ? canvasHost.getBoundingClientRect() : null
+    const x = itemRect ? itemRect.left - hostRect.left - canvasHost.clientLeft : -bLeft
+    const y = itemRect ? itemRect.top - hostRect.top - canvasHost.clientTop : -bTop
+    const viewportRect = options.canvasViewport?.getBoundingClientRect()
     Object.assign(cv.style, {
       position: 'absolute',
       zIndex: '-1',
       pointerEvents: 'none',
-      left: `${-margin - bLeft}px`,
-      top: `${-margin - bTop}px`,
+      left: `${x - margin}px`,
+      top: `${y - margin}px`,
       width: `${w + 2 * margin}px`,
       height: `${h + 2 * margin}px`,
+      visibility: viewportRect && itemRect && (itemRect.right <= viewportRect.left || itemRect.left >= viewportRect.right) ? 'hidden' : 'visible',
       maxWidth: 'none',
       maxHeight: 'none',
     })
@@ -506,9 +513,13 @@ export function attachLumenRim(element, options = {}) {
   }
   kick()
 
+  const onHostScroll = () => { layout(); kick() }
+  if (canvasHost !== element) canvasHost.addEventListener('scroll', onHostScroll, true)
+
   function detach() {
     if (rafId && typeof cancelAnimationFrame === 'function') cancelAnimationFrame(rafId)
     ro?.disconnect()
+    if (canvasHost !== element) canvasHost.removeEventListener('scroll', onHostScroll, true)
     pointerHost.removeEventListener('pointerenter', onEnter)
     pointerHost.removeEventListener('pointermove', onMove)
     pointerHost.removeEventListener('pointerleave', onLeave)
@@ -527,7 +538,7 @@ export function attachLumenRim(element, options = {}) {
   detach.updateConfig = next => {
     const sizeChanged = next && ('haloScale' in next) && Number(next.haloScale) !== Number(config.haloScale)
     config = { ...config, ...next }
-    if (sizeChanged || !w || !h) layout()
+    if (sizeChanged || canvasHost !== element || !w || !h) layout()
     else dirty = true
     kick()
   }

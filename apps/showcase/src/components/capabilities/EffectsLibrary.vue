@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Search } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-soft-relief'
 import EffectPreviewCard from './EffectPreviewCard.vue'
 import { INTERACTION_SUBCATEGORIES } from '../../data/themeTaxonomy'
 import {
@@ -31,6 +31,7 @@ const selectedCarrier = ref<string>('all')
 
 const carrierOptions = computed(() => {
   const map: Record<string, [string, string]> = {
+    Background: ['背景画布', 'Background'],
     Button: ['按钮', 'Button'],
     Card: ['卡片', 'Card'],
     Navigation: ['导航', 'Navigation'],
@@ -87,9 +88,9 @@ const filteredCapabilities = computed(() => {
 <template>
   <div class="ef-library" data-studio-module="library">
     <!-- Authentic Margin .portal-filters Glowing Category Sidebar -->
-    <aside class="portal-filters ef-sidebar" :aria-label="copy('12 个交互与动效分类目录', '12 Interaction & Motion subcategories')">
+    <aside class="portal-filters ef-sidebar" :aria-label="copy(`${INTERACTION_SUBCATEGORIES.length} 个交互与动效分类目录`, `${INTERACTION_SUBCATEGORIES.length} Interaction & Motion subcategories`)">
       <div class="portal-filter-group">
-        <h3>{{ copy('分类目录 (12)', 'Categories (12)') }}</h3>
+        <h3>{{ copy(`分类目录 (${INTERACTION_SUBCATEGORIES.length})`, `Categories (${INTERACTION_SUBCATEGORIES.length})`) }}</h3>
         <div class="category-filters">
           <button
             type="button"

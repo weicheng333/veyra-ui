@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/effects",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "type": "module",
   "description": "Framework-agnostic, tree-shakeable interaction, motion, physics, and lighting effects for Veyra UI or standalone web apps.",
   "license": "MIT",
@@ -127,7 +127,11 @@
       "types": "./src/index.d.mts",
       "import": "./src/shelf-scroll.mjs"
     },
-    "./shelf-scroll.css": "./src/shelf-scroll.css"
+    "./shelf-scroll.css": "./src/shelf-scroll.css",
+    "./particle-field": {
+      "types": "./src/particle-field.d.mts",
+      "import": "./src/particle-field.mjs"
+    }
   },
   "publishConfig": {
     "access": "public"

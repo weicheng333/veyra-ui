@@ -48,7 +48,6 @@ watch([() => props.palette, locale, () => props.search], readValues, { flush: 'p
     >
       <template #asset-foundations.color="{ asset }"><FoundationColors :asset="asset" /></template>
       <template #asset-foundations.typography="{ asset }"><FoundationTypography :asset="asset" /></template>
-      <template #asset-foundations.icon="{ asset }"><FoundationGeometry part="icon" :asset="asset" /></template>
       <template #asset-foundations.spacing="{ asset }"><FoundationGeometry part="spacing" :asset="asset" /></template>
       <template #asset-foundations.sizing="{ asset }"><FoundationGeometry part="sizing" :asset="asset" /></template>
       <template #asset-foundations.radius="{ asset }"><FoundationGeometry part="radius" :asset="asset" /></template>

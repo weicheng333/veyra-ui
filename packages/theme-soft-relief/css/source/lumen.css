@@ -99,7 +99,6 @@
   :is(.veyra-soft-relief, .mg-scope) .brand { font-size: 28px; gap: 9px; }
   :is(.veyra-soft-relief, .mg-scope) .brand-mark { width: 30px; height: 30px; }
   :is(.veyra-soft-relief, .mg-scope) .desktop-links { gap: 6px; }
-  :is(.veyra-soft-relief, .mg-scope) .desktop-links > a:first-child::after { display: none; }
   :is(.veyra-soft-relief, .mg-scope) :is(.portal-nav-button, .portal-nav-link) { position: relative; padding: 8px 14px; border-radius: 12px; color: var(--muted); min-height: 40px; transition: color .2s, background .2s; }
   :is(.veyra-soft-relief, .mg-scope) :is(.portal-nav-button, .portal-nav-link):hover, :is(.veyra-soft-relief, .mg-scope) .portal-nav-button[aria-expanded=true] { color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
   :is(.veyra-soft-relief, .mg-scope) :is(.portal-nav-button, .portal-nav-link)[aria-current=page] { color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }

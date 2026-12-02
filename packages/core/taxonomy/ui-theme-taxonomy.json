@@ -33,14 +33,6 @@
           "origin": "initial"
         },
         {
-          "id": "icon",
-          "name": {
-            "zh": "图标",
-            "en": "Iconography"
-          },
-          "origin": "initial"
-        },
-        {
           "id": "spacing",
           "name": {
             "zh": "间距",
@@ -303,14 +295,26 @@
           "origin": "initial"
         },
         {
+          "id": "background-effects",
+          "name": {
+            "zh": "背景特效",
+            "en": "Background Effects"
+          },
+          "description": {
+            "zh": "直接在场景画布中呈现的背景动效，不依附按钮、卡片等组件载体。",
+            "en": "Scene-wide background effects rendered directly in the preview frame, without button or card carriers."
+          },
+          "origin": "initial"
+        },
+        {
           "id": "spatial-graphics",
           "name": {
             "zh": "空间与图形特效",
             "en": "Spatial & Graphic Effects"
           },
           "description": {
-            "zh": "以空间深度、程序化图形及空间变形为主要表现（3D 倾斜、程序化背景）",
-            "en": "3D tilt, spatial distortion and procedural graphics."
+            "zh": "以交互物件的空间深度、图形及空间变形为主要表现（3D 倾斜、空间变形）。",
+            "en": "Interactive object depth, 3D tilt, geometry and spatial distortion."
           },
           "origin": "initial"
         }
@@ -1116,6 +1120,14 @@
                 "zh": "命令搜索面板",
                 "en": "Command Palette"
               }
+            },
+            {
+              "id": "nav-tabs",
+              "name": {
+                "zh": "标签式导航",
+                "en": "Nav Tabs"
+              },
+              "requiredThemeExport": "VNavTabs"
             }
           ]
         },

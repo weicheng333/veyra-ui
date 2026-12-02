@@ -1,3 +1,6 @@
+@import './nav-tabs.css';
+@import './command-palette.css';
+@import './segmented-overflow.css';
 @import "../../dist/capabilities.css";
 @import "./official-components.css";
 
@@ -197,8 +200,9 @@ html[data-veyra-theme="soft-relief"],
     0 0 0 1px rgb(255 255 255 / calc(0.4 * var(--p))) !important;
 }
 
-:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input__wrapper.is-focus, .el-input__wrapper:focus-within, .el-select__wrapper.is-focused, .el-textarea__inner:focus),
-:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input[data-sr-caret-glow="off"] .el-input__wrapper:is(.is-focus, :focus-within) {
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-select__wrapper.is-focused, .el-textarea__inner:focus),
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input[data-sr-caret-glow="off"] .el-input__wrapper:is(.is-focus, :focus-within),
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input:not(.v-input) .el-input__wrapper:is(.is-focus, :focus-within) {
   box-shadow:
     inset 0 3px 8px rgb(0 0 0 / calc(0.85 * var(--q))),
     inset 0 2px 5px rgb(80 68 55 / calc(0.2 * var(--p))),
@@ -225,7 +229,7 @@ html[data-veyra-theme="soft-relief"],
   border-radius: 0 !important;
   caret-color: rgb(var(--glow));
 }
-:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input-tag__input, .el-cascader__search-input):focus-visible {
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input__inner, .el-input-tag__input, .el-cascader__search-input):focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }
@@ -956,4 +960,29 @@ html[data-veyra-theme="soft-relief"] :is(.v-overlay.el-popper, .v-dialog .el-dia
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input.is-disabled :is(.el-input__inner, .el-textarea__inner) {
   color: var(--muted);
   -webkit-text-fill-color: var(--muted);
+}
+
+/* Compound inputs: shared seams are square; only the exterior stays rounded.
+   Remove Element Plus negative button margins so icons stay in the dock centre. */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input.el-input-group--append > .el-input__wrapper {
+  border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input.el-input-group--prepend > .el-input__wrapper {
+  border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input .el-input-group__append > .v-button {
+  border-start-start-radius: 0 !important; border-end-start-radius: 0 !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input .el-input-group__prepend > .v-button {
+  border-start-end-radius: 0 !important; border-end-end-radius: 0 !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input :is(.el-input-group__append, .el-input-group__prepend):has(> .v-button) {
+  padding: 0; overflow: visible;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input :is(.el-input-group__append, .el-input-group__prepend) > .v-button {
+  align-self: stretch; height: 100%; min-height: 100%; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input :is(.el-input-group__append, .el-input-group__prepend) > .v-button > .el-icon {
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: middle;
 }

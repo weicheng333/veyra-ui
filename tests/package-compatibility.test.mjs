@@ -9,6 +9,7 @@ import { build as esbuild } from 'esbuild'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const release = fileURLToPath(new URL('../scripts/build-validator-release.mjs', import.meta.url))
+const versionOf = name => JSON.parse(readFileSync(join(root, 'packages', name, 'package.json'), 'utf8')).version
 
 test('@veyra-ui/effects installs and runs standalone without any Veyra theme, Vue, or Element Plus and supports tree-shaking', async t => {
   const directory = mkdtempSync(join(tmpdir(), 'veyrui-effects-standalone-'))
@@ -19,7 +20,7 @@ test('@veyra-ui/effects installs and runs standalone without any Veyra theme, Vu
   execFileSync('npm', [
     'install', '--offline', '--ignore-scripts', '--no-audit', '--no-fund',
     '--cache', join(directory, 'npm-cache'),
-    './veyra-ui-effects-0.4.0.tgz',
+    './veyra-ui-effects-' + versionOf('effects') + '.tgz',
   ], { cwd: directory })
 
   const effectsPkg = JSON.parse(readFileSync(join(directory, 'node_modules/@veyra-ui/effects/package.json'), 'utf8'))
@@ -91,26 +92,30 @@ test('offline packed Core, Effects, and multiple themes share a single @veyra-ui
     execFileSync('pnpm', ['--dir', join(root, 'packages', name), 'pack', '--pack-destination', directory])
   }
   writeFileSync(join(directory, 'package.json'), '{"private":true,"type":"module"}\n')
-  execFileSync('npm', ['install', '--offline', '--legacy-peer-deps', '--ignore-scripts', '--no-audit', '--no-fund',
+  // Themes now ship element-plus and @element-plus/icons-vue as real dependencies, so the
+  // pack/install round trip needs a registry fallback instead of a cold-cache --offline install.
+  execFileSync('npm', ['install', '--prefer-offline', '--legacy-peer-deps', '--ignore-scripts', '--no-audit', '--no-fund',
     '--cache', join(directory, 'npm-cache'),
-    './veyra-ui-core-0.4.0.tgz',
-    './veyra-ui-effects-0.4.0.tgz',
-    './veyra-ui-theme-flat-glass-0.4.0.tgz',
-    './veyra-ui-theme-soft-relief-0.4.0.tgz'], { cwd: directory })
+    './veyra-ui-core-' + versionOf('core') + '.tgz',
+    './veyra-ui-effects-' + versionOf('effects') + '.tgz',
+    './veyra-ui-theme-flat-glass-' + versionOf('theme-flat-glass') + '.tgz',
+    './veyra-ui-theme-soft-relief-' + versionOf('theme-soft-relief') + '.tgz'], { cwd: directory })
 
   const installed = join(directory, 'node_modules/@veyra-ui/theme-flat-glass/')
   const exported = JSON.parse(readFileSync(join(installed, 'package.json'), 'utf8'))
   assert.equal(exported.peerDependenciesMeta, undefined)
-  assert.deepEqual(exported.peerDependencies, { 'element-plus': '>=2.8.0 <3', vue: '^3.5.13' })
-  assert.deepEqual(Object.keys(exported.dependencies).sort(), ['@veyra-ui/core', '@veyra-ui/effects'])
-  assert.equal(exported.dependencies['@veyra-ui/core'], '0.4.0')
-  assert.equal(exported.dependencies['@veyra-ui/effects'], '^0.4.0')
+  assert.deepEqual(exported.peerDependencies, { vue: '^3.5.13' })
+  assert.deepEqual(Object.keys(exported.dependencies).sort(), ['@element-plus/icons-vue', '@veyra-ui/core', '@veyra-ui/effects', 'element-plus'])
+  assert.equal(exported.dependencies['@veyra-ui/core'], versionOf('core'))
+  assert.equal(exported.dependencies['@veyra-ui/effects'], '^' + versionOf('effects'))
+  assert.equal(exported.dependencies['element-plus'], '2.14.7')
 
   const srExported = JSON.parse(readFileSync(join(directory, 'node_modules/@veyra-ui/theme-soft-relief/package.json'), 'utf8'))
   assert.equal(srExported.peerDependenciesMeta, undefined)
-  assert.deepEqual(srExported.peerDependencies, { 'element-plus': '>=2.8.0 <3', vue: '^3.5.13' })
-  assert.deepEqual(Object.keys(srExported.dependencies).sort(), ['@veyra-ui/core', '@veyra-ui/effects'])
-  assert.equal(srExported.dependencies['@veyra-ui/effects'], '^0.4.0')
+  assert.deepEqual(srExported.peerDependencies, { vue: '^3.5.13' })
+  assert.deepEqual(Object.keys(srExported.dependencies).sort(), ['@element-plus/icons-vue', '@veyra-ui/core', '@veyra-ui/effects', 'element-plus'])
+  assert.equal(srExported.dependencies['@veyra-ui/effects'], '^' + versionOf('effects'))
+  assert.equal(srExported.dependencies['element-plus'], '2.14.7')
 
   // Only one shared copy of @veyra-ui/effects installed (no nested duplicates inside themes)
   assert.ok(existsSync(join(directory, 'node_modules/@veyra-ui/effects/package.json')))
@@ -138,7 +143,8 @@ test('offline packed Core, Effects, and multiple themes share a single @veyra-ui
       assert.ok(existsSync(require.resolve(exported)), exported)
     }
     for (const name of ['tokens', 'css', 'taxonomy', 'schema', 'schema/taxonomy', 'schema/theme-manifest', 'schema/theme-extension', 'vue', 'element-plus']) assert.ok(existsSync(require.resolve('@veyra-ui/core/' + name)))
-    for (const name of ['vue', 'element-plus', 'ajv', '@veyra-ui/shared-capabilities']) assert.throws(() => require.resolve(name), { code: 'MODULE_NOT_FOUND' })
+    for (const name of ['vue', 'ajv', '@veyra-ui/shared-capabilities']) assert.throws(() => require.resolve(name), { code: 'MODULE_NOT_FOUND' })
+    assert.ok(existsSync(require.resolve('element-plus')))
     assert.equal(flatCaps.THEME_ID, 'flat-glass')
     assert.equal(srCaps.THEME_ID, 'soft-relief')
     assert.equal(flatCaps.attachMagnetic, attachMagnetic)

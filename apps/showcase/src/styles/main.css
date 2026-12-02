@@ -141,6 +141,11 @@ html:not(.fg-canvas):not([data-veyra-theme]) .el-popper:not(.fg-ep-popper) .el-s
 }
 * { box-sizing: border-box; }
 html { background: var(--site-bg, #e3e0db); }
+/* Stop viewport rubber-banding from exposing the canvas above/below the page.
+   Root + body cover standards/legacy scrolling roots; nested scrollers stay native. */
+html, body {
+  overscroll-behavior-y: none;
+}
 body {
   margin: 0;
   min-width: 320px;

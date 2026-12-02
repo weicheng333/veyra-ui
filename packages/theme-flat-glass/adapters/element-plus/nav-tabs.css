@@ -1,0 +1,42 @@
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-nav-tabs--flat-glass {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-nav-tabs--flat-glass > .v-nav-tabs__link {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  min-block-size: 40px;
+  padding-inline: 14px;
+  border-radius: 8px;
+  color: var(--fg-text-secondary);
+  font-size: 14px;
+  font-weight: 550;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-nav-tabs--flat-glass > .v-nav-tabs__link:is(:hover, [aria-current="page"]) {
+  color: var(--fg-text-primary);
+  background: var(--fg-surface-base);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-nav-tabs--flat-glass > .v-nav-tabs__link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 12px;
+  bottom: 2px;
+  block-size: 2px;
+  background: var(--fg-accent-primary);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-nav-tabs--flat-glass > .v-nav-tabs__link:focus-visible {
+  outline: 2px solid var(--fg-accent-primary);
+  outline-offset: -2px;
+}

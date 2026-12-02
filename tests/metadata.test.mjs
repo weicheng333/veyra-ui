@@ -57,7 +57,6 @@ test('D10 exposes approved schema leaf outputs for the three Design System tools
   assert.equal(Object.hasOwn(native, 'adapterPath'), false)
   assert.equal(elementPlus.adapterPath, `${manifest.name}/components`)
   assert.deepEqual(native.peers, [
-    { name: 'element-plus', range: '>=2.8.0 <3', optional: false },
     { name: 'vue', range: '^3.5.13', optional: false },
   ])
   assert.deepEqual(elementPlus.peers, native.peers)

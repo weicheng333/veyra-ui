@@ -19,6 +19,7 @@
 ### 主题挂载
 
 全页应用在 `<html>` 根节点初始化 `data-veyra-theme`（主题家族）与 `data-theme`（家族内配色或明暗）；局部多主题并存预览容器仍使用 `.veyra-flat-glass[data-theme="..."]` 或 `.veyra-soft-relief[data-theme="..."]`。
+官网壳层及公共页面自身（`/`、`/themes`、`/interaction-motion` 公共实验台面板、`/guides/integration`）统一挂载 `@veyra-ui/theme-soft-relief` 并消费其导出的 `V*` 组件，不得混用其他主题包控件；具体主题的预览舞台仅在局部隔离容器内呈现目标主题风格。
 Flat Glass 的 Element Plus 控件统一使用实底表面，不提供 Glass / Solid 外观选项；原生玻璃材质资产保持独立。
 
 ---
@@ -66,8 +67,9 @@ apps/showcase
   └── exports: ".", "./css", "./<effect>", "./<effect>.css", "./registry", "./schema", "./utils", "./composition-check"
 
 @veyra-ui/theme-<name>（独立 npm 交付产物）
-  ├── dependencies: { "@veyra-ui/core": "...", "@veyra-ui/effects": "^..." }
-  ├── peerDependencies: { "element-plus": ">=2.8.0 <3", "vue": "^3.5.13" }
+  ├── dependencies: { "@veyra-ui/core": "...", "@veyra-ui/effects": "^...", "element-plus": "2.14.7", "@element-plus/icons-vue": "^2.3.2" }
+  ├── peerDependencies: { "vue": "^3.5.13" }
+  ├── style.css / dist/icons.{mjs,d.mts} / skill/  ← 统一单行样式入口、锁版本图标导出与随包外发 AI 约束 Skill
   ├── dist/components/           ← 本主题封装的 V* Vue 3 组件（内置主题动效与专属逻辑）
   └── dist/capabilities.{mjs,d.mts,css}  ← 仅保留主题预设与 @veyra-ui/effects/<subpath> 按需引用（零内联重复）
 ```
@@ -109,7 +111,7 @@ Showcase 分为两层展示面与三大核心业务域：
 | `/` | 品牌展示落地页（独立全屏布局） | 静态品牌呈现，主入口进入 `/themes` |
 | `/themes` | 主题目录 | 汇总所有已注册主题的 `theme-manifest.json` |
 | `/themes/<themeId>/components` | 主题 UI Kit（严格 5 大分类动态导航） | 直接消费 `<themeId>/theme-manifest.json` + `@veyra-ui/core/taxonomy` + `<themeId>/dist/capabilities.*` |
-| `/interaction-motion` | **全局共享交互与动效设计实验台**（公开顶栏入口，非主题第 7 分类） | 直接消费 `@veyra-ui/effects` 与 `@veyra-ui/effects/registry` + 官方 12 个 `interaction-motion` 二级分类 |
+| `/interaction-motion` | **全局共享交互与动效设计实验台**（公开顶栏入口，非主题第 7 分类） | 直接消费 `@veyra-ui/effects` 与 `@veyra-ui/effects/registry` + 权威 13 个 `interaction-motion` 二级分类 |
 | `/guides/integration` | 平台接入与第三方组件库适配器合并指南 | 文档、覆盖矩阵统计与实时适配说明 |
 
 ---

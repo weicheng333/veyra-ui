@@ -238,7 +238,7 @@ test('Theme packages and Showcase specimen components stay strictly decoupled fr
 
   for (const rel of [
     'apps/showcase/src/components/original/FgTelemetryGauge.vue',
-    'apps/showcase/src/components/original/FgCommandBar.vue',
+    'apps/showcase/src/components/examples/flat-glass/CommandPaletteExample.vue',
     'apps/showcase/src/components/VisaCardShowcase.vue',
     'apps/showcase/src/components/ThemePrimitiveExample.vue',
   ]) {

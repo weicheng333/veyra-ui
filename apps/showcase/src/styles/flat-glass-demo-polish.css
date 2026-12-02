@@ -1,17 +1,17 @@
 /* Theme-specific Showcase polish. No layout or component API changes. */
-html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example {
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example:not(.showcase-example--unframed) {
   background: var(--fg-surface-base);
   border-color: var(--fg-code-border);
   box-shadow: inset 0 1px 0 color-mix(in srgb, var(--fg-text-primary) 7%, transparent);
 }
 
-html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example-heading {
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example:not(.showcase-example--unframed) > .showcase-example-heading {
   color: var(--fg-text-primary);
   background: var(--fg-code-head-bg);
   border-radius: 11px 11px 0 0;
 }
 
-html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example-preview {
+html[data-veyra-theme="flat-glass"] [data-detail-anchor] .showcase-example:not(.showcase-example--unframed) > .showcase-example-preview {
   background: var(--fg-surface-deep);
   border-radius: 0 0 11px 11px;
 }

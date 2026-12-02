@@ -184,8 +184,8 @@
       "status": "implemented"
     },
     {
-      "assetId": "components.system.command-bar",
-      "name": "快捷指令栏 (Command Bar)",
+      "assetId": "components.system.command-palette",
+      "name": "命令搜索面板 (Command Palette)",
       "category": "components",
       "subcategory": "系统功能",
       "designSource": "original",

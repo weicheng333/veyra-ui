@@ -4949,6 +4949,213 @@
         "browsers": "Modern Evergreen",
         "externalPeers": []
       }
+    },
+    {
+      "id": "interaction-motion.particle.particle-field",
+      "category": "interaction-motion",
+      "subcategoryId": "background-effects",
+      "subcategory": {
+        "zh": "背景特效",
+        "en": "Background Effects"
+      },
+      "name": {
+        "zh": "空间粒子背景",
+        "en": "Particle Field"
+      },
+      "description": {
+        "zh": "WebGL2 空间粒子背景，支持视差、低动态模式和离屏暂停。",
+        "en": "WebGL2 particle background with parallax, reduced-motion and offscreen suspension."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "首页与展示背景；不遮挡正文或操作。",
+        "en": "Landing and showcase backgrounds without blocking content or controls."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/particle-field.mjs"
+      },
+      "triggers": [
+        "pointer"
+      ],
+      "motionModel": "procedural",
+      "parameterContract": {
+        "particleCount": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "粒子数量",
+            "en": "Particle count"
+          },
+          "default": 200,
+          "min": 1,
+          "max": 600,
+          "step": 1,
+          "description": {
+            "zh": "粒子数量",
+            "en": "Particle count"
+          },
+          "group": "visual",
+          "order": 10
+        },
+        "particleBaseSize": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "粒子尺寸",
+            "en": "Particle size"
+          },
+          "default": 100,
+          "min": 1,
+          "max": 200,
+          "step": 1,
+          "description": {
+            "zh": "粒子尺寸",
+            "en": "Particle size"
+          },
+          "group": "visual",
+          "order": 20
+        },
+        "speed": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "漂浮速度",
+            "en": "Speed"
+          },
+          "default": 0.1,
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "description": {
+            "zh": "漂浮速度",
+            "en": "Speed"
+          },
+          "group": "motion",
+          "order": 30
+        },
+        "opacity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "不透明度",
+            "en": "Opacity"
+          },
+          "default": 1,
+          "min": 0,
+          "max": 1,
+          "step": 0.05,
+          "description": {
+            "zh": "不透明度",
+            "en": "Opacity"
+          },
+          "group": "visual",
+          "order": 40
+        },
+        "pixelRatio": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "像素倍率",
+            "en": "Pixel ratio"
+          },
+          "default": 2,
+          "min": 0.5,
+          "max": 2,
+          "step": 0.25,
+          "description": {
+            "zh": "像素倍率",
+            "en": "Pixel ratio"
+          },
+          "group": "visual",
+          "order": 50
+        }
+      },
+      "presets": [
+        {
+          "id": "classic",
+          "name": {
+            "zh": "官方 Classic",
+            "en": "Official Classic"
+          },
+          "description": {
+            "zh": "官网白色空间粒子；参数面板像素倍率为2，首页随设备自动取值。",
+            "en": "Official white particle field; panel DPR is 2, homepage follows device DPR."
+          },
+          "params": {
+            "particleCount": 200,
+            "particleBaseSize": 100,
+            "speed": 0.1,
+            "opacity": 1,
+            "pixelRatio": 2
+          }
+        },
+        {
+          "id": "quiet-background",
+          "name": {
+            "zh": "安静背景",
+            "en": "Quiet Background"
+          },
+          "description": {
+            "zh": "低密度轻量背景",
+            "en": "Low density ambient background"
+          },
+          "params": {
+            "particleCount": 120,
+            "particleBaseSize": 45,
+            "speed": 0.05,
+            "opacity": 0.35,
+            "pixelRatio": 1.25
+          }
+        },
+        {
+          "id": "sparse-background",
+          "name": {
+            "zh": "稀疏背景",
+            "en": "Sparse Background"
+          },
+          "description": {
+            "zh": "低密度轻量背景",
+            "en": "Low density ambient background"
+          },
+          "params": {
+            "particleCount": 60,
+            "particleBaseSize": 45,
+            "speed": 0.05,
+            "opacity": 0.2,
+            "pixelRatio": 1.25
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Background"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Draws one static frame, no continuous rAF.",
+        "touchDevice": "Background remains non-blocking; parallax optional.",
+        "noJs": "All content remains readable without decorative particles."
+      },
+      "lifecycle": {
+        "attachApi": "attachParticleField(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "断开 ResizeObserver、取消 rAF 并销毁动态创建的 Canvas 元素。",
+          "en": "Disconnects ResizeObserver, stops rAF loop, and removes the overlay canvas."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
     }
   ]
 }

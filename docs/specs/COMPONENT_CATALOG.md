@@ -129,6 +129,8 @@
 
 ## 常用交互模式 · Interaction Patterns
 
+**标签式导航（Nav Tabs）**：两主题均登记 `components.nav-tabs`；新主题必须实现 `VNavTabs`。
+
 | 目录条目 | Flat Glass | 柔感浮雕 |
 | --- | --- | --- |
 | 目录 · Directory | — | components.catalog-filter |

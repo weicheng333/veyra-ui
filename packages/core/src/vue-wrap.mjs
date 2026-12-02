@@ -1,4 +1,5 @@
-import { cloneVNode, getCurrentInstance, isVNode, normalizeClass, onBeforeUnmount, onMounted, onUpdated } from 'vue'
+import { attachSegmentedOverflow } from './segmented-overflow.mjs'
+import { cloneVNode, h, getCurrentInstance, isVNode, normalizeClass, onBeforeUnmount, onMounted, onUpdated } from 'vue'
 
 const OVERLAY_PROPS = Object.freeze({
   VDialog: 'modalClass',
@@ -65,7 +66,39 @@ export function themeComponent(definition, publicName, enhancer) {
     const extra = root.props && 'motion' in root.props
       ? { class: ['v-component', marker], motion: undefined }
       : { class: ['v-component', marker] }
-    return cloneVNode(root, extra)
+    const marked = cloneVNode(root, extra)
+    if (publicName === 'VSegmented' && typeof root.type === 'string'
+      && !normalizeClass(root.props?.class).split(/\s+/).includes('el-segmented--vertical')
+      && Array.isArray(root.children)
+      && !root.children.some(child => isVNode(child) && normalizeClass(child.props?.class).split(/\s+/).includes('el-segmented--vertical'))) {
+      marked.children = root.children.map(child => isVNode(child)
+        && normalizeClass(child.props?.class).split(/\s+/).includes('el-segmented__group')
+        ? h('div', { class: 'v-segmented__viewport' }, [child]) : child)
+      // The additional Vue-owned layout node must participate in normal diffing.
+      marked.dynamicChildren = null
+      marked.patchFlag = 0
+    }
+    return marked
+  }
+
+  function registerSegmentedLayout() {
+    if (publicName !== 'VSegmented' || typeof window === 'undefined') return
+    const instance = getCurrentInstance()
+    let activeEl = null
+    let stop = null
+    let viewport = null
+    const sync = () => {
+      const el = instance?.vnode?.el
+      const nextViewport = el?.nodeType === 1 ? el.querySelector(':scope > .v-segmented__viewport') : null
+      if (el === activeEl && viewport === nextViewport) return
+      stop?.()
+      activeEl = el
+      viewport = nextViewport
+      stop = nextViewport ? attachSegmentedOverflow(el) : null
+    }
+    onMounted(sync)
+    onUpdated(sync)
+    onBeforeUnmount(() => stop?.())
   }
 
   function registerEnhancerHooks(context, getProps) {
@@ -73,6 +106,7 @@ export function themeComponent(definition, publicName, enhancer) {
     const instance = getCurrentInstance()
     let lifecycle = null
     let activeEl = null
+    let activeGroup = null
 
     const teardown = () => {
       if (!lifecycle) return
@@ -80,6 +114,7 @@ export function themeComponent(definition, publicName, enhancer) {
       else lifecycle.unmount?.()
       lifecycle = null
       activeEl = null
+      activeGroup = null
     }
 
     const sync = () => {
@@ -96,9 +131,11 @@ export function themeComponent(definition, publicName, enhancer) {
         teardown()
         return
       }
-      if (el !== activeEl) {
+      const group = publicName === 'VSegmented' ? el.querySelector('.el-segmented__group') : null
+      if (el !== activeEl || group !== activeGroup) {
         teardown()
         activeEl = el
+        activeGroup = group
         const res = normalized.mount(el, { name: publicName, props, attrs })
         lifecycle = res ?? null
       } else if (lifecycle && typeof lifecycle === 'object') {
@@ -116,6 +153,7 @@ export function themeComponent(definition, publicName, enhancer) {
     options.setup = function (props, context) {
       const scopedProps = overlayProp && props && typeof props === 'object' ? scopeProxy(props) : props
       const result = baseSetup(scopedProps, context)
+      registerSegmentedLayout()
       if (normalized) registerEnhancerHooks(context, () => scopedProps)
       return typeof result === 'function'
         ? function (...renderArgs) { return mark(result.apply(this, renderArgs)) }
@@ -159,3 +197,5 @@ export function createThemePlugin(components, directives = {}) {
     },
   }
 }
+
+export { createNavTabs } from './nav-tabs.mjs'

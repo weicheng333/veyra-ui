@@ -15,10 +15,8 @@ import AssetRelationshipsList from './AssetRelationshipsList.vue'
 import CodeBlock from './CodeBlock.vue'
 import VisaCardShowcase from './VisaCardShowcase.vue'
 import FgTelemetryGauge from './original/FgTelemetryGauge.vue'
-import FgCommandBar, { type CommandBarItem } from './original/FgCommandBar.vue'
 import visaSource from './VisaCardShowcase.vue?raw'
 import gaugeSource from './original/FgTelemetryGauge.vue?raw'
-import commandBarSource from './original/FgCommandBar.vue?raw'
 import { THEME_PALETTES, type ThemePalette } from '../composables/useThemeCanvas'
 import type { ResolvedAssetRelationship, ThemeManifestAsset } from '../data/themeTaxonomy'
 
@@ -41,21 +39,12 @@ const paletteNames: Record<ThemePalette, [string, string]> = {
 const cardScanEnabled = ref(true)
 const gaugeValue = ref(68)
 const gaugeGlow = ref(false)
-const cmdMagnetic = ref(true)
-const lastCommand = ref('')
-const sampleCommands: CommandBarItem[] = [
-  { id: 'palette', label: 'Switch Theme Palette', shortcut: '⌘P', group: 'Theme' },
-  { id: 'studio', label: 'Open Motion Studio', shortcut: '⌘M', group: 'Effects' },
-  { id: 'validate', label: 'Run Composition Validator', shortcut: '⌘V', group: 'Quality' },
-]
 
 const gaugeRef = ref<InstanceType<typeof FgTelemetryGauge> | null>(null)
-const cmdRef = ref<InstanceType<typeof FgCommandBar> | null>(null)
 const visaRef = ref<InstanceType<typeof VisaCardShowcase> | null>(null)
 const switcherButtons = ref<HTMLElement[]>([])
 
 let detachGaugeGlow: (() => void) | undefined
-let detachCmdMag: (() => void) | undefined
 let detachVisaScan: (() => void) | undefined
 const cleanups: Array<() => void> = []
 
@@ -64,14 +53,6 @@ function syncGaugeEffect() {
   detachGaugeGlow = undefined
   if (gaugeGlow.value && gaugeRef.value?.rootEl) {
     detachGaugeGlow = attachThemePointerGlow(gaugeRef.value.rootEl)
-  }
-}
-
-function syncCmdEffect() {
-  detachCmdMag?.()
-  detachCmdMag = undefined
-  if (cmdMagnetic.value && cmdRef.value?.runButtonEl) {
-    detachCmdMag = attachThemeMagnetic(cmdRef.value.runButtonEl)
   }
 }
 
@@ -86,7 +67,6 @@ function syncVisaEffect() {
 onMounted(async () => {
   await nextTick()
   syncGaugeEffect()
-  syncCmdEffect()
   syncVisaEffect()
   for (const btn of switcherButtons.value) {
     cleanups.push(attachThemeMagnetic(btn))
@@ -94,12 +74,10 @@ onMounted(async () => {
 })
 
 watch(gaugeGlow, syncGaugeEffect)
-watch(cmdMagnetic, syncCmdEffect)
 watch(cardScanEnabled, syncVisaEffect)
 
 onBeforeUnmount(() => {
   detachGaugeGlow?.()
-  detachCmdMag?.()
   detachVisaScan?.()
   for (const fn of cleanups) fn()
 })
@@ -122,12 +100,6 @@ import '@veyra-ui/effects/pointer-glow.css'
 import { attachPointerGlow } from '@veyra-ui/effects/pointer-glow'
 
 const detach = attachPointerGlow(gaugeEl, { color: '#e7e7e9', radius: 160, intensity: 0.14 })`
-
-const cmdEffectCode = `// Optional: attach @veyra-ui/effects/magnetic to the leaf action button
-import '@veyra-ui/effects/magnetic.css'
-import { attachMagnetic } from '@veyra-ui/effects/magnetic'
-
-const detach = attachMagnetic(runButtonEl, { range: 16, strength: 0.16, maxOffset: 4 })`
 
 const visaEffectCode = `// Optional: attach @veyra-ui/effects/scan-light horizontally to the card
 import '@veyra-ui/effects/scan-light.css'
@@ -215,43 +187,6 @@ const detach = applyScanLightConfig(cardEl, { direction: 'horizontal', durationM
       <CodeBlock :tabs="[
         { label: copy('纯主题组件 (FgTelemetryGauge.vue)', 'Pure Theme (FgTelemetryGauge.vue)'), code: gaugeSource },
         { label: copy('按需挂载动效 (@veyra-ui/effects)', 'Optional @veyra-ui/effects'), code: gaugeEffectCode },
-      ]" />
-    </template>
-  </MaterialShowcaseContainer>
-
-  <MaterialShowcaseContainer
-    v-else-if="asset.id === 'components.system.command-bar'"
-    :id="asset.anchorId"
-    class="component-anchor theme-comp-card"
-    :data-asset-id="asset.id"
-  >
-    <template #heading>
-      <div class="kit-item-head">
-        <h4>{{ copy(asset.name.zh, asset.name.en) }}</h4>
-        <AssetMetaBadges :asset="asset" />
-      </div>
-    </template>
-    <div class="orig-demo-stack">
-      <div class="orig-controls">
-        <VSwitch v-model="cmdMagnetic" size="small" :active-text="copy('按钮 4px 磁吸', '4px Magnetic')" :inactive-text="copy('静态按钮', 'Static')" />
-      </div>
-      <FgCommandBar
-        ref="cmdRef"
-        :commands="sampleCommands"
-        :placeholder="copy('输入指令或按 ↑/↓ + Enter…', 'Type command or use ↑/↓ + Enter…')"
-        @select="item => { lastCommand = item.label }"
-      />
-      <small v-if="lastCommand" class="fg-text-muted">{{ copy('已触发指令：', 'Executed: ') }}<strong>{{ lastCommand }}</strong></small>
-    </div>
-    <p class="comp-desc">{{ copy(asset.purpose.zh, asset.purpose.en) }}</p>
-    <template #spec>
-      <p>{{ copy('Flat Glass 纯主题指令栏组件（零动效包内嵌依赖）：完整示范 V5 玻璃外壳 → 凹槽输入 → 安静平面列表三层协作，磁吸从外部按需挂载至叶节点按钮。', 'Pure Flat Glass command bar component with optional external @veyra-ui/effects/magnetic attachment.') }}</p>
-      <AssetRelationshipsList :relations="relations" />
-    </template>
-    <template #code>
-      <CodeBlock :tabs="[
-        { label: copy('纯主题组件 (FgCommandBar.vue)', 'Pure Theme (FgCommandBar.vue)'), code: commandBarSource },
-        { label: copy('按需挂载动效 (@veyra-ui/effects)', 'Optional @veyra-ui/effects'), code: cmdEffectCode },
       ]" />
     </template>
   </MaterialShowcaseContainer>

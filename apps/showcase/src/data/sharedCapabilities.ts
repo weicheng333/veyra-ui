@@ -278,6 +278,7 @@ const HELPER_NAME_BY_ID: Record<string, { raw: string; theme: string; subpath: s
   'interaction-motion.lighting.scan-light': { raw: 'applyScanLightConfig', theme: 'applyThemeScanLight', subpath: 'scan-light' },
   'interaction-motion.lighting.laser-glow': { raw: 'applyLaserGlowConfig', theme: 'applyThemeLaserGlow', subpath: 'laser-glow' },
   'interaction-motion.material.liquid-refraction': { raw: 'attachLiquidRefraction', theme: 'attachThemeLiquidRefraction', subpath: 'liquid-refraction' },
+  'interaction-motion.particle.particle-field': { raw: 'attachParticleField', theme: 'attachThemeParticleField', subpath: 'particle-field' },
   'interaction-motion.particle.particle-burst': { raw: 'attachParticleBurst', theme: 'attachThemeParticleBurst', subpath: 'particle-burst' },
   'interaction-motion.spatial.tilt-3d': { raw: 'attachTilt3D', theme: 'attachThemeTilt3D', subpath: 'tilt-3d' },
   'interaction-motion.basic.marquee': { raw: 'attachMarquee', theme: 'attachThemeMarquee', subpath: 'marquee' },

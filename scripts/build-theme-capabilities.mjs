@@ -141,6 +141,11 @@ const EXPORT_MAP = {
     exports: ['attachLiquidRefraction', 'LIQUID_REFRACTION_DEFAULTS'],
     bindHelper: { name: 'attachThemeLiquidRefraction', fn: 'attachLiquidRefraction' },
   },
+  'interaction-motion.particle.particle-field': {
+    subpath: 'particle-field',
+    exports: ['attachParticleField'],
+    bindHelper: { name: 'attachThemeParticleField', fn: 'attachParticleField' },
+  },
   'interaction-motion.particle.particle-burst': {
     subpath: 'particle-burst',
     cssSubpath: 'particle-burst.css',

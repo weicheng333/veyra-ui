@@ -409,8 +409,7 @@ watch(selectedAnchorId, async next => {
               </div>
             </div>
           </component>
-          <button v-if="templateRoute?.(asset.id)" type="button" class="tx-template-spec"
-            @click="openAsset(asset.anchorId)">{{ copy('查看结构与代码', 'View structure and code') }}</button>
+
         </div>
       </div>
     </template>

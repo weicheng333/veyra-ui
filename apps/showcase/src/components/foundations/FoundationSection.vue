@@ -14,6 +14,8 @@ defineProps<{
 <template>
   <MaterialShowcaseContainer
     as="section"
+    presentation="demo"
+    unframed
     :id="'foundation-' + id"
     class="fnd-section component-anchor"
     :data-asset-id="asset?.id"
@@ -26,11 +28,11 @@ defineProps<{
           <h4 :id="'foundation-title-' + id">{{ title }}</h4>
           <AssetMetaBadges v-if="asset" :asset="asset" />
         </div>
-        <p>{{ description }}</p>
+
       </header>
     </template>
     <slot />
-    <template v-if="$slots.implementation" #spec><slot name="implementation" /></template>
+    <template #spec><p>{{ description }}</p><slot name="implementation" /></template>
     <template v-if="$slots.code" #code><slot name="code" /></template>
   </MaterialShowcaseContainer>
 </template>

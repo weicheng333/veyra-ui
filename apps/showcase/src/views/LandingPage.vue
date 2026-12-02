@@ -1,12 +1,15 @@
 <script setup lang="ts">
-import 'element-plus/theme-chalk/el-icon.css'
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ArrowRight, Compass, Connection, MagicStick } from '@element-plus/icons-vue'
+import { VButton, VIcon } from '@veyra-ui/theme-soft-relief'
 import { SUPPORTED_LOCALES, setLocale, type SupportedLocale } from '../i18n'
+import LandingParticles from '../components/LandingParticles.vue'
 import { useSiteTheme } from '../composables/useSiteTheme'
+import '../styles/element-plus'
 import '@veyra-ui/theme-soft-relief/css'
+import '@veyra-ui/theme-soft-relief/components'
 import '@veyra-ui/effects/lumen-rim.css'
 import { mountSoftReliefLumen } from '@veyra-ui/theme-soft-relief/engine'
 
@@ -57,7 +60,7 @@ onBeforeUnmount(() => {
         <nav class="desktop-links mg-landing-nav" :aria-label="t('landing.menu')">
           <RouterLink class="portal-nav-link" to="/themes">{{ t('nav.themes') }}</RouterLink>
           <RouterLink class="portal-nav-link" to="/interaction-motion">{{ t('nav.interactionMotion') }}</RouterLink>
-          <RouterLink class="portal-nav-link" to="/guides/integration">{{ copy('平台与适配器', 'Platforms & Adapters') }}</RouterLink>
+          <RouterLink class="portal-nav-link" to="/guides/integration">{{ copy('平台', 'Platforms') }}</RouterLink>
         </nav>
 
         <div class="nav-actions mg-landing-actions">
@@ -80,7 +83,7 @@ onBeforeUnmount(() => {
           </div>
           <RouterLink class="button button-primary mg-landing-cta" to="/themes">
             <span>{{ copy('进入主题库', 'Explore Themes') }}</span>
-            <i class="el-icon" style="font-size: 14px" aria-hidden="true"><ArrowRight /></i>
+            <VIcon :size="14" aria-hidden="true"><ArrowRight /></VIcon>
           </RouterLink>
         </div>
       </div>
@@ -89,6 +92,7 @@ onBeforeUnmount(() => {
     <main id="main-content" class="mg-landing-main" tabindex="-1">
       <!-- Flagship Margin / Lumen Hero -->
       <section class="mg-landing-hero">
+        <LandingParticles :light="siteThemeMode === 'light'" />
         <div class="mg-landing-hero-copy">
           <span class="eyebrow">VEYRA MULTI-THEME DESIGN SYSTEM · V0.3</span>
           <h1>
@@ -100,7 +104,7 @@ onBeforeUnmount(() => {
           <div class="mg-landing-cta-row">
             <RouterLink class="button button-primary mg-hero-btn" to="/themes">
               <span>{{ copy('进入主题目录', 'Explore Themes') }}</span>
-              <i class="el-icon" style="font-size: 15px" aria-hidden="true"><ArrowRight /></i>
+              <VIcon :size="15" aria-hidden="true"><ArrowRight /></VIcon>
             </RouterLink>
             <RouterLink class="button mg-hero-btn" to="/interaction-motion">
               <span>{{ copy('共享交互与动效工作台', 'Open Motion Studio') }}</span>
@@ -110,29 +114,15 @@ onBeforeUnmount(() => {
 
         <!-- Live Interactive Margin Tactile Showcase Specimen -->
         <div class="mg-landing-showcase">
-          <article class="portal-card mg-specimen-card">
-            <div class="portal-cover mg-specimen-stage">
-              <div class="mg-specimen-top">
-                <span class="series-category">SOFT RELIEF</span>
-                <span class="portal-price" data-price-state="membership">{{ siteThemeMode === 'light' ? 'WARM AMBER' : 'INDIGO DARK' }}</span>
-              </div>
-              <div class="mg-specimen-center">
-                <button type="button" class="button button-primary mg-specimen-pill">
-                  <i class="el-icon" style="font-size: 15px" aria-hidden="true"><MagicStick /></i>
-                  <span>{{ copy('移动指针体验 4 层轮廓流光', 'Hover to feel 4-layer Lumen Rim') }}</span>
-                </button>
-              </div>
-              <div class="mg-specimen-bottom">
-                <span>Soft Raised · Recessed Well</span>
-                <span>Canvas Rim Flow</span>
-              </div>
-            </div>
-            <div class="portal-card-info mg-specimen-foot">
-              <div>
-                <strong>{{ copy('多主题架构 · 独立动效引擎 · 框架无关', 'Multi-Theme DNA · Shared Effects · Framework-Agnostic') }}</strong>
-                <p>{{ copy('每个主题独立成包，共享同一套 @veyra-ui/effects 物理与光影原语。', 'Independent theme packages powered by shared @veyra-ui/effects physics & lighting.') }}</p>
-              </div>
-            </div>
+          <article class="portal-card mg-system-overview" data-lk-off>
+            <span class="eyebrow">VEYRA / UI SYSTEM</span>
+            <h2>{{ copy('从主题到界面', 'From theme to interface') }}</h2>
+            <p>{{ copy('选择视觉语言，使用完整组件，让交互自然发生。', 'Choose a visual language, compose with components, and bring interactions to life.') }}</p>
+            <ol>
+              <li><span>01</span><div><strong>{{ copy('独立主题', 'Independent themes') }}</strong><small>Flat Glass · Soft Relief</small></div></li>
+              <li><span>02</span><div><strong>{{ copy('主题组件', 'Themed components') }}</strong><small>Vue 3 · Element Plus · V*</small></div></li>
+              <li><span>03</span><div><strong>{{ copy('共享动效', 'Shared effects') }}</strong><small>{{ copy('按需加载，独立使用', 'Load on demand, use independently') }}</small></div></li>
+            </ol>
           </article>
         </div>
       </section>
@@ -148,13 +138,13 @@ onBeforeUnmount(() => {
         <div class="capability">
           <div class="capability-copy">
             <strong>{{ copy('共享交互动效', 'Shared Effects') }}</strong>
-            <span>21 EFFECTS</span>
+            <span>22 EFFECTS</span>
           </div>
         </div>
         <div class="capability">
           <div class="capability-copy">
             <strong>{{ copy('权威分类子类', 'Taxonomy Subcats') }}</strong>
-            <span>54 SUBCATS</span>
+            <span>47 SUBCATS</span>
           </div>
         </div>
         <div class="capability">
@@ -178,7 +168,7 @@ onBeforeUnmount(() => {
         <div class="mg-pillar-grid">
           <RouterLink to="/themes" class="portal-card mg-pillar-card">
             <div class="portal-cover mg-pillar-visual">
-              <i class="el-icon" style="font-size: 28px" aria-hidden="true"><Compass /></i>
+              <VIcon :size="28" aria-hidden="true"><Compass /></VIcon>
               <span>L1 · VISUAL DNA &amp; MATERIALS</span>
             </div>
             <div class="portal-card-info mg-pillar-body">
@@ -190,19 +180,19 @@ onBeforeUnmount(() => {
 
           <RouterLink to="/interaction-motion" class="portal-card mg-pillar-card">
             <div class="portal-cover mg-pillar-visual">
-              <i class="el-icon" style="font-size: 28px" aria-hidden="true"><MagicStick /></i>
+              <VIcon :size="28" aria-hidden="true"><MagicStick /></VIcon>
               <span>L2 · @veyra-ui/effects</span>
             </div>
             <div class="portal-card-info mg-pillar-body">
               <span class="series-category">{{ t('landing.pillar2Id') }}</span>
               <h3>{{ copy('独立共享交互与物理动效包', 'Shared Physics & Lighting Effects') }}</h3>
-              <p>{{ copy('零外部依赖、支持按需 Tree Shaking 的 21 项物理、微交互与轮廓流光引擎，可在 Motion Studio 实时调参。', 'Zero-dependency tree-shakeable physics, micro-interactions, and Canvas contour rim lighting with live Motion Studio.') }}</p>
+              <p>{{ copy('零外部依赖、支持按需 Tree Shaking 的 22 项物理、微交互与轮廓流光引擎，可在 Motion Studio 实时调参。', 'Zero-dependency tree-shakeable physics, micro-interactions, and Canvas contour rim lighting with live Motion Studio.') }}</p>
             </div>
           </RouterLink>
 
           <RouterLink to="/guides/integration" class="portal-card mg-pillar-card">
             <div class="portal-cover mg-pillar-visual">
-              <i class="el-icon" style="font-size: 28px" aria-hidden="true"><Connection /></i>
+              <VIcon :size="28" aria-hidden="true"><Connection /></VIcon>
               <span>L3 · NATIVE &amp; ADAPTERS</span>
             </div>
             <div class="portal-card-info mg-pillar-body">
@@ -217,8 +207,8 @@ onBeforeUnmount(() => {
 
     <footer class="site-footer mg-landing-footer">
       <div class="mg-landing-footer-inner">
-        <span>{{ t('landing.footerRights') }} · {{ t('landing.footerBuilt') }}</span>
-        <button type="button" class="button mg-top-pill" @click="scrollTop">BACK TO TOP ↑</button>
+        <span>{{ t('landing.footerRights') }}</span>
+        <VButton size="small" class="mg-top-pill" @click="scrollTop">BACK TO TOP ↑</VButton>
       </div>
     </footer>
   </div>
@@ -573,4 +563,17 @@ onBeforeUnmount(() => {
   .mg-landing-nav, .mg-landing-cta { display: none; }
   .mg-landing-stats { grid-template-columns: 1fr; }
 }
+</style>
+
+<style scoped>
+.mg-landing-hero { position: relative; isolation: isolate; }
+.mg-landing-hero-copy, .mg-landing-showcase { position: relative; z-index: 1; }
+.mg-system-overview { padding: clamp(24px, 3vw, 40px); }
+.mg-system-overview h2 { margin: 12px 0; font-size: clamp(22px, 2.5vw, 32px); }
+.mg-system-overview p { color: var(--muted); line-height: 1.7; }
+.mg-system-overview ol { list-style: none; display: grid; gap: 0; margin: 24px 0 0; padding: 0; }
+.mg-system-overview li { display: flex; gap: 20px; align-items: baseline; padding: 18px 0; border-top: 1px solid var(--line); }
+.mg-system-overview li > span { color: var(--accent); font: 12px var(--mono); }
+.mg-system-overview li div { display: grid; gap: 6px; }
+.mg-system-overview small { color: var(--muted); }
 </style>

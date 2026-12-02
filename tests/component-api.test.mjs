@@ -416,3 +416,26 @@ test('VPopover preserves exposed hide and popperRef across both themes', async (
     else globalThis.document = prevDocument
   }
 })
+
+test('VNavTabs renders native page links and registers under the same public name in both themes', async () => {
+  for (const [theme, kit] of themes) {
+    const app = createSSRApp({
+      render: () => h(kit.VNavTabs, {
+        label: 'Primary',
+        activeId: 'themes',
+        items: [
+          { id: 'themes', href: '/themes', label: 'Themes' },
+          { id: 'platforms', href: '/guides/integration', label: 'Platforms' },
+        ],
+      }),
+    })
+    app.use(kit.default)
+    assert.equal(app.component('VNavTabs'), kit.VNavTabs, theme)
+    const html = await renderToString(app)
+    assert.match(html, /<nav[^>]*aria-label="Primary"/)
+    assert.match(html, new RegExp(`v-nav-tabs--${theme}`))
+    assert.match(html, /href="\/themes" aria-current="page">Themes<\/a>/)
+    assert.match(html, /href="\/guides\/integration">Platforms<\/a>/)
+    assert.doesNotMatch(html, /role="tab(?:list)?"/)
+  }
+})

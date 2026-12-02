@@ -1,18 +1,11 @@
 <script setup lang="ts">
-import 'element-plus/theme-chalk/el-icon.css'
-import { computed, ref } from 'vue'
+import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { Check, CopyDocument } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-flat-glass'
 import coverageData from '@veyra-ui/theme-flat-glass/coverage'
 
 const { locale } = useI18n()
 const lang = computed(() => (locale.value === 'zh-CN' ? 'zh' : 'en'))
 const copy = (zh: string, en: string) => (lang.value === 'zh' ? zh : en)
-
-type ThemeSnippetId = 'soft-relief' | 'flat-glass'
-const activeSnippetTheme = ref<ThemeSnippetId>('soft-relief')
-const copiedSnippet = ref(false)
 
 const coverageSummary = computed(() => ({
   total: coverageData.summary?.total ?? 60,
@@ -53,22 +46,6 @@ const platforms = computed(() => [
   },
 ])
 
-const adapterSnippet = computed(() =>
-  activeSnippetTheme.value === 'soft-relief'
-    ? `import SoftRelief from '@veyra-ui/theme-soft-relief'\nimport 'element-plus/dist/index.css'\nimport '@veyra-ui/theme-soft-relief/css'\nimport '@veyra-ui/theme-soft-relief/components'\n\n// 全页只在 HTML 根节点初始化一次（light / dark），Portal 浮层自动继承主题\n<html data-veyra-theme="soft-relief" data-theme="light">\n\n// 局部多主题预览作用域才在容器使用 .veyra-soft-relief`
-    : `import FlatGlass from '@veyra-ui/theme-flat-glass'\nimport 'element-plus/dist/index.css'\nimport '@veyra-ui/theme-flat-glass/css'\nimport '@veyra-ui/theme-flat-glass/components'\n\n// 全页只在 HTML 根节点初始化一次（smoked / rose / polar-lavender），Portal 浮层自动继承\n<html data-veyra-theme="flat-glass" data-theme="smoked">\n\n// 局部多主题预览作用域才在容器使用 .veyra-flat-glass`,
-)
-
-async function copyCode() {
-  try {
-    await navigator.clipboard.writeText(adapterSnippet.value)
-    copiedSnippet.value = true
-    window.setTimeout(() => { copiedSnippet.value = false }, 1600)
-  } catch {
-    copiedSnippet.value = false
-  }
-}
-
 const adapterRows = computed(() => [
   {
     library: 'Element Plus',
@@ -101,10 +78,10 @@ const adapterRows = computed(() => [
 
 const rules = computed(() => [
   {
-    title: copy('不捆绑第三方运行时', 'Zero Bundled Runtimes'),
+    title: copy('单包安装与版本锁定', 'Single-Package Install & Locked Versions'),
     body: copy(
-      '主题包仅在 peerDependencies 声明可选兼容范围（如 element-plus >=2.8.0 <3），业务项目自行掌控组件库版本。',
-      'Theme packages list third-party UI libraries only as optional peerDependencies.',
+      '主题包内置锁定兼容的 element-plus 与 @element-plus/icons-vue（仅将 vue 声明为 peerDependencies），外部项目只需安装单个主题包并引入 ./style.css 与 ./icons 即可避免版本漂移。',
+      'Theme packages pin compatible element-plus and @element-plus/icons-vue versions (keeping only vue as a peerDependency), exposing ./style.css and ./icons for single-package setup.',
     ),
   },
   {
@@ -157,34 +134,6 @@ const rules = computed(() => [
     <section class="ig-section">
       <h2>{{ copy('组件库换肤机制与适配进度', 'Adapter Pattern & Coverage') }}</h2>
       <div class="ig-adapter-grid">
-        <div class="mg-soft-raised ig-snippet-card">
-          <div class="ig-snippet-top">
-            <nav class="billing-toggle ig-theme-tabs" role="tablist" :aria-label="copy('选择示例主题', 'Select theme snippet')">
-              <button
-                type="button"
-                role="tab"
-                :class="{ active: activeSnippetTheme === 'soft-relief' }"
-                :aria-selected="activeSnippetTheme === 'soft-relief'"
-                @click="activeSnippetTheme = 'soft-relief'"
-              >Soft Relief</button>
-              <button
-                type="button"
-                role="tab"
-                :class="{ active: activeSnippetTheme === 'flat-glass' }"
-                :aria-selected="activeSnippetTheme === 'flat-glass'"
-                @click="activeSnippetTheme = 'flat-glass'"
-              >Flat Glass</button>
-            </nav>
-
-            <button type="button" class="button ig-copy-btn" @click="copyCode">
-              <VIcon :size="13" aria-hidden="true"><component :is="copiedSnippet ? Check : CopyDocument" /></VIcon>
-              <span>{{ copiedSnippet ? copy('已复制', 'Copied') : copy('复制', 'Copy') }}</span>
-            </button>
-          </div>
-
-          <pre class="mg-recessed ig-code-well"><code>{{ adapterSnippet }}</code></pre>
-        </div>
-
         <div class="mg-soft-raised ig-table">
           <div v-for="row in adapterRows" :key="row.library" class="ig-table-row">
             <div class="ig-row-head">
@@ -312,63 +261,7 @@ const rules = computed(() => [
 
 .ig-adapter-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  gap: 20px;
-  align-items: stretch;
-}
-
-.ig-snippet-card {
-  padding: 20px 22px;
-  display: grid;
-  gap: 14px;
-  align-content: start;
-  min-width: 0;
-}
-
-.ig-snippet-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.ig-theme-tabs {
-  display: inline-flex;
-  gap: 4px;
-  padding: 4px !important;
-  border-radius: 13px !important;
-}
-
-.ig-theme-tabs button {
-  border: 0;
-  background: transparent;
-  padding: 6px 12px;
-  border-radius: 9px;
-  font-size: 12.5px;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.ig-copy-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  min-height: 32px;
-  padding: 0 12px;
-  border-radius: 10px;
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.ig-code-well {
-  margin: 0;
-  padding: 16px 18px;
-  overflow-x: auto;
-  font-family: 'DM Mono', ui-monospace, monospace;
-  font-size: 12.5px;
-  line-height: 1.65;
-  color: var(--fg);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .ig-table {
@@ -426,7 +319,6 @@ const rules = computed(() => [
 
 @media (max-width: 960px) {
   .ig-platform-grid,
-  .ig-adapter-grid,
   .ig-rule-row {
     grid-template-columns: minmax(0, 1fr);
   }

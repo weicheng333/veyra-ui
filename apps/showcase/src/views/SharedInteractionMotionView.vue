@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import '../styles/flat-glass'
 import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Grid, MagicStick } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-soft-relief'
 
 const EffectsLibrary = defineAsyncComponent(() => import('../components/capabilities/EffectsLibrary.vue'))
 const CapabilityWorkbench = defineAsyncComponent(() => import('../components/capabilities/CapabilityWorkbench.vue'))

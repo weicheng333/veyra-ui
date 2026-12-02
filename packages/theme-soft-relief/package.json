@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/theme-soft-relief",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Veyra UI Soft Relief theme Vue 3 / Element Plus components with built-in Lumen motion, warm tactile surfaces, and dual-mode tokens.",
   "license": "MIT",
   "sideEffects": [
@@ -12,11 +12,15 @@
     "adapters/",
     "src/",
     "components/",
+    "skill/",
+    "style.css",
     "theme-manifest.json",
     "theme-extension-plan.json",
     "classification-trace.json",
     "capabilities.config.json",
     "dist/components/",
+    "dist/icons.mjs",
+    "dist/icons.d.mts",
     "dist/capabilities.mjs",
     "dist/capabilities.d.mts",
     "dist/capabilities.css",
@@ -27,10 +31,16 @@
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
     },
+    "./style.css": "./style.css",
     "./css": "./css/index.css",
     "./css/light": "./css/palettes/light.css",
     "./css/dark": "./css/palettes/dark.css",
     "./components": "./adapters/element-plus/index.css",
+    "./icons": {
+      "types": "./dist/icons.d.mts",
+      "default": "./dist/icons.mjs"
+    },
+    "./skill": "./skill/SKILL.md",
     "./engine": {
       "types": "./src/lumen-engine.d.mts",
       "default": "./src/lumen-engine.mjs"
@@ -47,16 +57,17 @@
     "./coverage": "./components/coverage.json"
   },
   "scripts": {
-    "build": "node ../../scripts/build-theme-capabilities.mjs && tsc",
+    "build": "node ../../scripts/build-theme-capabilities.mjs && node ../../scripts/sync-consumer-skill.mjs && tsc",
     "typecheck": "tsc --noEmit",
-    "prepack": "node ../../scripts/build-theme-capabilities.mjs && pnpm build"
+    "prepack": "node ../../scripts/build-theme-capabilities.mjs && node ../../scripts/sync-consumer-skill.mjs && pnpm build"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
     "@veyra-ui/core": "workspace:*",
-    "@veyra-ui/effects": "workspace:^"
+    "@veyra-ui/effects": "workspace:^",
+    "element-plus": "2.14.7"
   },
   "peerDependencies": {
-    "element-plus": ">=2.8.0 <3",
     "vue": "^3.5.13"
   },
   "devDependencies": {

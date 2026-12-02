@@ -50,7 +50,7 @@ const previewKind = computed(() => {
   if (['telemetry-gauge', 'statistic', 'progress'].includes(s)) return 'comp-metric'
   if (['calendar', 'date-picker', 'date-picker-panel', 'time-picker', 'time-select'].includes(s)) return 'comp-calendar'
   if (['alert', 'message', 'notification', 'result', 'loading', 'skeleton'].includes(s)) return 'comp-feedback'
-  if (['theme-switcher', 'command-bar'].includes(s)) return 'comp-system'
+  if (['theme-switcher', 'command-palette'].includes(s)) return 'comp-system'
   if (['layout', 'layout-container', 'space', 'divider', 'splitter', 'scrollbar'].includes(s)) return 'comp-layout'
   if (s === 'credit-card') return 'comp-card-biz'
   return 'comp-card'

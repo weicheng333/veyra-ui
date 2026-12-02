@@ -142,6 +142,9 @@ export interface PointerGlowOptions extends BaseCapabilityOptions {
 }
 
 export interface LumenRimOptions extends BaseCapabilityOptions {
+  /** Optional unclipped render host; pointer tracking still belongs to the element. */
+  canvasHost?: HTMLElement
+  canvasViewport?: HTMLElement
   coreColor?: string
   themeProgress?: number
   initialFocus?: boolean
@@ -292,3 +295,5 @@ export function attachParticleBurst(element: HTMLElement | null, options?: Parti
 export function attachTilt3D(element: HTMLElement | null, options?: Tilt3DOptions): CapabilityHandle
 export function attachMarquee(element: HTMLElement | null, options?: MarqueeOptions): CapabilityHandle
 export function attachShelfScroll(element: HTMLElement | null, options?: ShelfScrollOptions): CapabilityHandle & { step?: (dir?: number) => void }
+
+export { attachParticleField, type ParticleFieldOptions, type ParticleFieldHandle } from './particle-field.mjs'

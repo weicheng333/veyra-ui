@@ -101,6 +101,10 @@ export const enhanceSoftReliefSegmented: ThemeComponentEnhancerOption = (el) => 
       item.dataset.srLumen = 'component'
       const cfg = {
         ...itemProfile(item),
+        ...(el.querySelector(':scope > .v-segmented__viewport') ? {
+          canvasHost: el,
+          canvasViewport: el.querySelector<HTMLElement>(':scope > .v-segmented__viewport')!,
+        } : {}),
         glowColor: palette.glowColor,
         coreColor: palette.coreColor,
         themeProgress: palette.themeProgress,
@@ -127,6 +131,7 @@ export const enhanceSoftReliefSegmented: ThemeComponentEnhancerOption = (el) => 
   const observer = new MutationObserver(() => syncItems())
   observer.observe(el, {
     childList: true,
+    characterData: true,
     subtree: true,
     attributes: true,
     attributeFilter: ['class'],

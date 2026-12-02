@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
-import { TopRight } from '@element-plus/icons-vue'
-import { VIcon, VSwitch } from '@veyra-ui/theme-flat-glass'
+import { VSwitch } from '@veyra-ui/theme-flat-glass'
 import theme from '@veyra-ui/theme-flat-glass/tokens'
 import ThemeTaxonomySection from './ThemeTaxonomySection.vue'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'
@@ -21,7 +19,6 @@ withDefaults(defineProps<{
 })
 
 const { locale } = useI18n()
-const isDev = import.meta.env.DEV
 const zh = computed(() => locale.value === 'zh-CN')
 const copy = (cn: string, en: string) => (zh.value ? cn : en)
 
@@ -60,14 +57,11 @@ const depthCode = `/* Internal properties of V5 Glass (not standalone materials)
         :active-text="copy('浅色背景', 'Light backdrop')"
         :inactive-text="copy('深色背景', 'Dark backdrop')"
       />
-      <RouterLink v-if="isDev" class="mat-dev-link" to="/themes/flat-glass/material">
-        {{ copy('开发材质说明', 'Dev notes') }} <VIcon aria-hidden="true"><TopRight /></VIcon>
-      </RouterLink>
     </template>
 
     <!-- 平面 / Quiet Solid Surface -->
     <template #asset-materials.flat.quiet-surface="{ asset, relations }">
-      <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mat-card" :data-asset-id="asset.id">
+      <MaterialShowcaseContainer presentation="demo" :id="asset.anchorId" class="component-anchor mat-card" :data-asset-id="asset.id">
         <template #heading>
           <div class="kit-item-head">
             <h4>{{ copy(asset.name.zh, asset.name.en) }}</h4>
@@ -94,7 +88,7 @@ const depthCode = `/* Internal properties of V5 Glass (not standalone materials)
 
     <!-- 玻璃 / V5 Blur-Free Flat Glass -->
     <template #asset-materials.glass.v5-surface="{ asset, relations }">
-      <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mat-card" :data-asset-id="asset.id">
+      <MaterialShowcaseContainer presentation="demo" :id="asset.anchorId" class="component-anchor mat-card" :data-asset-id="asset.id">
         <template #heading>
           <div class="kit-item-head">
             <h4>{{ copy(asset.name.zh, asset.name.en) }}</h4>
@@ -136,7 +130,6 @@ const depthCode = `/* Internal properties of V5 Glass (not standalone materials)
 <style scoped>
 .mat-card { padding: var(--fg-space-5) 0; border-block-start: 1px solid var(--fg-divider); }
 .mat-desc { margin: var(--fg-space-3) 0 0; color: var(--fg-text-secondary); }
-.mat-dev-link { display: inline-flex; align-items: center; gap: 4px; font-size: 13px; color: var(--fg-accent-light-5); text-decoration: underline; text-underline-offset: 0.2em; }
 .kit-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--fg-space-2); margin-bottom: var(--fg-space-3); }
 .kit-item-head h4 { margin: 0; font-size: 16px; }
 .kit-stage-backdrop { background: #202024; padding: var(--fg-space-4); border-radius: var(--fg-radius-standard); max-width: 480px; }

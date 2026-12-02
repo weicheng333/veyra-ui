@@ -1,0 +1,12 @@
+/* Horizontal content scrolls; the theme root and its effects remain unclipped. */
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-segmented { max-inline-size: 100%; min-inline-size: 0; position: relative; isolation: isolate; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-segmented > .v-segmented__viewport {
+  flex: 1 1 auto; min-inline-size: 0; max-inline-size: 100%;
+  overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  overscroll-behavior-inline: contain;
+  padding-block: 8px; margin-block: -8px;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-segmented > .v-segmented__viewport::-webkit-scrollbar { display: none; width: 0; height: 0; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-segmented__viewport > .el-segmented__group { inline-size: max-content; min-inline-size: 100%; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-segmented__viewport .el-segmented__item { flex: 1 0 auto; min-inline-size: max-content; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-segmented__viewport .el-segmented__item-label { white-space: nowrap; text-overflow: clip; }

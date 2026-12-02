@@ -1,0 +1,68 @@
+<script setup lang="ts">
+import '@veyra-ui/theme-soft-relief/style.css'
+import { computed, ref } from 'vue'
+import { Document, Grid, MagicStick, Setting, Sunny, Moon } from '@veyra-ui/theme-soft-relief/icons'
+import { VCommandPalette, type CommandPaletteItem } from '@veyra-ui/theme-soft-relief'
+
+const props = defineProps<{ english?: boolean }>()
+const emit = defineEmits<{ 'theme-change': [theme: 'light' | 'dark'] }>()
+const query = ref('')
+const open = ref(false)
+const feedback = ref('')
+const copy = (zh: string, en: string) => (props.english ? en : zh)
+
+const items = computed<CommandPaletteItem[]>(() => [
+  { id: 'docs', label: copy('基础规范', 'Documentation'), group: copy('常用命令', 'Suggestions'), icon: Document, keywords: '文档 docs foundations', shortcut: '⌘1' },
+  { id: 'components', label: copy('组件总览', 'Components'), group: copy('常用命令', 'Suggestions'), icon: Grid, keywords: '组件 components', shortcut: '⌘2' },
+  { id: 'effects', label: copy('共享交互与动效', 'Shared effects'), group: copy('常用命令', 'Suggestions'), icon: MagicStick, keywords: '动效 motion', shortcut: '⌘3' },
+  { id: 'settings', label: copy('偏好设置', 'Settings'), group: copy('常用命令', 'Suggestions'), icon: Setting, keywords: '设置 preferences', shortcut: '⌘,' },
+  { id: 'light', label: copy('浅色模式', 'Light'), group: copy('外观', 'Theme'), icon: Sunny, keywords: 'light 浅色' },
+  { id: 'dark', label: copy('深色模式', 'Dark'), group: copy('外观', 'Theme'), icon: Moon, keywords: 'dark 深色' },
+])
+
+function select(id: string) {
+  if (id === 'light' || id === 'dark') emit('theme-change', id)
+  feedback.value = copy('已选择：', 'Selected: ') + (items.value.find(item => item.id === id)?.label ?? id)
+  query.value = ''
+}
+</script>
+
+<template>
+  <div class="command-palette-example">
+    <VCommandPalette
+      v-model="query"
+      v-model:open="open"
+      :items="items"
+      :english="english"
+      :trigger-placeholder="copy('搜索命令…', 'Search...')"
+      :placeholder="copy('搜索命令或跳转…', 'Type a command or search…')"
+      :aria-label="copy('命令搜索', 'Search commands')"
+      :empty-text="copy('没有匹配的命令，试试其他关键词', 'No commands found. Try another keyword.')"
+      @select="select"
+    />
+    <p class="command-palette-hint">
+      {{ copy('点击搜索框或按下 ⌘K / Ctrl+K 呼出居中命令面板，支持方向键选择、Esc 或点击遮罩关闭。', 'Click the search trigger or press ⌘K / Ctrl+K to open the centered command modal.') }}
+    </p>
+    <output v-if="feedback" aria-live="polite">{{ feedback }}</output>
+  </div>
+</template>
+
+<style scoped>
+.command-palette-example {
+  display: grid;
+  justify-items: start;
+  gap: 10px;
+  min-inline-size: 0;
+}
+
+.command-palette-hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+output {
+  font-size: 12px;
+  color: var(--accent);
+}
+</style>

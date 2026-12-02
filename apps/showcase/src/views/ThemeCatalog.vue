@@ -1,9 +1,24 @@
 <script setup lang="ts">
+import { defineAsyncComponent, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
+import { MagicStick } from '@element-plus/icons-vue'
+import { VButton, VIcon } from '@veyra-ui/theme-soft-relief'
 
 const { t, locale } = useI18n()
 const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
+
+const isDev = import.meta.env.DEV
+const devDrawerOpen = ref(false)
+const devDrawerLoaded = ref(false)
+const DevThemeSkillDrawer = isDev
+  ? defineAsyncComponent(() => import('../components/DevThemeSkillDrawer.vue'))
+  : null
+
+function openDevDrawer() {
+  devDrawerLoaded.value = true
+  devDrawerOpen.value = true
+}
 </script>
 
 <template>
@@ -14,8 +29,21 @@ const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
         <h1>{{ t('catalog.chooseTitle') }}</h1>
         <p>{{ copy('每个主题独立发包、视觉语言自洽且内部状态隔离。', 'Independent theme packages with self-contained visual languages and isolated state.') }}</p>
       </div>
-      <span class="portal-free-tag" style="margin: 0">2 CURATED THEMES</span>
+      <div class="mg-cat-actions">
+        <VButton
+          v-if="isDev"
+          class="mg-dev-theme-btn"
+          :aria-expanded="devDrawerOpen"
+          @click="openDevDrawer"
+        >
+          <VIcon aria-hidden="true"><MagicStick /></VIcon>
+          <span>{{ copy('开发主题', 'Develop Theme') }}</span>
+        </VButton>
+        <span class="portal-free-tag" style="margin: 0">2 CURATED THEMES</span>
+      </div>
     </section>
+
+    <component :is="DevThemeSkillDrawer" v-if="isDev && devDrawerLoaded && DevThemeSkillDrawer" v-model="devDrawerOpen" />
 
     <section class="mg-cat-grid">
       <!-- 1. Soft Relief -->
@@ -66,6 +94,22 @@ const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
   font-size: 15px;
   line-height: 1.7;
   color: var(--muted);
+}
+
+.mg-cat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.mg-dev-theme-btn {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 13px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
 .mg-cat-grid {

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { ElIcon } from 'element-plus/es/components/icon/index.mjs'
 import { VIcon as FlatGlassIcon } from '@veyra-ui/theme-flat-glass'
 import { VIcon as SoftReliefIcon } from '@veyra-ui/theme-soft-relief'
 import { Check, Search, Setting } from '@element-plus/icons-vue'
@@ -7,10 +8,22 @@ import CodeBlock from './CodeBlock.vue'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'
 import type { ThemeManifestAsset } from '../data/themeTaxonomy'
 
-const props = defineProps<{ asset: ThemeManifestAsset; kind: string; soft: boolean; english: boolean }>()
-const tokens = computed(() => props.soft
+const props = defineProps<{
+  asset: ThemeManifestAsset
+  kind: string
+  soft: boolean
+  english: boolean
+  themeId?: string
+  tokenMap?: { line: string; accent: string; text: string; muted: string; surface: string }
+}>()
+const activeThemePkg = computed(() => props.themeId || (props.soft ? 'soft-relief' : 'flat-glass'))
+const iconTag = computed(() => {
+  if (props.themeId && props.themeId !== 'soft-relief' && props.themeId !== 'flat-glass') return ElIcon
+  return props.soft ? SoftReliefIcon : FlatGlassIcon
+})
+const tokens = computed(() => props.tokenMap ?? (props.soft
   ? { line: '--line', accent: '--accent', text: '--fg', muted: '--muted', surface: '--soft' }
-  : { line: '--fg-border-strong', accent: '--fg-accent-primary', text: '--fg-text-primary', muted: '--fg-text-secondary', surface: '--fg-surface-base' })
+  : { line: '--fg-border-strong', accent: '--fg-accent-primary', text: '--fg-text-primary', muted: '--fg-text-secondary', surface: '--fg-surface-base' }))
 const copy = (zh: string, en: string) => props.english ? en : zh
 const color = (name: keyof typeof tokens.value) => `var(${tokens.value[name]})`
 const borderSamples = computed(() => [
@@ -72,7 +85,7 @@ const source = computed(() => {
     ].join('\n')
     case 'color': return Object.keys(tokens.value).map(k => `<span style="color: var(${tokens.value[k as keyof typeof tokens.value]})">${k}</span>`).join('\n')
     case 'icon': return `<script setup>
-import { VIcon } from '@veyra-ui/theme-${props.soft ? 'soft-relief' : 'flat-glass'}'
+import { VIcon } from '@veyra-ui/theme-${activeThemePkg.value}'
 import { Search, Check, Setting } from '@element-plus/icons-vue'
 <\/script>
 
@@ -135,7 +148,7 @@ import { Search, Check, Setting } from '@element-plus/icons-vue'
     </div>
     <div v-else-if="kind === 'icon'" class="primitive-icons">
       <figure v-for="item in iconSamples" :key="item.name" class="primitive-icon-sample">
-        <component :is="soft ? SoftReliefIcon : FlatGlassIcon" :size="24" :style="{ color: color('accent') }" aria-hidden="true">
+        <component :is="iconTag" :size="24" :style="{ color: color('accent') }" aria-hidden="true">
           <component :is="item.icon" />
         </component>
         <figcaption>{{ item.name }}</figcaption>

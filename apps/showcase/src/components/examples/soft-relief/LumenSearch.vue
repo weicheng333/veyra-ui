@@ -1,11 +1,8 @@
 <script setup lang="ts">
+import '@veyra-ui/theme-soft-relief/style.css'
 import { ref } from 'vue'
-import { Search } from '@element-plus/icons-vue'
+import { Search } from '@veyra-ui/theme-soft-relief/icons'
 import { VInput, VSwitch } from '@veyra-ui/theme-soft-relief'
-import 'element-plus/theme-chalk/el-input.css'
-import 'element-plus/theme-chalk/el-switch.css'
-import '@veyra-ui/theme-soft-relief/css'
-import '@veyra-ui/theme-soft-relief/components'
 
 withDefaults(defineProps<{
   embedded?: boolean

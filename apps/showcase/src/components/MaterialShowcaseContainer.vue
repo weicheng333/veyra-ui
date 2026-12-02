@@ -10,7 +10,7 @@ import MaterialToolbar from './MaterialToolbar.vue'
 import MaterialDetailPanel from './MaterialDetailPanel.vue'
 import { materialPanels, type MaterialPanel } from './material-panels'
 
-const props = withDefaults(defineProps<{ as?: 'article' | 'section' | 'div' | 'li'; specLabel?: string; controlsInHeading?: boolean; detailAsset?: ThemeManifestAsset; demoTitle?: string }>(), { as: 'article' })
+const props = withDefaults(defineProps<{ as?: 'article' | 'section' | 'div' | 'li'; specLabel?: string; controlsInHeading?: boolean; detailAsset?: ThemeManifestAsset; demoTitle?: string; unframed?: boolean; presentation?: 'default' | 'demo' }>(), { as: 'article', presentation: 'default' })
 const slots = useSlots()
 const inlineDetails = inject(INLINE_COMPONENT_DETAILS, null)
 const active = defineModel<MaterialPanel | null>('active', { default: null })
@@ -59,18 +59,23 @@ function sectionLink(panel: MaterialPanel) {
         </RouterLink>
       </nav>
     </header>
-    <div v-else-if="controlsInHeading && !inlineDetails" class="material-heading-actions">
+    <div v-else-if="controlsInHeading && !inlineDetails && presentation !== 'demo'" class="material-heading-actions">
       <slot name="heading" />
       <MaterialToolbar v-if="availablePanels().length" :panels="availablePanels()" :spec-label="specLabel"
         :active="active" :prefix="prefix" @toggle="toggle" />
     </div>
     <slot v-else name="heading" />
-    <ShowcaseExample v-if="inlineDetails && $slots.code && $slots.default" class="material-preview" :title="demoTitle">
+    <ShowcaseExample v-if="presentation === 'demo'" class="material-preview" :title="demoTitle" :unframed="unframed">
+      <slot />
+      <template v-if="$slots.spec" #description><slot name="spec" /></template>
+      <template v-if="$slots.code" #source><slot name="code" /></template>
+    </ShowcaseExample>
+    <ShowcaseExample v-else-if="inlineDetails && $slots.code && $slots.default" class="material-preview" :title="demoTitle">
       <slot />
       <template #source><slot name="code" /></template>
     </ShowcaseExample>
     <div v-else-if="$slots.default" class="material-preview"><slot /></div>
-    <div v-if="inlineDetails && availablePanels().length" class="component-reference">
+    <div v-if="presentation !== 'demo' && inlineDetails && availablePanels().length" class="component-reference">
       <nav v-if="!detailAsset" class="component-reference-nav" :aria-label="copy('组件文档', 'Component documentation')">
         <RouterLink v-for="panel in availablePanels()" :key="panel" :to="sectionLink(panel)"
           :aria-current="route.hash === '#' + sectionId(panel) ? 'location' : undefined">
@@ -83,7 +88,7 @@ function sectionLink(panel: MaterialPanel) {
         <slot :name="panel" />
       </section>
     </div>
-    <div v-if="!inlineDetails && availablePanels().length" class="material-controls">
+    <div v-if="presentation !== 'demo' && !inlineDetails && availablePanels().length" class="material-controls">
       <MaterialToolbar v-if="!controlsInHeading" :panels="availablePanels()" :spec-label="specLabel" :active="active" :prefix="prefix" @toggle="toggle" />
       <MaterialDetailPanel v-for="panel in availablePanels()" :id="prefix + '-' + panel" :key="panel"
         :panel="panel" :open="active === panel" @close="active = null">
@@ -95,7 +100,7 @@ function sectionLink(panel: MaterialPanel) {
 
 <style scoped>
 .material-showcase, .material-preview { min-width: 0; }
-.material-preview :deep(> .showcase-example-preview) { padding: 22px 24px; }
+.material-preview:not(.showcase-example--unframed) :deep(> .showcase-example-preview) { padding: 22px 24px; }
 .material-heading-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
 .material-heading-actions > :deep(.material-toolbar) { padding: 0; border: 0; }
 .material-heading-actions ~ .material-controls:not(:has(.is-expanded)) { margin: 0; border: 0; }

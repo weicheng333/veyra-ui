@@ -14,7 +14,7 @@ import {
 
 const props = withDefaults(defineProps<{
   manifest: ThemeManifest
-  themeId: 'soft-relief' | 'flat-glass'
+  themeId: string
   themeVariant: string
   surfaceVariant: 'soft-relief' | 'flat-glass'
   directCapabilityIds: readonly string[]

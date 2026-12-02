@@ -78,33 +78,6 @@
       "implementationSource": "theme-specific"
     },
     {
-      "id": "foundations.icon",
-      "anchorId": "foundation-icon",
-      "subcategoryId": "icon",
-      "name": {
-        "zh": "图标语义与尺寸",
-        "en": "Iconography"
-      },
-      "designSource": "adapted",
-      "purpose": {
-        "zh": "复用 Element Plus Icons 语义图标、16/20/24px 尺寸与 currentColor 继承规范",
-        "en": "Element Plus Icons sizing, semantics and currentColor inheritance."
-      },
-      "implementationRefs": [
-        "apps/showcase/src/components/foundations/FoundationGeometry.vue"
-      ],
-      "legacyAliases": [
-        "foundation-icons",
-        "component-icon"
-      ],
-      "category": "foundations",
-      "subcategory": {
-        "zh": "图标",
-        "en": "Iconography"
-      },
-      "implementationSource": "theme-specific"
-    },
-    {
       "id": "foundations.spacing",
       "anchorId": "foundation-spacing",
       "subcategoryId": "spacing",
@@ -3176,8 +3149,8 @@
       "catalogEntryId": "other-signature-designs"
     },
     {
-      "id": "components.system.command-bar",
-      "anchorId": "component-command-bar",
+      "id": "components.system.command-palette",
+      "anchorId": "component-command-palette",
       "category": "components",
       "subcategoryId": "interaction-patterns",
       "subcategory": {
@@ -3185,28 +3158,26 @@
         "en": "Interaction Patterns"
       },
       "name": {
-        "zh": "快捷指令栏",
-        "en": "Command Bar"
+        "zh": "命令搜索面板",
+        "en": "Command Palette"
       },
-      "semanticId": "ui.component.command-bar",
+      "semanticId": "ui.component.command-palette",
       "designSource": "derived",
       "implementationSource": "theme-specific",
       "purpose": {
-        "zh": "Flat Glass 原创系统组件：展示三层材质协作（V5 玻璃外框 + 凹槽搜索输入 + 安静平面指令列表），支持键盘导航与叶节点 4px 磁吸执行按钮",
-        "en": "Original Flat Glass system command bar demonstrating 3-tier surface hierarchy (V5 Glass shell + Inset input + Quiet Flat list) with keyboard navigation and leaf-only 4px magnetic action."
+        "zh": "由触发搜索框或全局 ⌘K / Ctrl+K 呼出的居中命令面板，内置 Flat Glass 凹槽 VInput 搜索过滤、键盘导航与分组命令执行（零 backdrop-filter）",
+        "en": "Centered viewport command palette opened via search trigger or ⌘K / Ctrl+K, built on Flat Glass VInput with live filtering, keyboard navigation, and zero backdrop-filter."
       },
       "references": {
         "materials": [
           "glass",
           "flat"
-        ],
-        "interactionMotion": [
-          "magnetic"
         ]
       },
       "implementationRefs": [
-        "apps/showcase/src/components/original/FgCommandBar.vue",
-        "packages/theme-flat-glass/dist/capabilities.mjs"
+        "packages/theme-flat-glass/src/command-palette.ts",
+        "packages/theme-flat-glass/adapters/element-plus/command-palette.css",
+        "apps/showcase/src/components/examples/flat-glass/CommandPaletteExample.vue"
       ],
       "catalogEntryId": "command-palette"
     },
@@ -3309,6 +3280,34 @@
       "implementationRefs": [
         "apps/showcase/src/components/ThemePrimitiveExample.vue"
       ]
+    },
+    {
+      "id": "components.nav-tabs",
+      "semanticId": "ui.component.nav-tabs",
+      "anchorId": "component-nav-tabs",
+      "category": "components",
+      "subcategoryId": "interaction-patterns",
+      "subcategory": {
+        "zh": "常用交互模式",
+        "en": "Interaction Patterns"
+      },
+      "name": {
+        "zh": "标签式导航",
+        "en": "Nav Tabs"
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "以标签式外观展示页面导航及当前页面。",
+        "en": "Page navigation with tab-shaped links and a current-page indicator."
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/src/index.ts",
+        "packages/core/src/nav-tabs.mjs",
+        "packages/theme-flat-glass/adapters/element-plus/nav-tabs.css",
+        "apps/showcase/src/components/examples/flat-glass/NavTabsExample.vue"
+      ],
+      "catalogEntryId": "nav-tabs"
     }
   ],
   "coverage": [
@@ -3509,20 +3508,12 @@
       "note": "Optional subtle smoked pointer glow on outer gauge card."
     },
     {
-      "id": "rel-cmdbar-uses-glass",
-      "fromAssetId": "components.system.command-bar",
+      "id": "rel-cmdpalette-uses-glass",
+      "fromAssetId": "components.system.command-palette",
       "toAssetId": "materials.glass.v5-surface",
       "type": "USES",
       "applicability": "OBSERVED_COMPATIBLE",
-      "note": "Outer shell uses V5 Glass while nested list downgrades to Quiet Flat."
-    },
-    {
-      "id": "rel-cmdbar-uses-magnetic",
-      "fromAssetId": "components.system.command-bar",
-      "toAssetId": "interaction-motion.physics.magnetic",
-      "type": "USES",
-      "applicability": "OBSERVED_COMPATIBLE",
-      "note": "Leaf Run button attaches restrained 4px magnetic pull with zero parent nesting."
+      "note": "Command palette surface obeys Flat Glass V5 blur-free dark elevation tokens."
     }
   ],
   "taxonomyVersion": "2.3"

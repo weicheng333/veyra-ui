@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/theme-flat-glass",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Veyra UI Dark Minimal Glass theme Vue 3 / Element Plus components, tokens, built-in motion, and CSS.",
   "license": "MIT",
   "sideEffects": [
@@ -13,10 +13,14 @@
     "components/",
     "schemas/",
     "validator/",
+    "skill/",
+    "style.css",
     "theme-manifest.json",
     "theme-extension-plan.json",
     "capabilities.config.json",
     "dist/components/",
+    "dist/icons.mjs",
+    "dist/icons.d.mts",
     "dist/capabilities.mjs",
     "dist/capabilities.d.mts",
     "dist/capabilities.css",
@@ -30,9 +34,15 @@
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
     },
+    "./style.css": "./style.css",
     "./css": "./css/index.css",
     "./css/palettes/*.css": "./css/palettes/*.css",
     "./components": "./adapters/element-plus/index.css",
+    "./icons": {
+      "types": "./dist/icons.d.mts",
+      "default": "./dist/icons.mjs"
+    },
+    "./skill": "./skill/SKILL.md",
     "./tokens": "./tokens/theme.tokens.json",
     "./tokens/palettes/*.json": "./tokens/palettes/*.json",
     "./manifest": "./theme-manifest.json",
@@ -52,12 +62,11 @@
     "./validator/release": "./validator/release.json"
   },
   "scripts": {
-    "build": "node ../../scripts/build-theme-capabilities.mjs && tsc",
+    "build": "node ../../scripts/build-theme-capabilities.mjs && node ../../scripts/sync-consumer-skill.mjs && tsc",
     "typecheck": "tsc --noEmit",
-    "prepack": "node ../../scripts/build-theme-capabilities.mjs && pnpm build && node ../../scripts/build-validator-release.mjs"
+    "prepack": "node ../../scripts/build-theme-capabilities.mjs && node ../../scripts/sync-consumer-skill.mjs && pnpm build && node ../../scripts/build-validator-release.mjs"
   },
   "peerDependencies": {
-    "element-plus": ">=2.8.0 <3",
     "vue": "^3.5.13"
   },
   "devDependencies": {
@@ -69,7 +78,9 @@
     "access": "public"
   },
   "dependencies": {
+    "@element-plus/icons-vue": "^2.3.2",
     "@veyra-ui/core": "workspace:*",
-    "@veyra-ui/effects": "workspace:^"
+    "@veyra-ui/effects": "workspace:^",
+    "element-plus": "2.14.7"
   }
 }

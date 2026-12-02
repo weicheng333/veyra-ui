@@ -44,11 +44,6 @@ export const router = createRouter({
     { path: '/themes/margin', redirect: to => ({ name: 'soft-relief-components', query: to.query, hash: to.hash }) },
     { path: '/themes/margin/components', redirect: to => ({ name: 'soft-relief-components', query: to.query, hash: to.hash }) },
     { path: '/themes/margin/templates/ai-portal', redirect: () => ({ name: 'soft-relief-portal-template' }) },
-    ...(import.meta.env.DEV ? [{
-      path: '/themes/flat-glass/material',
-      name: 'theme-material',
-      component: () => import('../views/ThemeMaterial.vue'),
-    }] : []),
     {
       path: '/interaction-motion',
       name: 'interaction-motion',
@@ -65,15 +60,6 @@ export const router = createRouter({
     },
     { path: '/guides/platforms', redirect: '/guides/integration' },
     { path: '/guides/component-adapters', redirect: '/guides/integration' },
-    {
-      path: '/architecture',
-      name: 'architecture',
-      component: () => import('../views/ArchitectureView.vue'),
-      beforeEnter: (_to, _from, next) => {
-        if (import.meta.env.PROD) next('/')
-        else next()
-      },
-    },
     { path: '/:pathMatch(.*)*', redirect: '/' },
   ],
   async scrollBehavior(to) {

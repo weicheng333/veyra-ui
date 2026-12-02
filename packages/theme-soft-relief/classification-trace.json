@@ -3,7 +3,7 @@
   "schemaVersion": "2.2",
   "taxonomyAuthority": "veyra-ui",
   "themeId": "soft-relief",
-  "scope": "Phase D complete L1–L4 Soft Relief architecture: 7 foundations (motion-params permanently removed), 4 materials, 7 shared @veyra-ui/effects capabilities, 22 universal L3 components (incl. Element Plus adapter), and 1 interactive L4 page template scene with copyable Blocks source. Showcase pairs each demo with its own animated code disclosure without automatic scrolling and omits specification/adapter blocks from component details and keeps API linkable; search variants share the original input asset and use borderless focus feedback and round the search surface while leaving clearance for the caret light and inherit the host theme in Showcase without registering additional assets. Source objects and classifications are unchanged. Showcase consumes shared Veyra Vue component wrappers. Theme examples use the Soft Relief family class and data-theme mode; no asset was reclassified. Table previews use visible borders and responsive width caps; asset IDs and classifications are unchanged. 「组件」一级保留，二级按 Element Plus 官方七组与 VEYRUI 三组重新归类；保留物料 ID 与锚点。 Soft Relief now demonstrates all 82 standard catalog entries and ten foundations; existing asset IDs are unchanged. HTML root now identifies the active component theme; catalog assignments remain unchanged. Button/Input visual states and overlay class handling are covered by the wrapper migration; asset IDs and categories are unchanged. 用户确认：语言切换器由常用交互模式移动至主题必备组件，独立目录条目 language-switcher；保留资产 ID、语义 ID、锚点和实现。 Showcase-only theme-specific preview/code visual polish; no asset, classification, API, effect, or theme CSS recipe changes. Search Input, Button, Segmented and Appearance Mode pages explicitly excluded from these styles. Polish of previously unrefined primitive icon/color/type previews: remove accidental color-swatch borders on icon elements; add specimen spacing and correct theme VIcon. Existing border layout and asset classification unchanged. Catalog preview inner spacing excludes Search Input, Button, Segmented and Appearance Mode. Official 2.14.7 Tag/Divider/Breadcrumb/Link/Text cases share upstream sources and theme V* wrappers; public theme CSS preserves semantic Tag variants and round props. No asset/category/API changes. Soft Relief excluded controls unchanged.",
+  "scope": "Phase D complete L1–L4 Soft Relief architecture: 7 foundations (motion-params permanently removed), 4 materials, 7 shared @veyra-ui/effects capabilities, 22 universal L3 components (incl. Element Plus adapter), and 1 interactive L4 page template scene with copyable Blocks source. Showcase pairs each demo with its own animated code disclosure without automatic scrolling and omits specification/adapter blocks from component details and keeps API linkable; search variants share the original input asset and use borderless focus feedback and round the search surface while leaving clearance for the caret light and inherit the host theme in Showcase without registering additional assets. Source objects and classifications are unchanged. Showcase consumes shared Veyra Vue component wrappers. Theme examples use the Soft Relief family class and data-theme mode; no asset was reclassified. Table previews use visible borders and responsive width caps; asset IDs and classifications are unchanged. 「组件」一级保留，二级按 Element Plus 官方七组与 VEYRUI 三组重新归类；保留物料 ID 与锚点。 Soft Relief now demonstrates all 82 standard catalog entries and ten foundations; existing asset IDs are unchanged. HTML root now identifies the active component theme; catalog assignments remain unchanged. Button/Input visual states and overlay class handling are covered by the wrapper migration; asset IDs and categories are unchanged. 用户确认：语言切换器由常用交互模式移动至主题必备组件，独立目录条目 language-switcher；保留资产 ID、语义 ID、锚点和实现。 Showcase-only theme-specific preview/code visual polish; no asset, classification, API, effect, or theme CSS recipe changes. Search Input, Button, Segmented and Appearance Mode pages explicitly excluded from these styles. Polish of previously unrefined primitive icon/color/type previews: remove accidental color-swatch borders on icon elements; add specimen spacing and correct theme VIcon. Existing border layout and asset classification unchanged. Catalog preview inner spacing excludes Search Input, Button, Segmented and Appearance Mode. Official 2.14.7 Tag/Divider/Breadcrumb/Link/Text cases share upstream sources and theme V* wrappers; public theme CSS preserves semantic Tag variants and round props. No asset/category/API changes. Soft Relief excluded controls unchanged. 2026-12-02: Official preview execution is deferred near the viewport and code panels mount on first open; no asset IDs, category bindings, component APIs or theme effects changed. 2026-12-02 completion: material and foundation demos share ShowcaseExample disclosures; explanatory text and source use separate controls. Homepage/background changes do not add, remove or reclassify theme assets. 2026-12-02: Homepage Particle Field now follows verified Vue Bits Code/Classic parameters; no theme assets or classification bindings changed. 2026-12-02: Shared taxonomy adds background-effects; Particle Field moves from particle-effects to it and renders directly in a frame. No theme asset bindings or component classification changed. 2026-12-02: VSegmented horizontal overflow is handled in Core and theme CSS with hidden scrollbars and selected-item visibility. Soft Relief glow renders outside the scroll viewport. No component assets or taxonomy bindings changed. 2026-12-02: Removed theme hero headers; moved category navigation and AI Rules entry into main content. Compound input joins use square internal corners and centred search icons in theme adapter CSS. Soft Relief compound search now uses VInput/VButton and retains configurable caret glow; redundant featured basic search removed. No asset identity or taxonomy changes. 2026-12-02: Showcase viewport disables vertical overscroll bounce at html/body to prevent exposed canvas at scroll boundaries; normal page/nested scrolling, theme assets and classifications are unchanged. 2026-12-02: Audited example imports and Quick Start against installed theme exports. Unified active copyable example stylesheet imports, documented independent effects dependency and root data-theme initialization. Fixed public navigation first-item indicator suppression in Soft Relief. Theme assets, semantic IDs and classifications unchanged.",
   "sourceObjects": [
     {
       "id": "src.mg.foundations-color-palette",
@@ -1584,6 +1584,19 @@
       ],
       "candidateNature": "SOURCE_CONTEXT",
       "limitations": []
+    },
+    {
+      "id": "src.soft-relief.nav-tabs",
+      "originalName": "标签式导航",
+      "sourceRefs": [
+        "apps/showcase/src/components/SiteShell.vue",
+        "packages/theme-soft-relief/adapters/element-plus/nav-tabs.css"
+      ],
+      "observedFacts": [
+        "Page links indicate the current route independently of focus."
+      ],
+      "candidateNature": "Reusable page navigation pattern",
+      "limitations": []
     }
   ],
   "traces": [
@@ -1628,15 +1641,17 @@
     },
     {
       "sourceObjectId": "src.mg.foundations-icons",
-      "disposition": "RETAINED",
+      "disposition": "ATTACHED",
       "targets": [
         {
-          "kind": "ASSET",
-          "id": "foundations.icons",
-          "role": "线性图标语言"
+          "kind": "ATTACHMENT",
+          "id": "components.basic.icon",
+          "attachmentType": "EXAMPLE",
+          "locator": "usage:element-plus-icons",
+          "role": "统一复用 @element-plus/icons-vue 图标组件"
         }
       ],
-      "rationale": "Source-faithful migration from margin-classification.zip (foundations.icons).",
+      "rationale": "Removed foundations/icon subcategory because all themes strictly reuse @element-plus/icons-vue (tracked under components.basic.icon).",
       "evidenceType": "OBSERVED",
       "sourceRefs": [
         "source/margin/index.html:L30 [<symbol id=\"i-arrow\"]",
@@ -2316,7 +2331,7 @@
           "role": "命令搜索面板"
         }
       ],
-      "rationale": "Source-faithful migration from margin-classification.zip (components.command-palette).",
+      "rationale": "Retained command-palette identity and category; redesigned as one continuous themed surface with grouped results and keyboard hints, referencing devlibraries Componentry Command. Implementation: src/command-palette.ts and adapters/element-plus/command-palette.css.",
       "evidenceType": "OBSERVED",
       "sourceRefs": [
         "source/margin/index.html:L110 [id=\"command-dialog\"]",
@@ -3795,6 +3810,24 @@
       "evidenceType": "OBSERVED",
       "sourceRefs": [
         "apps/showcase/src/components/SoftReliefFoundations.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.soft-relief.nav-tabs",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.nav-tabs",
+          "role": "标签式导航"
+        }
+      ],
+      "rationale": "Extracted the public navigation pattern into the mandatory VNavTabs entry; retained page navigation semantics with theme-specific styling. The Showcase example only previews selection, with inset spacing and no page navigation.",
+      "evidenceType": "CONFIRMED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SiteShell.vue",
+        "packages/theme-soft-relief/adapters/element-plus/nav-tabs.css"
       ],
       "limitations": []
     }

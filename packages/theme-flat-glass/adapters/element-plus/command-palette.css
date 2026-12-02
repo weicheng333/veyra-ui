@@ -1,0 +1,207 @@
+/* Flat Glass V5 Command Palette — strictly zero backdrop-filter (V5 visual lock) */
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__host {
+  display: inline-flex;
+  align-items: center;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__trigger {
+  inline-size: min(100%, 248px);
+  cursor: pointer;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__trigger .el-input__wrapper {
+  min-block-size: 40px;
+  padding-inline: 12px 10px;
+  cursor: pointer;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__trigger .el-input__inner {
+  cursor: pointer;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__trigger:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__trigger .el-input__inner:focus-visible {
+  outline: none !important;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__trigger-keys {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__trigger-keys kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 21px;
+  block-size: 21px;
+  padding: 0 5px;
+  border: 1px solid var(--fg-border-soft, rgba(255, 255, 255, 0.14));
+  border-radius: 6px;
+  background: var(--fg-surface-base, #29292e);
+  color: var(--fg-text-secondary, #9999a2);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.veyra-flat-glass.v-command-palette__backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2050;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(68px, 14vh, 140px) 16px 24px;
+  background: rgba(10, 10, 12, 0.72);
+}
+
+.v-command-palette-fade-enter-active,
+.v-command-palette-fade-leave-active {
+  transition: opacity 160ms ease;
+}
+
+.v-command-palette-fade-enter-active .v-command-palette,
+.v-command-palette-fade-leave-active .v-command-palette {
+  transition: transform 180ms cubic-bezier(.22, 1, .36, 1), opacity 160ms ease;
+}
+
+.v-command-palette-fade-enter-from,
+.v-command-palette-fade-leave-to {
+  opacity: 0;
+}
+
+.v-command-palette-fade-enter-from .v-command-palette,
+.v-command-palette-fade-leave-to .v-command-palette {
+  opacity: 0;
+  transform: translateY(-10px) scale(.98);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette {
+  inline-size: min(100%, 560px);
+  min-inline-size: 0;
+  box-sizing: border-box;
+  color: var(--fg-text-primary, #e7e7e9);
+  background: var(--fg-surface-base, #29292e);
+  border: 1px solid var(--fg-border-strong, #4a4a52);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 22px 54px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__search {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--fg-divider, rgba(255, 255, 255, 0.09));
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__input .el-input__wrapper {
+  min-block-size: 40px;
+  padding-inline: 12px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__list {
+  max-block-size: 320px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__group + .v-command-palette__group {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--fg-divider, rgba(255, 255, 255, 0.09));
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__group-label {
+  padding: 8px 10px 5px;
+  color: var(--fg-text-secondary, #9999a2);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-block-size: 42px;
+  box-sizing: border-box;
+  padding: 9px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg-text-regular, #c5c5ca);
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__item.is-active {
+  background: var(--fg-accent-soft, rgba(245, 106, 28, 0.14));
+  color: var(--fg-text-primary, #e7e7e9);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__item[aria-disabled="true"] {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__label {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__shortcut {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  color: var(--fg-text-secondary, #9999a2);
+  font-size: 11px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  padding: 10px 14px;
+  border-top: 1px solid var(--fg-divider, rgba(255, 255, 255, 0.09));
+  color: var(--fg-text-secondary, #9999a2);
+  font-size: 11px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__footer span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__footer kbd {
+  min-inline-size: 17px;
+  text-align: center;
+  padding: 1px 4px;
+  border: 1px solid var(--fg-border-soft, rgba(255, 255, 255, 0.14));
+  border-radius: 4px;
+  font: inherit;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__escape {
+  margin-inline-start: auto;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-command-palette__empty {
+  padding: 28px 12px;
+  text-align: center;
+  color: var(--fg-text-secondary, #9999a2);
+  font-size: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v-command-palette__trigger,
+  .v-command-palette__item,
+  .v-command-palette-fade-enter-active,
+  .v-command-palette-fade-leave-active,
+  .v-command-palette-fade-enter-active .v-command-palette,
+  .v-command-palette-fade-leave-active .v-command-palette {
+    transition: none;
+  }
+}

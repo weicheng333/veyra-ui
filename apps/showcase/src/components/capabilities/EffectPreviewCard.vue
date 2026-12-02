@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { MagicStick, InfoFilled, Pointer, CopyDocument } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-soft-relief'
 import {
   attachDragSort,
   attachEdgeSnapDrag,
@@ -13,6 +13,7 @@ import {
   attachMagnetic,
   attachMarquee,
   attachParticleBurst,
+  attachParticleField,
   attachPointerGlow,
   attachPointerTrack,
   attachPressRipple,
@@ -68,6 +69,7 @@ let activeHandle: ((() => void) & {
   pulse?: () => void
 }) | null = null
 
+const isBackground = computed(() => props.capability.subcategoryId === 'background-effects')
 const isFlatGlass = computed(() => props.surfaceVariant === 'flat-glass')
 const primaryCarrier = computed(() => props.capability.applicableCarriers[0] ?? 'Card')
 const resolvedParams = computed(() => ({
@@ -154,6 +156,9 @@ function mountEffect(e?: MouseEvent) {
     case 'interaction-motion.material.liquid-refraction':
       activeHandle = attachLiquidRefraction(el, opts)
       break
+    case 'interaction-motion.particle.particle-field':
+      activeHandle = attachParticleField(el, { ...opts, particleCount: Number(opts.particleCount ?? 200) })
+      break
     case 'interaction-motion.particle.particle-burst':
       activeHandle = attachParticleBurst(el, opts)
       activeHandle.trigger?.()
@@ -204,6 +209,7 @@ async function copyPresetSnippet() {
   }
 }
 
+onMounted(() => { if (isBackground.value) mountEffect() })
 onBeforeUnmount(unmountEffect)
 </script>
 
@@ -213,7 +219,7 @@ onBeforeUnmount(unmountEffect)
     :class="cardShellClass"
     :data-library-card="capability.id"
     @mouseenter="mountEffect"
-    @mouseleave="unmountEffect"
+    @mouseleave="!isBackground && unmountEffect()"
   >
     <div
       ref="stageContainer"
@@ -222,12 +228,13 @@ onBeforeUnmount(unmountEffect)
       data-lk-off
       @click="handleStageInteract"
     >
-      <span class="ef-live-dot" :class="{ 'is-active': isLive }">
+      <span v-if="!isBackground" class="ef-live-dot" :class="{ 'is-active': isLive }">
         {{ isLive ? copy('运行中', 'Live') : copy('悬停体验', 'Hover') }}
       </span>
 
+      <div v-if="isBackground" ref="stageTarget" class="ef-background-field" role="img" :aria-label="copy('背景特效预览画布', 'Background effect preview frame')" />
       <nav
-        v-if="capability.id === 'interaction-motion.micro.goo-indicator'"
+        v-else-if="capability.id === 'interaction-motion.micro.goo-indicator'"
         ref="stageTarget"
         class="ef-mini-nav"
       >
@@ -588,4 +595,5 @@ onBeforeUnmount(unmountEffect)
 .ef-open-btn:hover {
   text-decoration: underline;
 }
+.ef-background-field { position: absolute; inset: 0; overflow: hidden; }
 </style>

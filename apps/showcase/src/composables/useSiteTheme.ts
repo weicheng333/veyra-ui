@@ -5,14 +5,14 @@ export type SiteThemeMode = 'light' | 'dark'
 const STORAGE_KEY = 'veyra-site-theme-mode'
 
 function readInitialMode(): SiteThemeMode {
-  if (typeof window === 'undefined') return 'light'
+  if (typeof window === 'undefined') return 'dark'
   try {
     const saved = window.localStorage.getItem(STORAGE_KEY)
     if (saved === 'light' || saved === 'dark') return saved
   } catch {
     // ignore storage errors
   }
-  return 'light'
+  return 'dark'
 }
 
 const siteThemeMode = ref<SiteThemeMode>(readInitialMode())

@@ -12,7 +12,7 @@ import {
   VSelect,
   VSlider,
   VSwitch,
-} from '@veyra-ui/theme-flat-glass'
+} from '@veyra-ui/theme-soft-relief'
 import EasingCurveEditor from './EasingCurveEditor.vue'
 import { useSiteTheme } from '../../composables/useSiteTheme'
 import {

@@ -67,29 +67,6 @@
       ]
     },
     {
-      "id": "foundations.icons",
-      "anchorId": "foundations-icons",
-      "name": {
-        "zh": "图标语义与尺寸",
-        "en": "Iconography"
-      },
-      "category": "foundations",
-      "subcategoryId": "icon",
-      "subcategory": {
-        "zh": "图标",
-        "en": "Iconography"
-      },
-      "designSource": "reconstructed",
-      "implementationSource": "theme-specific",
-      "purpose": {
-        "zh": "统一复用 Element Plus 线性图标，按操作与状态语义划分 16px / 20px / 24px 尺寸并继承文字颜色",
-        "en": "Unified Element Plus icons grouped by action and status semantics at 16px, 20px, and 24px inheriting currentColor."
-      },
-      "implementationRefs": [
-        "packages/theme-soft-relief/css/source/base.css"
-      ]
-    },
-    {
       "id": "foundations.spacing",
       "anchorId": "foundations-spacing",
       "name": {
@@ -510,7 +487,7 @@
         "packages/theme-soft-relief/css/source/lumen.css",
         "packages/theme-soft-relief/css/source/base.css",
         "packages/theme-soft-relief/adapters/element-plus/index.css",
-        "apps/showcase/src/components/examples/soft-relief/BillingSegmented.vue"
+        "apps/showcase/src/views/SoftReliefKit.vue"
       ],
       "catalogEntryId": "segmented"
     },
@@ -791,12 +768,12 @@
       "designSource": "reconstructed",
       "implementationSource": "theme-specific",
       "purpose": {
-        "zh": "全局搜索、键盘导航、选择目录条目",
-        "en": "Source-faithful Soft Relief Command Palette."
+        "zh": "分组命令筛选、键盘选择与外观切换",
+        "en": "Grouped command search with keyboard selection and appearance actions."
       },
       "implementationRefs": [
-        "packages/theme-soft-relief/css/source/lumen.css",
-        "packages/theme-soft-relief/css/source/base.css"
+        "packages/theme-soft-relief/src/command-palette.ts",
+        "packages/theme-soft-relief/adapters/element-plus/command-palette.css"
       ],
       "catalogEntryId": "command-palette"
     },
@@ -2756,6 +2733,34 @@
         "packages/theme-soft-relief/adapters/element-plus/index.css",
         "apps/showcase/src/components/SoftReliefFoundations.vue"
       ]
+    },
+    {
+      "id": "components.nav-tabs",
+      "semanticId": "ui.component.nav-tabs",
+      "anchorId": "components-nav-tabs",
+      "category": "components",
+      "subcategoryId": "interaction-patterns",
+      "subcategory": {
+        "zh": "常用交互模式",
+        "en": "Interaction Patterns"
+      },
+      "name": {
+        "zh": "标签式导航",
+        "en": "Nav Tabs"
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "以标签式外观展示页面导航及当前页面。",
+        "en": "Page navigation with tab-shaped links and a current-page indicator."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/src/index.ts",
+        "packages/core/src/nav-tabs.mjs",
+        "packages/theme-soft-relief/adapters/element-plus/nav-tabs.css",
+        "apps/showcase/src/components/examples/soft-relief/NavTabsExample.vue"
+      ],
+      "catalogEntryId": "nav-tabs"
     }
   ],
   "coverage": [

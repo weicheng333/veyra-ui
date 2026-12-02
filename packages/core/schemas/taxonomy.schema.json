@@ -107,6 +107,10 @@
                       },
                       "themePreview": {
                         "type": "boolean"
+                      },
+                      "requiredThemeExport": {
+                        "type": "string",
+                        "pattern": "^V[A-Z][A-Za-z0-9]*$"
                       }
                     },
                     "additionalProperties": false

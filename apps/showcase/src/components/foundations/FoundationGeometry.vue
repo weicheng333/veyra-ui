@@ -78,7 +78,7 @@ const heightPair = (role: string, library: string) =>
     :description="copy('按语义选择图标。图标随文字着色，尺寸由用途决定。', 'Choose icons by meaning. Color follows text and size follows the use case.')"
   >
     <div class="fnd-group-grid">
-      <MaterialShowcaseContainer v-for="group in iconGroups" :key="group.id" as="section" class="fnd-subitem" :data-spec-group="group.id">
+      <MaterialShowcaseContainer presentation="demo" v-for="group in iconGroups" :key="group.id" as="section" class="fnd-subitem" :data-spec-group="group.id">
         <template #heading><h4>{{ copy(group.title[0], group.title[1]) }}</h4></template>
         <ul class="fnd-icon-grid fnd-list">
           <li v-for="[icon, name, size, zh, en] in group.samples" :key="name">
@@ -105,7 +105,7 @@ const heightPair = (role: string, library: string) =>
     :title="copy('间距标尺', 'Spacing Scale')"
     :description="copy('主题八档间距标尺与间隙节奏，每条标尺按实际像素渲染。', 'Theme eight-step spacing scale drawn at actual pixel widths.')"
   >
-    <MaterialShowcaseContainer as="section" class="fnd-subitem" data-spec-group="scale">
+    <MaterialShowcaseContainer presentation="demo" as="section" class="fnd-subitem" data-spec-group="scale">
       <ul class="fnd-spacing-scale fnd-list">
         <li v-for="token in activeSpacingTokens" :key="token">
           <span aria-hidden="true" class="fnd-spacing-bar" :style="{ width: 'var(' + token + ')' }" /><strong>{{ values[token] }}</strong>
@@ -113,9 +113,10 @@ const heightPair = (role: string, library: string) =>
       </ul>
       <template #spec>
         <p>{{ copy('主题间距别名复用 Core 刻度，最大一档由主题提供。', 'Theme spacing aliases reuse the Core scale, with a theme-specific largest step.') }}</p>
-        <FoundationTokens :title="copy('间距 CSS 映射', 'Spacing CSS mapping')" :tokens="spacingMappingTokens" />
+        
       </template>
-    </MaterialShowcaseContainer>
+
+<template #code><FoundationTokens :title="copy('间距 CSS 映射', 'Spacing CSS mapping')" :tokens="spacingMappingTokens" /></template></MaterialShowcaseContainer>
   </FoundationSection>
 
   <FoundationSection
@@ -125,7 +126,7 @@ const heightPair = (role: string, library: string) =>
     :title="copy('控件与字段尺寸', 'Control & Field Sizing')"
     :description="copy('紧凑、标准、宽松三档密度高度，对照 Native CSS 与 Element Plus 实测尺寸。', 'Compact, standard and comfortable density scales comparing Native CSS and Element Plus control heights.')"
   >
-    <MaterialShowcaseContainer as="section" class="fnd-subitem" data-spec-group="controls">
+    <MaterialShowcaseContainer presentation="demo" as="section" class="fnd-subitem" data-spec-group="controls">
       <div ref="sizingRoot" class="fnd-density-grid">
         <div v-for="[role, size, zh, en] in densityRoles" :key="role" class="fnd-density">
           <h5>{{ copy(zh, en) }} <code>{{ size }}</code></h5>
@@ -148,9 +149,10 @@ const heightPair = (role: string, library: string) =>
       <p class="fnd-note">{{ copy('以上为实测按钮 / 输入外框高度。两种尺寸体系各自独立，Core 尺寸 Token 见规范面板。', 'Values are rendered button / field heights. The two sizing systems are independent.') }}</p>
       <template #spec>
         <p>{{ copy('Native CSS 的密度类使用 Core 控件尺寸。Element Plus 沿用官方 size。', 'Native density classes use Core control dimensions. Element Plus keeps its own size API.') }}</p>
-        <FoundationTokens :title="copy('控件尺寸 CSS 映射', 'Control sizing CSS mapping')" :tokens="densityTokens" />
+        
       </template>
-    </MaterialShowcaseContainer>
+
+<template #code><FoundationTokens :title="copy('控件尺寸 CSS 映射', 'Control sizing CSS mapping')" :tokens="densityTokens" /></template></MaterialShowcaseContainer>
   </FoundationSection>
 
   <FoundationSection
@@ -175,9 +177,9 @@ const heightPair = (role: string, library: string) =>
     <template #implementation>
       <p v-if="isSoft">{{ copy('柔感浮雕以 11px/13px（标准控件）、16px（搜索凹槽）、22px（卡片）与 24px（面板）构建柔和微浮雕轮廓。', 'Soft Relief pairs 11px/13px controls, 16px recessed wells, 22px cards, and 24px panels.') }}</p>
       <p v-else>{{ copy('Flat Glass 的圆角变量沿用 Core 刻度。Native CSS 中的 .fg-input、.fg-card、.fg-panel 分别使用 Compact、Card、Panel 圆角。', 'Flat Glass radius variables use the Core scale. Native .fg-input, .fg-card and .fg-panel use Compact, Card and Panel radii.') }}</p>
+      
+    </template><template #code>
       <FoundationTokens :title="copy('圆角 CSS 映射', 'Radius CSS mapping')" :tokens="radiusTokens" />
-    </template>
-    <template #code>
       <p>{{ copy('代码与上方标尺逐项对应。样块尺寸相同，轮廓取决于各自的 border-radius。', 'Each element matches a specimen above and differs only by border-radius.') }}</p>
       <FoundationTokens :title="copy('圆角标尺示例代码', 'Radius scale example code')" :example="radiusCode" />
     </template>

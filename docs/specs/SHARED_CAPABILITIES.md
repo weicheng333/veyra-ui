@@ -1,6 +1,6 @@
 # 共享设计能力、实验台与物料扩展规范（Shared Capabilities）
 
-> **职责边界**：规定 VEYRUI 独立共享交互动效包 `@veyra-ui/effects` 的长期管理制度、12 个二级分类扩展标准、光影语义契约、动效设计实验台规范、主题轻量适配层与独立发布规则以及组合设计红线。
+> **职责边界**：规定 VEYRUI 独立共享交互动效包 `@veyra-ui/effects` 的长期管理制度、13 个二级分类扩展标准、光影语义契约、动效设计实验台规范、主题轻量适配层与独立发布规则以及组合设计红线。
 
 ---
 
@@ -9,7 +9,7 @@
 1. **独立可发布包、零外部依赖**：所有共享交互与动效能力集中维护于独立 NPM 包 `packages/effects/`（`@veyra-ui/effects`，`publishConfig.access = "public"`，`sideEffects: ["**/*.css"]`），采用纯 ESM + 按需子路径 CSS / Web Animations API / Canvas 2D / 程序化内联 SVG 滤镜实现，严禁引入 Vue、React 或 Element Plus 依赖，支持脱离任何 VEYRUI 主题独立安装与 Tree Shaking。
 2. **真实可运行，零占位能力**：每项注册能力必须对应真实的 JS 引擎（及可选 CSS），支持 `updateConfig()` 实时参数更新、完整 `detach()` 生命周期清理以及 `prefers-reduced-motion` 安全降级。
 3. **按语义而非按名称判定等价**：能力去重与复用按「分类 + 触发方式 + 作用区域/运动路径 + 运动模型 + 参数契约」综合评估；视觉、路径或交互语义不同的能力必须独立实现，颜色、速度、尺寸等风格差异通过参数预设（`presets`）与主题配置（`capabilities.config.json`）表达。
-4. **共享不改变分类归属**：每项共享能力必须严格归属 `@veyra-ui/core/taxonomy` 的 12 个官方 `interaction-motion` 二级分类（指针与拖拽手势、组合交互流程、基础动效、微交互动效、物理动效、转场动效、滚动动效、文字动效、光影特效、材质特效、粒子特效、空间与图形特效）。
+4. **共享不改变分类归属**：每项共享能力必须严格归属 `@veyra-ui/core/taxonomy` 的 13 个权威 `interaction-motion` 二级分类（指针与拖拽手势、组合交互流程、基础动效、微交互动效、物理动效、转场动效、滚动动效、文字动效、光影特效、材质特效、粒子特效、背景特效、空间与图形特效）。
 5. **跨主题可复用的动效一律进入共享库**：不得以主题专属 Vue 组件承载可复用动效。例如「橡胶段」(`interaction-motion.micro.goo-indicator`，微交互动效) 以框架无关的 `attachGooIndicator` / `mountGooIndicator` 提供，主题仅通过 `capabilities.config.json` 传入材质类（如 `fg-glass`）、色值与时长；展示站的 `GooIndicator.vue` 只是其 Vue 适配薄层。导航栏、分段控制器等组件仅「引用」该能力，不复制实现。
 
 ---
@@ -53,7 +53,7 @@
 - **全局定位**：顶栏公开入口（独立于具体主题，**不是 UI 主题的额外一级分类**），采用专业设计工具信息架构，严禁在页面底部使用 `section.lab-bundles` 等纵向堆积能力 ID 的卡片区块。
 - **双模块信息架构**（通过顶部模块切换与 `?tab=library|studio` 联动）：
   1. **能力资源库（Effects Library · `EffectsLibrary.vue` + `EffectPreviewCard.vue`）**：
-     - 左侧 12 个官方二级分类树形目录与数量统计；右侧资源卡片网格，支持关键词检索与应用场景筛选；
+     - 左侧 13 个权威二级分类树形目录与数量统计；右侧资源卡片网格，支持关键词检索与应用场景筛选；
      - 卡片默认仅展示真实预览舞台、能力名称与简短说明，技术 ID/版本/依赖按需点击展开；
      - **预览性能与资源释放红线**：资源卡片仅在悬停/交互时按需挂载真实 `@veyra-ui/effects` 引擎，离开或卸载时立即执行 `detach()`，严禁同时空转全部能力动画。
   2. **动效设计工作台（Motion Studio · `CapabilityWorkbench.vue`）**：
@@ -88,3 +88,7 @@
    - 禁止在父子嵌套节点同时开启 `magnetic`；
    - `overflow: hidden` 能力（如 `pointer-glow`、`press-ripple`）不得直接包裹未 Teleport 的行内弹层（`ElSelect` / `ElTooltip`）。
 3. **既有主题零破坏**：新增或调整共享能力时，必须运行 `node scripts/build-theme-capabilities.mjs --check` 与 `tests/theme-architecture-v2.test.mjs`，确保 Flat Glass V5 已验收材质参数、既有主题参数预设与构建产物体积不被意外污染。
+
+### 空间粒子背景（2026-12-02）
+
+`interaction-motion.particle.particle-field` 是独立于点击/轨迹粒子 `particle-burst` 的持续背景能力。唯一引擎位于 `packages/effects/src/particle-field.mjs`，公开子路径 `@veyra-ui/effects/particle-field`，不依赖 Vue、不内联到主题引擎。Showcase 的 `LandingParticles.vue` 只负责挂载、配色同步和生命周期，不包含渲染算法。背景不拦截点击，提供离屏/后台暂停、低动态静态帧及无 WebGL2 渐进降级。它不会自动增加各主题已有物料条目。

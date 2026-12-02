@@ -92,16 +92,19 @@ importers:
 
   packages/theme-flat-glass:
     dependencies:
+      '@element-plus/icons-vue':
+        specifier: ^2.3.2
+        version: 2.3.2(vue@3.5.44(typescript@5.7.3))
       '@veyra-ui/core':
         specifier: workspace:*
         version: link:../core
       '@veyra-ui/effects':
         specifier: workspace:^
         version: link:../effects
-    devDependencies:
       element-plus:
         specifier: 2.14.7
         version: 2.14.7(vue@3.5.44(typescript@5.7.3))
+    devDependencies:
       typescript:
         specifier: ~5.7.3
         version: 5.7.3
@@ -111,16 +114,19 @@ importers:
 
   packages/theme-soft-relief:
     dependencies:
+      '@element-plus/icons-vue':
+        specifier: ^2.3.2
+        version: 2.3.2(vue@3.5.44(typescript@5.7.3))
       '@veyra-ui/core':
         specifier: workspace:*
         version: link:../core
       '@veyra-ui/effects':
         specifier: workspace:^
         version: link:../effects
-    devDependencies:
       element-plus:
         specifier: 2.14.7
         version: 2.14.7(vue@3.5.44(typescript@5.7.3))
+    devDependencies:
       typescript:
         specifier: ~5.7.3
         version: 5.7.3

@@ -10,30 +10,13 @@
           </span>
         </RouterLink>
 
-        <!-- Authentic Margin Recessed / Raised Navigation Links with Lumen Active Bar -->
-        <nav class="desktop-links shell-nav" :aria-label="locale === 'zh-CN' ? '主导航' : 'Primary navigation'">
-          <RouterLink
-            to="/themes"
-            class="portal-nav-link"
-            :aria-current="route.path === '/themes' || route.path.startsWith('/themes/') ? 'page' : undefined"
-          >{{ t('nav.themes') }}</RouterLink>
-          <RouterLink
-            to="/interaction-motion"
-            class="portal-nav-link"
-            :aria-current="route.path === '/interaction-motion' ? 'page' : undefined"
-          >{{ t('nav.interactionMotion') }}</RouterLink>
-          <RouterLink
-            to="/guides/integration"
-            class="portal-nav-link"
-            :aria-current="route.path.startsWith('/guides') ? 'page' : undefined"
-          >{{ locale === 'zh-CN' ? '平台与适配器' : 'Platforms & Adapters' }}</RouterLink>
-          <RouterLink
-            v-if="!isProd"
-            to="/architecture"
-            class="portal-nav-link"
-            :aria-current="route.path === '/architecture' ? 'page' : undefined"
-          >{{ t('nav.architecture') }}</RouterLink>
-        </nav>
+        <VNavTabs
+          class="shell-nav"
+          :label="locale === 'zh-CN' ? '主导航' : 'Primary navigation'"
+          :items="navigation"
+          :active-id="activeNavigation"
+          :link-component="RouterLink"
+        />
 
         <div class="nav-actions shell-actions">
           <button
@@ -70,12 +53,14 @@
 </template>
 
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, RouterLink, RouterView } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { SUPPORTED_LOCALES, setLocale, type SupportedLocale } from '../i18n'
 import { useSiteTheme } from '../composables/useSiteTheme'
 import VeyraConfigProvider from './VeyraConfigProvider.vue'
+import { VNavTabs } from '@veyra-ui/theme-soft-relief'
+import '../styles/element-plus'
 import '@veyra-ui/theme-soft-relief/css'
 import '@veyra-ui/theme-soft-relief/components'
 import '@veyra-ui/effects/lumen-rim.css'
@@ -84,10 +69,19 @@ import { mountSoftReliefLumen } from '@veyra-ui/theme-soft-relief/engine'
 const route = useRoute()
 const { t, locale } = useI18n()
 const { siteThemeMode, toggleSiteTheme } = useSiteTheme()
+const navigation = computed(() => [
+  { id: 'themes', href: '/themes', label: t('nav.themes') },
+  { id: 'motion', href: '/interaction-motion', label: t('nav.interactionMotion') },
+  { id: 'platforms', href: '/guides/integration', label: locale.value === 'zh-CN' ? '平台' : 'Platforms' },
+])
+const activeNavigation = computed(() => {
+  const path = route.path
+  if (path === '/themes' || path.startsWith('/themes/')) return 'themes'
+  if (path === '/interaction-motion') return 'motion'
+  if (path === '/guides' || path.startsWith('/guides/')) return 'platforms'
+})
 const shellScope = ref<HTMLElement | null>(null)
 let shellLumen: ReturnType<typeof mountSoftReliefLumen> | null = null
-
-const isProd = import.meta.env.PROD
 
 function shortLabel(loc: SupportedLocale): string {
   return loc === 'zh-CN' ? '中' : 'EN'
@@ -190,22 +184,6 @@ onBeforeUnmount(() => {
 .shell-brand-copy small {
   font-size: 12px;
   color: var(--muted);
-}
-
-.shell-nav {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.shell-nav .portal-nav-link {
-  display: inline-flex;
-  align-items: center;
-  font-size: 14px;
-  font-weight: 550;
-  white-space: nowrap;
 }
 
 .shell-actions {

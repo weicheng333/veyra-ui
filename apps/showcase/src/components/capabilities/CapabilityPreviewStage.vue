@@ -1,8 +1,9 @@
 <script setup lang="ts">
+import '../../styles/flat-glass'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { MagicStick, RefreshRight, VideoPause, VideoPlay, Pointer, Rank } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-soft-relief'
 import {
   attachDragSort,
   attachEdgeSnapDrag,
@@ -13,6 +14,7 @@ import {
   attachMagnetic,
   attachMarquee,
   attachParticleBurst,
+  attachParticleField,
   attachPointerGlow,
   attachPointerTrack,
   attachPressRipple,
@@ -62,6 +64,7 @@ const lang = computed(() => (locale.value === 'zh-CN' ? 'zh' : 'en'))
 const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
 
 const carrierLabels: Record<string, [string, string]> = {
+  Background: ['背景画布', 'Background'],
   Button: ['按钮', 'Button'],
   Card: ['卡片', 'Card'],
   Icon: ['图标', 'Icon'],
@@ -106,6 +109,7 @@ let activeHandle: ((() => void) & {
   reset?: () => void
 }) | null = null
 
+const isBackground = computed(() => props.capability.subcategoryId === 'background-effects')
 const isSoftRelief = computed(() => props.stageStyle.startsWith('soft-relief'))
 const isFlatGlass = computed(() => props.stageStyle.startsWith('flat-glass'))
 const softReliefThemeAttr = computed(() => (props.stageStyle === 'soft-relief-dark' ? 'dark' : 'light'))
@@ -161,6 +165,7 @@ const supportsPlayPause = computed(() =>
     'interaction-motion.material.liquid-refraction',
     'interaction-motion.particle.particle-burst',
     'interaction-motion.basic.marquee',
+    'interaction-motion.particle.particle-field',
   ].includes(props.capability.id),
 )
 
@@ -291,6 +296,9 @@ function mountCapability() {
     case 'interaction-motion.material.liquid-refraction':
       activeHandle = attachLiquidRefraction(el, opts)
       break
+    case 'interaction-motion.particle.particle-field':
+      activeHandle = attachParticleField(el, { ...opts, particleCount: Number(props.params.particleCount ?? 200), lightMode: props.stageStyle === 'soft-relief-light' })
+      break
     case 'interaction-motion.particle.particle-burst':
       activeHandle = attachParticleBurst(el, opts)
       break
@@ -340,6 +348,11 @@ function handleTrigger() {
 
 function togglePlayPause() {
   if (!activeHandle) return
+  if (isBackground.value) {
+    paused.value = !paused.value
+    activeHandle.updateConfig?.({ paused: paused.value })
+    return
+  }
   if (paused.value) {
     activeHandle.play?.()
     paused.value = false
@@ -420,7 +433,7 @@ onBeforeUnmount(detachCurrent)
       </div>
 
       <div class="cap-stage-actions">
-        <button type="button" class="cap-action-btn" data-stage-action="trigger" @click="handleTrigger">
+        <button v-if="!isBackground" type="button" class="cap-action-btn" data-stage-action="trigger" @click="handleTrigger">
           <VIcon aria-hidden="true"><RefreshRight /></VIcon>
           {{ copy('拨动 / 触发', 'Pluck / Trigger') }}
         </button>
@@ -431,7 +444,7 @@ onBeforeUnmount(detachCurrent)
         <button v-if="supportsReset" type="button" class="cap-action-btn" data-stage-action="reset-motion" @click="handleResetMotion">
           {{ copy('复位', 'Reset') }}
         </button>
-        <button type="button" class="cap-action-btn" :class="{ 'is-on': showGuides }" data-stage-action="guides" @click="showGuides = !showGuides">
+        <button v-if="!isBackground" type="button" class="cap-action-btn" :class="{ 'is-on': showGuides }" data-stage-action="guides" @click="showGuides = !showGuides">
           {{ copy('物理读数', 'Telemetry') }}
         </button>
       </div>
@@ -439,7 +452,9 @@ onBeforeUnmount(detachCurrent)
 
     <div ref="canvasEl" class="cap-canvas" :class="{ 'is-drag-sandbox': isDragSandbox }">
       <!-- Interactive Harmonic Spring Pluck Rail -->
-      <div v-if="isSpring" class="preview-spring-arena" data-spring-demo>
+      <div v-if="isBackground" ref="targetEl" class="preview-background-frame"
+        role="img" :aria-label="copy('背景特效预览画布', 'Background effect preview frame')" />
+      <div v-else-if="isSpring" class="preview-spring-arena" data-spring-demo>
         <div class="preview-spring-track">
           <span class="preview-spring-center" aria-hidden="true"></span>
           <div
@@ -635,7 +650,7 @@ onBeforeUnmount(detachCurrent)
       </div>
     </div>
 
-    <footer v-if="showGuides" class="cap-telemetry">
+    <footer v-if="showGuides && !isBackground" class="cap-telemetry">
       <span>{{ copy('触发次数', 'Triggers') }}: <strong data-telemetry-triggers>{{ triggerCount }}</strong></span>
       <template v-if="telemetrySummary.length">
         <span v-for="item in telemetrySummary" :key="item.key">
@@ -800,6 +815,7 @@ onBeforeUnmount(detachCurrent)
 }
 
 .preview-card-carrier {
+  position: relative;
   width: min(360px, 100%);
   padding: 20px 22px;
   display: grid;
@@ -1095,4 +1111,7 @@ onBeforeUnmount(detachCurrent)
 .cap-telemetry code {
   color: var(--stage-fg);
 }
+.preview-background-frame { position: absolute; inset: 0; overflow: hidden; }
+.cap-canvas:has(> .preview-background-frame) { position: relative; padding: 0; min-block-size: 320px; }
+.cap-stage.is-compact .cap-canvas:has(> .preview-background-frame) { min-block-size: 220px; }
 </style>

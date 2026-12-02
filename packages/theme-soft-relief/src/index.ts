@@ -1,3 +1,5 @@
+import { createCommandPalette } from './command-palette.js'
+export type { CommandPaletteItem } from './command-palette.js'
 import { ElAffix } from 'element-plus/es/components/affix/index.mjs'
 import { ElAlert } from 'element-plus/es/components/alert/index.mjs'
 import { ElAnchor, ElAnchorLink } from 'element-plus/es/components/anchor/index.mjs'
@@ -84,7 +86,7 @@ import { ElTreeSelect } from 'element-plus/es/components/tree-select/index.mjs'
 import { ElTreeV2 } from 'element-plus/es/components/tree-v2/index.mjs'
 import { ElUpload } from 'element-plus/es/components/upload/index.mjs'
 import { ElWatermark } from 'element-plus/es/components/watermark/index.mjs'
-import { createThemePlugin, themeComponent } from '@veyra-ui/core/vue'
+import { createNavTabs, createThemePlugin, themeComponent } from '@veyra-ui/core/vue'
 import {
   enhanceSoftReliefButton,
   enhanceSoftReliefCard,
@@ -238,8 +240,14 @@ export {
 
 export { attachSoftReliefCaretField } from './lumen-caret.js'
 
+export type { NavTabItem } from '@veyra-ui/core/vue'
+export const VNavTabs = /*#__PURE__*/ createNavTabs('soft-relief')
+export const VCommandPalette = /*#__PURE__*/ createCommandPalette(VInput, VIcon)
+
 const plugin = /*#__PURE__*/ createThemePlugin(
   {
+    VCommandPalette,
+    VNavTabs,
     VAffix,
     VAlert,
     VAnchor,

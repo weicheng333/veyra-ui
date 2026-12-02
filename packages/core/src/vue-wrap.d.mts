@@ -33,3 +33,16 @@ export declare function createThemePlugin(
   components: Record<string, Component>,
   directives?: Record<string, Directive>,
 ): { install(app: App): void }
+
+export interface NavTabItem {
+  readonly id: string
+  readonly label: string
+  readonly href: string
+}
+export function createNavTabs(theme: string): import('vue').DefineComponent<{
+  items: readonly NavTabItem[]
+  activeId?: string
+  label?: string
+  /** RouterLink-compatible component: receives `to` and renders a link. */
+  linkComponent?: Component
+}>

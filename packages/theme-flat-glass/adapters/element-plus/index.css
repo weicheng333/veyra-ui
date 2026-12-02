@@ -1,5 +1,8 @@
+@import './nav-tabs.css';
+@import './segmented-overflow.css';
 @import "../../dist/capabilities.css";
 @import "./official-components.css";
+@import "./command-palette.css";
 
 /*
  * Element Plus style layer for Flat Glass V5 (@veyra-ui/theme-flat-glass/components).
@@ -726,4 +729,29 @@ html[data-veyra-theme="flat-glass"],
 }
 @media (prefers-reduced-motion: reduce) {
   :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link) { transition: none; }
+}
+
+/* Compound inputs: shared seams are square; only the exterior stays rounded.
+   Remove Element Plus negative button margins so icons stay in the dock centre. */
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input.el-input-group--append > .el-input__wrapper {
+  border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input.el-input-group--prepend > .el-input__wrapper {
+  border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input .el-input-group__append > .v-button {
+  border-start-start-radius: 0 !important; border-end-start-radius: 0 !important;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input .el-input-group__prepend > .v-button {
+  border-start-end-radius: 0 !important; border-end-end-radius: 0 !important;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input :is(.el-input-group__append, .el-input-group__prepend):has(> .v-button) {
+  padding: 0; overflow: visible;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input :is(.el-input-group__append, .el-input-group__prepend) > .v-button {
+  align-self: stretch; height: 100%; min-height: 100%; margin: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input :is(.el-input-group__append, .el-input-group__prepend) > .v-button > .el-icon {
+  display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: middle;
 }

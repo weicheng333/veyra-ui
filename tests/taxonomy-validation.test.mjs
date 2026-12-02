@@ -27,7 +27,7 @@ function subcategoryLookup(categoryId) {
   return new Map((cat?.subcategories ?? []).map(sub => [sub.id, sub]))
 }
 
-test('Authoritative taxonomy contains exact 5 top-level categories and 47 subcategories (layouts-blocks and removed foundations trimmed)', () => {
+test('Authoritative taxonomy contains exact 5 top-level categories and 48 subcategories (layouts-blocks and removed foundations trimmed)', () => {
   const ajv = new Ajv2020({ allErrors: true })
   const validate = ajv.compile(readJson('packages/core/schemas/taxonomy.schema.json'))
   assert.ok(validate(taxonomy), ajv.errorsText(validate.errors))
@@ -38,9 +38,9 @@ test('Authoritative taxonomy contains exact 5 top-level categories and 47 subcat
   )
 
   const expectedCounts = {
-    foundations: 8,
+    foundations: 7,
     materials: 8,
-    'interaction-motion': 12,
+    'interaction-motion': 13,
     components: 10,
     'page-templates': 9,
   }
@@ -57,7 +57,7 @@ test('Authoritative taxonomy contains exact 5 top-level categories and 47 subcat
   assert.equal(taxonomy.authority, 'veyra-ui')
   const groups = categoryMap.get('components').subcategories
   assert.equal(taxonomy.componentCatalogVersion, readJson('apps/showcase/node_modules/element-plus/package.json').version)
-  const expected = ["button border color layout-container icon layout link text scrollbar space splitter typography", "config-provider", "auto-complete cascader checkbox color-picker-panel color-picker date-picker-panel date-picker datetime-picker form input input-number input-tag input-otp mention radio rate select virtualized-select slider switch time-picker time-select transfer tree-select upload", "avatar badge calendar card carousel collapse descriptions empty image infinite-scroll pagination progress result skeleton table virtualized-table tag timeline tour tree virtualized-tree statistic segmented", "affix anchor backtop breadcrumb dropdown menu page-header steps tabs", "alert dialog drawer loading message message-box notification popconfirm popover tooltip", "divider watermark", "appearance-mode theme-palette language-switcher", "directory toolbar command-palette", "credit-card-design other-signature-designs"]
+  const expected = ["button border color layout-container icon layout link text scrollbar space splitter typography", "config-provider", "auto-complete cascader checkbox color-picker-panel color-picker date-picker-panel date-picker datetime-picker form input input-number input-tag input-otp mention radio rate select virtualized-select slider switch time-picker time-select transfer tree-select upload", "avatar badge calendar card carousel collapse descriptions empty image infinite-scroll pagination progress result skeleton table virtualized-table tag timeline tour tree virtualized-tree statistic segmented", "affix anchor backtop breadcrumb dropdown menu page-header steps tabs", "alert dialog drawer loading message message-box notification popconfirm popover tooltip", "divider watermark", "appearance-mode theme-palette language-switcher", "directory toolbar command-palette nav-tabs", "credit-card-design other-signature-designs"]
   assert.deepEqual(groups.map(group => group.entries.map(entry => entry.id).join(' ')), expected)
   const official = groups.slice(0, 7).flatMap(group => group.entries)
   assert.equal(official.length, 82)
@@ -66,7 +66,7 @@ test('Authoritative taxonomy contains exact 5 top-level categories and 47 subcat
   // Verify verbatim Chinese subcategory names across ALL 5 top-level categories
   assert.deepEqual(
     categoryMap.get('foundations').subcategories.map(s => s.name.zh),
-    ['色彩', '字体', '图标', '间距', '尺寸', '圆角', '边框', '视觉层级'],
+    ['色彩', '字体', '间距', '尺寸', '圆角', '边框', '视觉层级'],
   )
   assert.deepEqual(
     categoryMap.get('materials').subcategories.map(s => s.name.zh),
@@ -74,7 +74,7 @@ test('Authoritative taxonomy contains exact 5 top-level categories and 47 subcat
   )
   assert.deepEqual(
     categoryMap.get('interaction-motion').subcategories.map(s => s.name.zh),
-    ['指针与拖拽手势', '组合交互流程', '基础动效', '微交互动效', '物理动效', '转场动效', '滚动动效', '文字动效', '光影特效', '材质特效', '粒子特效', '空间与图形特效'],
+    ['指针与拖拽手势', '组合交互流程', '基础动效', '微交互动效', '物理动效', '转场动效', '滚动动效', '文字动效', '光影特效', '材质特效', '粒子特效', '背景特效', '空间与图形特效'],
   )
   assert.deepEqual(
     categoryMap.get('components').subcategories.map(s => s.name.zh),
@@ -97,7 +97,10 @@ test('Every theme manifest strictly conforms to the 5-category 50-subcategory ta
     .map(entry => entry.name)
     .sort()
 
-  assert.deepEqual(themeDirs, ['theme-flat-glass', 'theme-soft-relief'], 'Expected the 2 curated flagship themes: theme-flat-glass and theme-soft-relief')
+  assert.ok(
+    themeDirs.includes('theme-flat-glass') && themeDirs.includes('theme-soft-relief'),
+    'Expected the 2 curated flagship themes: theme-flat-glass and theme-soft-relief',
+  )
 
   for (const dir of themeDirs) {
     const relPath = `packages/${dir}/theme-manifest.json`
@@ -170,7 +173,7 @@ test('Flat Glass manifest registers all 82 fine-grained components (78 adapted +
   }
 
   const manifestComponents = manifest.assets.filter(a => a.category === 'components')
-  assert.equal(manifestComponents.length, liveCatalog.length + 8, 'Expected live catalog + four theme primitives + four theme/original components')
+  assert.equal(manifestComponents.length, liveCatalog.length + 9, 'Expected live catalog + four theme primitives + five theme/original components')
 
   const compByAnchor = new Map(manifestComponents.map(a => [a.anchorId, a]))
   for (const entry of liveCatalog) {
@@ -228,7 +231,13 @@ test('Components enforce official group boundaries, canonical body naming, indep
     '文本截断', '栅格列与偏移', 'Space 排列方向', '带内容的分割线',
     '液态玻璃磁吸按钮', '液态玻璃流光卡片', 'VISA 玻璃金属信用卡', '流光设备控制面板',
   ])
-  for (const manifest of [flat, softRelief]) {
+  const themeDirs = readdirSync(join(root, 'packages'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name.startsWith('theme-'))
+    .map(entry => entry.name)
+    .sort()
+  const allManifests = themeDirs.map(dir => readJson(`packages/${dir}/theme-manifest.json`))
+
+  for (const manifest of allManifests) {
     for (const comp of manifest.assets.filter(a => a.category === 'components')) {
       assert.ok(comp.semanticId && comp.semanticId.startsWith('ui.component.'), `${manifest.themeId}/${comp.id}: missing canonical semanticId`)
       assert.ok(!forbiddenNames.has(comp.name.zh), `${manifest.themeId}/${comp.id}: non-canonical component name "${comp.name.zh}"`)
@@ -252,19 +261,26 @@ test('Components enforce official group boundaries, canonical body naming, indep
 
   // 4. Cross-theme semanticId consistency (same semanticId => identical category & subcategoryId)
   const flatBySemantic = new Map(flatComps.map(c => [c.semanticId, c]))
-  for (const srComp of softRelief.assets.filter(a => a.category === 'components')) {
-    const fgPeer = flatBySemantic.get(srComp.semanticId)
-    if (!fgPeer) continue
-    assert.equal(srComp.category, fgPeer.category, `Cross-theme category mismatch for ${srComp.semanticId}`)
-    assert.equal(srComp.subcategoryId, fgPeer.subcategoryId, `Cross-theme subcategoryId mismatch for ${srComp.semanticId}`)
+  for (const manifest of allManifests) {
+    if (manifest.themeId === 'flat-glass') continue
+    for (const peerComp of manifest.assets.filter(a => a.category === 'components')) {
+      const fgPeer = flatBySemantic.get(peerComp.semanticId)
+      if (!fgPeer) continue
+      assert.equal(peerComp.category, fgPeer.category, `Cross-theme category mismatch for ${peerComp.semanticId} in ${manifest.themeId}`)
+      assert.equal(peerComp.subcategoryId, fgPeer.subcategoryId, `Cross-theme subcategoryId mismatch for ${peerComp.semanticId} in ${manifest.themeId}`)
+    }
   }
 })
 
 test('Every theme maintains a valid V2.2 classification-trace.json with 1:1 sourceObject conservation and resolvable targets', () => {
   const ajv = new Ajv2020({ allErrors: true })
   const validateTrace = ajv.compile(readJson('packages/core/schemas/classification-trace.schema.json'))
+  const themeDirs = readdirSync(join(root, 'packages'), { withFileTypes: true })
+    .filter(entry => entry.isDirectory() && entry.name.startsWith('theme-'))
+    .map(entry => entry.name)
+    .sort()
 
-  for (const dir of ['theme-flat-glass', 'theme-soft-relief']) {
+  for (const dir of themeDirs) {
     const traceRel = `packages/${dir}/classification-trace.json`
     const manifestRel = `packages/${dir}/theme-manifest.json`
     assert.ok(existsSync(join(root, traceRel)), `Missing V2.2 conservation trace: ${traceRel}`)
@@ -330,7 +346,7 @@ test('Showcase views consume official taxonomy subcategories with zero parallel/
   assert.match(themeMotionGrid, /<EffectPreviewCard\b/, 'ThemeInteractionMotionSection must render card-grid EffectPreviewCard items')
 })
 
-test('Shared capability registry aligns strictly with authoritative taxonomy subcategories, covers all 12 interaction-motion subcategories, and keeps all 5 lighting effects distinct', () => {
+test('Shared capability registry aligns strictly with authoritative taxonomy subcategories, covers all 13 interaction-motion subcategories, and keeps all 5 lighting effects distinct', () => {
   const registry = readJson('packages/effects/registry.json')
   const interactionSubIds = categoryMap.get('interaction-motion').subcategories.map(s => s.id)
   const coveredInteractionSubs = new Set()
@@ -377,8 +393,8 @@ test('Shared capability registry aligns strictly with authoritative taxonomy sub
 test('V2.3 trimmed taxonomy: layouts-blocks and deprecated foundations permanently removed across all themes, 47 subcategories intact', () => {
   const cats = taxonomy.categories
   assert.ok(!cats.some(c => c.id === 'layouts-blocks'))
-  assert.equal(cats.find(c => c.id === 'foundations').subcategories.length, 8)
-  for (const removed of ['motion-params', 'shadow', 'opacity', 'spatial-responsive']) {
+  assert.equal(cats.find(c => c.id === 'foundations').subcategories.length, 7)
+  for (const removed of ['motion-params', 'shadow', 'opacity', 'spatial-responsive', 'icon']) {
     assert.ok(!cats.find(c => c.id === 'foundations').subcategories.some(s => s.id === removed), `foundations/${removed} must stay removed`)
   }
   assert.equal(cats.find(c => c.id === 'page-templates').subcategories.length, 9)
@@ -423,3 +439,5 @@ test('Language switcher belongs to theme essentials with stable identity', () =>
   assert.equal(asset.catalogEntryId, 'language-switcher')
   assert.equal(asset.anchorId, 'components-language-switch')
 })
+
+await import('./nav-tabs-contract.test.mjs')

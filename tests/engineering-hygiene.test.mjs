@@ -98,3 +98,33 @@ test('All repository markdown links and docs/ path references resolve to existin
     }
   }
 })
+
+test('Showcase public shell and shared Studio UI do not import components from non-Soft-Relief theme packages', () => {
+  const publicSiteFiles = [
+    'apps/showcase/src/components/SiteShell.vue',
+    'apps/showcase/src/components/VeyraConfigProvider.vue',
+    'apps/showcase/src/components/DevThemeSkillDrawer.vue',
+    'apps/showcase/src/components/ThemeAiRulesDrawer.vue',
+    'apps/showcase/src/views/LandingPage.vue',
+    'apps/showcase/src/views/ThemeCatalog.vue',
+    'apps/showcase/src/views/IntegrationGuide.vue',
+    'apps/showcase/src/views/SharedInteractionMotionView.vue',
+    'apps/showcase/src/components/capabilities/CapabilityWorkbench.vue',
+    'apps/showcase/src/components/capabilities/ParameterSchemaForm.vue',
+    'apps/showcase/src/components/capabilities/EasingCurveEditor.vue',
+    'apps/showcase/src/components/capabilities/EffectsLibrary.vue',
+    'apps/showcase/src/components/capabilities/EffectPreviewCard.vue',
+    'apps/showcase/src/components/capabilities/CapabilityPreviewStage.vue',
+  ]
+  const offenders = []
+  for (const rel of publicSiteFiles) {
+    const content = readFileSync(join(root, rel), 'utf8')
+    if (/from\s+['"]@veyra-ui\/theme-flat-glass['"]/.test(content)) {
+      offenders.push(`${rel}: imports components from @veyra-ui/theme-flat-glass`)
+    }
+    if (rel !== 'apps/showcase/src/components/capabilities/CapabilityPreviewStage.vue' && /styles\/flat-glass/.test(content)) {
+      offenders.push(`${rel}: imports flat-glass stylesheet into public site shell`)
+    }
+  }
+  assert.deepEqual(offenders, [])
+})

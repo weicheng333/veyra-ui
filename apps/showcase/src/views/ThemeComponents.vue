@@ -5,11 +5,26 @@
       <div class="fg-kit-topbar-inner">
         <div class="fg-kit-brand">
           <RouterLink to="/themes" class="fg-button fg-control--compact fg-back-link">
-            ← {{ t('detail.breadcrumbThemes') }}
+            <VIcon :size="14" aria-hidden="true"><ArrowLeft /></VIcon>
+            <span>{{ t('detail.breadcrumbThemes') }}</span>
           </RouterLink>
           <strong class="fg-kit-name">{{ kitCopy('极简深色玻璃', 'Dark Minimal Glass') }}</strong>
         </div>
 
+
+
+        <div class="fg-kit-right">
+          
+          <div class="fg-segmented palette-toggle" role="group" :aria-label="t('palette.label')">
+            <button v-for="option in THEME_PALETTES" :key="option" type="button" class="fg-segmented-item" :aria-pressed="palette === option" :class="{ 'is-active': palette === option }" @click="setPalette(option)">{{ t(PALETTE_LABEL_KEYS[option]) }}</button>
+          </div>
+          <VButton size="small" @click="setLocale(locale === 'zh-CN' ? 'en-US' : 'zh-CN')">{{ kitCopy('EN', '中') }}</VButton>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="fg-kit-main" tabindex="-1">
+      <div class="kit-content-toolbar">
         <nav ref="sectionNav" class="fg-segmented kit-sections-seg" :aria-label="kitCopy('UI Kit 分类导航', 'UI Kit taxonomy sections')">
           <RouterLink
             v-for="entry in sections"
@@ -31,24 +46,22 @@
             <span>{{ kitCopy('快速开始', 'Quick Start') }}</span>
           </RouterLink>
         </nav>
-
-        <div class="fg-kit-right">
-          <div class="fg-segmented palette-toggle" role="group" :aria-label="t('palette.label')">
-            <button v-for="option in THEME_PALETTES" :key="option" type="button" class="fg-segmented-item" :aria-pressed="palette === option" :class="{ 'is-active': palette === option }" @click="setPalette(option)">{{ t(PALETTE_LABEL_KEYS[option]) }}</button>
-          </div>
-          <button type="button" class="fg-button fg-control--compact" @click="setLocale(locale === 'zh-CN' ? 'en-US' : 'zh-CN')">{{ kitCopy('EN', '中') }}</button>
-        </div>
+        <VButton size="small" class="fg-ai-rules-btn" @click="openAiRules">
+          <VIcon aria-hidden="true"><MagicStick /></VIcon>
+          <span>{{ kitCopy('AI 接入', 'AI Setup') }}</span>
+        </VButton>
       </div>
-    </header>
 
-    <main id="main-content" class="fg-kit-main" tabindex="-1">
-      <header class="kit-hero">
-        <div>
-          <h1 class="fg-page-title title-nowrap">{{ kitCopy('极简深色玻璃', 'Dark Minimal Glass') }}</h1>
-          <p class="fg-lead">{{ kitCopy('极简主义 · 平面玻璃拟态', 'Dark Minimalism · Flat Glassmorphism') }}</p>
-        </div>
-      </header>
 
+      <ThemeAiRulesDrawer
+        v-if="aiRulesLoaded"
+        v-model="aiRulesOpen"
+        theme-id="flat-glass"
+        theme-name-zh="极简深色玻璃"
+        theme-name-en="Dark Minimal Glass"
+        default-palette="smoked"
+        :palettes="['smoked', 'rose', 'polar-lavender']"
+      />
       <ThemeQuickStart v-if="section === 'quick-start'" theme-id="flat-glass" variant="flat-glass" />
       <ThemeDetailSidebar
         v-else
@@ -74,12 +87,26 @@
             lead-zh="组件按 Element Plus 官方七组与 VEYRUI 自定义三组组织。"
             lead-en="Components are organized into seven Element Plus groups and three VEYRUI groups."
           >
+            <template #asset-components.nav-tabs="{ asset }">
+              <MaterialShowcaseContainer :id="asset.anchorId" :detail-asset="asset" :data-asset-id="asset.id">
+                <ShowcaseExample class="showcase-example--inset" :title="kitCopy('页面导航', 'Page navigation')">
+                  <NavTabsExample :english="locale !== 'zh-CN'" />
+                  <template #source><CodeBlock :code="navTabsSource" /></template>
+                </ShowcaseExample>
+              </MaterialShowcaseContainer>
+            </template>
+
             <template #asset-components.system.theme-switcher="{ asset, relations }">
               <FlatGlassThemeComponents :asset="asset" :relations="relations" :palette="palette" @update:palette="setPalette" />
             </template>
 
-            <template #asset-components.system.command-bar="{ asset, relations }">
-              <FlatGlassThemeComponents :asset="asset" :relations="relations" :palette="palette" @update:palette="setPalette" />
+            <template #asset-components.system.command-palette="{ asset }">
+              <MaterialShowcaseContainer :id="asset.anchorId" :data-asset-id="asset.id" :detail-asset="asset">
+                <ShowcaseExample :title="kitCopy('命令搜索面板', 'Command Palette')">
+                  <div class="pilot-demo"><CommandPaletteExample :english="locale !== 'zh-CN'" @palette-change="setPalette" /></div>
+                  <template #source><CodeBlock :code="commandPaletteSource" /></template>
+                </ShowcaseExample>
+              </MaterialShowcaseContainer>
             </template>
 
             <template #asset-components.data-visualization.telemetry-gauge="{ asset, relations }">
@@ -88,26 +115,6 @@
 
             <template #asset-components.business.credit-card="{ asset, relations }">
               <FlatGlassThemeComponents :asset="asset" :relations="relations" :palette="palette" @update:palette="setPalette" />
-            </template>
-
-            <template #asset-components.input.input="{ asset }">
-              <MaterialShowcaseContainer :id="asset.anchorId" :data-asset-id="asset.id" :detail-asset="asset">
-                <section class="pilot-examples" :aria-label="kitCopy('输入框示例', 'Input examples')">
-                  <ShowcaseExample v-for="example in inputExamples" :key="example.title[0]" :title="kitCopy(example.title[0], example.title[1])">
-                    <div class="pilot-demo"><component :is="example.view" :english="locale !== 'zh-CN'" /></div>
-                    <template #source><CodeBlock :code="example.source" /></template>
-                  </ShowcaseExample>
-                </section>
-              </MaterialShowcaseContainer>
-            </template>
-
-            <template #asset-components.data-display.table="{ asset }">
-              <MaterialShowcaseContainer :id="asset.anchorId" :data-asset-id="asset.id" :detail-asset="asset">
-                <ShowcaseExample :title="kitCopy('设备表格与排序', 'Sortable device table')">
-                  <div class="pilot-demo pilot-demo--table"><SortableTable :english="locale !== 'zh-CN'" /></div>
-                  <template #source><CodeBlock :code="sortableTableSource" /></template>
-                </ShowcaseExample>
-              </MaterialShowcaseContainer>
             </template>
 
             <template #asset="{ asset }">
@@ -218,7 +225,7 @@ import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch 
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { attachThemeGooIndicator } from '@veyra-ui/theme-flat-glass/capabilities'
 import { VButton, VDivider, VDrawer, VIcon, VInput, VOption, VSelect } from '@veyra-ui/theme-flat-glass'
-import { House } from '@element-plus/icons-vue'
+import { ArrowLeft, House, MagicStick } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { setLocale } from '../i18n'
 import { provideTaxonomySelection } from '../composables/useTaxonomySelection'
@@ -226,22 +233,25 @@ import ThemeDetailSidebar from '../components/ThemeDetailSidebar.vue'
 import ThemeTaxonomySection from '../components/ThemeTaxonomySection.vue'
 import VeyraConfigProvider from '../components/VeyraConfigProvider.vue'
 import { elementPlusCatalog, elementPlusCatalogIds } from '../data/elementPlusCatalog'
-import basicInputSource from '../components/examples/flat-glass/BasicInput.vue?raw'
-import sizedInputSource from '../components/examples/flat-glass/SizedInput.vue?raw'
-import inputStatesSource from '../components/examples/flat-glass/InputStates.vue?raw'
-import sortableTableSource from '../components/examples/flat-glass/SortableTable.vue?raw'
+import NavTabsExample from '../components/examples/flat-glass/NavTabsExample.vue'
+import navTabsSource from '../components/examples/flat-glass/NavTabsExample.vue?raw'
+import commandPaletteSource from '../components/examples/flat-glass/CommandPaletteExample.vue?raw'
 
 const ShowcaseExample = defineAsyncComponent(() => import('../components/ShowcaseExample.vue'))
 const MaterialShowcaseContainer = defineAsyncComponent(() => import('../components/MaterialShowcaseContainer.vue'))
 const CodeBlock = defineAsyncComponent(() => import('../components/CodeBlock.vue'))
 
 const ThemeQuickStart = defineAsyncComponent(() => import('../components/ThemeQuickStart.vue'))
+const ThemeAiRulesDrawer = defineAsyncComponent(() => import('../components/ThemeAiRulesDrawer.vue'))
+const aiRulesOpen = ref(false)
+const aiRulesLoaded = ref(false)
+function openAiRules() {
+  aiRulesLoaded.value = true
+  aiRulesOpen.value = true
+}
 const ElementPlusCatalogPreview = defineAsyncComponent(() => import('../components/ElementPlusCatalogPreview.vue'))
 const DataDisplayPreview = defineAsyncComponent(() => import('../components/DataDisplayPreview.vue'))
-const BasicInput = defineAsyncComponent(() => import('../components/examples/flat-glass/BasicInput.vue'))
-const SizedInput = defineAsyncComponent(() => import('../components/examples/flat-glass/SizedInput.vue'))
-const InputStates = defineAsyncComponent(() => import('../components/examples/flat-glass/InputStates.vue'))
-const SortableTable = defineAsyncComponent(() => import('../components/examples/flat-glass/SortableTable.vue'))
+const CommandPaletteExample = defineAsyncComponent(() => import('../components/examples/flat-glass/CommandPaletteExample.vue'))
 const GallerySample = defineAsyncComponent(() => import('../components/GallerySample.vue'))
 const FlatGlassFoundations = defineAsyncComponent(() => import('../components/FlatGlassFoundations.vue'))
 const FlatGlassMaterials = defineAsyncComponent(() => import('../components/FlatGlassMaterials.vue'))
@@ -268,12 +278,6 @@ import {
   useThemeCanvas,
   type ThemePalette,
 } from '../composables/useThemeCanvas'
-
-const inputExamples = [
-  { title: ['基础用法', 'Basic usage'], view: BasicInput, source: basicInputSource },
-  { title: ['尺寸', 'Sizes'], view: SizedInput, source: sizedInputSource },
-  { title: ['禁用与校验', 'Disabled and validation'], view: InputStates, source: inputStatesSource },
-] as const
 
 const { t, locale } = useI18n()
 useThemeCanvas()
@@ -453,6 +457,11 @@ watch(locale, () => {
 </script>
 
 <style scoped>
+.kit-content-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block-end: 24px; }
+.kit-content-toolbar > nav { order: 0; min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; scrollbar-width: none; }
+.kit-content-toolbar > :last-child { order: 1; margin-inline-start: auto; flex-shrink: 0; }
+@media (max-width: 640px) { .kit-content-toolbar > nav { flex-basis: 100%; } }
+
 .pilot-examples { display: grid; gap: 16px; min-width: 0; }
 .pilot-demo--table { max-inline-size: 648px; box-sizing: border-box; }
 .pilot-demo { padding: 12px clamp(12px, 2vw, 22px) 16px; min-width: 0; }
@@ -469,8 +478,7 @@ watch(locale, () => {
   top: 0;
   z-index: 40;
   padding: 0 36px;
-  background: color-mix(in srgb, var(--fg-canvas, #171719) 86%, transparent);
-  backdrop-filter: blur(16px);
+  background: var(--fg-canvas, #171719);
   border-bottom: 1px solid var(--fg-divider);
 }
 .fg-kit-topbar-inner {
@@ -489,6 +497,23 @@ watch(locale, () => {
   display: flex;
   align-items: center;
   gap: 12px;
+}
+.fg-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.fg-kit-right .palette-toggle {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+}
+.fg-kit-right .palette-toggle .fg-segmented-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
 }
 .fg-kit-name {
   font-size: 15px;

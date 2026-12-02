@@ -4,17 +4,34 @@ import { ArrowUp, Document } from '@element-plus/icons-vue'
 import { VIcon, VTooltip } from '@veyra-ui/theme-flat-glass'
 import { useI18n } from 'vue-i18n'
 
-defineProps<{ title?: string }>()
+defineProps<{ title?: string; unframed?: boolean }>()
 const emit = defineEmits<{ toggle: [expanded: boolean]; prefetch: [] }>()
 const { locale } = useI18n()
 const expanded = ref(false)
+const sourceMounted = ref(false)
+const descriptionExpanded = ref(false)
+const descriptionMounted = ref(false)
 const trigger = ref<HTMLButtonElement>()
 const id = 'showcase-source-' + useId()
 const copy = (zh: string, en: string) => locale.value === 'zh-CN' ? zh : en
 
 function toggle() {
+  descriptionExpanded.value = false
+  sourceMounted.value = true
   expanded.value = !expanded.value
   emit('toggle', expanded.value)
+}
+
+function toggleDescription() {
+  descriptionMounted.value = true
+  descriptionExpanded.value = !descriptionExpanded.value
+  if (expanded.value) { expanded.value = false; emit('toggle', false) }
+}
+
+async function closeDescription() {
+  descriptionExpanded.value = false
+  await nextTick()
+  document.getElementById(id + '-description-trigger')?.focus({ preventScroll: true })
 }
 
 async function close() {
@@ -25,11 +42,15 @@ async function close() {
 </script>
 
 <template>
-  <section class="showcase-example" :aria-label="title">
-    <header v-if="title || $slots.source" class="showcase-example-heading">
+  <section class="showcase-example" :class="{ 'showcase-example--unframed': unframed }" :aria-label="title">
+    <header v-if="title || $slots.source || $slots.description" class="showcase-example-heading">
       <h4 v-if="title" class="showcase-example-title">{{ title }}</h4>
-      <div v-if="$slots.source" class="showcase-example-actions" data-lk-off>
-        <VTooltip
+      <div v-if="$slots.source || $slots.description" class="showcase-example-actions" data-lk-off>
+        <button v-if="$slots.description" :id="id + '-description-trigger'" type="button" class="showcase-example-icon"
+          :aria-expanded="descriptionExpanded" :aria-controls="id + '-description'" @click="toggleDescription">
+          {{ descriptionExpanded ? copy('收起说明', 'Hide description') : copy('查看说明', 'View description') }}
+        </button>
+        <VTooltip v-if="$slots.source"
           :content="expanded ? copy('收起示例代码', 'Hide example code') : copy('查看示例代码', 'View example code')"
           :trigger="['hover', 'focus']" placement="top" :show-after="150">
           <button ref="trigger" :id="id + '-trigger'" class="showcase-example-icon" type="button"
@@ -43,11 +64,18 @@ async function close() {
       </div>
     </header>
     <div class="showcase-example-preview"><slot /></div>
+    <div v-if="$slots.description" :id="id + '-description'" class="showcase-example-source"
+      :class="{ 'is-expanded': descriptionExpanded }" :inert="!descriptionExpanded"
+      role="region" :aria-label="copy('示例说明', 'Example description')" @keydown.esc.stop.prevent="closeDescription">
+      <div class="showcase-example-source-inner">
+        <div v-if="descriptionMounted" class="showcase-description"><slot name="description" /></div>
+      </div>
+    </div>
     <div v-if="$slots.source" :id="id" class="showcase-example-source"
       :class="{ 'is-expanded': expanded }" :inert="!expanded"
       role="region" :aria-label="copy('示例源代码', 'Example source code')" @keydown.esc.stop.prevent="close">
       <div class="showcase-example-source-inner">
-        <slot name="source" />
+        <slot v-if="sourceMounted" name="source" />
       </div>
     </div>
   </section>
@@ -63,6 +91,9 @@ async function close() {
 .showcase-example-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 4px 12px 4px 16px; }
 .showcase-example-title { margin: 0; font-weight: 600; }
 .showcase-example-preview, .showcase-example-source { min-width: 0; }
+.showcase-example--inset:not(.showcase-example--unframed) > .showcase-example-preview {
+  padding: clamp(16px, 2.5vw, 24px);
+}
 .showcase-example-source {
   display: grid;
   grid-template-rows: 0fr;
@@ -115,4 +146,10 @@ async function close() {
   background: color-mix(in srgb, currentColor 10%, transparent);
 }
 .showcase-example-actions button:hover { text-decoration: underline; }
+.showcase-description { padding: 20px 24px; background: var(--lk-well, var(--fg-surface-deep)); color: var(--fg, var(--fg-text-primary)); line-height: 1.7; }
+.showcase-description :deep(p:first-child) { margin-top: 0; }
+.showcase-description :deep(p:last-child) { margin-bottom: 0; }
+.showcase-example.showcase-example--unframed { border: 0; box-shadow: none; background: transparent; border-radius: 0; }
+.showcase-example--unframed > .showcase-example-heading { background: transparent; border: 0; box-shadow: none; padding: 0; margin-block-end: 12px; }
+.showcase-example--unframed > .showcase-example-preview { padding: 0; }
 </style>

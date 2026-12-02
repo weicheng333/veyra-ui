@@ -153,7 +153,7 @@ async function copyColor(field: string, text: string) {
   <FoundationSection id="color" :asset="asset" :title="copy('色彩体系', 'Color System')" :description="copy('按用途选色。在当前配色中对照主色、状态、表面与文字，点击色卡可复制色值。', 'Choose by role. Compare accent, status, surface and text tokens in the current palette; click any swatch to copy.')">
     <div class="fnd-color-groups">
       <p class="sr-only" role="status">{{ copyFeedback }}</p>
-      <MaterialShowcaseContainer
+      <MaterialShowcaseContainer presentation="demo"
         v-for="group in activeGroups"
         :key="group.id"
         as="div"
@@ -202,11 +202,11 @@ async function copyColor(field: string, text: string) {
             <p class="fnd-note">{{ copy('按实时解析颜色和实色底测算，适用默认阅读状态。', 'Measured from live resolved theme tokens against solid surfaces.') }} <a href="https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html">WCAG AA · 4.5:1</a></p>
           </template>
           <p>{{ copy(specNotes[group.id as keyof typeof specNotes][0], specNotes[group.id as keyof typeof specNotes][1]) }}</p>
-          <FoundationTokens :title="copy(group.title[0] + ' CSS 映射', group.title[1] + ' CSS mapping')" :tokens="group.colors.map(([token]) => token)" />
-        </template>
+          </template>
+<template #code><FoundationTokens :title="copy(group.title[0] + ' CSS 映射', group.title[1] + ' CSS mapping')" :tokens="group.colors.map(([token]) => token)" /></template>
       </MaterialShowcaseContainer>
 
-      <MaterialShowcaseContainer as="div" class="fnd-color-group" controls-in-heading
+      <MaterialShowcaseContainer presentation="demo" as="div" class="fnd-color-group" controls-in-heading
         :spec-label="copy('表面渐变 CSS 映射', 'Gradient CSS mapping')" data-color-group="gradient-ambient" data-spec-group="gradient-ambient">
         <template #heading><h4>{{ isSoft ? copy('表面光影渐变色板（归入色彩规范）', 'Surface & Rim Gradient Palette (Color Tokens)') : copy('强调渐变与画布环境光色值（V2.2 归入色彩规范）', 'Accent Gradient & Canvas Ambient Tint (V2.2 Color Tokens)') }}</h4></template>
         <div class="fnd-gradient-pair">
@@ -238,8 +238,9 @@ async function copyColor(field: string, text: string) {
         <template #spec>
           <p v-if="isSoft">{{ copy('明暗模式下通过 --p (0→1) 与 color-mix 连续插值计算凸面与凹面渐变，不作为独立视觉材质另建分类。', 'Continuously interpolated via --p (0→1) and color-mix across Light and Dark modes without duplicating visual materials.') }}</p>
           <p v-else>{{ copy('VEYRUI 分类字典，普通强调渐变与画布环境光属于色彩基础参数，不构成独立的可复用渐变材质配方。', 'Under the VEYRUI taxonomy, accent color gradients and canvas ambient tints are Foundation Color tokens rather than independent gradient surface materials.') }}</p>
-          <FoundationTokens :title="copy('表面渐变 CSS 映射', 'Gradient CSS mapping')" :tokens="isSoft ? ['--lk-raised', '--lk-well'] : ['--fg-accent-gradient', '--fg-canvas-glow']" />
-        </template>
+          </template>
+
+<template #code><FoundationTokens :title="copy('表面渐变 CSS 映射', 'Gradient CSS mapping')" :tokens="isSoft ? ['--lk-raised', '--lk-well'] : ['--fg-accent-gradient', '--fg-canvas-glow']" /></template>
       </MaterialShowcaseContainer>
     </div>
   </FoundationSection>
