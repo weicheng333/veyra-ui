@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN" data-palette="smoked">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../../../packages/theme-flat-glass/css/index.css">
+<link rel="stylesheet" href="../preview.css">
+<title>金融蓝图预览 · Veyrui</title>
+</head>
+<body class="fg-canvas">
+<main class="shell">
+<header class="heading"><div><h1>资产工作台</h1><p>资产总览、行情与交易记录 · 示例数据</p></div><a href="../music/">音乐样例</a></header>
+<section class="fg-card fg-card--v1 panel" aria-labelledby="assets" style="margin-top:24px">
+<h2 id="assets">资产总览</h2>
+<p style="font-size:clamp(24px,6vw,38px);margin:0">¥ 86,420.50</p>
+<a href="#quotes">查看行情</a>
+</section>
+<section aria-labelledby="quotes" style="margin-top:24px">
+<h2 tabindex="-1" id="quotes">行情</h2>
+<ul id="quote-list" class="rows"></ul>
+</section>
+<section aria-labelledby="ledger" style="margin-top:24px">
+<h2 tabindex="-1" id="ledger">交易记录</h2>
+<label>筛选标的 <input id="symbol" type="search"></label>
+<p id="result-count" role="status"></p>
+<ul id="transactions" class="rows"></ul>
+</section>
+</main>
+<script type="module" src="./main.mjs"></script>
+</body>
+</html>

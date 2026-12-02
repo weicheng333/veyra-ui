@@ -1,0 +1,17 @@
+{
+  "name": "veyrui-reference-engine-local-prototype",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": { "node": ">=22.13.0" },
+  "scripts": {
+    "generate:contracts": "node scripts/generate-contracts.mjs",
+    "check:contracts": "node scripts/generate-contracts.mjs --check",
+    "build": "node scripts/check-runtime.mjs",
+    "test": "node --test tests/*.test.mjs tests/connectors/github/*.test.mjs tests/assets/*.test.mjs tests/analysis/*.test.mjs tests/phase5/*.test.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1"
+  }
+}

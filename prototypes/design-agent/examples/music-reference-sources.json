@@ -1,0 +1,63 @@
+{
+  "sourceId": "github-public-link",
+  "commit": "afaabcba920ef8b61aacbd619c4d3c319a535cb5",
+  "publication": "https://github.com/navidrome/navidrome/blob/afaabcba920ef8b61aacbd619c4d3c319a535cb5/README.md#screenshots",
+  "repositoryLicense": "https://github.com/navidrome/navidrome/blob/afaabcba920ef8b61aacbd619c4d3c319a535cb5/LICENSE",
+  "sources": [
+    {
+      "id": "ss-desktop-player",
+      "pages": [
+        "Player",
+        "Queue"
+      ],
+      "path": ".github/screenshots/ss-desktop-player.png",
+      "url": "https://github.com/navidrome/navidrome/blob/afaabcba920ef8b61aacbd619c4d3c319a535cb5/.github/screenshots/ss-desktop-player.png",
+      "image": "https://github.com/navidrome/navidrome/blob/afaabcba920ef8b61aacbd619c4d3c319a535cb5/.github/screenshots/ss-desktop-player.png?raw=true",
+      "dimensions": [
+        3316,
+        2146
+      ],
+      "sha256": "4f3f8155c1841a1931fc7bd0f27f0171f77e567036089703f0269a3181077a60",
+      "rights": [
+        "link"
+      ],
+      "fileLicense": "Unverified"
+    },
+    {
+      "id": "ss-mobile-album-view",
+      "pages": [
+        "Playlist"
+      ],
+      "path": ".github/screenshots/ss-mobile-album-view.png",
+      "url": "https://github.com/navidrome/navidrome/blob/afaabcba920ef8b61aacbd619c4d3c319a535cb5/.github/screenshots/ss-mobile-album-view.png",
+      "image": "https://github.com/navidrome/navidrome/blob/afaabcba920ef8b61aacbd619c4d3c319a535cb5/.github/screenshots/ss-mobile-album-view.png?raw=true",
+      "dimensions": [
+        806,
+        1616
+      ],
+      "sha256": "a0f23562cd3eb52c98f7ebf1f6aa10eb24b56685a72e05683ebe1d0512a903b4",
+      "rights": [
+        "link"
+      ],
+      "fileLicense": "Unverified"
+    },
+    {
+      "id": "ss-mobile-player",
+      "pages": [
+        "Player"
+      ],
+      "path": ".github/screenshots/ss-mobile-player.png",
+      "url": "https://github.com/navidrome/navidrome/blob/afaabcba920ef8b61aacbd619c4d3c319a535cb5/.github/screenshots/ss-mobile-player.png",
+      "image": "https://github.com/navidrome/navidrome/blob/afaabcba920ef8b61aacbd619c4d3c319a535cb5/.github/screenshots/ss-mobile-player.png?raw=true",
+      "dimensions": [
+        824,
+        1644
+      ],
+      "sha256": "b7633a0aa98141321ede0edfdb4d388bfb0107dcac403d656eaf6d9c339338dc",
+      "rights": [
+        "link"
+      ],
+      "fileLicense": "Unverified"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "schema": "contracts/v1.schema.json",
+  "registryId": "urn:veyrui:v1:contracts",
+  "sha256": "aa0687f098a82acf74c4851c9688f823587ecb80528e33b693fc50c370ff1cf6",
+  "definitions": 115,
+  "operations": 40
+}

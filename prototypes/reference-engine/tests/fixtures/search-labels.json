@@ -1,0 +1,8 @@
+[
+  {"id":"player","domain":"music","task":"playback controls","label":"Playback controls"},
+  {"id":"playlist","domain":"music","task":"playlist manage","label":"Playlist manage"},
+  {"id":"queue","domain":"music","task":"queue reorder","label":"Queue reorder"},
+  {"id":"overview","domain":"finance","task":"assets breakdown","label":"Assets breakdown"},
+  {"id":"quotes","domain":"finance","task":"market quotes","label":"Market quotes"},
+  {"id":"ledger","domain":"finance","task":"transactions filter","label":"Transactions filter"}
+]
