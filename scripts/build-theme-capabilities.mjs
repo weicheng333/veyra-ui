@@ -352,7 +352,10 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
       for (const [filePath, content] of outputs) writeFileSync(filePath, content)
     } else {
       for (const [filePath, content] of outputs) {
-        if (!existsSync(filePath) || readFileSync(filePath, 'utf8') !== content) {
+        // `dist/` is not committed, so a fresh clone has nothing to compare
+        // against until the theme package has been built once.
+        if (!existsSync(filePath)) continue
+        if (readFileSync(filePath, 'utf8') !== content) {
           throw new Error(
             `${filePath} is out of sync with packages/effects/registry.json or capabilities.config.json. Run node scripts/build-theme-capabilities.mjs.`,
           )
