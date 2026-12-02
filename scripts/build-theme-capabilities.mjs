@@ -352,6 +352,17 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
       [join(distDir, 'capabilities-manifest.json'), manifestOutput],
     ]
 
+    // Themes expose ./icons as a thin re-export of the icon set they already
+    // depend on. Emitting it here keeps dist/ reproducible on a fresh clone —
+    // when it was created by hand, showcase typecheck failed in CI only.
+    if (themePkg.exports?.['./icons']) {
+      const iconsReexport = "export * from '@element-plus/icons-vue'\n"
+      outputs.push(
+        [join(distDir, 'icons.mjs'), iconsReexport],
+        [join(distDir, 'icons.d.mts'), iconsReexport],
+      )
+    }
+
     if (write) {
       mkdirSync(distDir, { recursive: true })
       for (const [filePath, content] of outputs) writeFileSync(filePath, content)
