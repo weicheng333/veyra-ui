@@ -9,7 +9,7 @@ const outputPath = 'components/metadata.json'
 // Keep the source lifecycle separate from the presence of a stylesheet selector.
 // A draft may have CSS coverage while its behavior and spec are still provisional.
 const mappings = {
-  button: { roles: ['action'], materials: ['glass', 'flat'], native: '.fg-button', ep: '.el-button' },
+  button: { roles: ['action'], materials: ['flat'], native: '.fg-button', ep: '.el-button' },
   card: { roles: ['object', 'supporting'], materials: ['glass', 'surface'], native: '.fg-card--v1', ep: '.el-card' },
   checkbox: { roles: ['input'], ep: '.el-checkbox' },
   'credit-card': { roles: ['object'], native: '.fg-credit-card' },
@@ -59,13 +59,7 @@ const materialByTier = {
 }
 
 const platforms = [
-  { platform: 'android-compose', status: 'guidance' },
-  { platform: 'figma', status: 'guidance' },
-  { platform: 'react', status: 'implemented' },
-  { platform: 'react-native', status: 'guidance' },
-  { platform: 'swiftui', status: 'guidance' },
   { platform: 'vue', status: 'implemented' },
-  { platform: 'web', status: 'implemented' },
 ]
 
 function readJson(path) {
@@ -76,14 +70,22 @@ function sortedEntries(record) {
   return Object.keys(record).sort().map((key) => [key, record[key]])
 }
 
+function resolveExportTarget(target) {
+  if (typeof target === 'string') return target
+  if (target && typeof target === 'object' && typeof target.default === 'string') return target.default
+  return null
+}
+
 function publicExports(root, manifest) {
   const paths = new Map()
-  for (const [subpath, target] of sortedEntries(manifest.exports)) {
-    if (!subpath.startsWith('./') || typeof target !== 'string' || !target.startsWith('./')) {
+  for (const [subpath, rawTarget] of sortedEntries(manifest.exports)) {
+    const target = resolveExportTarget(rawTarget)
+    if ((subpath !== '.' && !subpath.startsWith('./')) || !target || !target.startsWith('./')) {
       throw new Error(`Unrecognized export: ${subpath}`)
     }
     if (!subpath.includes('*') && !target.includes('*')) {
-      paths.set(`${manifest.name}/${subpath.slice(2)}`, target.slice(2))
+      const specifier = subpath === '.' ? manifest.name : `${manifest.name}/${subpath.slice(2)}`
+      paths.set(specifier, target.slice(2))
       continue
     }
 
@@ -271,7 +273,7 @@ export function buildThemeMetadata(root = themeRoot) {
   validateContract('theme_get_Output', theme)
 
   const cssPath = `${packageName}/css`
-  const adapterPath = `${packageName}/element-plus`
+  const adapterPath = `${packageName}/components`
   const peers = sortedEntries(manifest.peerDependencies ?? {}).map(([name, range]) => ({
     name,
     range,

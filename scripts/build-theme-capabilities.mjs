@@ -1,12 +1,12 @@
 /**
- * Builds self-contained theme capability bundles from @veyra-ui/shared-capabilities.
+ * Generates lightweight theme capability adapters that reference @veyra-ui/effects.
  *
- * - Reads packages/shared-capabilities/registry.json
+ * - Reads packages/effects/registry.json
  * - Discovers every packages/theme-* directory with a capabilities.config.json
  * - Resolves transitive dependencies (e.g. magnetic -> pointer-track)
  * - Validates theme parameter overrides against each capability's parameterContract
- * - Tree-shakes & inlines ONLY the required shared JS and CSS into each theme's dist/
- * - Guarantees consumers NEVER need to install @veyra-ui/shared-capabilities
+ * - Emits thin ESM/CSS/d.mts adapters into each theme's dist/ importing ONLY
+ *   the required subpaths from @veyra-ui/effects (zero inlined engine/CSS duplication)
  *
  * Run: node scripts/build-theme-capabilities.mjs [--check]
  */
@@ -14,66 +14,148 @@ import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { build as esbuild } from 'esbuild'
 import {
   detectCapabilityConflicts,
   resolveCapabilityClosure,
   resolveCapabilityParams,
-} from '../packages/shared-capabilities/src/registry-utils.mjs'
+} from '../packages/effects/src/registry-utils.mjs'
 
 const root = fileURLToPath(new URL('../', import.meta.url))
-const sharedRoot = join(root, 'packages/shared-capabilities')
+const effectsRoot = join(root, 'packages/effects')
 const packagesRoot = join(root, 'packages')
 const checkMode = process.argv.includes('--check')
 
+const EFFECTS_PKG = JSON.parse(readFileSync(join(effectsRoot, 'package.json'), 'utf8'))
+const EFFECTS_PKG_NAME = EFFECTS_PKG.name // '@veyra-ui/effects'
+
 const EXPORT_MAP = {
   'interaction-motion.behavior.pointer-track': {
-    file: 'src/pointer-track.mjs',
+    subpath: 'pointer-track',
     exports: ['attachPointerTrack', 'prefersReducedMotion', 'POINTER_TRACK_DEFAULTS'],
   },
+  'interaction-motion.behavior.edge-snap-drag': {
+    subpath: 'edge-snap-drag',
+    cssSubpath: 'edge-snap-drag.css',
+    exports: ['attachEdgeSnapDrag', 'EDGE_SNAP_DRAG_DEFAULTS'],
+    bindHelper: { name: 'attachThemeEdgeSnapDrag', fn: 'attachEdgeSnapDrag' },
+  },
+  'interaction-motion.behavior.shelf-scroll': {
+    subpath: 'shelf-scroll',
+    cssSubpath: 'shelf-scroll.css',
+    exports: ['attachShelfScroll', 'SHELF_SCROLL_DEFAULTS'],
+    bindHelper: { name: 'attachThemeShelfScroll', fn: 'attachShelfScroll' },
+  },
+  'interaction-motion.pattern.drag-sort': {
+    subpath: 'drag-sort',
+    cssSubpath: 'drag-sort.css',
+    exports: ['attachDragSort', 'DRAG_SORT_DEFAULTS'],
+    bindHelper: { name: 'attachThemeDragSort', fn: 'attachDragSort' },
+  },
+  'interaction-motion.basic.stagger-motion': {
+    subpath: 'stagger-motion',
+    cssSubpath: 'stagger-motion.css',
+    exports: ['attachStaggerMotion', 'STAGGER_MOTION_DEFAULTS'],
+    bindHelper: { name: 'attachThemeStaggerMotion', fn: 'attachStaggerMotion' },
+  },
+  'interaction-motion.basic.marquee': {
+    subpath: 'marquee',
+    cssSubpath: 'marquee.css',
+    exports: ['attachMarquee', 'MARQUEE_DEFAULTS'],
+    bindHelper: { name: 'attachThemeMarquee', fn: 'attachMarquee' },
+  },
+  'interaction-motion.micro.press-ripple': {
+    subpath: 'press-ripple',
+    cssSubpath: 'press-ripple.css',
+    exports: ['attachPressRipple', 'PRESS_RIPPLE_DEFAULTS'],
+    bindHelper: { name: 'attachThemePressRipple', fn: 'attachPressRipple' },
+  },
+  'interaction-motion.micro.goo-indicator': {
+    subpath: 'goo-indicator',
+    cssSubpath: 'goo-indicator.css',
+    exports: ['attachGooIndicator', 'mountGooIndicator', 'GOO_INDICATOR_DEFAULTS'],
+    bindHelper: { name: 'attachThemeGooIndicator', fn: 'attachGooIndicator' },
+  },
   'interaction-motion.physics.magnetic': {
-    file: 'src/magnetic.mjs',
+    subpath: 'magnetic',
+    cssSubpath: 'magnetic.css',
     exports: ['attachMagnetic', 'computeMagneticTarget', 'stepMagneticSpring', 'MAGNETIC_DEFAULTS'],
-    bindHelper: {
-      name: 'attachThemeMagnetic',
-      fn: 'attachMagnetic',
-    },
+    bindHelper: { name: 'attachThemeMagnetic', fn: 'attachMagnetic' },
   },
   'interaction-motion.physics.spring': {
-    file: 'src/spring.mjs',
+    subpath: 'spring',
+    cssSubpath: 'spring.css',
     exports: ['attachSpring', 'computeDampingRatio', 'stepHarmonicSpring', 'SPRING_DEFAULTS'],
-    bindHelper: {
-      name: 'attachThemeSpring',
-      fn: 'attachSpring',
-    },
+    bindHelper: { name: 'attachThemeSpring', fn: 'attachSpring' },
+  },
+  'interaction-motion.transition.flip-transition': {
+    subpath: 'flip-transition',
+    cssSubpath: 'flip-transition.css',
+    exports: ['attachFlipTransition', 'FLIP_TRANSITION_DEFAULTS'],
+    bindHelper: { name: 'attachThemeFlipTransition', fn: 'attachFlipTransition' },
+  },
+  'interaction-motion.scroll.scroll-reveal': {
+    subpath: 'scroll-reveal',
+    cssSubpath: 'scroll-reveal.css',
+    exports: ['attachScrollReveal', 'SCROLL_REVEAL_DEFAULTS'],
+    bindHelper: { name: 'attachThemeScrollReveal', fn: 'attachScrollReveal' },
+  },
+  'interaction-motion.text.text-scramble': {
+    subpath: 'text-scramble',
+    cssSubpath: 'text-scramble.css',
+    exports: ['attachTextScramble', 'TEXT_SCRAMBLE_DEFAULTS'],
+    bindHelper: { name: 'attachThemeTextScramble', fn: 'attachTextScramble' },
   },
   'interaction-motion.lighting.pointer-glow': {
-    file: 'src/pointer-glow.mjs',
+    subpath: 'pointer-glow',
+    cssSubpath: 'pointer-glow.css',
     exports: ['attachPointerGlow', 'POINTER_GLOW_DEFAULTS'],
-    bindHelper: {
-      name: 'attachThemePointerGlow',
-      fn: 'attachPointerGlow',
-    },
+    bindHelper: { name: 'attachThemePointerGlow', fn: 'attachPointerGlow' },
+  },
+  'interaction-motion.lighting.lumen-rim': {
+    subpath: 'lumen-rim',
+    cssSubpath: 'lumen-rim.css',
+    exports: ['attachLumenRim', 'createRoundedPerimeter', 'LUMEN_RIM_DEFAULTS'],
+    bindHelper: { name: 'attachThemeLumenRim', fn: 'attachLumenRim' },
+  },
+  'interaction-motion.lighting.border-beam': {
+    subpath: 'border-beam',
+    cssSubpath: 'border-beam.css',
+    exports: ['applyBorderBeamConfig', 'BORDER_BEAM_DEFAULTS'],
+    bindHelper: { name: 'applyThemeBorderBeam', fn: 'applyBorderBeamConfig' },
   },
   'interaction-motion.lighting.scan-light': {
-    file: 'src/scan-light.mjs',
+    subpath: 'scan-light',
+    cssSubpath: 'scan-light.css',
     exports: ['applyScanLightConfig', 'SCAN_LIGHT_DEFAULTS'],
-    bindHelper: {
-      name: 'applyThemeScanLight',
-      fn: 'applyScanLightConfig',
-    },
+    bindHelper: { name: 'applyThemeScanLight', fn: 'applyScanLightConfig' },
   },
   'interaction-motion.lighting.laser-glow': {
-    file: 'src/laser-glow.mjs',
+    subpath: 'laser-glow',
+    cssSubpath: 'laser-glow.css',
     exports: ['applyLaserGlowConfig', 'LASER_GLOW_DEFAULTS'],
-    bindHelper: {
-      name: 'applyThemeLaserGlow',
-      fn: 'applyLaserGlowConfig',
-    },
+    bindHelper: { name: 'applyThemeLaserGlow', fn: 'applyLaserGlowConfig' },
+  },
+  'interaction-motion.material.liquid-refraction': {
+    subpath: 'liquid-refraction',
+    cssSubpath: 'liquid-refraction.css',
+    exports: ['attachLiquidRefraction', 'LIQUID_REFRACTION_DEFAULTS'],
+    bindHelper: { name: 'attachThemeLiquidRefraction', fn: 'attachLiquidRefraction' },
+  },
+  'interaction-motion.particle.particle-burst': {
+    subpath: 'particle-burst',
+    cssSubpath: 'particle-burst.css',
+    exports: ['attachParticleBurst', 'PARTICLE_BURST_DEFAULTS'],
+    bindHelper: { name: 'attachThemeParticleBurst', fn: 'attachParticleBurst' },
+  },
+  'interaction-motion.spatial.tilt-3d': {
+    subpath: 'tilt-3d',
+    cssSubpath: 'tilt-3d.css',
+    exports: ['attachTilt3D', 'TILT_3D_DEFAULTS'],
+    bindHelper: { name: 'attachThemeTilt3D', fn: 'attachTilt3D' },
   },
 }
 
-const registry = JSON.parse(readFileSync(join(sharedRoot, 'registry.json'), 'utf8'))
+const registry = JSON.parse(readFileSync(join(effectsRoot, 'registry.json'), 'utf8'))
 const allCapabilityIds = registry.capabilities.map(cap => cap.id)
 
 function sha256(content) {
@@ -92,6 +174,11 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
     const themeRoot = join(packagesRoot, dir)
     const configPath = join(themeRoot, 'capabilities.config.json')
     if (!existsSync(configPath)) continue
+
+    const themePkg = JSON.parse(readFileSync(join(themeRoot, 'package.json'), 'utf8'))
+    if (!themePkg.dependencies?.[EFFECTS_PKG_NAME]) {
+      throw new Error(`${dir}/package.json must declare "${EFFECTS_PKG_NAME}" in dependencies.`)
+    }
 
     const config = JSON.parse(readFileSync(configPath, 'utf8'))
     const requestedIds = config.capabilities.map(item => item.id)
@@ -125,27 +212,50 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
     for (const cap of closure) {
       if (!cap.usedByThemes.includes(config.themeId)) {
         throw new Error(
-          `Shared capability ${cap.id} is used by "${config.themeId}" (direct or transitive) but missing from registry.json usedByThemes.`,
+          `Shared capability ${cap.id} is used by "${config.themeId}" (direct or transitive) but missing from packages/effects/registry.json usedByThemes.`,
         )
       }
     }
 
     const conflicts = detectCapabilityConflicts(registry, requestedIds)
 
-    // Build virtual entry importing ONLY capabilities in closure.
+    // Emit thin ESM adapter importing ONLY capabilities in closure via @veyra-ui/effects subpaths.
     const importLines = []
     const reexportLines = []
     const helperLines = []
+    const dtsReexportLines = []
+    const cssImports = []
     const presetObject = Object.fromEntries(
       Object.entries(resolvedConfigs).map(([id, entry]) => [id, entry.params]),
     )
 
+    const adaptedPresets = {}
+    for (const [capId, rawParams] of Object.entries(config.adaptedPresets ?? {})) {
+      const cap = registry.capabilities.find(item => item.id === capId)
+      if (!cap) {
+        paramErrors.push(`Unknown capability in adaptedPresets: ${capId}`)
+        continue
+      }
+      const { params, errors } = resolveCapabilityParams(cap, rawParams ?? {})
+      paramErrors.push(...errors)
+      adaptedPresets[capId] = params
+    }
+    if (paramErrors.length) {
+      throw new Error(`Invalid capability params in ${dir}:\n${paramErrors.join('\n')}`)
+    }
+
+    const allThemePresets = {
+      ...adaptedPresets,
+      ...presetObject,
+    }
+
     for (const cap of closure) {
       const spec = EXPORT_MAP[cap.id]
-      if (!spec) throw new Error(`No bundler export mapping for capability: ${cap.id}`)
-      const target = join(sharedRoot, spec.file).replaceAll('\\', '/')
-      importLines.push(`import { ${spec.exports.join(', ')} } from ${JSON.stringify(target)}`)
+      if (!spec) throw new Error(`No export mapping for capability: ${cap.id}`)
+      const specifier = `${EFFECTS_PKG_NAME}/${spec.subpath}`
+      importLines.push(`import { ${spec.exports.join(', ')} } from ${JSON.stringify(specifier)}`)
       reexportLines.push(`export { ${spec.exports.join(', ')} }`)
+      dtsReexportLines.push(`export { ${spec.exports.join(', ')} } from ${JSON.stringify(specifier)};`)
       if (spec.bindHelper && resolvedConfigs[cap.id]) {
         helperLines.push(
           `export function ${spec.bindHelper.name}(element, overrides = {}) {`,
@@ -153,13 +263,21 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
           `}`,
         )
       }
+      if (cap.entrypoints.css) {
+        if (!spec.cssSubpath) throw new Error(`Missing cssSubpath in EXPORT_MAP for capability: ${cap.id}`)
+        cssImports.push(`@import '${EFFECTS_PKG_NAME}/${spec.cssSubpath}';`)
+      }
     }
 
-    const entrySource = [
+    const jsOutput = [
+      `/* Thin capability adapter for theme "${config.themeId}" — generated by scripts/build-theme-capabilities.mjs.`,
+      ` * References ${EFFECTS_PKG_NAME} on demand without inlining shared engine source. Do not edit by hand. */`,
       ...importLines,
       '',
       `export const THEME_ID = ${JSON.stringify(config.themeId)}`,
+      `export const EFFECTS_PACKAGE = ${JSON.stringify(EFFECTS_PKG_NAME)}`,
       `export const THEME_CAPABILITY_PRESETS = Object.freeze(${JSON.stringify(presetObject)})`,
+      `export const THEME_ALL_PRESETS = Object.freeze(${JSON.stringify(allThemePresets)})`,
       `export const THEME_CAPABILITY_BINDINGS = Object.freeze(${JSON.stringify(resolvedConfigs)})`,
       `export const RESOLVED_CAPABILITY_IDS = Object.freeze(${JSON.stringify(closureIds)})`,
       `export const CAPABILITY_CONFLICTS = Object.freeze(${JSON.stringify(conflicts)})`,
@@ -169,41 +287,19 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
       '',
     ].join('\n')
 
-    const bundled = await esbuild({
-      stdin: {
-        contents: entrySource,
-        resolveDir: sharedRoot,
-        loader: 'js',
-      },
-      bundle: true,
-      treeShaking: true,
-      format: 'esm',
-      platform: 'browser',
-      target: 'es2022',
-      minify: true,
-      metafile: true,
-      write: false,
-    })
-
-    const jsOutput = bundled.outputFiles[0].text
-    if (jsOutput.includes('@veyra-ui/shared-capabilities')) {
-      throw new Error(`Bundled ${dir}/dist/capabilities.mjs still contains external reference to @veyra-ui/shared-capabilities`)
-    }
-
-    // Collect ONLY CSS belonging to capabilities in closure.
-    const cssParts = [
-      `/* Bundled shared capabilities for theme "${config.themeId}" — generated by scripts/build-theme-capabilities.mjs. Do not edit by hand. */`,
-    ]
-    for (const cap of closure) {
-      if (!cap.entrypoints.css) continue
-      const cssFile = resolve(sharedRoot, cap.entrypoints.css)
-      cssParts.push(`\n/* [${cap.id}@${cap.version}] */\n${readFileSync(cssFile, 'utf8').trim()}`)
-    }
-    const cssOutput = `${cssParts.join('\n')}\n`
+    const cssOutput = [
+      `/* Theme capability stylesheet adapter for "${config.themeId}" — generated by scripts/build-theme-capabilities.mjs.`,
+      ` * Imports runtime styles on demand from ${EFFECTS_PKG_NAME} without duplicating CSS rules. Do not edit by hand. */`,
+      ...cssImports,
+      '',
+    ].join('\n')
 
     const manifestOutput = JSON.stringify(
       {
-        schemaVersion: '1.0.0',
+        schemaVersion: '2.0.0',
+        deliveryMode: 'external-package',
+        effectsPackage: EFFECTS_PKG_NAME,
+        effectsVersion: EFFECTS_PKG.version,
         themeId: config.themeId,
         directCapabilities: requestedIds,
         transitiveDependencies: transitiveIds,
@@ -211,6 +307,7 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
         excludedCapabilities: excludedIds,
         conflicts,
         presets: presetObject,
+        allPresets: allThemePresets,
         artifacts: {
           js: { path: 'dist/capabilities.mjs', bytes: Buffer.byteLength(jsOutput, 'utf8'), sha256: sha256(jsOutput) },
           css: { path: 'dist/capabilities.css', bytes: Buffer.byteLength(cssOutput, 'utf8'), sha256: sha256(cssOutput) },
@@ -221,16 +318,21 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
     ) + '\n'
 
     const dtsOutput = [
+      `import type { CapabilityHandle } from ${JSON.stringify(EFFECTS_PKG_NAME)};`,
+      ...dtsReexportLines,
+      '',
       `export declare const THEME_ID: ${JSON.stringify(config.themeId)};`,
+      `export declare const EFFECTS_PACKAGE: ${JSON.stringify(EFFECTS_PKG_NAME)};`,
       `export declare const RESOLVED_CAPABILITY_IDS: readonly string[];`,
       `export declare const CAPABILITY_CONFLICTS: readonly Array<{ pair: [string, string]; kind: string; condition: string; note: string }>;`,
       `export declare const THEME_CAPABILITY_PRESETS: ${JSON.stringify(presetObject, null, 2)};`,
+      `export declare const THEME_ALL_PRESETS: Record<string, Record<string, unknown>>;`,
       `export declare const THEME_CAPABILITY_BINDINGS: Record<string, { id: string; version: string; designSource: 'reconstructed' | 'adapted' | 'derived'; implementationSource: 'shared'; carriers: string[]; params: Record<string, unknown>; notes: string }>;`,
       ...closure.flatMap(cap => {
         const spec = EXPORT_MAP[cap.id]
         const lines = []
         if (spec?.bindHelper && resolvedConfigs[cap.id]) {
-          lines.push(`export declare function ${spec.bindHelper.name}(element: HTMLElement, overrides?: Record<string, unknown>): () => void;`)
+          lines.push(`export declare function ${spec.bindHelper.name}(element: HTMLElement | null, overrides?: Record<string, unknown>): CapabilityHandle;`)
         }
         return lines
       }),
@@ -252,7 +354,7 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
       for (const [filePath, content] of outputs) {
         if (!existsSync(filePath) || readFileSync(filePath, 'utf8') !== content) {
           throw new Error(
-            `${filePath} is out of sync with shared-capabilities/registry.json or capabilities.config.json. Run node scripts/build-theme-capabilities.mjs.`,
+            `${filePath} is out of sync with packages/effects/registry.json or capabilities.config.json. Run node scripts/build-theme-capabilities.mjs.`,
           )
         }
       }
@@ -261,6 +363,7 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
     results.push({
       dir,
       themeId: config.themeId,
+      effectsPackage: EFFECTS_PKG_NAME,
       resolvedCapabilities: closureIds,
       transitiveDependencies: transitiveIds,
       excludedCapabilities: excludedIds,
@@ -275,9 +378,9 @@ export async function buildAllThemeCapabilities({ write = true } = {}) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const results = await buildAllThemeCapabilities({ write: !checkMode })
   if (checkMode) {
-    console.log(`Shared capability bundles are current (${results.length} themes)`)
+    console.log(`Theme capability adapters are current (${results.length} themes, referencing ${EFFECTS_PKG_NAME})`)
   } else {
-    console.log('Theme capability bundles written:')
+    console.log('Theme capability adapters written:')
     console.log(JSON.stringify(results, null, 2))
   }
 }

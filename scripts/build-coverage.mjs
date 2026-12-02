@@ -45,13 +45,13 @@ const components = [
   { id: 'form', zh: '表单容器', ep: 'el-form', native: null, decision: 'theme' },
   { id: 'table', zh: '表格', ep: 'el-table', native: null, decision: 'theme' },
   { id: 'pagination', zh: '分页', ep: 'el-pagination', native: null, decision: 'theme' },
-  { id: 'tag', zh: '标签', ep: 'el-tag', native: '.fg-tag', decision: 'theme' },
-  { id: 'progress', zh: '进度条', ep: 'el-progress', native: '.fg-progress', decision: 'theme' },
+  { id: 'tag', zh: '标签', ep: 'el-tag', native: null, decision: 'theme' },
+  { id: 'progress', zh: '进度条', ep: 'el-progress', native: null, decision: 'theme' },
   { id: 'tree', zh: '树', ep: 'el-tree', native: null, decision: 'theme' },
-  { id: 'badge', zh: '徽标', ep: 'el-badge', native: '.fg-badge', decision: 'theme' },
+  { id: 'badge', zh: '徽标', ep: 'el-badge', native: null, decision: 'theme' },
   { id: 'card', zh: '卡片', ep: 'el-card', native: '.fg-card', decision: 'theme' },
   { id: 'divider', zh: '分割线', ep: 'el-divider', native: '.fg-divider', decision: 'theme' },
-  { id: 'empty', zh: '空状态', ep: 'el-empty', native: '.fg-state-empty', decision: 'theme' },
+  { id: 'empty', zh: '空状态', ep: 'el-empty', native: null, decision: 'theme' },
   { id: 'skeleton', zh: '骨架屏', ep: 'el-skeleton', native: '.fg-skeleton-line', decision: 'theme' },
   { id: 'tooltip', zh: '文字提示', ep: 'el-popper', native: null, decision: 'theme' },
   { id: 'dialog', zh: '对话框', ep: 'el-dialog', native: null, decision: 'theme' },
@@ -73,9 +73,9 @@ const components = [
   { id: 'layout', zh: '布局容器', ep: 'el-container', native: '.fg-container', decision: 'theme' },
   { id: 'link', zh: '链接', ep: 'el-link', native: null, decision: 'theme' },
   { id: 'steps', zh: '步骤条', ep: 'el-steps', native: null, decision: 'theme' },
-  { id: 'collapse', zh: '折叠面板', ep: 'el-collapse', native: '.fg-collapse', decision: 'theme' },
-  { id: 'timeline', zh: '时间线', ep: 'el-timeline', native: '.fg-timeline', decision: 'theme' },
-  { id: 'descriptions', zh: '描述列表', ep: 'el-descriptions', native: '.fg-descriptions', decision: 'theme' },
+  { id: 'collapse', zh: '折叠面板', ep: 'el-collapse', native: null, decision: 'theme' },
+  { id: 'timeline', zh: '时间线', ep: 'el-timeline', native: null, decision: 'theme' },
+  { id: 'descriptions', zh: '描述列表', ep: 'el-descriptions', native: null, decision: 'theme' },
   { id: 'date-picker', zh: '日期选择', ep: 'el-date-picker', native: null, decision: 'conditional' },
   { id: 'time-picker', zh: '时间选择', ep: 'el-time-picker', native: null, decision: 'conditional' },
   { id: 'cascader', zh: '级联选择', ep: 'el-cascader', native: null, decision: 'conditional' },
@@ -198,7 +198,7 @@ for (const directory of readdirSync(themePackages).filter(name => name.startsWit
   const cssExport = key => typeof manifest.exports[key] === 'string'
     ? readFileSync(resolve(themeRoot, manifest.exports[key]), 'utf8') : ''
   const nativeCss = cssExport('./css')
-  const adapterCss = cssExport('./element-plus')
+  const adapterCss = cssExport('./components')
   const inputs = [
     theme, elementPlusVersion, showcase, nativeCss, adapterCss,
     readFileSync(new URL('./component-appearances.mjs', import.meta.url), 'utf8'),
@@ -335,7 +335,6 @@ ${rows
 
 const outputs = new Map([
   ['packages/theme-flat-glass/components/coverage.json', JSON.stringify(out, null, 2) + '\n'],
-  ['docs/themes/flat-glass/ADAPTER_COVERAGE.md', docs],
 ])
 
 for (const [directory, matrix] of appearanceMatrices) {

@@ -7,8 +7,8 @@
 # 区别：这里用本机已有的 `ecs-veyra` SSH 别名（root）直接发，不消耗任何云效核分/不计费。
 #
 # 用法：
-#   bash scripts/deploy-local.sh prod          构建 + 发布到 cursortrial.top
-#   bash scripts/deploy-local.sh staging       构建 + 发布到 test.cursortrial.top
+#   bash scripts/deploy-local.sh prod          构建 + 发布到 soveyraui.com
+#   bash scripts/deploy-local.sh staging       构建 + 发布到 test.soveyraui.com
 #   bash scripts/deploy-local.sh prod --no-build   跳过构建（dist 已最新时）
 #
 # 前置：~/.ssh/config 里要有 `ecs-veyra` 别名（root@123.56.12.78），且能免密登录。

@@ -41,12 +41,12 @@ ENV="$1"; ACTION="$2"; shift 2
 case "$ENV" in
   prod)
     ROOT="/var/www/veyra/prod"
-    HOST="cursortrial.top"
+    HOST="soveyraui.com"
     OWNER="deploy-prod"
     ;;
   staging)
     ROOT="/var/www/veyra/staging"
-    HOST="test.cursortrial.top"
+    HOST="test.soveyraui.com"
     OWNER="deploy-staging"
     ;;
   *)

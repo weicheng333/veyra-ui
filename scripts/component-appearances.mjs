@@ -5,9 +5,9 @@ const reasons = {
   picker: ['输入触发器保留 Inset，短暂浮层使用不透明 Solid。选项和日期保留原有状态样式。', 'The trigger keeps its inset treatment and the short-lived popper uses opaque Solid. Options and days keep their original state styles.'],
   short: ['短暂浮层需要清晰、稳定的边界，使用 Solid 和轻阴影。', 'Short overlays need a stable, readable boundary and use Solid with light depth.'],
   collection: ['重复的数据、导航与状态表面使用 Solid，以便连续扫描和识别状态。', 'Repeated data, navigation and status surfaces use Solid for scanning and state recognition.'],
-  large: ['Glass 仅应用于独立面板。遮罩、触发器与内容控件由各自规则管理。', 'Glass belongs to the independent panel. The mask, trigger and content controls keep their own treatment.'],
-  card: ['独立 Card 可以承担 Glass，嵌套内容或低强调场景使用 Solid。', 'An independent card can take Glass, while nested and low-emphasis content uses Solid.'],
-  nativeButton: ['常规操作使用 Solid，独立强调操作可选 Glass。', 'Use Solid for routine actions and Glass for a standalone emphasized action.'],
+  large: ['独立浮层使用实底表面。', 'Independent overlays use an opaque surface.'],
+  card: ['Element Plus 卡片统一使用实底。', 'Element Plus cards use one opaque surface.'],
+  nativeButton: ['按钮使用实底，通过语义变体表达优先级。', 'Buttons use one opaque surface with semantic emphasis variants.'],
   future: ['适用区域由当前主题策略推导，配方和浏览器结果待核对。', 'The theme policy supplies the candidate; recipe and browser validation are pending.'],
 }
 
@@ -53,7 +53,7 @@ function describeAnatomy(entry) {
   if (shortOverlays.has(id)) return { family: 'short', region: 'floating-panels', scopes: [shortOverlays.get(id)] }
   if (pickers.has(id)) return { family: 'picker', region: 'form-controls', scopes: ['trigger', id.includes('date') ? 'calendar popper' : 'options popper'] }
   if (media.has(id)) return { family: 'media', region: 'content-cards', scopes: [media.get(id)] }
-  if (['input', 'selection', 'form'].includes(entry.category) || id === 'button') {
+  if (entry.category === 'form' || id === 'button') {
     const scope = ['checkbox', 'radio', 'switch', 'slider', 'rate'].includes(id) ? 'interactive indicator'
       : id.endsWith('-panel') ? 'inline picker panel' : 'interactive control surface'
     return { family: 'form', region: 'form-controls', scopes: [scope] }
@@ -127,7 +127,7 @@ export function buildAppearanceCapabilities({ theme, entries, baseline, nativeCs
       appearances = mapRecipes(recipe.elementPlus, adapterCss)
     } else if (isDarkMinimalGlass && region) {
       if (family === 'large') {
-        appearances = [variant('glass', scopes, surface, [independentOverlays[entry.id][2], 'var(--fg-glass-background)'], adapterCss)]
+        appearances = [variant('solid', scopes, surface, [independentOverlays[entry.id][2], 'var(--fg-surface-base'], adapterCss)]
       } else {
         const evidence = entry.id === 'loading' ? ['.el-loading-mask', 'var(--fg-overlay-mask)']
           : entry.selectors?.length ? entry.selectors
@@ -146,7 +146,7 @@ export function buildAppearanceCapabilities({ theme, entries, baseline, nativeCs
         nativeProfile, options, policy?.defaultAppearance, candidates)
     }
     appearances = appearances.filter(({ id, policyRegion }) => candidates.includes(id)
-      && (policyRegion ? themeDesign.materialApplicationPolicy[policyRegion] : policy)?.availableAppearances.includes(id))
+      && (isDarkMinimalGlass ? id === 'solid' : (policyRegion ? themeDesign.materialApplicationPolicy[policyRegion] : policy)?.availableAppearances.includes(id)))
     const result = decision(entry, entry.foundation ? 'Foundations / ' + entry.foundation : entry.id === 'card' ? 'ElCard' : 'Element Plus ' + entry.name,
       profile, appearances, policy?.defaultAppearance, candidates, native)
     if (!isDarkMinimalGlass && !recipe?.elementPlus && appearances.length) result.decisionReason = reasons.future
