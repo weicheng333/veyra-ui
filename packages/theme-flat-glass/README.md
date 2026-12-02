@@ -27,7 +27,7 @@ The validator entry runs in Node.js 20 or later. A packed theme includes the val
 ```js
 import { getCompositionRules, validateComposition } from '@veyra-ui/theme-flat-glass/validator'
 
-const themeVersion = 'flat-glass@0.3.0'
+const themeVersion = 'flat-glass@0.3.1'
 const { ruleVersion } = getCompositionRules(themeVersion)
 const result = validateComposition({
   themeVersion,

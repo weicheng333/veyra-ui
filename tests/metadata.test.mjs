@@ -22,7 +22,7 @@ test('Dark Minimal Glass publishes its name and aliases under the existing theme
   assert.equal(meta.name, 'Dark Minimal Glass')
   assert.ok(meta.aliases.includes('Flat Glass V5'))
   assert.deepEqual(metadata.assets.identity, { name: meta.name, aliases: meta.aliases })
-  assert.equal(metadata.theme.themeVersion, 'flat-glass@0.4.0')
+  assert.equal(metadata.theme.themeVersion, `flat-glass@${readJson(join(themeRoot, 'package.json')).version}`)
   assert.equal(themeDesign.primaryLanguage.name, 'Dark Minimalism')
   assert.deepEqual(themeDesign.secondaryLanguages.map(({ name }) => name), ['Glassmorphism'])
   assert.equal(themeDesign.depthTreatment.name, 'Soft Depth')
