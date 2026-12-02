@@ -1,0 +1,268 @@
+/* lumen.css — Source-faithful reproduction of lumen.css (sha256:e215c8b2f3c52fb4)
+ * Continuous theme interpolation (--p: 0 dark -> 1 light), porcelain/glass materials,
+ * static ::after glow bars with .lk-live yield, theme switch & flow/paywall styles.
+ */
+@supports (color: color-mix(in srgb, red 50%, blue)) {
+  html[data-veyra-theme="soft-relief"], :is(.veyra-soft-relief, .mg-scope) { --p: 1; --glow: 255 158 18; color-scheme: light; }
+  html[data-veyra-theme="soft-relief"][data-theme=dark], :is(.veyra-soft-relief, .mg-scope)[data-theme=dark] { --p: 0; --glow: 108 120 255; color-scheme: dark; }
+  html[data-veyra-theme="soft-relief"], :is(.veyra-soft-relief, .mg-scope), :is(.veyra-soft-relief, .mg-scope)[data-theme=dark], :is(.veyra-soft-relief, .mg-scope):not([data-theme=dark]) {
+    --q: calc(1 - var(--p));
+    --mq: calc((1 - var(--p)) * 100%);
+    --bg: color-mix(in srgb, #0c0d11 var(--mq), #e3e0db);
+    --hero: transparent;
+    --fg: color-mix(in srgb, #eef0f7 var(--mq), #3a3531);
+    --muted: color-mix(in srgb, #a3a7b6 var(--mq), #675e56);
+    --accent: color-mix(in srgb, #b4bbff var(--mq), #9a5a00);
+    --surface: color-mix(in srgb, #191a21 var(--mq), #f5f3f0);
+    --soft: color-mix(in srgb, #24262f var(--mq), #d8d4ce);
+    --line: color-mix(in srgb, rgba(255,255,255,.1) var(--mq), rgba(70,58,45,.15));
+    --strong-line: color-mix(in srgb, rgba(255,255,255,.3) var(--mq), rgba(70,58,45,.42));
+    --blue: var(--surface); --gold: var(--surface); --mauve: var(--surface); --sage: var(--surface);
+    --display: var(--sans);
+    --lk-glow: rgb(var(--glow));
+    --lk-raised: linear-gradient(175deg, color-mix(in srgb, rgba(255,255,255,.13) var(--mq), #fefdfc), color-mix(in srgb, rgba(255,255,255,.05) var(--mq), #efece8));
+    --lk-soft: linear-gradient(175deg, color-mix(in srgb, rgba(255,255,255,.075) var(--mq), #f3f0ec), color-mix(in srgb, rgba(255,255,255,.03) var(--mq), #e7e3de));
+    --lk-well: linear-gradient(180deg, color-mix(in srgb, #030304 var(--mq), #dcd9d4), color-mix(in srgb, #0a0a0d var(--mq), #ebe9e6));
+    --lk-panel: color-mix(in srgb, #14151b var(--mq), #ece9e5);
+    --lk-edge: rgb(var(--glow) / .75);
+  }
+  :is(.veyra-soft-relief, .mg-scope) { background: var(--bg); }
+  :is(.veyra-soft-relief, .mg-scope) { background: transparent; letter-spacing: .01em; }
+  :is(.veyra-soft-relief, .mg-scope)::before {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(120% 90% at 50% 35%, color-mix(in srgb, #181920 var(--mq), #ece9e5) 0%, color-mix(in srgb, #0c0d11 var(--mq), #ddd9d4) 58%, color-mix(in srgb, #060609 var(--mq), #d0ccc6) 100%);
+  }
+  :is(.veyra-soft-relief, .mg-scope) ::selection { background: rgb(var(--glow) / .35); color: var(--fg); }
+  :is(.veyra-soft-relief, .mg-scope) :focus-visible { outline: 2px solid var(--lk-edge); outline-offset: 3px; }
+  :is(.veyra-soft-relief, .mg-scope) h1, :is(.veyra-soft-relief, .mg-scope) h2, :is(.veyra-soft-relief, .mg-scope) h3 { font-family: var(--sans); font-weight: 650; letter-spacing: -.01em; }
+  :is(.veyra-soft-relief, .mg-scope) .brand { font-family: var(--brand-font); letter-spacing: 0; }
+  :is(.veyra-soft-relief, .mg-scope) .eyebrow, :is(.veyra-soft-relief, .mg-scope) .portal-product-breadcrumb { font-size: 11px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
+
+  /* ---- materials: raised (frosted glass dark / porcelain light) ---- */
+  :is(.veyra-soft-relief, .mg-scope) :is(.button, .hero-submit, .shelf-filter, .language-toggle, #auth-entry, .icon-button, .search-launch, .filter, .page-number, .hero-suggestions > a, .hero-suggestions > button, .portal-media-choice, .lk-raised) {
+    --d: .4; position: relative; isolation: isolate; border: 0; color: var(--fg); background: var(--lk-soft);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.1 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.13 * var(--q) + .95 * var(--p))),
+      0 calc(10px * var(--d)) calc(22px * var(--d)) rgb(0 0 0 / calc(.5 * var(--q))), 0 calc(10px * var(--d)) calc(18px * var(--d)) rgb(70 58 45 / calc(.2 * var(--p))), 0 1px 3px rgb(70 58 45 / calc(.16 * var(--p)));
+    transition: transform .18s cubic-bezier(.3,.7,.3,1);
+  }
+  :is(.veyra-soft-relief, .mg-scope) :is(.button, .hero-submit, .shelf-filter, .filter, .page-number, .lk-raised):active { transform: translateY(1px) scale(.985); }
+  :is(.veyra-soft-relief, .mg-scope) :is(.button, .hero-submit, .shelf-filter, .language-toggle, #auth-entry, .icon-button, .search-launch, .filter, .page-number):hover { background: var(--lk-raised); color: var(--fg); }
+  :is(.veyra-soft-relief, .mg-scope) :is(.button, .hero-submit, .shelf-filter, .filter, .page-number)[disabled], :is(.veyra-soft-relief, .mg-scope) .button[aria-disabled=true] { opacity: .5; cursor: not-allowed; }
+
+  /* ---- lit: static ::after glow bar yields when .lk-live canvas is active ---- */
+  :is(.veyra-soft-relief, .mg-scope) :is(.button-primary, .hero-submit, .filter.active, .billing-toggle button.active, .shelf-filter[aria-pressed=true], .lk-lit) {
+    color: var(--fg); border: 0;
+    background: radial-gradient(90% 130% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(.3 + .12 * var(--p))), rgb(var(--glow) / 0) 70%), var(--lk-raised);
+  }
+  :is(.veyra-soft-relief, .mg-scope) :is(.button-primary, .hero-submit, .filter.active, .billing-toggle button.active, .shelf-filter[aria-pressed=true], .lk-lit)::after {
+    content: ""; position: absolute; z-index: -1; left: 22%; right: 22%; height: 2px; top: calc(var(--q) * 100% - 1px); border-radius: 2px; pointer-events: none;
+    background: radial-gradient(50% 100% at 50% 50%, color-mix(in srgb, #fff 55%, rgb(var(--glow))), rgb(var(--glow) / 0));
+    box-shadow: 0 0 10px 1px rgb(var(--glow) / .75), 0 0 26px 4px rgb(var(--glow) / .38);
+  }
+  :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.lk-live, [data-veyra-lumen-rim="active"]):not(.billing-toggle button.active)::after { opacity: 0; }
+  :is(.veyra-soft-relief, .mg-scope) :is(.button-primary, .hero-submit):hover {
+    background: radial-gradient(110% 150% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(.4 + .14 * var(--p))), rgb(var(--glow) / 0) 72%), var(--lk-raised);
+    color: var(--fg);
+  }
+  :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) canvas.lk-fx { position: absolute; z-index: -1; pointer-events: none; max-width: none; }
+
+  /* ---- well: pressed-in tray for search & tab containers ---- */
+  :is(.veyra-soft-relief, .mg-scope) :is(.hero-search, .input-search, .billing-toggle, .auth-tabs, .lk-well) {
+    --d: .5; position: relative; isolation: isolate; border: 0; background: var(--lk-well);
+    box-shadow: inset 0 calc(7px * var(--d)) calc(16px * var(--d)) rgb(0 0 0 / calc(.9 * var(--q))), inset 0 0 0 1px rgb(0 0 0 / calc(.6 * var(--q))), 0 1.5px 0 rgb(255 255 255 / calc(.08 * var(--q))),
+      inset 0 calc(4px * var(--d)) calc(9px * var(--d)) rgb(80 68 55 / calc(.2 * var(--p))), inset 0 -2px 3px rgb(255 255 255 / calc(.95 * var(--p))), 0 0 0 1px rgb(255 255 255 / calc(.4 * var(--p)));
+  }
+  :is(.veyra-soft-relief, .mg-scope) :is(.hero-search, .input-search):focus-within { outline: 0; }
+  :is(.veyra-soft-relief, .mg-scope) :is(.hero-search, .input-search) input { outline: 0; caret-color: var(--lk-glow); color: var(--fg); }
+  :is(.veyra-soft-relief, .mg-scope) :is(.hero-search, .input-search)::after {
+    content: ""; position: absolute; z-index: -1; left: 18%; right: 18%; height: 2px; top: calc(var(--q) * 100% - 1px); border-radius: 2px; pointer-events: none; opacity: 0; transition: opacity .25s;
+    background: radial-gradient(50% 100% at 50% 50%, color-mix(in srgb, #fff 55%, rgb(var(--glow))), rgb(var(--glow) / 0));
+    box-shadow: 0 0 10px 1px rgb(var(--glow) / .7), 0 0 24px 4px rgb(var(--glow) / .32);
+  }
+  :is(.veyra-soft-relief, .mg-scope) :is(.hero-search, .input-search):focus-within::after { opacity: 1; }
+  :is(.veyra-soft-relief, .mg-scope) :is(.hero-search, .input-search).lk-live::after { opacity: 0; }
+  :is(.veyra-soft-relief, .mg-scope) input::placeholder { color: var(--muted); opacity: .85; }
+  :is(.veyra-soft-relief, .mg-scope) select, :is(.veyra-soft-relief, .mg-scope) .sort-control select { color: var(--fg); background-color: var(--surface); border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line), 0 1px 2px rgb(70 58 45 / calc(.12 * var(--p))); }
+  :is(.veyra-soft-relief, .mg-scope) :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]), textarea):not(.hero-search input):not(.input-search input) {
+    color: var(--fg); background: var(--lk-well); border: 0; border-radius: 14px; caret-color: var(--lk-glow);
+    box-shadow: inset 0 3px 8px rgb(0 0 0 / calc(.85 * var(--q))), inset 0 0 0 1px rgb(0 0 0 / calc(.55 * var(--q))), 0 1.5px 0 rgb(255 255 255 / calc(.08 * var(--q))),
+      inset 0 2px 5px rgb(80 68 55 / calc(.2 * var(--p))), inset 0 -1.5px 2px rgb(255 255 255 / calc(.95 * var(--p))), 0 0 0 1px rgb(255 255 255 / calc(.4 * var(--p)));
+  }
+  :is(.veyra-soft-relief, .mg-scope) :is(input, textarea):not(.hero-search input):not(.input-search input):focus-visible {
+    outline: 0;
+    box-shadow: inset 0 3px 8px rgb(0 0 0 / calc(.85 * var(--q))), inset 0 2px 5px rgb(80 68 55 / calc(.2 * var(--p))), 0 0 0 1.5px rgb(var(--glow) / .8), 0 calc(var(--q) * 12px - 6px) 18px -6px rgb(var(--glow) / .55);
+  }
+
+  /* ---- header ---- */
+  :is(.veyra-soft-relief, .mg-scope) .site-header { background: color-mix(in srgb, var(--bg) 68%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2); box-shadow: 0 1px 0 var(--line); }
+  :is(.veyra-soft-relief, .mg-scope) .navigation { height: 72px; gap: 36px; }
+  :is(.veyra-soft-relief, .mg-scope) .brand { font-size: 28px; gap: 9px; }
+  :is(.veyra-soft-relief, .mg-scope) .brand-mark { width: 30px; height: 30px; }
+  :is(.veyra-soft-relief, .mg-scope) .desktop-links { gap: 6px; }
+  :is(.veyra-soft-relief, .mg-scope) .desktop-links > a:first-child::after { display: none; }
+  :is(.veyra-soft-relief, .mg-scope) :is(.portal-nav-button, .portal-nav-link) { position: relative; padding: 8px 14px; border-radius: 12px; color: var(--muted); min-height: 40px; transition: color .2s, background .2s; }
+  :is(.veyra-soft-relief, .mg-scope) :is(.portal-nav-button, .portal-nav-link):hover, :is(.veyra-soft-relief, .mg-scope) .portal-nav-button[aria-expanded=true] { color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
+  :is(.veyra-soft-relief, .mg-scope) :is(.portal-nav-button, .portal-nav-link)[aria-current=page] { color: var(--fg); background: color-mix(in srgb, var(--fg) 7%, transparent); }
+  :is(.veyra-soft-relief, .mg-scope) :is(.portal-nav-button, .portal-nav-link)[aria-current=page]::after { content: ""; position: absolute; left: 30%; right: 30%; bottom: 2px; height: 2px; border-radius: 2px; background: var(--lk-glow); box-shadow: 0 0 8px 1px rgb(var(--glow) / .7); }
+  :is(.veyra-soft-relief, .mg-scope) .nav-actions { gap: 8px; }
+  :is(.veyra-soft-relief, .mg-scope) .nav-actions :is(.icon-button, .language-toggle, .search-launch, #auth-entry) { --d: .3; min-width: 40px; min-height: 40px; height: 40px; border-radius: 13px; padding: 0 11px; font-size: 13px; }
+  :is(.veyra-soft-relief, .mg-scope) #auth-entry { padding: 0 16px; font-weight: 600; }
+  :is(.veyra-soft-relief, .mg-scope) .portal-ai-menu, :is(.veyra-soft-relief, .mg-scope) .command-dialog, :is(.veyra-soft-relief, .mg-scope) .mobile-menu { background: var(--lk-panel); }
+  :is(.veyra-soft-relief, .mg-scope) .portal-ai-menu { border: 0; border-radius: 20px; padding: 8px; box-shadow: inset 0 0 0 1px var(--line), inset 0 1.5px 0 rgb(255 255 255 / calc(.12 * var(--q) + .9 * var(--p))), 0 24px 60px rgb(0 0 0 / calc(.2 + .4 * var(--q))); }
+  :is(.veyra-soft-relief, .mg-scope) .portal-ai-menu > a { border-radius: 13px; }
+  :is(.veyra-soft-relief, .mg-scope) .portal-ai-menu > a:hover, :is(.veyra-soft-relief, .mg-scope) .portal-ai-menu > a:focus-visible { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+
+  /* ---- capability cards & hero ---- */
+  :is(.veyra-soft-relief, .mg-scope) .hero-shell { background: none; border-radius: 0; }
+  :is(.veyra-soft-relief, .mg-scope) .hero-search { --d: .7; min-height: 66px; border-radius: 22px; padding: 8px 9px 8px 22px; }
+  :is(.veyra-soft-relief, .mg-scope) .hero-submit { --d: .45; border-radius: 15px; min-height: 50px; font-size: 15px; letter-spacing: .06em; }
+  :is(.veyra-soft-relief, .mg-scope) .capability, :is(.veyra-soft-relief, .mg-scope) .portal-entry {
+    --d: .8; transform: none; color: var(--fg); border: 0; border-radius: 24px; background: var(--lk-soft); isolation: isolate; height: auto; min-height: 104px; padding: 18px 22px 18px 26px; overflow: visible;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.1 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.13 * var(--q) + .95 * var(--p))), 0 calc(14px * var(--d)) calc(30px * var(--d)) rgb(0 0 0 / calc(.5 * var(--q))), 0 calc(12px * var(--d)) calc(22px * var(--d)) rgb(70 58 45 / calc(.2 * var(--p))), 0 2px 5px rgb(70 58 45 / calc(.12 * var(--p)));
+  }
+  :is(.veyra-soft-relief, .mg-scope) .capability:hover, :is(.veyra-soft-relief, .mg-scope) .portal-entry:hover { background: var(--lk-raised); }
+  :is(.veyra-soft-relief, .mg-scope) .capability-copy strong, :is(.veyra-soft-relief, .mg-scope) .portal-entry .capability-copy strong { font: 650 22px/1.25 var(--sans); letter-spacing: 0; }
+  :is(.veyra-soft-relief, .mg-scope) .capability-copy > span, :is(.veyra-soft-relief, .mg-scope) .portal-entry .capability-copy > span { font: 400 12px/1.5 var(--sans); letter-spacing: .14em; color: var(--muted); }
+  :is(.veyra-soft-relief, .mg-scope) .capability canvas[data-art], :is(.veyra-soft-relief, .mg-scope) .capability > canvas:not(.lk-fx):not(.lk-dots) { display: none; }
+  :is(.veyra-soft-relief, .mg-scope) canvas.lk-dots { position: static; flex: none; display: block; width: auto; height: auto; }
+
+  /* ---- sections, toolbar, cards, pagination ---- */
+  :is(.veyra-soft-relief, .mg-scope) .section-heading h2, :is(.veyra-soft-relief, .mg-scope) .catalog-heading h2 { font-size: clamp(28px, 3vw, 40px); }
+  :is(.veyra-soft-relief, .mg-scope) .catalog-heading h2::after { display: none; }
+  :is(.veyra-soft-relief, .mg-scope) .filter { --d: .3; border-radius: 14px; min-height: 40px; padding: 8px 16px; color: var(--muted); }
+  :is(.veyra-soft-relief, .mg-scope) .filter.active { color: var(--fg); }
+  :is(.veyra-soft-relief, .mg-scope) .input-search { border-radius: 16px; min-height: 46px; }
+  :is(.veyra-soft-relief, .mg-scope) .shelf-filter { border-radius: 14px; }
+  :is(.veyra-soft-relief, .mg-scope) .series-category, :is(.veyra-soft-relief, .mg-scope) .portal-price { background: color-mix(in srgb, var(--fg) 8%, transparent); color: var(--muted); border-radius: 8px; letter-spacing: .06em; padding: 3px 7px; }
+  :is(.veyra-soft-relief, .mg-scope) .portal-price[data-price-state=membership] { color: var(--accent); background: rgb(var(--glow) / .14); }
+  :is(.veyra-soft-relief, .mg-scope) .card-grid.portal-grid { gap: 20px; }
+  :is(.veyra-soft-relief, .mg-scope) .portal-card {
+    --d: .55; position: relative; isolation: isolate; padding: 8px 8px 10px; border-radius: 22px; background: var(--lk-soft);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.09 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.12 * var(--q) + .95 * var(--p))), 0 calc(14px * var(--d)) calc(30px * var(--d)) rgb(0 0 0 / calc(.5 * var(--q))), 0 calc(12px * var(--d)) calc(22px * var(--d)) rgb(70 58 45 / calc(.18 * var(--p))), 0 1px 3px rgb(70 58 45 / calc(.12 * var(--p)));
+    transition: transform .25s cubic-bezier(.3,.7,.3,1) !important;
+  }
+  :is(.veyra-soft-relief, .mg-scope) .portal-card:hover { transform: translateY(-2px); }
+  :is(.veyra-soft-relief, .mg-scope) .portal-cover, :is(.veyra-soft-relief, .mg-scope) .cover { border-radius: 15px; background: var(--lk-well); color: var(--fg); overflow: hidden; box-shadow: inset 0 0 0 1px rgb(0 0 0 / calc(.5 * var(--q) + .06 * var(--p))); }
+  :is(.veyra-soft-relief, .mg-scope) .portal-card-info { padding: 10px 6px 0; }
+  :is(.veyra-soft-relief, .mg-scope) .portal-card-reactions [aria-pressed=true] { color: var(--accent); }
+  :is(.veyra-soft-relief, .mg-scope) .page-number { --d: .25; border-radius: 11px; }
+  :is(.veyra-soft-relief, .mg-scope) #portal-page-numbers .page-number[aria-current=page] { background: var(--accent); color: var(--surface); font-weight: 750; }
+  :is(.veyra-soft-relief, .mg-scope) .empty-state { border: 0; border-radius: 26px; background: var(--lk-well); box-shadow: inset 0 4px 12px rgb(0 0 0 / calc(.8 * var(--q))), inset 0 3px 8px rgb(80 68 55 / calc(.16 * var(--p))), inset 0 -2px 3px rgb(255 255 255 / calc(.9 * var(--p))); }
+  :is(.veyra-soft-relief, .mg-scope) .site-footer { background: none; border-top: 1px solid var(--line); }
+
+  /* ---- dialogs ---- */
+  :is(.veyra-soft-relief, .mg-scope) dialog {
+    background: var(--lk-panel); border: 0; border-radius: 28px; overflow-x: hidden;
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.1 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.16 * var(--q) + .95 * var(--p))), 0 30px 90px rgb(0 0 0 / calc(.28 + .4 * var(--q)));
+  }
+  :is(.veyra-soft-relief, .mg-scope) dialog::backdrop { background: color-mix(in srgb, rgba(4,4,7,.72) var(--mq), rgba(88,78,66,.42)); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  :is(.veyra-soft-relief, .mg-scope) dialog .icon-button { --d: .25; border-radius: 13px; width: 40px; min-width: 40px; height: 40px; }
+  :is(.veyra-soft-relief, .mg-scope) .portal-product-info { border: 0; border-radius: 24px; background: var(--lk-soft); box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.08 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.1 * var(--q) + .95 * var(--p))), 0 8px 20px rgb(70 58 45 / calc(.12 * var(--p))); }
+  :is(.veyra-soft-relief, .mg-scope) .portal-product-included, :is(.veyra-soft-relief, .mg-scope) .portal-content-text { border: 0; border-radius: 16px; background: var(--lk-well); box-shadow: inset 0 3px 9px rgb(0 0 0 / calc(.8 * var(--q))), inset 0 2px 6px rgb(80 68 55 / calc(.16 * var(--p))), inset 0 -1.5px 2px rgb(255 255 255 / calc(.9 * var(--p))); }
+  :is(.veyra-soft-relief, .mg-scope) .text-link { color: var(--fg); border-bottom-color: color-mix(in srgb, var(--fg) 35%, transparent); }
+  :is(.veyra-soft-relief, .mg-scope) .text-link:hover { color: var(--accent); border-bottom-color: currentColor; }
+  :is(.veyra-soft-relief, .mg-scope) .command-dialog [role=option][aria-selected=true] { background: rgb(var(--glow) / .18); color: var(--fg); box-shadow: inset 0 0 0 1px rgb(var(--glow) / .4); }
+  :is(.veyra-soft-relief, .mg-scope) .billing-toggle { border-radius: 16px; padding: 5px; }
+  :is(.veyra-soft-relief, .mg-scope) .billing-toggle button { border-radius: 11px; color: var(--muted); position: relative; isolation: isolate; }
+  :is(.veyra-soft-relief, .mg-scope) .billing-toggle button.active { color: var(--fg); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / calc(.14 * var(--q) + .95 * var(--p))), 0 3px 8px rgb(0 0 0 / calc(.4 * var(--q) + .14 * var(--p))); }
+
+  /* ---- theme switch (C01) ---- */
+  :is(.veyra-soft-relief, .mg-scope) .nav-actions .lk-switch, :is(.veyra-soft-relief, .mg-scope) .lk-switch {
+    --d: .4; position: relative; isolation: isolate; width: 68px; min-width: 68px; height: 36px; min-height: 36px; padding: 0; border-radius: 13px; background: var(--lk-well); overflow: visible;
+    box-shadow: inset 0 3px 8px rgb(0 0 0 / calc(.9 * var(--q))), inset 0 0 0 1px rgb(0 0 0 / calc(.6 * var(--q))), 0 1.5px 0 rgb(255 255 255 / calc(.08 * var(--q))),
+      inset 0 2px 5px rgb(80 68 55 / calc(.22 * var(--p))), inset 0 -1.5px 2px rgb(255 255 255 / calc(.95 * var(--p))), 0 0 0 1px rgb(255 255 255 / calc(.4 * var(--p)));
+  }
+  :is(.veyra-soft-relief, .mg-scope) .lk-switch:hover { background: var(--lk-well); }
+  :is(.veyra-soft-relief, .mg-scope) .lk-switch > :not(.lk-knob):not(.lk-fx) { display: none; }
+  :is(.veyra-soft-relief, .mg-scope) .lk-knob {
+    position: absolute; left: 0; top: 4px; width: 28px; height: 28px; border-radius: 9px; z-index: 1; pointer-events: none; will-change: transform, width; background: var(--lk-raised);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.2 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.26 * var(--q) + .95 * var(--p))),
+      0 3px 8px rgb(0 0 0 / calc(.5 * var(--q))), 0 3px 7px rgb(70 58 45 / calc(.26 * var(--p)));
+  }
+
+  /* ---- flow & membership lumen overrides ---- */
+  :is(.veyra-soft-relief, .mg-scope) .flow-steps li { background: color-mix(in srgb, var(--fg) 6%, transparent); }
+  :is(.veyra-soft-relief, .mg-scope) .flow-steps b { background: color-mix(in srgb, var(--fg) 10%, transparent); }
+  :is(.veyra-soft-relief, .mg-scope) .flow-steps li[aria-current=step] { box-shadow: inset 0 0 0 1px rgb(var(--glow) / .55), 0 calc(var(--q) * 16px - 8px) 16px -8px rgb(var(--glow) / .6); background: rgb(var(--glow) / .1); }
+  :is(.veyra-soft-relief, .mg-scope) .flow-steps li[aria-current=step] b { background: var(--lk-glow); color: color-mix(in srgb, #0c0d11 var(--mq), #fff); }
+  :is(.veyra-soft-relief, .mg-scope) .auth-reason { border-left: 0; background: rgb(var(--glow) / .12); box-shadow: inset 0 0 0 1px rgb(var(--glow) / .35); }
+  :is(.veyra-soft-relief, .mg-scope) .portal-free-tag { background: rgb(var(--glow) / .14); }
+  :is(.veyra-soft-relief, .mg-scope) .membership-status { background: color-mix(in srgb, var(--fg) 7%, transparent); border-radius: 10px; }
+  :is(.veyra-soft-relief, .mg-scope) .membership-period.billing-toggle { background: none; box-shadow: none; padding: 0; overflow: visible; }
+  :is(.veyra-soft-relief, .mg-scope) .membership-period button {
+    --d: .5; border-radius: 16px; background: var(--lk-soft); color: var(--fg);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.1 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.13 * var(--q) + .95 * var(--p))),
+      0 5px 12px rgb(0 0 0 / calc(.45 * var(--q))), 0 5px 10px rgb(70 58 45 / calc(.18 * var(--p)));
+  }
+  :is(.veyra-soft-relief, .mg-scope) .membership-period button.active {
+    box-shadow: inset 0 0 0 1.5px rgb(var(--glow) / .7), inset 0 1.5px 0 rgb(255 255 255 / calc(.13 * var(--q) + .95 * var(--p))),
+      0 6px 16px rgb(0 0 0 / calc(.45 * var(--q))), 0 6px 14px rgb(70 58 45 / calc(.2 * var(--p)));
+  }
+  :is(.veyra-soft-relief, .mg-scope) .membership-period button.active .membership-plan-name { opacity: 1; color: var(--accent); }
+  :is(.veyra-soft-relief, .mg-scope) .membership-offer { border: 0; border-radius: 18px; background: var(--lk-well); box-shadow: inset 0 3px 9px rgb(0 0 0 / calc(.8 * var(--q))), inset 0 2px 6px rgb(80 68 55 / calc(.16 * var(--p))), inset 0 -1.5px 2px rgb(255 255 255 / calc(.9 * var(--p))); }
+  :is(.veyra-soft-relief, .mg-scope) #membership-dialog h2, :is(.veyra-soft-relief, .mg-scope) #auth-dialog h2 { font-family: var(--sans); font-size: 30px; }
+  :is(.veyra-soft-relief, .mg-scope) .auth-tabs { border: 0; border-radius: 15px; padding: 5px; }
+  :is(.veyra-soft-relief, .mg-scope) .auth-tabs button { border-radius: 11px; color: var(--muted); }
+  :is(.veyra-soft-relief, .mg-scope) .auth-tabs button[aria-selected=true] {
+    color: var(--fg); background: var(--lk-raised);
+    box-shadow: inset 0 1.5px 0 rgb(255 255 255 / calc(.14 * var(--q) + .95 * var(--p))), 0 3px 8px rgb(0 0 0 / calc(.4 * var(--q) + .14 * var(--p))), inset 0 calc(2px - var(--q) * 4px) 0 rgb(var(--glow) / .8);
+  }
+  :is(.veyra-soft-relief, .mg-scope) .auth-message { border: 0; background: color-mix(in srgb, var(--fg) 7%, transparent); }
+  :is(.veyra-soft-relief, .mg-scope) [data-paid-download][data-locked]:not(.button-primary) {
+    background: var(--lk-well);
+    box-shadow: inset 0 2px 6px rgb(0 0 0 / calc(.7 * var(--q))), inset 0 2px 5px rgb(80 68 55 / calc(.16 * var(--p))), inset 0 -1.5px 2px rgb(255 255 255 / calc(.9 * var(--p)));
+  }
+  :is(.veyra-soft-relief, .mg-scope) .portal-file-list [data-paid-download][data-locked] { background: none; box-shadow: none; }
+  :is(.veyra-soft-relief, .mg-scope) .portal-split-info { border: 0; border-radius: 24px; background: var(--lk-soft); box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.08 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.1 * var(--q) + .95 * var(--p))), 0 8px 20px rgb(70 58 45 / calc(.12 * var(--p))); }
+  :is(.veyra-soft-relief, .mg-scope) .portal-split-media .portal-detail-media { border: 0; border-radius: 20px; box-shadow: 0 10px 28px rgb(0 0 0 / calc(.45 * var(--q))), 0 8px 22px rgb(70 58 45 / calc(.16 * var(--p))); }
+
+  @media (max-width: 600px) {
+    :is(.veyra-soft-relief, .mg-scope) .navigation { height: 62px; gap: 6px; }
+    :is(.veyra-soft-relief, .mg-scope) .brand { font-size: 23px; gap: 6px; }
+    :is(.veyra-soft-relief, .mg-scope) .brand-mark { width: 25px; height: 25px; }
+    :is(.veyra-soft-relief, .mg-scope) .nav-actions { gap: 5px; }
+    :is(.veyra-soft-relief, .mg-scope) .nav-actions :is(.icon-button, .language-toggle, .search-launch, #auth-entry) { min-width: 36px; height: 36px; min-height: 36px; padding: 0 8px; border-radius: 11px; font-size: 12px; }
+    :is(.veyra-soft-relief, .mg-scope) .nav-actions .lk-switch { width: 58px; min-width: 58px; height: 32px; min-height: 32px; }
+    :is(.veyra-soft-relief, .mg-scope) .lk-knob { width: 24px; height: 24px; }
+    :is(.veyra-soft-relief, .mg-scope) .capability, :is(.veyra-soft-relief, .mg-scope) .portal-entry { min-height: 92px; padding: 14px 16px; border-radius: 20px; align-items: center; }
+    :is(.veyra-soft-relief, .mg-scope) .capability-copy strong, :is(.veyra-soft-relief, .mg-scope) .portal-entry .capability-copy strong { font-size: 18px; }
+    :is(.veyra-soft-relief, .mg-scope) .card-grid.portal-grid { gap: 12px; }
+    :is(.veyra-soft-relief, .mg-scope) .portal-card { padding: 6px 6px 8px; border-radius: 18px; }
+    :is(.veyra-soft-relief, .mg-scope) .portal-cover { border-radius: 13px; }
+    :is(.veyra-soft-relief, .mg-scope) dialog { border-radius: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { :is(.veyra-soft-relief, .mg-scope) * { transition: none !important; } }
+}
+
+/* ---- flow steps & locked badges ---- */
+:is(.veyra-soft-relief, .mg-scope) .flow-steps { list-style: none; display: flex; gap: 6px; margin: 14px 0 18px; padding: 0; font: 500 11px/1.4 var(--sans); color: var(--muted); }
+:is(.veyra-soft-relief, .mg-scope) .flow-steps li { flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; padding: 8px 9px; border-radius: 11px; background: var(--soft); }
+:is(.veyra-soft-relief, .mg-scope) .flow-steps b { flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 7px; font: 600 11px/1 var(--sans); background: var(--surface); color: var(--muted); }
+:is(.veyra-soft-relief, .mg-scope) .flow-steps span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+:is(.veyra-soft-relief, .mg-scope) .flow-steps li[aria-current=step] { color: var(--fg); font-weight: 600; box-shadow: inset 0 0 0 1.5px var(--accent); }
+:is(.veyra-soft-relief, .mg-scope) .flow-steps li[aria-current=step] b { background: var(--accent); color: var(--bg); }
+:is(.veyra-soft-relief, .mg-scope) .flow-steps li[data-done] b { color: transparent; position: relative; }
+:is(.veyra-soft-relief, .mg-scope) .flow-steps li[data-done] b::after { content: "✓"; position: absolute; color: var(--accent); font-size: 12px; }
+:is(.veyra-soft-relief, .mg-scope) .auth-reason { margin: -8px 0 18px; padding: 10px 13px; border-radius: 12px; background: var(--soft); color: var(--fg); font: 500 13px/1.65 var(--sans); border-left: 3px solid var(--accent); }
+:is(.veyra-soft-relief, .mg-scope) .portal-free-tag { display: table; margin: 8px 0 6px; padding: 3px 9px; border-radius: 8px; background: var(--soft); color: var(--accent); font: 600 11px/1.6 var(--sans); letter-spacing: .04em; }
+:is(.veyra-soft-relief, .mg-scope) .portal-product-next { display: block; margin-top: 7px; color: var(--accent); font: 600 12px/1.5 var(--sans); }
+:is(.veyra-soft-relief, .mg-scope) .portal-product-next:empty { display: none; }
+:is(.veyra-soft-relief, .mg-scope) [data-paid-download][data-locked] { color: var(--muted); }
+[data-paid-download][data-locked]::before,
+:is(.veyra-soft-relief, .mg-scope) .button[data-agent-install][data-locked]::before {
+  content: ""; flex: none; width: 11px; height: 13px; background: currentColor; opacity: .8;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13'%3E%3Cpath d='M2 6V4a3.5 3.5 0 0 1 7 0v2h1v7H1V6Zm1.6 0h3.8V4a1.9 1.9 0 0 0-3.8 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 11 13'%3E%3Cpath d='M2 6V4a3.5 3.5 0 0 1 7 0v2h1v7H1V6Zm1.6 0h3.8V4a1.9 1.9 0 0 0-3.8 0Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+:is(.veyra-soft-relief, .mg-scope) .button[data-paid-download][data-locked], 
+:is(.veyra-soft-relief, .mg-scope) .button[data-agent-install][data-locked] { gap: 8px; }
+:is(.veyra-soft-relief, .mg-scope) .portal-file-list [data-paid-download][data-locked]::before { width: 9px; height: 11px; margin-right: 5px; display: inline-block; vertical-align: -1px; }
+:is(.veyra-soft-relief, .mg-scope) .membership-period { gap: 8px; }
+:is(.veyra-soft-relief, .mg-scope) .membership-period button { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px 13px; text-align: left; height: auto; }
+:is(.veyra-soft-relief, .mg-scope) .membership-plan-name { font: 500 12px/1.4 var(--sans); opacity: .8; }
+:is(.veyra-soft-relief, .mg-scope) .membership-plan-price { font: 650 24px/1.2 var(--sans); font-variant-numeric: tabular-nums; }
+:is(.veyra-soft-relief, .mg-scope) .membership-plan-term { font: 400 10.5px/1.5 var(--sans); opacity: .75; white-space: nowrap; }
+:is(.veyra-soft-relief, .mg-scope) .membership-benefits p { position: relative; padding-left: 22px; }
+:is(.veyra-soft-relief, .mg-scope) .membership-benefits p::before { content: "✓"; position: absolute; left: 2px; top: 0; color: var(--accent); font-weight: 700; }
+:is(.veyra-soft-relief, .mg-scope) .membership-benefits p:last-child::before { content: "i"; font-style: italic; left: 6px; }
+:is(.veyra-soft-relief, .mg-scope) [tabindex="-1"]:focus, :is(.veyra-soft-relief, .mg-scope) [tabindex="-1"]:focus-visible { outline: 0 !important; }

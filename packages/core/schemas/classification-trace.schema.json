@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://veyra.dev/schemas/classification-trace.schema.json",
+  "title": "Veyra UI Theme Classification Trace (VEYRUI 分类字典)",
+  "description": "Conservation and provenance trace mapping every inspected current and historical source object to its exact disposition and target asset/attachment/relation/context.",
+  "type": "object",
+  "required": ["schemaVersion", "taxonomyAuthority", "themeId", "scope", "sourceObjects", "traces"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schemaVersion": { "const": "2.2" },
+    "taxonomyAuthority": { "const": "veyra-ui" },
+    "themeId": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "scope": { "type": "string", "minLength": 1 },
+    "sourceObjects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "originalName", "sourceRefs", "observedFacts", "candidateNature", "limitations"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^src\\.[a-z0-9.-]+$" },
+          "originalName": { "type": "string", "minLength": 1 },
+          "sourceRefs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "observedFacts": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "candidateNature": { "type": "string", "minLength": 1 },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "traces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["sourceObjectId", "disposition", "targets", "rationale", "evidenceType", "sourceRefs", "limitations"],
+        "properties": {
+          "sourceObjectId": { "type": "string", "pattern": "^src\\.[a-z0-9.-]+$" },
+          "disposition": {
+            "enum": ["RETAINED", "RECLASSIFIED", "SPLIT", "MERGED", "ATTACHED", "UNRESOLVED"]
+          },
+          "targets": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": ["kind", "role"],
+              "properties": {
+                "kind": { "enum": ["ASSET", "ATTACHMENT", "RELATION", "SOURCE_CONTEXT", "UNRESOLVED"] },
+                "id": { "type": "string", "minLength": 1 },
+                "attachmentType": { "enum": ["PROPERTY", "STATE", "VARIANT", "EXAMPLE"] },
+                "locator": { "type": "string", "minLength": 1 },
+                "role": { "type": "string", "minLength": 1 },
+                "note": { "type": "string" }
+              },
+              "additionalProperties": false
+            }
+          },
+          "rationale": { "type": "string", "minLength": 1 },
+          "evidenceType": { "enum": ["OBSERVED", "CONFIRMED", "INFERRED", "UNKNOWN"] },
+          "sourceRefs": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } },
+          "limitations": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "sourceObjectIds", "candidateCategory", "reason", "evidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "sourceObjectIds": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+          "candidateCategory": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

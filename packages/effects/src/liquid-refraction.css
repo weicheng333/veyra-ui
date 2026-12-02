@@ -1,0 +1,28 @@
+/* Shared Capability CSS: interaction-motion.material.liquid-refraction */
+[data-veyra-refraction] {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+[data-veyra-refraction]::before {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  opacity: var(--veyra-refract-opacity, 0.32);
+  filter: var(--veyra-refract-filter, none);
+  background:
+    radial-gradient(circle at var(--veyra-refract-x, 50%) var(--veyra-refract-y, 50%), rgba(130, 212, 255, 0.55) 0%, rgba(255, 255, 255, 0.16) 34%, transparent 66%),
+    conic-gradient(from 40deg at var(--veyra-refract-x, 50%) var(--veyra-refract-y, 50%), rgba(112, 185, 255, 0.22), rgba(245, 106, 28, 0.16), rgba(188, 160, 255, 0.24), rgba(112, 185, 255, 0.22));
+  mix-blend-mode: screen;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-refraction]::before {
+    filter: none;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,25 @@
+/* Shared Capability CSS: interaction-motion.text.text-scramble */
+[data-veyra-text-motion] {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+[data-veyra-text-motion="typewriter"]::after {
+  content: "▎";
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--fg-accent-primary, #f56a1c);
+  animation: veyra-caret-blink 900ms steps(2, start) infinite;
+}
+
+@keyframes veyra-caret-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-text-motion="typewriter"]::after {
+    animation: none;
+  }
+}

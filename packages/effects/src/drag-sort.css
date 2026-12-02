@@ -1,0 +1,24 @@
+/* Shared Capability CSS: interaction-motion.pattern.drag-sort */
+[data-veyra-drag-sort] {
+  display: grid;
+  gap: 8px;
+}
+
+[data-veyra-drag-sort] [data-veyra-sort-item] {
+  cursor: grab;
+  user-select: none;
+  will-change: transform;
+}
+
+[data-veyra-drag-sort] [data-veyra-sort-item][data-veyra-sort-dragging="true"] {
+  cursor: grabbing;
+  opacity: var(--veyra-sort-ghost-opacity, 0.42);
+  transform: scale(var(--veyra-sort-scale, 1.03));
+  outline: 1px dashed var(--fg-accent-primary, #f56a1c);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-drag-sort] [data-veyra-sort-item] {
+    transition: none !important;
+  }
+}

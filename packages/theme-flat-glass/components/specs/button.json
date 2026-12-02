@@ -4,40 +4,7 @@
   "name": "Button",
   "status": "implemented",
   "category": "basic",
-  "summary": "Pill-shaped action control. Use flat buttons for regular actions and the V5 glass appearance for standalone actions. Supports native CSS and an Element Plus adapter.",
-  "appearanceRecipes": {
-    "native": [
-      {
-        "appearance": "solid",
-        "scopes": [
-          "button surface"
-        ],
-        "styleMaterials": [
-          "surface"
-        ],
-        "evidence": [
-          ".fg-button--flat"
-        ],
-        "previewClass": "fg-button--flat",
-        "verifiedBy": "foundations-browser/native-button"
-      },
-      {
-        "appearance": "glass",
-        "scopes": [
-          "button surface"
-        ],
-        "styleMaterials": [
-          "surface"
-        ],
-        "evidence": [
-          ".fg-button--v5",
-          "var(--fg-glass-background)"
-        ],
-        "previewClass": "fg-button--v5",
-        "verifiedBy": "foundations-browser/native-button"
-      }
-    ]
-  },
+  "summary": "Action control with a single opaque surface and semantic variants.",
   "anatomy": [
     {
       "part": "root",
@@ -56,25 +23,11 @@
   ],
   "variants": [
     {
-      "id": "pill-solid",
-      "label": "Pill / solid",
-      "description": "Standalone glass action using the theme's V5 surface recipe.",
+      "id": "default",
+      "label": "Default",
+      "description": "Opaque action using the theme surface and border tokens.",
       "classes": [
-        "fg-glass",
-        "fg-glass--pill",
-        "fg-button--v5",
-        "fg-glass--interactive"
-      ]
-    },
-    {
-      "id": "pill-secondary",
-      "label": "Pill / secondary",
-      "description": "Lower-emphasis action using the same surface with muted label and a success dot.",
-      "classes": [
-        "fg-glass",
-        "fg-glass--pill",
-        "fg-button--v5",
-        "fg-glass--interactive"
+        "fg-button"
       ]
     },
     {
@@ -173,9 +126,9 @@
     }
   },
   "tokens": {
-    "surface": "--fg-glass-background",
-    "shadow": "--fg-shadow-v5",
-    "radius": "--fg-radius-pill",
+    "surface": "--fg-surface-base",
+    "shadow": "--fg-focus-glow",
+    "radius": "--fg-radius-compact",
     "heightCompact": "--uds-control-height-compact",
     "heightStandard": "--uds-control-height-standard",
     "heightComfortable": "--uds-control-height-comfortable",
@@ -189,7 +142,7 @@
       "Space activates on keyup",
       "Tab moves focus"
     ],
-    "focus": "Visible soft focus halo from --fg-focus-soft; no hard outline; never rely on the glass edge alone.",
+    "focus": "Visible soft focus halo; the focus indicator does not depend on a material edge.",
     "contrast": "Label uses --fg-text-primary (#e7e7e9) on a #29292e–#2e2e33 surface; measured contrast is above 7:1.",
     "notes": [
       "Icon-only buttons require an aria-label.",
@@ -199,7 +152,7 @@
   "examples": {
     "html": "<button class=\"fg-button\">Connect to Alexa</button>",
     "elementPlus": "<el-button type=\"primary\">Connect</el-button>",
-    "notes": "fg-button bundles the glass material, pill radius, layout and interaction. The long form (fg-glass fg-glass--pill fg-button--v5 fg-glass--interactive) remains available for custom surfaces. Add fg-control--compact or fg-control--comfortable for alternate heights."
+    "notes": "fg-button is the default opaque action. Add fg-control--compact or fg-control--comfortable for alternate heights."
   },
-  "materialTier": "A-glass"
+  "materialTier": "B-surface"
 }

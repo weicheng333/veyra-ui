@@ -1,114 +1,1235 @@
 {
   "$schema": "../schemas/taxonomy.schema.json",
   "schemaVersion": "1.0.0",
-  "authority": "ui-theme-classification",
-  "topLevelCount": 6,
-  "initialSubcategoryCount": 63,
+  "authority": "veyra-ui",
+  "topLevelCount": 5,
+  "initialSubcategoryCount": 47,
   "categories": [
     {
       "id": "foundations",
-      "name": { "zh": "基础规范", "en": "Foundations" },
-      "responsibility": { "zh": "全局设计规则或参数", "en": "Global design rules and foundational tokens." },
+      "name": {
+        "zh": "基础规范",
+        "en": "Foundations"
+      },
+      "responsibility": {
+        "zh": "全局设计规则或参数",
+        "en": "Global design rules and foundational tokens."
+      },
       "subcategories": [
-        { "id": "color", "name": { "zh": "色彩", "en": "Color" }, "origin": "initial" },
-        { "id": "typography", "name": { "zh": "字体", "en": "Typography" }, "origin": "initial" },
-        { "id": "icon", "name": { "zh": "图标", "en": "Iconography" }, "origin": "initial" },
-        { "id": "spacing", "name": { "zh": "间距", "en": "Spacing" }, "origin": "initial" },
-        { "id": "sizing", "name": { "zh": "尺寸", "en": "Sizing" }, "origin": "initial" },
-        { "id": "radius", "name": { "zh": "圆角", "en": "Radius" }, "origin": "initial" },
-        { "id": "border", "name": { "zh": "边框", "en": "Borders" }, "origin": "initial" },
-        { "id": "shadow", "name": { "zh": "阴影", "en": "Shadows" }, "origin": "initial" },
-        { "id": "elevation", "name": { "zh": "视觉层级", "en": "Visual Hierarchy & Elevation" }, "origin": "initial" },
-        { "id": "opacity", "name": { "zh": "透明度", "en": "Opacity" }, "origin": "initial" },
-        { "id": "spatial-responsive", "name": { "zh": "空间与响应式", "en": "Spatial & Responsive" }, "origin": "initial" },
-        { "id": "motion-params", "name": { "zh": "动效参数", "en": "Motion Parameters" }, "origin": "initial" }
+        {
+          "id": "color",
+          "name": {
+            "zh": "色彩",
+            "en": "Color"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "typography",
+          "name": {
+            "zh": "字体",
+            "en": "Typography"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "icon",
+          "name": {
+            "zh": "图标",
+            "en": "Iconography"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "spacing",
+          "name": {
+            "zh": "间距",
+            "en": "Spacing"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "sizing",
+          "name": {
+            "zh": "尺寸",
+            "en": "Sizing"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "radius",
+          "name": {
+            "zh": "圆角",
+            "en": "Radius"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "border",
+          "name": {
+            "zh": "边框",
+            "en": "Borders"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "elevation",
+          "name": {
+            "zh": "视觉层级",
+            "en": "Visual Hierarchy & Elevation"
+          },
+          "origin": "initial"
+        }
       ]
     },
     {
       "id": "materials",
-      "name": { "zh": "视觉材质", "en": "Visual Materials" },
-      "responsibility": { "zh": "可复用的静态表面或质感", "en": "Reusable static surface and material recipes." },
+      "name": {
+        "zh": "视觉材质",
+        "en": "Visual Materials"
+      },
+      "responsibility": {
+        "zh": "可复用的静态表面或质感",
+        "en": "Reusable static surface and material recipes."
+      },
       "subcategories": [
-        { "id": "flat", "name": { "zh": "平面", "en": "Flat / Solid" }, "origin": "initial" },
-        { "id": "glass", "name": { "zh": "玻璃", "en": "Glass" }, "origin": "initial" },
-        { "id": "metallic", "name": { "zh": "金属", "en": "Metallic" }, "origin": "initial" },
-        { "id": "soft", "name": { "zh": "柔性", "en": "Soft / Clay" }, "origin": "initial" },
-        { "id": "embossed", "name": { "zh": "浮雕", "en": "Embossed" }, "origin": "initial" },
-        { "id": "texture", "name": { "zh": "纹理", "en": "Texture" }, "origin": "initial" },
-        { "id": "optical", "name": { "zh": "光学", "en": "Optical" }, "origin": "initial" },
-        { "id": "gradient", "name": { "zh": "渐变", "en": "Gradient" }, "origin": "initial" }
+        {
+          "id": "flat",
+          "name": {
+            "zh": "平面",
+            "en": "Flat / Solid"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "glass",
+          "name": {
+            "zh": "玻璃",
+            "en": "Glass"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "metallic",
+          "name": {
+            "zh": "金属",
+            "en": "Metallic"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "soft",
+          "name": {
+            "zh": "柔性",
+            "en": "Soft / Clay"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "embossed",
+          "name": {
+            "zh": "浮雕",
+            "en": "Embossed"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "texture",
+          "name": {
+            "zh": "纹理",
+            "en": "Texture"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "optical",
+          "name": {
+            "zh": "光学",
+            "en": "Optical"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "gradient",
+          "name": {
+            "zh": "渐变",
+            "en": "Gradient"
+          },
+          "origin": "initial"
+        }
       ]
     },
     {
       "id": "interaction-motion",
-      "name": { "zh": "交互与动效", "en": "Interaction & Motion" },
-      "responsibility": { "zh": "操作行为、交互反馈、运动或动态视觉效果", "en": "Interaction mechanics, feedback, physics motion and dynamic visual effects." },
+      "name": {
+        "zh": "交互与动效",
+        "en": "Interaction & Motion"
+      },
+      "responsibility": {
+        "zh": "操作行为、交互反馈、运动或动态视觉效果",
+        "en": "Interaction mechanics, feedback, physics motion and dynamic visual effects."
+      },
       "subcategories": [
-        { "id": "interaction-behavior", "name": { "zh": "交互行为", "en": "Interaction Behavior" }, "description": { "zh": "单个操作机制、输入事件和操作规则（如指针跟踪、拖拽、吸附）", "en": "Single input mechanics and interaction rules such as pointer tracking and drag." }, "origin": "initial" },
-        { "id": "interaction-pattern", "name": { "zh": "交互模式", "en": "Interaction Pattern" }, "description": { "zh": "完成操作目标的可复用行为流程（如渐进披露、拖拽排序）", "en": "Reusable behavioral workflows such as progressive disclosure and drag sorting." }, "origin": "initial" },
-        { "id": "basic-motion", "name": { "zh": "基础动效", "en": "Basic Motion" }, "description": { "zh": "通用的简单运动原语（位移、缩放、旋转、淡入淡出）", "en": "Fundamental motion primitives like translate, scale, rotate and fade." }, "origin": "initial" },
-        { "id": "micro-interaction", "name": { "zh": "微交互动效", "en": "Micro-interaction" }, "description": { "zh": "短时操作反馈（按压回弹、选中反馈、聚焦反馈）", "en": "Brief tactile feedback for press, select and focus states." }, "origin": "initial" },
-        { "id": "physics-motion", "name": { "zh": "物理动效", "en": "Physics Motion" }, "description": { "zh": "以力、速度、阻尼等为核心的运动模型（磁吸、弹簧、惯性、碰撞）", "en": "Force, velocity and damping motion models including magnetic pull and spring physics." }, "origin": "initial" },
-        { "id": "transition-motion", "name": { "zh": "转场动效", "en": "Transition Motion" }, "description": { "zh": "跨视图、容器或布局状态的连续变化（共享元素、页面切换）", "en": "Continuous transitions across views, containers or layout states." }, "origin": "initial" },
-        { "id": "scroll-motion", "name": { "zh": "滚动动效", "en": "Scroll Motion" }, "description": { "zh": "以滚动进度或滚动位置为核心的视觉运动（视差、滚动揭示）", "en": "Scroll-linked motion such as parallax and scroll reveals." }, "origin": "initial" },
-        { "id": "text-motion", "name": { "zh": "文字动效", "en": "Text Motion" }, "description": { "zh": "以文字或数字的表现为主要目标（打字机、数字滚动、字符变形）", "en": "Typography and numeric animations such as rolling counters and text morphs." }, "origin": "initial" },
-        { "id": "lighting-effects", "name": { "zh": "光影特效", "en": "Lighting Effects" }, "description": { "zh": "以光源、边缘辉光、扫描光等为主要表现（指针流光、激光扫描、呼吸光）", "en": "Dynamic illumination such as pointer glow, scan beams and laser sweeps." }, "origin": "initial" },
-        { "id": "material-effects", "name": { "zh": "材质特效", "en": "Material Effects" }, "description": { "zh": "以动态表面或光学变形为主要表现（动态折射、液态变形、流体扰动）", "en": "Dynamic surface or optical distortions such as live refraction and liquid morphing." }, "origin": "initial" },
-        { "id": "particle-effects", "name": { "zh": "粒子特效", "en": "Particle Effects" }, "description": { "zh": "以粒子群的分布和演化为主要表现（聚合、扩散、轨迹粒子）", "en": "Particle emission, clustering, trails and dispersion." }, "origin": "initial" },
-        { "id": "spatial-graphics", "name": { "zh": "空间与图形特效", "en": "Spatial & Graphic Effects" }, "description": { "zh": "以空间深度、程序化图形及空间变形为主要表现（3D 倾斜、程序化背景）", "en": "3D tilt, spatial distortion and procedural graphics." }, "origin": "initial" }
+        {
+          "id": "interaction-behavior",
+          "name": {
+            "zh": "指针与拖拽手势",
+            "en": "Pointer & Drag Gestures"
+          },
+          "description": {
+            "zh": "单点指针跟踪、拖拽贴边、横向步进等基础交互触发与手势响应",
+            "en": "Pointer tracking, edge-snap dragging, and horizontal step gestures."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "interaction-pattern",
+          "name": {
+            "zh": "组合交互流程",
+            "en": "Compound Interaction Flows"
+          },
+          "description": {
+            "zh": "拖拽排序、渐进披露等多步骤协同交互与状态重排",
+            "en": "Multi-step interactive workflows such as drag-and-drop sorting and progressive disclosure."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "basic-motion",
+          "name": {
+            "zh": "基础动效",
+            "en": "Basic Motion"
+          },
+          "description": {
+            "zh": "通用的简单运动原语（位移、缩放、旋转、淡入淡出）",
+            "en": "Fundamental motion primitives like translate, scale, rotate and fade."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "micro-interaction",
+          "name": {
+            "zh": "微交互动效",
+            "en": "Micro-interaction"
+          },
+          "description": {
+            "zh": "短时操作反馈（按压回弹、选中反馈、聚焦反馈）",
+            "en": "Brief tactile feedback for press, select and focus states."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "physics-motion",
+          "name": {
+            "zh": "物理动效",
+            "en": "Physics Motion"
+          },
+          "description": {
+            "zh": "以力、速度、阻尼等为核心的运动模型（磁吸、弹簧、惯性、碰撞）",
+            "en": "Force, velocity and damping motion models including magnetic pull and spring physics."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "transition-motion",
+          "name": {
+            "zh": "转场动效",
+            "en": "Transition Motion"
+          },
+          "description": {
+            "zh": "跨视图、容器或布局状态的连续变化（共享元素、页面切换）",
+            "en": "Continuous transitions across views, containers or layout states."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "scroll-motion",
+          "name": {
+            "zh": "滚动动效",
+            "en": "Scroll Motion"
+          },
+          "description": {
+            "zh": "以滚动进度或滚动位置为核心的视觉运动（视差、滚动揭示）",
+            "en": "Scroll-linked motion such as parallax and scroll reveals."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "text-motion",
+          "name": {
+            "zh": "文字动效",
+            "en": "Text Motion"
+          },
+          "description": {
+            "zh": "以文字或数字的表现为主要目标（打字机、数字滚动、字符变形）",
+            "en": "Typography and numeric animations such as rolling counters and text morphs."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "lighting-effects",
+          "name": {
+            "zh": "光影特效",
+            "en": "Lighting Effects"
+          },
+          "description": {
+            "zh": "以光源、边缘辉光、扫描光等为主要表现（指针流光、激光扫描、呼吸光）",
+            "en": "Dynamic illumination such as pointer glow, scan beams and laser sweeps."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "material-effects",
+          "name": {
+            "zh": "材质特效",
+            "en": "Material Effects"
+          },
+          "description": {
+            "zh": "以动态表面或光学变形为主要表现（动态折射、液态变形、流体扰动）",
+            "en": "Dynamic surface or optical distortions such as live refraction and liquid morphing."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "particle-effects",
+          "name": {
+            "zh": "粒子特效",
+            "en": "Particle Effects"
+          },
+          "description": {
+            "zh": "以粒子群的分布和演化为主要表现（聚合、扩散、轨迹粒子）",
+            "en": "Particle emission, clustering, trails and dispersion."
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "spatial-graphics",
+          "name": {
+            "zh": "空间与图形特效",
+            "en": "Spatial & Graphic Effects"
+          },
+          "description": {
+            "zh": "以空间深度、程序化图形及空间变形为主要表现（3D 倾斜、程序化背景）",
+            "en": "3D tilt, spatial distortion and procedural graphics."
+          },
+          "origin": "initial"
+        }
       ]
     },
     {
       "id": "components",
-      "name": { "zh": "组件", "en": "Components" },
-      "responsibility": { "zh": "独立 UI 功能及语义", "en": "Standalone UI components grouped by functional responsibility." },
+      "name": {
+        "zh": "组件",
+        "en": "Components"
+      },
+      "responsibility": {
+        "zh": "独立 UI 功能及语义",
+        "en": "Standalone UI components grouped by functional responsibility."
+      },
       "subcategories": [
-        { "id": "basic", "name": { "zh": "基础", "en": "Basic" }, "origin": "initial" },
-        { "id": "layout", "name": { "zh": "布局", "en": "Layout" }, "origin": "initial" },
-        { "id": "input", "name": { "zh": "输入", "en": "Input" }, "origin": "initial" },
-        { "id": "selection", "name": { "zh": "选择", "en": "Selection" }, "origin": "initial" },
-        { "id": "form", "name": { "zh": "表单", "en": "Form" }, "origin": "initial" },
-        { "id": "navigation", "name": { "zh": "导航", "en": "Navigation" }, "origin": "initial" },
-        { "id": "data-display", "name": { "zh": "数据展示", "en": "Data Display" }, "origin": "initial" },
-        { "id": "data-visualization", "name": { "zh": "数据可视化", "en": "Data Visualization" }, "origin": "initial" },
-        { "id": "feedback", "name": { "zh": "反馈", "en": "Feedback" }, "origin": "initial" },
-        { "id": "overlay", "name": { "zh": "浮层", "en": "Overlay" }, "origin": "initial" },
-        { "id": "media", "name": { "zh": "媒体", "en": "Media" }, "origin": "initial" },
-        { "id": "editor", "name": { "zh": "编辑", "en": "Editor" }, "origin": "initial" },
-        { "id": "system", "name": { "zh": "系统功能", "en": "System" }, "origin": "initial" },
-        { "id": "business", "name": { "zh": "业务", "en": "Business" }, "origin": "initial" }
-      ]
-    },
-    {
-      "id": "layouts-blocks",
-      "name": { "zh": "布局与区块", "en": "Layouts & Blocks" },
-      "responsibility": { "zh": "多组件空间组织、页面骨架或区域结构", "en": "Multi-component spatial compositions, shells and regional blocks." },
-      "subcategories": [
-        { "id": "page-shell", "name": { "zh": "页面骨架", "en": "Page Shell" }, "origin": "initial" },
-        { "id": "spatial-layout", "name": { "zh": "空间布局", "en": "Spatial Layout" }, "origin": "initial" },
-        { "id": "navigation-block", "name": { "zh": "导航区块", "en": "Navigation Block" }, "origin": "initial" },
-        { "id": "content-block", "name": { "zh": "内容区块", "en": "Content Block" }, "origin": "initial" },
-        { "id": "data-block", "name": { "zh": "数据区块", "en": "Data Block" }, "origin": "initial" },
-        { "id": "form-block", "name": { "zh": "表单区块", "en": "Form Block" }, "origin": "initial" },
-        { "id": "business-block", "name": { "zh": "业务区块", "en": "Business Block" }, "origin": "initial" },
-        { "id": "responsive-layout", "name": { "zh": "响应式布局", "en": "Responsive Layout" }, "origin": "initial" }
+        {
+          "id": "basic",
+          "name": {
+            "zh": "基础组件",
+            "en": "Basic"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "button",
+              "name": {
+                "zh": "按钮",
+                "en": "Button"
+              },
+              "docsPath": "button"
+            },
+            {
+              "id": "border",
+              "name": {
+                "zh": "边框",
+                "en": "Border"
+              },
+              "docsPath": "border",
+              "themePreview": true
+            },
+            {
+              "id": "color",
+              "name": {
+                "zh": "色彩",
+                "en": "Color"
+              },
+              "docsPath": "color",
+              "themePreview": true
+            },
+            {
+              "id": "layout-container",
+              "name": {
+                "zh": "布局容器",
+                "en": "Container"
+              },
+              "docsPath": "container"
+            },
+            {
+              "id": "icon",
+              "name": {
+                "zh": "图标",
+                "en": "Icon"
+              },
+              "docsPath": "icon",
+              "themePreview": true
+            },
+            {
+              "id": "layout",
+              "name": {
+                "zh": "布局",
+                "en": "Layout"
+              },
+              "docsPath": "layout"
+            },
+            {
+              "id": "link",
+              "name": {
+                "zh": "链接",
+                "en": "Link"
+              },
+              "docsPath": "link"
+            },
+            {
+              "id": "text",
+              "name": {
+                "zh": "文本",
+                "en": "Text"
+              },
+              "docsPath": "text"
+            },
+            {
+              "id": "scrollbar",
+              "name": {
+                "zh": "滚动条",
+                "en": "Scrollbar"
+              },
+              "docsPath": "scrollbar"
+            },
+            {
+              "id": "space",
+              "name": {
+                "zh": "间距",
+                "en": "Space"
+              },
+              "docsPath": "space"
+            },
+            {
+              "id": "splitter",
+              "name": {
+                "zh": "分隔面板",
+                "en": "Splitter"
+              },
+              "docsPath": "splitter"
+            },
+            {
+              "id": "typography",
+              "name": {
+                "zh": "排版",
+                "en": "Typography"
+              },
+              "docsPath": "typography",
+              "themePreview": true
+            }
+          ]
+        },
+        {
+          "id": "configuration",
+          "name": {
+            "zh": "配置组件",
+            "en": "Configuration"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "config-provider",
+              "name": {
+                "zh": "全局配置",
+                "en": "Config Provider"
+              },
+              "docsPath": "config-provider"
+            }
+          ]
+        },
+        {
+          "id": "form",
+          "name": {
+            "zh": "表单组件",
+            "en": "Form"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "auto-complete",
+              "name": {
+                "zh": "自动补全",
+                "en": "Autocomplete"
+              },
+              "docsPath": "autocomplete"
+            },
+            {
+              "id": "cascader",
+              "name": {
+                "zh": "级联选择器",
+                "en": "Cascader"
+              },
+              "docsPath": "cascader"
+            },
+            {
+              "id": "checkbox",
+              "name": {
+                "zh": "多选框",
+                "en": "Checkbox"
+              },
+              "docsPath": "checkbox"
+            },
+            {
+              "id": "color-picker-panel",
+              "name": {
+                "zh": "颜色选择器面板",
+                "en": "Color Picker Panel"
+              },
+              "docsPath": "color-picker-panel"
+            },
+            {
+              "id": "color-picker",
+              "name": {
+                "zh": "颜色选择器",
+                "en": "Color Picker"
+              },
+              "docsPath": "color-picker"
+            },
+            {
+              "id": "date-picker-panel",
+              "name": {
+                "zh": "日期选择器面板",
+                "en": "Date Picker Panel"
+              },
+              "docsPath": "date-picker-panel"
+            },
+            {
+              "id": "date-picker",
+              "name": {
+                "zh": "日期选择器",
+                "en": "Date Picker"
+              },
+              "docsPath": "date-picker"
+            },
+            {
+              "id": "datetime-picker",
+              "name": {
+                "zh": "日期时间选择器",
+                "en": "DateTime Picker"
+              },
+              "docsPath": "datetime-picker"
+            },
+            {
+              "id": "form",
+              "name": {
+                "zh": "表单",
+                "en": "Form"
+              },
+              "docsPath": "form"
+            },
+            {
+              "id": "input",
+              "name": {
+                "zh": "输入框",
+                "en": "Input"
+              },
+              "docsPath": "input"
+            },
+            {
+              "id": "input-number",
+              "name": {
+                "zh": "数字输入框",
+                "en": "Input Number"
+              },
+              "docsPath": "input-number"
+            },
+            {
+              "id": "input-tag",
+              "name": {
+                "zh": "标签输入框",
+                "en": "Input Tag"
+              },
+              "docsPath": "input-tag"
+            },
+            {
+              "id": "input-otp",
+              "name": {
+                "zh": "验证码输入",
+                "en": "Input OTP"
+              },
+              "docsPath": "input-otp"
+            },
+            {
+              "id": "mention",
+              "name": {
+                "zh": "提及",
+                "en": "Mention"
+              },
+              "docsPath": "mention"
+            },
+            {
+              "id": "radio",
+              "name": {
+                "zh": "单选框",
+                "en": "Radio"
+              },
+              "docsPath": "radio"
+            },
+            {
+              "id": "rate",
+              "name": {
+                "zh": "评分",
+                "en": "Rate"
+              },
+              "docsPath": "rate"
+            },
+            {
+              "id": "select",
+              "name": {
+                "zh": "选择器",
+                "en": "Select"
+              },
+              "docsPath": "select"
+            },
+            {
+              "id": "virtualized-select",
+              "name": {
+                "zh": "虚拟化选择器",
+                "en": "Virtualized Select"
+              },
+              "docsPath": "select-v2"
+            },
+            {
+              "id": "slider",
+              "name": {
+                "zh": "滑块",
+                "en": "Slider"
+              },
+              "docsPath": "slider"
+            },
+            {
+              "id": "switch",
+              "name": {
+                "zh": "开关",
+                "en": "Switch"
+              },
+              "docsPath": "switch"
+            },
+            {
+              "id": "time-picker",
+              "name": {
+                "zh": "时间选择器",
+                "en": "Time Picker"
+              },
+              "docsPath": "time-picker"
+            },
+            {
+              "id": "time-select",
+              "name": {
+                "zh": "时间选项",
+                "en": "Time Select"
+              },
+              "docsPath": "time-select"
+            },
+            {
+              "id": "transfer",
+              "name": {
+                "zh": "穿梭框",
+                "en": "Transfer"
+              },
+              "docsPath": "transfer"
+            },
+            {
+              "id": "tree-select",
+              "name": {
+                "zh": "树形选择",
+                "en": "TreeSelect"
+              },
+              "docsPath": "tree-select"
+            },
+            {
+              "id": "upload",
+              "name": {
+                "zh": "上传器",
+                "en": "Upload"
+              },
+              "docsPath": "upload"
+            }
+          ]
+        },
+        {
+          "id": "data",
+          "name": {
+            "zh": "数据展示",
+            "en": "Data"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "avatar",
+              "name": {
+                "zh": "头像",
+                "en": "Avatar"
+              },
+              "docsPath": "avatar"
+            },
+            {
+              "id": "badge",
+              "name": {
+                "zh": "徽章",
+                "en": "Badge"
+              },
+              "docsPath": "badge"
+            },
+            {
+              "id": "calendar",
+              "name": {
+                "zh": "日历",
+                "en": "Calendar"
+              },
+              "docsPath": "calendar"
+            },
+            {
+              "id": "card",
+              "name": {
+                "zh": "卡片",
+                "en": "Card"
+              },
+              "docsPath": "card"
+            },
+            {
+              "id": "carousel",
+              "name": {
+                "zh": "走马灯",
+                "en": "Carousel"
+              },
+              "docsPath": "carousel"
+            },
+            {
+              "id": "collapse",
+              "name": {
+                "zh": "折叠面板",
+                "en": "Collapse"
+              },
+              "docsPath": "collapse"
+            },
+            {
+              "id": "descriptions",
+              "name": {
+                "zh": "描述列表",
+                "en": "Descriptions"
+              },
+              "docsPath": "descriptions"
+            },
+            {
+              "id": "empty",
+              "name": {
+                "zh": "空状态",
+                "en": "Empty"
+              },
+              "docsPath": "empty"
+            },
+            {
+              "id": "image",
+              "name": {
+                "zh": "图片",
+                "en": "Image"
+              },
+              "docsPath": "image"
+            },
+            {
+              "id": "infinite-scroll",
+              "name": {
+                "zh": "无限滚动",
+                "en": "Infinite Scroll"
+              },
+              "docsPath": "infinite-scroll"
+            },
+            {
+              "id": "pagination",
+              "name": {
+                "zh": "分页",
+                "en": "Pagination"
+              },
+              "docsPath": "pagination"
+            },
+            {
+              "id": "progress",
+              "name": {
+                "zh": "进度条",
+                "en": "Progress"
+              },
+              "docsPath": "progress"
+            },
+            {
+              "id": "result",
+              "name": {
+                "zh": "结果",
+                "en": "Result"
+              },
+              "docsPath": "result"
+            },
+            {
+              "id": "skeleton",
+              "name": {
+                "zh": "骨架屏",
+                "en": "Skeleton"
+              },
+              "docsPath": "skeleton"
+            },
+            {
+              "id": "table",
+              "name": {
+                "zh": "表格",
+                "en": "Table"
+              },
+              "docsPath": "table"
+            },
+            {
+              "id": "virtualized-table",
+              "name": {
+                "zh": "虚拟化表格",
+                "en": "Virtualized Table"
+              },
+              "docsPath": "table-v2"
+            },
+            {
+              "id": "tag",
+              "name": {
+                "zh": "标签",
+                "en": "Tag"
+              },
+              "docsPath": "tag"
+            },
+            {
+              "id": "timeline",
+              "name": {
+                "zh": "时间线",
+                "en": "Timeline"
+              },
+              "docsPath": "timeline"
+            },
+            {
+              "id": "tour",
+              "name": {
+                "zh": "漫游式引导",
+                "en": "Tour"
+              },
+              "docsPath": "tour"
+            },
+            {
+              "id": "tree",
+              "name": {
+                "zh": "树形控件",
+                "en": "Tree"
+              },
+              "docsPath": "tree"
+            },
+            {
+              "id": "virtualized-tree",
+              "name": {
+                "zh": "虚拟化树形控件",
+                "en": "Virtualized Tree"
+              },
+              "docsPath": "tree-v2"
+            },
+            {
+              "id": "statistic",
+              "name": {
+                "zh": "统计组件",
+                "en": "Statistic"
+              },
+              "docsPath": "statistic"
+            },
+            {
+              "id": "segmented",
+              "name": {
+                "zh": "分段控制器",
+                "en": "Segmented"
+              },
+              "docsPath": "segmented"
+            }
+          ]
+        },
+        {
+          "id": "navigation",
+          "name": {
+            "zh": "导航",
+            "en": "Navigation"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "affix",
+              "name": {
+                "zh": "固钉",
+                "en": "Affix"
+              },
+              "docsPath": "affix"
+            },
+            {
+              "id": "anchor",
+              "name": {
+                "zh": "锚点",
+                "en": "Anchor"
+              },
+              "docsPath": "anchor"
+            },
+            {
+              "id": "backtop",
+              "name": {
+                "zh": "回到顶部",
+                "en": "Backtop"
+              },
+              "docsPath": "backtop"
+            },
+            {
+              "id": "breadcrumb",
+              "name": {
+                "zh": "面包屑",
+                "en": "Breadcrumb"
+              },
+              "docsPath": "breadcrumb"
+            },
+            {
+              "id": "dropdown",
+              "name": {
+                "zh": "下拉菜单",
+                "en": "Dropdown"
+              },
+              "docsPath": "dropdown"
+            },
+            {
+              "id": "menu",
+              "name": {
+                "zh": "菜单",
+                "en": "Menu"
+              },
+              "docsPath": "menu"
+            },
+            {
+              "id": "page-header",
+              "name": {
+                "zh": "页头",
+                "en": "Page Header"
+              },
+              "docsPath": "page-header"
+            },
+            {
+              "id": "steps",
+              "name": {
+                "zh": "步骤条",
+                "en": "Steps"
+              },
+              "docsPath": "steps"
+            },
+            {
+              "id": "tabs",
+              "name": {
+                "zh": "标签页",
+                "en": "Tabs"
+              },
+              "docsPath": "tabs"
+            }
+          ]
+        },
+        {
+          "id": "feedback",
+          "name": {
+            "zh": "反馈组件",
+            "en": "Feedback"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "alert",
+              "name": {
+                "zh": "提示",
+                "en": "Alert"
+              },
+              "docsPath": "alert"
+            },
+            {
+              "id": "dialog",
+              "name": {
+                "zh": "对话框",
+                "en": "Dialog"
+              },
+              "docsPath": "dialog"
+            },
+            {
+              "id": "drawer",
+              "name": {
+                "zh": "抽屉",
+                "en": "Drawer"
+              },
+              "docsPath": "drawer"
+            },
+            {
+              "id": "loading",
+              "name": {
+                "zh": "加载",
+                "en": "Loading"
+              },
+              "docsPath": "loading"
+            },
+            {
+              "id": "message",
+              "name": {
+                "zh": "消息提示",
+                "en": "Message"
+              },
+              "docsPath": "message"
+            },
+            {
+              "id": "message-box",
+              "name": {
+                "zh": "消息弹出框",
+                "en": "Message Box"
+              },
+              "docsPath": "message-box"
+            },
+            {
+              "id": "notification",
+              "name": {
+                "zh": "通知",
+                "en": "Notification"
+              },
+              "docsPath": "notification"
+            },
+            {
+              "id": "popconfirm",
+              "name": {
+                "zh": "气泡确认框",
+                "en": "Popconfirm"
+              },
+              "docsPath": "popconfirm"
+            },
+            {
+              "id": "popover",
+              "name": {
+                "zh": "弹出框",
+                "en": "Popover"
+              },
+              "docsPath": "popover"
+            },
+            {
+              "id": "tooltip",
+              "name": {
+                "zh": "文字提示",
+                "en": "Tooltip"
+              },
+              "docsPath": "tooltip"
+            }
+          ]
+        },
+        {
+          "id": "others",
+          "name": {
+            "zh": "其他",
+            "en": "Others"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "divider",
+              "name": {
+                "zh": "分割线",
+                "en": "Divider"
+              },
+              "docsPath": "divider"
+            },
+            {
+              "id": "watermark",
+              "name": {
+                "zh": "水印",
+                "en": "Watermark"
+              },
+              "docsPath": "watermark"
+            }
+          ]
+        },
+        {
+          "id": "theme-essentials",
+          "name": {
+            "zh": "主题必备组件",
+            "en": "Theme Essentials"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "appearance-mode",
+              "name": {
+                "zh": "外观模式切换器",
+                "en": "Appearance Mode"
+              }
+            },
+            {
+              "id": "theme-palette",
+              "name": {
+                "zh": "主题配色切换器",
+                "en": "Theme Palette"
+              }
+            },
+            {
+              "id": "language-switcher",
+              "name": {
+                "zh": "语言切换器",
+                "en": "Language Switcher"
+              }
+            }
+          ]
+        },
+        {
+          "id": "interaction-patterns",
+          "name": {
+            "zh": "常用交互模式",
+            "en": "Interaction Patterns"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "directory",
+              "name": {
+                "zh": "目录",
+                "en": "Directory"
+              }
+            },
+            {
+              "id": "toolbar",
+              "name": {
+                "zh": "工具栏",
+                "en": "Toolbar"
+              }
+            },
+            {
+              "id": "command-palette",
+              "name": {
+                "zh": "命令搜索面板",
+                "en": "Command Palette"
+              }
+            }
+          ]
+        },
+        {
+          "id": "signature-components",
+          "name": {
+            "zh": "标志性组件",
+            "en": "Signature Components"
+          },
+          "origin": "initial",
+          "entries": [
+            {
+              "id": "credit-card-design",
+              "name": {
+                "zh": "信用卡设计",
+                "en": "Credit Card Design"
+              }
+            },
+            {
+              "id": "other-signature-designs",
+              "name": {
+                "zh": "其他经过确认的标志性组件",
+                "en": "Other Signature Designs"
+              }
+            }
+          ]
+        }
       ]
     },
     {
       "id": "page-templates",
-      "name": { "zh": "页面模板", "en": "Page Templates" },
-      "responsibility": { "zh": "完整页面及使用场景", "en": "Complete page templates and representative end-to-end scenarios." },
+      "name": {
+        "zh": "页面模板",
+        "en": "Page Templates"
+      },
+      "responsibility": {
+        "zh": "完整页面及使用场景",
+        "en": "Complete page templates and representative end-to-end scenarios."
+      },
       "subcategories": [
-        { "id": "brand-marketing", "name": { "zh": "品牌营销", "en": "Brand & Marketing" }, "origin": "initial" },
-        { "id": "admin-console", "name": { "zh": "后台管理", "en": "Admin Console" }, "origin": "initial" },
-        { "id": "data-analytics", "name": { "zh": "数据分析", "en": "Data Analytics" }, "origin": "initial" },
-        { "id": "ecommerce", "name": { "zh": "电子商务", "en": "E-commerce" }, "origin": "initial" },
-        { "id": "ai-app", "name": { "zh": "AI 应用", "en": "AI Applications" }, "origin": "initial" },
-        { "id": "finance-app", "name": { "zh": "金融应用", "en": "Finance Applications" }, "origin": "initial" },
-        { "id": "content-app", "name": { "zh": "内容应用", "en": "Content Applications" }, "origin": "initial" },
-        { "id": "creative-app", "name": { "zh": "创意应用", "en": "Creative Applications" }, "origin": "initial" },
-        { "id": "general-utility", "name": { "zh": "通用功能", "en": "General Utility" }, "origin": "initial" }
+        {
+          "id": "brand-marketing",
+          "name": {
+            "zh": "品牌营销",
+            "en": "Brand & Marketing"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "admin-console",
+          "name": {
+            "zh": "后台管理",
+            "en": "Admin Console"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "data-analytics",
+          "name": {
+            "zh": "数据分析",
+            "en": "Data Analytics"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "ecommerce",
+          "name": {
+            "zh": "电子商务",
+            "en": "E-commerce"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "ai-app",
+          "name": {
+            "zh": "AI 应用",
+            "en": "AI Applications"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "finance-app",
+          "name": {
+            "zh": "金融应用",
+            "en": "Finance Applications"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "content-app",
+          "name": {
+            "zh": "内容应用",
+            "en": "Content Applications"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "creative-app",
+          "name": {
+            "zh": "创意应用",
+            "en": "Creative Applications"
+          },
+          "origin": "initial"
+        },
+        {
+          "id": "general-utility",
+          "name": {
+            "zh": "通用功能",
+            "en": "General Utility"
+          },
+          "origin": "initial"
+        }
       ]
     }
-  ]
+  ],
+  "componentCatalogVersion": "2.14.7"
 }

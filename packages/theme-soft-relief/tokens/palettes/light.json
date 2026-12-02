@@ -1,0 +1,20 @@
+{
+  "palette": "light",
+  "colorScheme": "light",
+  "tokens": {
+    "p": 1,
+    "glowRgb": "255 158 18",
+    "glowHex": "#ff9e12",
+    "canvas": "#e3e0db",
+    "canvasCenter": "#ece9e5",
+    "canvasOuter": "#d0ccc6",
+    "fg": "#3a3531",
+    "muted": "#675e56",
+    "accent": "#9a5a00",
+    "surface": "#f5f3f0",
+    "soft": "#d8d4ce",
+    "panel": "#ece9e5",
+    "line": "rgba(70, 58, 45, 0.15)",
+    "strongLine": "rgba(70, 58, 45, 0.42)"
+  }
+}

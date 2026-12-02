@@ -1,0 +1,209 @@
+{
+  "schemaVersion": "1.0.0",
+  "themeId": "soft-relief",
+  "capabilities": [
+    {
+      "id": "interaction-motion.lighting.lumen-rim",
+      "designSource": "reconstructed",
+      "params": {
+        "glowColor": "#ff9e12",
+        "intensity": 0.96,
+        "span": 0.2,
+        "haloScale": 0.52,
+        "wash": 0.78,
+        "restGlow": 0.36,
+        "stiffness": 150,
+        "damping": 21,
+        "clickFlash": true
+      },
+      "carriers": [
+        "Button",
+        "Card",
+        "Icon"
+      ],
+      "notes": "Signature 4-layer Canvas Gaussian halo and rounded-perimeter contour rim."
+    },
+    {
+      "id": "interaction-motion.physics.spring",
+      "designSource": "reconstructed",
+      "params": {
+        "mass": 1,
+        "stiffness": 280,
+        "damping": 10,
+        "initialVelocity": 680,
+        "travelDistance": 84
+      },
+      "carriers": [
+        "Button"
+      ],
+      "notes": "Underdamped harmonic spring (ζ ≈ 0.30) with tactile pluck oscillation."
+    },
+    {
+      "id": "interaction-motion.micro.press-ripple",
+      "designSource": "reconstructed",
+      "params": {
+        "color": "#ff9e12",
+        "opacity": 0.24,
+        "durationMs": 360,
+        "pressScale": 0.985,
+        "reboundScale": 1.015,
+        "easing": "cubic-bezier(0.3, 0.7, 0.3, 1)"
+      },
+      "carriers": [
+        "Button",
+        "Card",
+        "Icon"
+      ],
+      "notes": "Tactile micro-relief press compression and warm rebound."
+    },
+    {
+      "id": "interaction-motion.basic.marquee",
+      "designSource": "reconstructed",
+      "params": {
+        "durationSec": 34,
+        "direction": "left",
+        "gap": 14,
+        "edgeFadePercent": 9,
+        "pauseOnHover": true
+      },
+      "carriers": [
+        "List"
+      ],
+      "notes": "Continuous horizontal gallery track with soft edge fade."
+    },
+    {
+      "id": "interaction-motion.behavior.shelf-scroll",
+      "designSource": "reconstructed",
+      "params": {
+        "stepRatio": 0.78,
+        "snapAlign": "start",
+        "gap": 16,
+        "wheelHorizontal": true
+      },
+      "carriers": [
+        "ScrollBox"
+      ],
+      "notes": "Proportional snap-step horizontal shelf scroll."
+    }
+  ],
+  "adaptedPresets": {
+    "interaction-motion.behavior.pointer-track": {
+      "throttleRaf": true,
+      "resetOnLeave": true
+    },
+    "interaction-motion.behavior.edge-snap-drag": {
+      "axis": "both",
+      "snapThreshold": 64,
+      "edgePadding": 14,
+      "returnDurationMs": 380,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "interaction-motion.pattern.drag-sort": {
+      "durationMs": 260,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "ghostOpacity": 0.48,
+      "elevationScale": 1.025
+    },
+    "interaction-motion.basic.stagger-motion": {
+      "effect": "translate-y",
+      "distance": 16,
+      "durationMs": 420,
+      "staggerMs": 55,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "interaction-motion.micro.goo-indicator": {
+      "color": "#ff9e12",
+      "gooBlur": 5,
+      "leadMs": 440,
+      "tailMs": 660,
+      "padX": 14,
+      "surfaceClass": "mg-soft-raised"
+    },
+    "interaction-motion.physics.magnetic": {
+      "range": 22,
+      "strength": 0.22,
+      "maxOffset": 7,
+      "stiffness": 0.22,
+      "damping": 0.78,
+      "scaleOnActive": 0.985
+    },
+    "interaction-motion.transition.flip-transition": {
+      "durationMs": 420,
+      "staggerMs": 36,
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "scaleTransform": true
+    },
+    "interaction-motion.scroll.scroll-reveal": {
+      "parallaxDepth": 0.22,
+      "distance": 26,
+      "revealThreshold": 0.16,
+      "smoothing": 0.18
+    },
+    "interaction-motion.text.text-scramble": {
+      "mode": "scramble",
+      "durationMs": 680,
+      "speedMs": 34,
+      "charset": "alphanumeric",
+      "loop": false
+    },
+    "interaction-motion.lighting.pointer-glow": {
+      "color": "#ff9e12",
+      "radius": 210,
+      "intensity": 0.22,
+      "spread": 72,
+      "followSpeed": 0.28,
+      "blendMode": "normal"
+    },
+    "interaction-motion.lighting.border-beam": {
+      "color": "#ff9e12",
+      "secondaryColor": "#ffe2ad",
+      "durationMs": 3800,
+      "beamLength": 72,
+      "borderWidth": 2,
+      "glowSpread": 10,
+      "direction": "cw",
+      "opacity": 0.88
+    },
+    "interaction-motion.lighting.laser-glow": {
+      "durationMs": 620,
+      "skewDeg": -16,
+      "bandWidthPercent": 50,
+      "highlightColor": "rgba(255, 248, 235, 0.72)",
+      "opacity": 0.76
+    },
+    "interaction-motion.lighting.scan-light": {
+      "direction": "vertical",
+      "durationMs": 3200,
+      "beamSize": 1.5,
+      "opacity": 0.82,
+      "insetPercent": 8,
+      "lineColor": "#ff9e12",
+      "glowColor": "rgba(255, 158, 18, 0.45)",
+      "loop": true
+    },
+    "interaction-motion.material.liquid-refraction": {
+      "refractionStrength": 14,
+      "frequency": 0.016,
+      "speed": 1.1,
+      "followSpeed": 0.18,
+      "causticOpacity": 0.24
+    },
+    "interaction-motion.particle.particle-burst": {
+      "mode": "burst",
+      "count": 22,
+      "size": 3.5,
+      "color": "#ff9e12",
+      "speed": 3.4,
+      "lifetimeMs": 720,
+      "gravity": 0.08
+    },
+    "interaction-motion.spatial.tilt-3d": {
+      "perspective": 960,
+      "maxTilt": 8,
+      "scale": 1.015,
+      "followSpeed": 0.2,
+      "glareOpacity": 0.2,
+      "depthOffset": 18
+    }
+  }
+}

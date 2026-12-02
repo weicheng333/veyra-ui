@@ -1,0 +1,70 @@
+{
+  "name": "@veyra-ui/theme-soft-relief",
+  "version": "0.4.0",
+  "description": "Veyra UI Soft Relief theme Vue 3 / Element Plus components with built-in Lumen motion, warm tactile surfaces, and dual-mode tokens.",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "tokens/",
+    "css/",
+    "adapters/",
+    "src/",
+    "components/",
+    "theme-manifest.json",
+    "theme-extension-plan.json",
+    "classification-trace.json",
+    "capabilities.config.json",
+    "dist/components/",
+    "dist/capabilities.mjs",
+    "dist/capabilities.d.mts",
+    "dist/capabilities.css",
+    "dist/capabilities-manifest.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/components/index.d.ts",
+      "default": "./dist/components/index.js"
+    },
+    "./css": "./css/index.css",
+    "./css/light": "./css/palettes/light.css",
+    "./css/dark": "./css/palettes/dark.css",
+    "./components": "./adapters/element-plus/index.css",
+    "./engine": {
+      "types": "./src/lumen-engine.d.mts",
+      "default": "./src/lumen-engine.mjs"
+    },
+    "./tokens": "./tokens/theme.tokens.json",
+    "./manifest": "./theme-manifest.json",
+    "./extension-plan": "./theme-extension-plan.json",
+    "./capabilities": {
+      "types": "./dist/capabilities.d.mts",
+      "default": "./dist/capabilities.mjs"
+    },
+    "./capabilities/css": "./dist/capabilities.css",
+    "./capabilities/manifest": "./dist/capabilities-manifest.json",
+    "./coverage": "./components/coverage.json"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "prepack": "node ../../scripts/build-theme-capabilities.mjs && pnpm build"
+  },
+  "dependencies": {
+    "@veyra-ui/core": "workspace:*",
+    "@veyra-ui/effects": "workspace:^"
+  },
+  "peerDependencies": {
+    "element-plus": ">=2.8.0 <3",
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "element-plus": "2.14.7",
+    "typescript": "~5.7.3",
+    "vue": "^3.5.13"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

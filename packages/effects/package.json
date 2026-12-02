@@ -1,0 +1,135 @@
+{
+  "name": "@veyra-ui/effects",
+  "version": "0.4.0",
+  "type": "module",
+  "description": "Framework-agnostic, tree-shakeable interaction, motion, physics, and lighting effects for Veyra UI or standalone web apps.",
+  "license": "MIT",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src/",
+    "registry.json",
+    "schemas/",
+    "README.md"
+  ],
+  "types": "./src/index.d.mts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "import": "./src/index.mjs"
+    },
+    "./css": "./src/index.css",
+    "./registry": "./registry.json",
+    "./schema": "./schemas/capability-registry.schema.json",
+    "./utils": "./src/registry-utils.mjs",
+    "./composition-check": "./src/composition-check.mjs",
+    "./pointer-track": {
+      "types": "./src/index.d.mts",
+      "import": "./src/pointer-track.mjs"
+    },
+    "./edge-snap-drag": {
+      "types": "./src/index.d.mts",
+      "import": "./src/edge-snap-drag.mjs"
+    },
+    "./edge-snap-drag.css": "./src/edge-snap-drag.css",
+    "./drag-sort": {
+      "types": "./src/index.d.mts",
+      "import": "./src/drag-sort.mjs"
+    },
+    "./drag-sort.css": "./src/drag-sort.css",
+    "./stagger-motion": {
+      "types": "./src/index.d.mts",
+      "import": "./src/stagger-motion.mjs"
+    },
+    "./stagger-motion.css": "./src/stagger-motion.css",
+    "./press-ripple": {
+      "types": "./src/index.d.mts",
+      "import": "./src/press-ripple.mjs"
+    },
+    "./press-ripple.css": "./src/press-ripple.css",
+    "./goo-indicator": {
+      "types": "./src/index.d.mts",
+      "import": "./src/goo-indicator.mjs"
+    },
+    "./goo-indicator.css": "./src/goo-indicator.css",
+    "./magnetic": {
+      "types": "./src/index.d.mts",
+      "import": "./src/magnetic.mjs"
+    },
+    "./magnetic.css": "./src/magnetic.css",
+    "./spring": {
+      "types": "./src/index.d.mts",
+      "import": "./src/spring.mjs"
+    },
+    "./spring.css": "./src/spring.css",
+    "./flip-transition": {
+      "types": "./src/index.d.mts",
+      "import": "./src/flip-transition.mjs"
+    },
+    "./flip-transition.css": "./src/flip-transition.css",
+    "./scroll-reveal": {
+      "types": "./src/index.d.mts",
+      "import": "./src/scroll-reveal.mjs"
+    },
+    "./scroll-reveal.css": "./src/scroll-reveal.css",
+    "./text-scramble": {
+      "types": "./src/index.d.mts",
+      "import": "./src/text-scramble.mjs"
+    },
+    "./text-scramble.css": "./src/text-scramble.css",
+    "./pointer-glow": {
+      "types": "./src/index.d.mts",
+      "import": "./src/pointer-glow.mjs"
+    },
+    "./pointer-glow.css": "./src/pointer-glow.css",
+    "./lumen-rim": {
+      "types": "./src/index.d.mts",
+      "import": "./src/lumen-rim.mjs"
+    },
+    "./lumen-rim.css": "./src/lumen-rim.css",
+    "./border-beam": {
+      "types": "./src/index.d.mts",
+      "import": "./src/border-beam.mjs"
+    },
+    "./border-beam.css": "./src/border-beam.css",
+    "./scan-light": {
+      "types": "./src/index.d.mts",
+      "import": "./src/scan-light.mjs"
+    },
+    "./scan-light.css": "./src/scan-light.css",
+    "./laser-glow": {
+      "types": "./src/index.d.mts",
+      "import": "./src/laser-glow.mjs"
+    },
+    "./laser-glow.css": "./src/laser-glow.css",
+    "./liquid-refraction": {
+      "types": "./src/index.d.mts",
+      "import": "./src/liquid-refraction.mjs"
+    },
+    "./liquid-refraction.css": "./src/liquid-refraction.css",
+    "./particle-burst": {
+      "types": "./src/index.d.mts",
+      "import": "./src/particle-burst.mjs"
+    },
+    "./particle-burst.css": "./src/particle-burst.css",
+    "./tilt-3d": {
+      "types": "./src/index.d.mts",
+      "import": "./src/tilt-3d.mjs"
+    },
+    "./tilt-3d.css": "./src/tilt-3d.css",
+    "./marquee": {
+      "types": "./src/index.d.mts",
+      "import": "./src/marquee.mjs"
+    },
+    "./marquee.css": "./src/marquee.css",
+    "./shelf-scroll": {
+      "types": "./src/index.d.mts",
+      "import": "./src/shelf-scroll.mjs"
+    },
+    "./shelf-scroll.css": "./src/shelf-scroll.css"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

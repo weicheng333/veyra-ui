@@ -9,10 +9,10 @@
    The gradient replaces ONLY the flat-surface layer of the approved V5
    seven-layer stack. Layer order, diagonal lighting (top-left / bottom-right
    light, top-right / bottom-left dark), the inner rim and the no-blur rule are
-   unchanged. Apply `.fg-palette--polar-lavender` or `data-palette="polar-lavender"`
+   unchanged. Apply `.veyra-flat-glass[data-theme="polar-lavender"]`
    to <html>, a container, or a single material element. */
-.fg-palette--polar-lavender,
-[data-palette="polar-lavender"] {
+html[data-veyra-theme="flat-glass"][data-theme="polar-lavender"],
+.veyra-flat-glass[data-theme="polar-lavender"] {
   color-scheme: light;
   /* ── Signature gradient ────────────────────────────────────────── */
   --fg-surface-angle: 110deg;

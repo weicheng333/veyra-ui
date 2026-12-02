@@ -5,8 +5,8 @@
    list is intentional: a nested scope must reset geometry, shadows, accents,
    surfaces and third-party hooks so nothing leaks in from the outer palette.
    Both rose.css and polar-lavender.css import this file. */
-[data-palette="smoked"],
-.fg-palette--smoked {
+html[data-veyra-theme="flat-glass"][data-theme="smoked"],
+.veyra-flat-glass[data-theme="smoked"] {
   --fg-canvas: #171719;
   --fg-surface-base: #29292e;
   --fg-surface-mid: #2b2b30;

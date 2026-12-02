@@ -3,6 +3,25 @@
   "themeId": "flat-glass",
   "capabilities": [
     {
+      "id": "interaction-motion.micro.goo-indicator",
+      "designSource": "reconstructed",
+      "params": {
+        "color": "var(--fg-accent-light-3, #f89155)",
+        "gooBlur": 6,
+        "leadMs": 280,
+        "tailMs": 360,
+        "stretch": 75,
+        "squash": 3,
+        "padX": 14,
+        "surfaceClass": "fg-glass",
+        "borderColor": "var(--fg-surface-border, rgba(255, 255, 255, 0.09))"
+      },
+      "carriers": [
+        "Navigation"
+      ],
+      "notes": "Rubber Segment stretches and rebounds while retaining the existing Flat Glass surface class and palette."
+    },
+    {
       "id": "interaction-motion.lighting.scan-light",
       "designSource": "reconstructed",
       "params": {
@@ -12,7 +31,11 @@
         "lineColor": "var(--fg-scan-line, rgba(233, 167, 124, 0.7))",
         "glowColor": "var(--fg-scan-glow, rgba(233, 167, 124, 0.5))"
       },
-      "carriers": ["Card", "DeviceStatusBlock", "PaymentCard"],
+      "carriers": [
+        "Card",
+        "DeviceStatusBlock",
+        "PaymentCard"
+      ],
       "notes": "Preserves exact V5 3.4s palette-driven scan sweep."
     },
     {
@@ -24,7 +47,11 @@
         "bandWidthPercent": 45,
         "highlightColor": "rgba(255, 255, 255, 0.68)"
       },
-      "carriers": ["Card", "Button", "Panel"],
+      "carriers": [
+        "Card",
+        "Button",
+        "Panel"
+      ],
       "notes": "Preserves exact V5 0.55s -18deg white hover/focus laser sheen."
     },
     {
@@ -38,7 +65,10 @@
         "damping": 0.82,
         "scaleOnActive": 0.985
       },
-      "carriers": ["Button", "Icon"],
+      "carriers": [
+        "Button",
+        "Icon"
+      ],
       "notes": "Restrained Dark Minimalism magnetic pull: 16px range, tight 4px cap and quick damping."
     },
     {
@@ -52,8 +82,121 @@
         "color": "#e7e7e9",
         "blendMode": "normal"
       },
-      "carriers": ["Card", "Container"],
+      "carriers": [
+        "Card"
+      ],
       "notes": "Subtle neutral smoked specular halo without breaking V5 no-blur rule."
     }
-  ]
+  ],
+  "adaptedPresets": {
+    "interaction-motion.behavior.pointer-track": {
+      "throttleRaf": true,
+      "resetOnLeave": true
+    },
+    "interaction-motion.behavior.edge-snap-drag": {
+      "axis": "both",
+      "snapThreshold": 56,
+      "edgePadding": 12,
+      "returnDurationMs": 320,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "interaction-motion.pattern.drag-sort": {
+      "durationMs": 220,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "ghostOpacity": 0.38,
+      "elevationScale": 1.02
+    },
+    "interaction-motion.basic.stagger-motion": {
+      "effect": "translate-y",
+      "distance": 12,
+      "durationMs": 340,
+      "staggerMs": 40,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "interaction-motion.micro.press-ripple": {
+      "color": "#f89155",
+      "opacity": 0.22,
+      "durationMs": 380,
+      "pressScale": 0.975,
+      "reboundScale": 1.01,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)"
+    },
+    "interaction-motion.physics.spring": {
+      "mass": 1,
+      "stiffness": 310,
+      "damping": 14,
+      "initialVelocity": 560,
+      "travelDistance": 68
+    },
+    "interaction-motion.transition.flip-transition": {
+      "durationMs": 340,
+      "staggerMs": 28,
+      "easing": "cubic-bezier(0.2, 0, 0, 1)",
+      "scaleTransform": true
+    },
+    "interaction-motion.scroll.scroll-reveal": {
+      "parallaxDepth": 0.16,
+      "distance": 20,
+      "revealThreshold": 0.15,
+      "smoothing": 0.22
+    },
+    "interaction-motion.text.text-scramble": {
+      "mode": "scramble",
+      "durationMs": 560,
+      "speedMs": 28,
+      "charset": "alphanumeric",
+      "loop": false
+    },
+    "interaction-motion.lighting.lumen-rim": {
+      "glowColor": "#f56a1c",
+      "intensity": 0.84,
+      "span": 0.18,
+      "haloScale": 0.44,
+      "wash": 0.46,
+      "restGlow": 0.22,
+      "stiffness": 175,
+      "damping": 23,
+      "clickFlash": true
+    },
+    "interaction-motion.lighting.border-beam": {
+      "color": "#f56a1c",
+      "secondaryColor": "#fab18a",
+      "durationMs": 3600,
+      "beamLength": 68,
+      "borderWidth": 1.5,
+      "glowSpread": 8,
+      "direction": "cw",
+      "opacity": 0.86
+    },
+    "interaction-motion.particle.particle-burst": {
+      "mode": "burst",
+      "count": 18,
+      "size": 3,
+      "color": "#f89155",
+      "speed": 3.2,
+      "lifetimeMs": 660,
+      "gravity": 0.06
+    },
+    "interaction-motion.spatial.tilt-3d": {
+      "perspective": 1050,
+      "maxTilt": 6,
+      "scale": 1.01,
+      "followSpeed": 0.22,
+      "glareOpacity": 0.16,
+      "depthOffset": 14
+    },
+    "interaction-motion.basic.marquee": {
+      "durationSec": 30,
+      "direction": "left",
+      "gap": 12,
+      "edgeFadePercent": 10,
+      "pauseOnHover": true
+    },
+    "interaction-motion.behavior.shelf-scroll": {
+      "stepRatio": 0.8,
+      "snapAlign": "start",
+      "gap": 14,
+      "wheelHorizontal": true
+    }
+  }
 }

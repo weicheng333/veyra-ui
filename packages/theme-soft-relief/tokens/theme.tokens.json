@@ -1,0 +1,153 @@
+{
+  "$schema": "../theme-flat-glass/schemas/theme.tokens.schema.json",
+  "meta": {
+    "name": "Soft Relief",
+    "aliases": ["Soft Relief"],
+    "id": "soft-relief",
+    "version": "0.1.0",
+    "status": "stage-1-import",
+    "source": "Imported from the Margin theme source bundle.",
+    "description": "A tactile dual-mode theme pairing warm porcelain soft-embossed light surfaces with translucent dark raised surfaces, recessed wells, frosted glass, and physical amber/indigo contour rim lighting."
+  },
+  "themeDesign": {
+    "primaryLanguage": {
+      "name": "Porcelain Soft-Embossed & Translucent Raised",
+      "role": "Pairs warm stone-porcelain sculpted surfaces in light mode with dark translucent elevated surfaces in dark mode."
+    },
+    "secondaryLanguages": [
+      {
+        "name": "Physical Rim Lighting",
+        "role": "Uses warm amber (255 158 18) in light mode and cool indigo-violet (108 120 255) in dark mode for contour rim highlights."
+      }
+    ],
+    "depthTreatment": {
+      "name": "Sculpted Raised vs Recessed Relief",
+      "role": "Separates interactive triggers (.mg-soft-raised) from pressed-in input/switch wells (.mg-recessed) and frosted overlays (.mg-frosted)."
+    },
+    "signatureFeatures": [
+      "Dual light/dark peer palettes (data-palette=\"light\" | \"dark\") with warm amber and cool indigo physical rim lighting",
+      "Four distinct static material roles: Soft/Raised Embossed, Recessed Well, Frosted Glass, and Solid Panel",
+      "Second-order damped spring physics and pointer-following contour edge highlight via @veyra-ui/effects"
+    ],
+    "surfaceAppearances": {
+      "embossed-raised": "Soft / Raised Embossed",
+      "embossed-recessed": "Recessed Well",
+      "glass": "Frosted Glass",
+      "flat": "Solid Panel"
+    },
+    "compositionRules": [
+      "Use Soft / Raised Embossed (.mg-soft-raised) for interactive buttons, filters, and primary cards.",
+      "Use Recessed Well (.mg-recessed) for search inputs, segmented tracks, and switch wells.",
+      "Use Solid Panel (.mg-panel) for dense dialog bodies and nested content containers."
+    ],
+    "discouragedCombinations": [
+      "Stacking nested Frosted Glass backdrop-filter shells inside another Frosted Glass container",
+      "Applying contour lumen-rim on recessed well inputs that already carry focus-within rim glow"
+    ],
+    "dependencies": {
+      "foundations": ["color", "typography", "icon", "spacing", "sizing", "radius", "border"],
+      "styleMaterials": ["soft-raised", "recessed", "frosted", "panel"],
+      "interactionMotion": ["lumen-rim", "spring", "press-ripple", "pointer-track", "marquee", "shelf-scroll"]
+    },
+    "materialApplicationPolicy": {
+      "page-background": {
+        "defaultAppearance": "flat",
+        "availableAppearances": ["flat"],
+        "guidance": "Warm stone radial canvas in light mode; obsidian slate radial canvas in dark mode."
+      },
+      "navigation": {
+        "defaultAppearance": "glass",
+        "availableAppearances": ["glass", "flat"],
+        "guidance": "Sticky frosted glass masthead with 18px blur and subtle bottom hairline."
+      },
+      "form-controls": {
+        "defaultAppearance": "embossed-recessed",
+        "availableAppearances": ["embossed-recessed", "flat"],
+        "guidance": "Recessed well inputs preserve crisp caret visibility and focused rim glow."
+      },
+      "content-cards": {
+        "defaultAppearance": "embossed-raised",
+        "availableAppearances": ["embossed-raised", "flat"],
+        "guidance": "Sculpted soft-raised surfaces lift cleanly from the canvas."
+      },
+      "floating-panels": {
+        "defaultAppearance": "flat",
+        "availableAppearances": ["flat", "glass"],
+        "guidance": "High-legibility solid panel (.mg-panel) with top specular hairline."
+      },
+      "dialog": {
+        "defaultAppearance": "flat",
+        "availableAppearances": ["flat"],
+        "guidance": "Solid panel modal body over dimmed blurred backdrop."
+      },
+      "brand-showcase": {
+        "defaultAppearance": "embossed-raised",
+        "availableAppearances": ["embossed-raised", "glass"],
+        "guidance": "Combines soft-raised cards with warm/cool physical contour highlights."
+      }
+    }
+  },
+  "designIntent": {
+    "surface": "Warm porcelain soft-embossed light surface and dark translucent raised surface.",
+    "edge": "Crisp top specular lip paired with warm amber / cool indigo contour rim glow.",
+    "depth": "Dual-polarity sculpted relief: raised buttons/cards vs recessed input/switch wells.",
+    "backdropBlur": "18px blur with saturate(1.2) reserved exclusively for frosted glass overlays."
+  },
+  "palette": {
+    "canvas": "#e3e0db",
+    "surfaceBase": "#f3f0ec",
+    "surfaceSolid": "#ece9e5",
+    "textPrimary": "#3a3531",
+    "textSecondary": "#675e56",
+    "accentPrimary": "#9a5a00"
+  },
+  "surfaceLayers": [
+    {
+      "name": "porcelain-soft-raised",
+      "kind": "linear-gradient",
+      "geometry": { "angle": "175deg" },
+      "stops": [
+        { "position": "0%", "color": "#f3f0ec" },
+        { "position": "100%", "color": "#e7e3de" }
+      ],
+      "clip": "padding-box"
+    }
+  ],
+  "edgeLayers": [
+    {
+      "name": "lumen-top-lip",
+      "kind": "linear-gradient",
+      "geometry": { "angle": "180deg" },
+      "stops": [
+        { "position": "0%", "color": "rgba(255, 255, 255, 0.95)" },
+        { "position": "100%", "color": "rgba(70, 58, 45, 0.15)" }
+      ],
+      "clip": "border-box"
+    }
+  ],
+  "innerRim": {
+    "inset": "1px",
+    "borderWidth": "1px",
+    "borderColor": "rgba(255, 255, 255, 0.95)"
+  },
+  "shadows": [
+    { "name": "raised-outer", "value": "0 8px 18px rgba(70, 58, 45, 0.18), 0 1px 3px rgba(70, 58, 45, 0.14)" },
+    { "name": "well-inset", "value": "inset 0 2.5px 6px rgba(80, 68, 55, 0.2), inset 0 -2px 3px rgba(255, 255, 255, 0.95)" }
+  ],
+  "geometryDefaults": {
+    "borderWidth": "1px",
+    "shapeRoles": {
+      "compact": { "radius": "11px", "status": "reference" },
+      "standard": { "radius": "14px", "status": "reference" },
+      "card": { "radius": "22px", "status": "reference" },
+      "pill": { "radius": "999px", "status": "reference" }
+    }
+  },
+  "states": {
+    "default": { "status": "reference", "description": "Sculpted soft-raised surface with top highlight lip." },
+    "hover": { "status": "reference", "description": "Brighter raised gradient with pointer-following contour rim highlight." },
+    "focus": { "status": "reference", "description": "2px physical rim outline in amber (light) or indigo (dark)." },
+    "pressed": { "status": "reference", "description": "Subtle 0.985 scale tactile compression." },
+    "disabled": { "status": "reference", "description": "50% opacity with non-interactive cursor." }
+  }
+}

@@ -1,0 +1,4954 @@
+{
+  "$schema": "./schemas/capability-registry.schema.json",
+  "schemaVersion": "2.0.0",
+  "taxonomyAuthority": "veyra-ui",
+  "capabilities": [
+    {
+      "id": "interaction-motion.behavior.pointer-track",
+      "category": "interaction-motion",
+      "subcategoryId": "interaction-behavior",
+      "subcategory": {
+        "zh": "指针与拖拽手势",
+        "en": "Pointer & Drag Gestures"
+      },
+      "name": {
+        "zh": "指针坐标跟踪",
+        "en": "Pointer Coordinate Tracking"
+      },
+      "description": {
+        "zh": "监听宿主元素内的指针坐标并输出局部像素与归一化 [-1, 1] 坐标，作为磁吸、表面聚光、边缘高光、液态折射与 3D 倾斜的共享交互原语。",
+        "en": "Tracks local and normalized [-1, 1] pointer coordinates inside a host element as the shared input primitive for magnetic, spotlight, edge highlight, refraction, and 3D tilt engines."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "卡片、按钮及交互容器的实时坐标感知与事件节流底层。",
+        "en": "Real-time pointer coordinate sensing and rAF throttling foundation for interactive surfaces."
+      },
+      "version": "1.1.0",
+      "entrypoints": {
+        "js": "./src/pointer-track.mjs"
+      },
+      "triggers": [
+        "pointer",
+        "hover"
+      ],
+      "motionModel": "pointer-mapped",
+      "parameterContract": {
+        "throttleRaf": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "rAF 帧同步节流",
+            "en": "rAF Frame Throttling"
+          },
+          "default": true,
+          "description": {
+            "zh": "将高频 pointermove 事件合并到每帧一次回调，避免重复触发重排。",
+            "en": "Coalesce high-frequency pointermove events into one requestAnimationFrame tick."
+          },
+          "group": "trigger",
+          "order": 10
+        },
+        "resetOnLeave": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "离场自动归零",
+            "en": "Reset on Pointer Leave"
+          },
+          "default": true,
+          "description": {
+            "zh": "指针离开载体边界时将归一化坐标归零并派发离场状态。",
+            "en": "Reset normalized coordinates to zero and dispatch leave state on exit."
+          },
+          "group": "trigger",
+          "order": 20
+        }
+      },
+      "presets": [
+        {
+          "id": "raf-balanced",
+          "name": {
+            "zh": "标准帧同步",
+            "en": "rAF Balanced"
+          },
+          "description": {
+            "zh": "每帧最多采样一次并在离场时平滑归零。",
+            "en": "Frame-synced sampling with automatic leave reset."
+          },
+          "params": {
+            "throttleRaf": true,
+            "resetOnLeave": true
+          }
+        },
+        {
+          "id": "immediate-raw",
+          "name": {
+            "zh": "高频直出",
+            "en": "Immediate Raw"
+          },
+          "description": {
+            "zh": "关闭 rAF 节流，用于低延迟笔迹或调试观测。",
+            "en": "Direct event delivery without rAF coalescing."
+          },
+          "params": {
+            "throttleRaf": false,
+            "resetOnLeave": true
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Card",
+        "Button"
+      ],
+      "dependencies": [],
+      "usedByThemes": [
+        "flat-glass",
+        "soft-relief"
+      ],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Continues reporting pointer state while downstream motion engines short-circuit animations.",
+        "touchDevice": "Falls back cleanly to tap/pointerdown coordinates without sticky hover state.",
+        "noJs": "No-op; carrier remains fully functional without JavaScript."
+      },
+      "lifecycle": {
+        "attachApi": "attachPointerTrack(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "调用返回的 detach() 注销全部 pointer 监听并取消挂起的 requestAnimationFrame。",
+          "en": "Call the returned detach() function to remove all pointer listeners and cancel pending rAF ticks."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.behavior.edge-snap-drag",
+      "category": "interaction-motion",
+      "subcategoryId": "interaction-behavior",
+      "subcategory": {
+        "zh": "指针与拖拽手势",
+        "en": "Pointer & Drag Gestures"
+      },
+      "name": {
+        "zh": "拖拽与边缘吸附",
+        "en": "Draggable Edge Snap"
+      },
+      "description": {
+        "zh": "在容器边界内自由拖拽悬浮控件，松手时若进入边缘吸附阈值则按缓动曲线自动吸附至最近容器边缘，适合悬浮工具条与画中画浮窗。",
+        "en": "Constrains pointer dragging within a container and magnetically snaps the floating handle to the nearest boundary edge when released within threshold."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "悬浮快捷操作球、画中画窗口、可停靠调试工具条。",
+        "en": "Floating action dock, picture-in-picture panels, and dockable toolbars."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/edge-snap-drag.mjs",
+        "css": "./src/edge-snap-drag.css"
+      },
+      "triggers": [
+        "pointer",
+        "gesture"
+      ],
+      "motionModel": "pointer-mapped",
+      "parameterContract": {
+        "axis": {
+          "type": "string",
+          "control": "segmented",
+          "label": {
+            "zh": "拖拽轴向",
+            "en": "Drag Axis"
+          },
+          "default": "both",
+          "enum": [
+            "both",
+            "x",
+            "y"
+          ],
+          "enumLabels": {
+            "both": {
+              "zh": "双轴自由",
+              "en": "Both Axes"
+            },
+            "x": {
+              "zh": "仅水平",
+              "en": "Horizontal"
+            },
+            "y": {
+              "zh": "仅垂直",
+              "en": "Vertical"
+            }
+          },
+          "description": {
+            "zh": "限制拖拽移动的自由度。",
+            "en": "Restrict drag freedom to both axes, X-only, or Y-only."
+          },
+          "group": "motion",
+          "order": 10
+        },
+        "snapThreshold": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "吸附阈值",
+            "en": "Snap Threshold"
+          },
+          "default": 44,
+          "unit": "px",
+          "min": 8,
+          "max": 120,
+          "step": 2,
+          "description": {
+            "zh": "松手时距离容器边界小于该值即自动吸附贴边。",
+            "en": "Distance from container edge that triggers automatic edge docking on release."
+          },
+          "group": "spatial",
+          "order": 20
+        },
+        "edgePadding": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "安全边距",
+            "en": "Edge Padding"
+          },
+          "default": 12,
+          "unit": "px",
+          "min": 0,
+          "max": 36,
+          "step": 2,
+          "description": {
+            "zh": "贴边停靠时与容器内壁保持的安全间距。",
+            "en": "Inner clearance preserved when docked against container edges."
+          },
+          "group": "spatial",
+          "order": 30
+        },
+        "returnDurationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "吸附时长",
+            "en": "Snap Duration"
+          },
+          "default": 280,
+          "unit": "ms",
+          "min": 100,
+          "max": 700,
+          "step": 20,
+          "description": {
+            "zh": "松手后吸附回弹至边缘的过渡时间。",
+            "en": "Duration of the docking settle transition after pointer release."
+          },
+          "group": "timing",
+          "order": 40
+        },
+        "easing": {
+          "type": "string",
+          "control": "easing",
+          "label": {
+            "zh": "吸附缓动曲线",
+            "en": "Snap Easing Curve"
+          },
+          "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "description": {
+            "zh": "控制吸附贴边时的减速与过冲节奏。",
+            "en": "Cubic-bezier timing curve governing edge docking settle."
+          },
+          "group": "timing",
+          "order": 50
+        }
+      },
+      "presets": [
+        {
+          "id": "restrained-dock",
+          "name": {
+            "zh": "克制停靠",
+            "en": "Restrained Dock"
+          },
+          "description": {
+            "zh": "较小吸附区与利落减速，无多余回弹。",
+            "en": "Tight snap threshold and crisp deceleration without overshoot."
+          },
+          "params": {
+            "axis": "both",
+            "snapThreshold": 28,
+            "edgePadding": 12,
+            "returnDurationMs": 220,
+            "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+          }
+        },
+        {
+          "id": "elastic-magnet",
+          "name": {
+            "zh": "弹性磁贴",
+            "en": "Elastic Magnet"
+          },
+          "description": {
+            "zh": "宽阈值强吸附，带有轻微弹性过冲。",
+            "en": "Wide snap zone with tactile overshoot curve."
+          },
+          "params": {
+            "axis": "both",
+            "snapThreshold": 68,
+            "edgePadding": 16,
+            "returnDurationMs": 380,
+            "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+          }
+        },
+        {
+          "id": "horizontal-rail",
+          "name": {
+            "zh": "水平导轨",
+            "en": "Horizontal Rail"
+          },
+          "description": {
+            "zh": "锁定水平方向拖动并吸附左右两端。",
+            "en": "Horizontal-only rail snapping to left or right boundary."
+          },
+          "params": {
+            "axis": "x",
+            "snapThreshold": 56,
+            "edgePadding": 10,
+            "returnDurationMs": 260,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Button",
+        "Card",
+        "Icon"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.physics.magnetic",
+          "kind": "transform-competition",
+          "condition": "When both attach to the same transform element",
+          "note": "Both engines write CSS transform; avoid stacking drag and magnetic pull on the same node."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Keeps direct dragging functional while setting snap transition to instant.",
+        "touchDevice": "Uses Pointer Events with touch-action: none and pointer capture for smooth mobile drag.",
+        "noJs": "Element remains statically positioned in normal layout flow."
+      },
+      "lifecycle": {
+        "attachApi": "attachEdgeSnapDrag(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "注销全部 pointer 监听并移除 --veyra-drag-* 样式变量。",
+          "en": "Removes pointer listeners and cleans up --veyra-drag-* CSS variables."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.pattern.drag-sort",
+      "category": "interaction-motion",
+      "subcategoryId": "interaction-pattern",
+      "subcategory": {
+        "zh": "组合交互流程",
+        "en": "Compound Interaction Flows"
+      },
+      "name": {
+        "zh": "拖拽排序",
+        "en": "Drag-to-Sort List"
+      },
+      "description": {
+        "zh": "支持指针拖拽与键盘方向键（↑/↓）的列表重排模式，在条目交换时通过 FLIP 位移补偿驱动相邻项平滑让位。",
+        "en": "Pointer and keyboard (ArrowUp/ArrowDown) list reordering pattern with smooth FLIP sibling displacement."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "任务优先级队列、仪表盘模块排序、导航菜单自定义。",
+        "en": "Priority task queues, dashboard module ordering, and custom navigation editors."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/drag-sort.mjs",
+        "css": "./src/drag-sort.css"
+      },
+      "triggers": [
+        "pointer",
+        "gesture",
+        "focus"
+      ],
+      "motionModel": "tween",
+      "parameterContract": {
+        "durationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "让位时长",
+            "en": "Reorder Duration"
+          },
+          "default": 260,
+          "unit": "ms",
+          "min": 100,
+          "max": 600,
+          "step": 20,
+          "description": {
+            "zh": "列表项交换位置时的补间时长。",
+            "en": "Duration of sibling displacement transitions during reorder."
+          },
+          "group": "timing",
+          "order": 10
+        },
+        "easing": {
+          "type": "string",
+          "control": "easing",
+          "label": {
+            "zh": "让位缓动",
+            "en": "Reorder Easing"
+          },
+          "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "description": {
+            "zh": "控制兄弟条目让位运动的加减速曲线。",
+            "en": "Cubic-bezier curve controlling sibling displacement."
+          },
+          "group": "timing",
+          "order": 20
+        },
+        "ghostOpacity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "占位透明度",
+            "en": "Ghost Opacity"
+          },
+          "default": 0.42,
+          "min": 0.15,
+          "max": 0.85,
+          "step": 0.05,
+          "description": {
+            "zh": "拖拽中源条目留下的视觉占位不透明度。",
+            "en": "Opacity of the dragged source slot while reordering."
+          },
+          "group": "visual",
+          "order": 30
+        },
+        "elevationScale": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "拾取缩放",
+            "en": "Pickup Scale"
+          },
+          "default": 1.03,
+          "min": 1,
+          "max": 1.08,
+          "step": 0.01,
+          "description": {
+            "zh": "拖拽激活态的微幅抬升缩放比例。",
+            "en": "Subtle scale uplift applied while dragging an item."
+          },
+          "group": "spatial",
+          "order": 40
+        }
+      },
+      "presets": [
+        {
+          "id": "crisp-reorder",
+          "name": {
+            "zh": "快速利落",
+            "en": "Crisp Reorder"
+          },
+          "description": {
+            "zh": "适合高密度工具栏与后台表格行的极速让位。",
+            "en": "Fast 180ms displacement tailored for dense productivity lists."
+          },
+          "params": {
+            "durationMs": 180,
+            "easing": "cubic-bezier(0.2, 0, 0, 1)",
+            "ghostOpacity": 0.45,
+            "elevationScale": 1.02
+          }
+        },
+        {
+          "id": "soft-glide",
+          "name": {
+            "zh": "柔和滑移",
+            "en": "Soft Glide"
+          },
+          "description": {
+            "zh": "更长缓出与轻柔占位，适合卡片看板排序。",
+            "en": "Smooth 340ms glide suited for visual kanban cards."
+          },
+          "params": {
+            "durationMs": 340,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "ghostOpacity": 0.35,
+            "elevationScale": 1.04
+          }
+        },
+        {
+          "id": "springy-swap",
+          "name": {
+            "zh": "弹性交换",
+            "en": "Springy Swap"
+          },
+          "description": {
+            "zh": "带轻度过冲的活泼重排手感。",
+            "en": "Playful overshoot settle when items swap slots."
+          },
+          "params": {
+            "durationMs": 380,
+            "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)",
+            "ghostOpacity": 0.3,
+            "elevationScale": 1.05
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "List"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Reordering remains fully operable via pointer and Arrow keys without displacement animations.",
+        "touchDevice": "Supports keyboard focus reorder and programmatic trigger fallback where HTML5 drag is unavailable.",
+        "noJs": "Static ordered list remains readable."
+      },
+      "lifecycle": {
+        "attachApi": "attachDragSort(container, options) => detach()",
+        "cleanupNote": {
+          "zh": "移除拖拽与键盘监听，恢复子项 draggable 属性与行内样式。",
+          "en": "Removes drag/keyboard listeners and cleans up draggable attributes and inline styles."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.basic.stagger-motion",
+      "category": "interaction-motion",
+      "subcategoryId": "basic-motion",
+      "subcategory": {
+        "zh": "基础动效",
+        "en": "Basic Motion"
+      },
+      "name": {
+        "zh": "基础位移缩放与交错入场",
+        "en": "Displacement, Scale & Stagger Primitives"
+      },
+      "description": {
+        "zh": "基于 Web Animations API 的基础运动原语，支持位移、缩放、微旋与淡入四种基础轨迹，并可自定义缓动曲线与逐项交错延迟。",
+        "en": "WAAPI-powered foundational motion primitives supporting translate, scale, rotate, and fade with configurable easing curves and stagger intervals."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "卡片网格首次呈现、抽屉菜单逐项展开、数据概览入场。",
+        "en": "Card grid entrance, drawer menu staggered reveals, and dashboard staging."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/stagger-motion.mjs",
+        "css": "./src/stagger-motion.css"
+      },
+      "triggers": [
+        "state",
+        "time"
+      ],
+      "motionModel": "tween",
+      "parameterContract": {
+        "effect": {
+          "type": "string",
+          "control": "segmented",
+          "label": {
+            "zh": "基础运动类型",
+            "en": "Motion Primitive"
+          },
+          "default": "translate-y",
+          "enum": [
+            "translate-y",
+            "scale",
+            "rotate",
+            "fade"
+          ],
+          "enumLabels": {
+            "translate-y": {
+              "zh": "位移浮现",
+              "en": "Slide Up"
+            },
+            "scale": {
+              "zh": "缩放展开",
+              "en": "Scale In"
+            },
+            "rotate": {
+              "zh": "微旋落位",
+              "en": "Rotate In"
+            },
+            "fade": {
+              "zh": "纯粹淡入",
+              "en": "Pure Fade"
+            }
+          },
+          "description": {
+            "zh": "选择基础几何变换轨迹。",
+            "en": "Choose the foundational transform primitive."
+          },
+          "group": "motion",
+          "order": 10
+        },
+        "distance": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "起始位移距离",
+            "en": "Initial Offset"
+          },
+          "default": 22,
+          "unit": "px",
+          "min": 4,
+          "max": 64,
+          "step": 2,
+          "description": {
+            "zh": "位移/微旋模式下元素入场前的纵向起始偏移。",
+            "en": "Vertical travel distance before settling into final layout."
+          },
+          "group": "spatial",
+          "order": 20
+        },
+        "durationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "单项时长",
+            "en": "Item Duration"
+          },
+          "default": 420,
+          "unit": "ms",
+          "min": 140,
+          "max": 1000,
+          "step": 20,
+          "description": {
+            "zh": "单个元素完成基础入场的动画时间。",
+            "en": "Animation duration per item."
+          },
+          "group": "timing",
+          "order": 30
+        },
+        "staggerMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "交错间隔",
+            "en": "Stagger Delay"
+          },
+          "default": 75,
+          "unit": "ms",
+          "min": 0,
+          "max": 200,
+          "step": 5,
+          "description": {
+            "zh": "相邻子项之间的启动时间差。",
+            "en": "Sequential start offset between adjacent items."
+          },
+          "group": "timing",
+          "order": 40
+        },
+        "easing": {
+          "type": "string",
+          "control": "easing",
+          "label": {
+            "zh": "缓动曲线",
+            "en": "Easing Curve"
+          },
+          "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "description": {
+            "zh": "支持标准预设或自定义四点贝塞尔曲线。",
+            "en": "Standard curve preset or custom cubic-bezier(x1, y1, x2, y2)."
+          },
+          "group": "timing",
+          "order": 50
+        }
+      },
+      "presets": [
+        {
+          "id": "restrained-fade-up",
+          "name": {
+            "zh": "克制浮现",
+            "en": "Restrained Rise"
+          },
+          "description": {
+            "zh": "短距离小交错，适合专业级数据台与暗色极简界面。",
+            "en": "Short 14px rise with tight 45ms stagger for restrained enterprise UI."
+          },
+          "params": {
+            "effect": "translate-y",
+            "distance": 14,
+            "durationMs": 320,
+            "staggerMs": 45,
+            "easing": "cubic-bezier(0.25, 1, 0.5, 1)"
+          }
+        },
+        {
+          "id": "elastic-scale-pop",
+          "name": {
+            "zh": "弹性缩放",
+            "en": "Elastic Scale"
+          },
+          "description": {
+            "zh": "带柔和过冲的逐项缩放呈现。",
+            "en": "Playful staggered scale pop with gentle overshoot."
+          },
+          "params": {
+            "effect": "scale",
+            "distance": 18,
+            "durationMs": 480,
+            "staggerMs": 85,
+            "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+          }
+        },
+        {
+          "id": "editorial-cadence",
+          "name": {
+            "zh": "柔和编排",
+            "en": "Editorial Cadence"
+          },
+          "description": {
+            "zh": "舒缓长时序与微旋落位，营造品牌展示节奏。",
+            "en": "Measured editorial pacing with subtle rotational settle."
+          },
+          "params": {
+            "effect": "rotate",
+            "distance": 32,
+            "durationMs": 640,
+            "staggerMs": 110,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)"
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "List"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Skips transform keyframes and reveals all items immediately at opacity 1.",
+        "touchDevice": "Runs identically on touch viewports with GPU-composited transforms.",
+        "noJs": "Items remain visible in static document flow."
+      },
+      "lifecycle": {
+        "attachApi": "attachStaggerMotion(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "取消全部活跃的 WAAPI 动画句柄并移除 data-veyra-stagger 标记。",
+          "en": "Cancels all active WAAPI animation instances and cleans up element attributes."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.micro.goo-indicator",
+      "category": "interaction-motion",
+      "subcategoryId": "micro-interaction",
+      "subcategory": {
+        "zh": "微交互动效",
+        "en": "Micro-interaction"
+      },
+      "name": {
+        "zh": "橡胶段",
+        "en": "Rubber Segment"
+      },
+      "description": {
+        "zh": "选中滑块跨段拉伸，落点轻微压缩后回弹；可选拖拽释放后吸附到最近或甩动目标。",
+        "en": "The active thumb stretches across segments, compresses slightly on landing, then relaxes. Optional dragging snaps to the nearest or projected slot."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "顶部导航栏、分段控制器、标签切换条等需要指示当前项的横向选项组。",
+        "en": "Top navigation, segmented controls and tab strips that need to show the current item."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/goo-indicator.mjs",
+        "css": "./src/goo-indicator.css"
+      },
+      "triggers": [
+        "state"
+      ],
+      "motionModel": "tween",
+      "parameterContract": {
+        "color": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "滑块颜色",
+            "en": "Thumb color"
+          },
+          "default": "#f89155",
+          "description": {
+            "zh": "橡胶滑块表面的色调。",
+            "en": "Tint of the rubber thumb."
+          },
+          "group": "visual",
+          "order": 10
+        },
+        "gooBlur": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "压缩系数（兼容）",
+            "en": "Compression multiplier (legacy)"
+          },
+          "default": 6,
+          "min": 2,
+          "max": 12,
+          "step": 0.5,
+          "description": {
+            "zh": "兼容旧预设，对落点压缩幅度施加系数。",
+            "en": "Legacy preset multiplier for the landing compression."
+          },
+          "group": "advanced",
+          "order": 20,
+          "advanced": true
+        },
+        "leadMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "主体位移时长",
+            "en": "Lead Duration"
+          },
+          "default": 500,
+          "unit": "ms",
+          "min": 200,
+          "max": 1000,
+          "step": 20,
+          "description": {
+            "zh": "胶囊主体移动到新位置的时间。",
+            "en": "Time for the pill surface to reach the new item."
+          },
+          "group": "timing",
+          "order": 30
+        },
+        "tailMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "拖尾时长",
+            "en": "Tail Duration"
+          },
+          "default": 750,
+          "unit": "ms",
+          "min": 300,
+          "max": 1400,
+          "step": 20,
+          "description": {
+            "zh": "滑块后缘收回到目标分段的时间。",
+            "en": "Time for the trailing edge to settle into the target segment."
+          },
+          "group": "timing",
+          "order": 40
+        },
+        "padX": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "水平外扩",
+            "en": "Horizontal Padding"
+          },
+          "default": 14,
+          "unit": "px",
+          "min": 0,
+          "max": 24,
+          "step": 1,
+          "description": {
+            "zh": "胶囊相对激活项两侧的外扩距离，不会超出宿主边界。",
+            "en": "How far the pill grows past the active item; clamped to the host box."
+          },
+          "group": "spatial",
+          "order": 50
+        },
+        "easing": {
+          "type": "string",
+          "control": "easing",
+          "label": {
+            "zh": "位移缓动",
+            "en": "Move Easing"
+          },
+          "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "description": {
+            "zh": "控制主体与拖尾的位移曲线。",
+            "en": "Easing curve for the surface and tail movement."
+          },
+          "group": "timing",
+          "order": 60
+        },
+        "surfaceClass": {
+          "type": "string",
+          "control": "text",
+          "label": {
+            "zh": "表面材质类名",
+            "en": "Surface Class"
+          },
+          "default": "",
+          "description": {
+            "zh": "由主题传入的胶囊表面材质类（如玻璃类），留空使用中性半透明表面。",
+            "en": "Theme-provided class for the pill surface (e.g. a glass material); empty uses a neutral translucent surface."
+          },
+          "group": "advanced",
+          "order": 70,
+          "advanced": true
+        },
+        "borderColor": {
+          "type": "string",
+          "control": "text",
+          "label": {
+            "zh": "胶囊边框色",
+            "en": "Surface Border"
+          },
+          "default": "",
+          "description": {
+            "zh": "覆盖胶囊表面边框颜色，留空沿用表面材质。",
+            "en": "Overrides the pill border color; empty keeps the surface material border."
+          },
+          "group": "advanced",
+          "order": 80,
+          "advanced": true
+        },
+        "stretch": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "拉伸",
+            "en": "Stretch"
+          },
+          "description": {
+            "zh": "控制跨段拉伸幅度，0 表示直接滑动。",
+            "en": "Controls how much of the origin-to-target span the thumb covers."
+          },
+          "default": 100,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "group": "motion",
+          "order": 98
+        },
+        "squash": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "落点压缩",
+            "en": "Landing squash"
+          },
+          "description": {
+            "zh": "控制滑块到位时后缘的压缩像素。",
+            "en": "Pixels to compress the trailing edge at landing."
+          },
+          "default": 3,
+          "min": 0,
+          "max": 12,
+          "step": 1,
+          "group": "motion",
+          "order": 99
+        },
+        "speed": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "动画速度",
+            "en": "Speed"
+          },
+          "description": {
+            "zh": "统一缩放各动画阶段的速度。",
+            "en": "Scales all phases together."
+          },
+          "default": 1,
+          "min": 0.25,
+          "max": 4,
+          "step": 0.25,
+          "group": "timing",
+          "order": 100
+        },
+        "glide": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "甩动滑行",
+            "en": "Flick glide"
+          },
+          "description": {
+            "zh": "控制松手后的惯性预测距离。",
+            "en": "Projected travel after a draggable thumb is released."
+          },
+          "default": 75,
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "group": "motion",
+          "order": 101
+        },
+        "draggable": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "允许拖拽",
+            "en": "Allow dragging"
+          },
+          "description": {
+            "zh": "允许抓住当前滑块拖动。独立接入时同时提供选中回调。",
+            "en": "Drag the active thumb. Supply a selection callback when integrating."
+          },
+          "default": true,
+          "group": "trigger",
+          "order": 10
+        }
+      },
+      "presets": [
+        {
+          "id": "subtle-glide",
+          "name": {
+            "zh": "轻弹",
+            "en": "Light rebound"
+          },
+          "description": {
+            "zh": "短距离拉伸，适合高频切换。",
+            "en": "Short stretch for frequent selection."
+          },
+          "params": {
+            "gooBlur": 4,
+            "leadMs": 360,
+            "tailMs": 520,
+            "stretch": 55,
+            "squash": 2,
+            "speed": 1.25
+          }
+        },
+        {
+          "id": "balanced-merge",
+          "name": {
+            "zh": "标准弹性",
+            "en": "Balanced rubber"
+          },
+          "description": {
+            "zh": "跨段拉伸并轻微压缩回弹。",
+            "en": "Full stretch and subtle landing compression."
+          },
+          "params": {
+            "gooBlur": 6,
+            "leadMs": 500,
+            "tailMs": 750,
+            "stretch": 100,
+            "squash": 3,
+            "speed": 1
+          }
+        },
+        {
+          "id": "viscous-stretch",
+          "name": {
+            "zh": "慢速拉伸",
+            "en": "Slow stretch"
+          },
+          "description": {
+            "zh": "慢速预设用于观察拉伸与回弹。",
+            "en": "Slower timing exposes each phase."
+          },
+          "params": {
+            "gooBlur": 9,
+            "leadMs": 560,
+            "tailMs": 920,
+            "stretch": 100,
+            "squash": 5,
+            "speed": 0.5
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Navigation"
+      ],
+      "dependencies": [],
+      "usedByThemes": [
+        "flat-glass"
+      ],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Skips stretch and squash and snaps directly to the selection.",
+        "touchDevice": "Tap selects; the opted-in thumb supports horizontal drag without blocking vertical scrolling.",
+        "noJs": "The host keeps its native active-item styling."
+      },
+      "lifecycle": {
+        "attachApi": "attachGooIndicator(container, options) => detach()",
+        "cleanupNote": {
+          "zh": "断开 MutationObserver / ResizeObserver 与 resize 监听，移除指示器节点与宿主标记。",
+          "en": "Disconnects the observers and resize listener and removes the indicator node and host marker."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.micro.press-ripple",
+      "category": "interaction-motion",
+      "subcategoryId": "micro-interaction",
+      "subcategory": {
+        "zh": "微交互动效",
+        "en": "Micro-interaction"
+      },
+      "name": {
+        "zh": "按压回弹与涟漪反馈",
+        "en": "Press Rebound & Ripple Feedback"
+      },
+      "description": {
+        "zh": "结合指针按压瞬间的缩放蓄力、释放过冲回弹与落点扩散涟漪，为按钮、图标及可操作卡片提供即时的触感确认。",
+        "en": "Combines tactile press-down compression, release overshoot rebound, and pointer-origin expanding ripple for instant action confirmation."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "主操作按钮、图标触发器、导航选项与可点击快捷卡片。",
+        "en": "Primary action buttons, icon triggers, navigation chips, and clickable cards."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/press-ripple.mjs",
+        "css": "./src/press-ripple.css"
+      },
+      "triggers": [
+        "pointer",
+        "state"
+      ],
+      "motionModel": "tween",
+      "parameterContract": {
+        "color": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "涟漪色值",
+            "en": "Ripple Color"
+          },
+          "default": "#f56a1c",
+          "description": {
+            "zh": "按压扩散波纹的核心色值。",
+            "en": "Core tint of the expanding press ripple."
+          },
+          "group": "visual",
+          "order": 10
+        },
+        "opacity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "涟漪不透明度",
+            "en": "Ripple Opacity"
+          },
+          "default": 0.34,
+          "min": 0.08,
+          "max": 0.75,
+          "step": 0.02,
+          "description": {
+            "zh": "涟漪初始可见强度。",
+            "en": "Starting visibility of the expanding wave."
+          },
+          "group": "visual",
+          "order": 20
+        },
+        "durationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "扩散时长",
+            "en": "Ripple Duration"
+          },
+          "default": 520,
+          "unit": "ms",
+          "min": 220,
+          "max": 1000,
+          "step": 20,
+          "description": {
+            "zh": "涟漪从点击点扩散并淡出的总时间。",
+            "en": "Total expansion and fade-out duration."
+          },
+          "group": "timing",
+          "order": 30
+        },
+        "pressScale": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "按压压缩比",
+            "en": "Press Scale"
+          },
+          "default": 0.96,
+          "min": 0.88,
+          "max": 0.99,
+          "step": 0.005,
+          "description": {
+            "zh": "指针按下期间载体的微幅收缩比例。",
+            "en": "Compression scale while pointer is held down."
+          },
+          "group": "spatial",
+          "order": 40
+        },
+        "reboundScale": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "回弹过冲比",
+            "en": "Rebound Scale"
+          },
+          "default": 1.02,
+          "min": 1,
+          "max": 1.08,
+          "step": 0.005,
+          "description": {
+            "zh": "松手瞬间向上微弹的峰值比例。",
+            "en": "Overshoot peak scale on pointer release."
+          },
+          "group": "spatial",
+          "order": 50
+        },
+        "easing": {
+          "type": "string",
+          "control": "easing",
+          "label": {
+            "zh": "反馈缓动",
+            "en": "Feedback Easing"
+          },
+          "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "description": {
+            "zh": "控制涟漪扩散与按压回弹的节奏曲线。",
+            "en": "Easing curve for ripple expansion and release rebound."
+          },
+          "group": "timing",
+          "order": 60
+        }
+      },
+      "presets": [
+        {
+          "id": "subtle-tap",
+          "name": {
+            "zh": "克制轻触",
+            "en": "Subtle Tap"
+          },
+          "description": {
+            "zh": "微幅 0.985 压缩与收敛涟漪，适合桌面高频按钮。",
+            "en": "Gentle 0.985 compression and low-opacity ripple."
+          },
+          "params": {
+            "opacity": 0.2,
+            "durationMs": 340,
+            "pressScale": 0.985,
+            "reboundScale": 1.01,
+            "easing": "cubic-bezier(0.3, 0.7, 0.3, 1)"
+          }
+        },
+        {
+          "id": "balanced-ripple",
+          "name": {
+            "zh": "标准按压",
+            "en": "Balanced Press"
+          },
+          "description": {
+            "zh": "清晰的触感下沉与扩散速率。",
+            "en": "Balanced press sink and crisp radial expansion."
+          },
+          "params": {
+            "opacity": 0.32,
+            "durationMs": 480,
+            "pressScale": 0.96,
+            "reboundScale": 1.02,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+          }
+        },
+        {
+          "id": "elastic-pulse",
+          "name": {
+            "zh": "强烈回弹",
+            "en": "Elastic Rebound"
+          },
+          "description": {
+            "zh": "明显下压与弹性过冲释放，强调主行动召唤。",
+            "en": "Deep press with lively overshoot rebound for primary CTAs."
+          },
+          "params": {
+            "opacity": 0.44,
+            "durationMs": 620,
+            "pressScale": 0.93,
+            "reboundScale": 1.045,
+            "easing": "cubic-bezier(0.34, 1.56, 0.64, 1)"
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Button",
+        "Card",
+        "Icon"
+      ],
+      "dependencies": [],
+      "usedByThemes": [
+        "soft-relief"
+      ],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.physics.magnetic",
+          "kind": "transform-competition",
+          "condition": "When both animate transform directly on the same host element",
+          "note": "Prefer applying magnetic pull on an outer wrapper and press-ripple on the inner button."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Disables scale rebound and wave DOM nodes while keeping native active focus styling.",
+        "touchDevice": "Fires cleanly on tap via pointerdown/pointerup without hover artifacts.",
+        "noJs": "Native button active state remains intact."
+      },
+      "lifecycle": {
+        "attachApi": "attachPressRipple(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "清除全部未结束涟漪节点与定时器，注销 pointer 事件并移除 CSS 变量。",
+          "en": "Clears active ripple timers and DOM waves, removes listeners and CSS vars."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.physics.magnetic",
+      "category": "interaction-motion",
+      "subcategoryId": "physics-motion",
+      "subcategory": {
+        "zh": "物理动效",
+        "en": "Physics Motion"
+      },
+      "name": {
+        "zh": "磁吸交互物理场",
+        "en": "Magnetic Attraction Physics"
+      },
+      "description": {
+        "zh": "通过弹簧阻尼方程驱动元素向接近中的指针吸附偏移并在离开时自然回弹；同一套核心算法可通过参数适配克制极简与弹性液态两种风格。",
+        "en": "Spring-damped attraction field that pulls a carrier toward approaching pointers and rebounds on leave; parameterized for both restrained minimal and elastic liquid themes."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "主 CTA 按钮、悬浮图标与高关注度导航胶囊。",
+        "en": "Hero CTA buttons, floating icons, and focus navigation pills."
+      },
+      "version": "2.0.0",
+      "entrypoints": {
+        "js": "./src/magnetic.mjs",
+        "css": "./src/magnetic.css"
+      },
+      "triggers": [
+        "pointer",
+        "hover"
+      ],
+      "motionModel": "spring",
+      "parameterContract": {
+        "range": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "吸附感应半径",
+            "en": "Attraction Range"
+          },
+          "default": 24,
+          "unit": "px",
+          "min": 0,
+          "max": 80,
+          "step": 2,
+          "description": {
+            "zh": "载体外围可触发磁吸场响应的感应边界厚度。",
+            "en": "Proximity margin outside the carrier that activates the magnetic field."
+          },
+          "constraint": "Recommended <= 48px on dense toolbars to avoid overlapping hit zones.",
+          "group": "spatial",
+          "order": 10
+        },
+        "strength": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "磁吸强度",
+            "en": "Pull Strength"
+          },
+          "default": 0.25,
+          "min": 0.05,
+          "max": 0.8,
+          "step": 0.01,
+          "description": {
+            "zh": "指针位移转换为载体目标偏移的耦合系数。",
+            "en": "Coupling factor translating pointer offset into target displacement."
+          },
+          "group": "motion",
+          "order": 20
+        },
+        "maxOffset": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "最大偏移上限",
+            "en": "Max Offset"
+          },
+          "default": 8,
+          "unit": "px",
+          "min": 2,
+          "max": 28,
+          "step": 1,
+          "description": {
+            "zh": "限制载体的最大物理位移半径，防止破坏布局对齐。",
+            "en": "Hard clamp on maximum displacement to preserve layout rhythm."
+          },
+          "group": "spatial",
+          "order": 30
+        },
+        "stiffness": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "回弹刚度",
+            "en": "Spring Stiffness"
+          },
+          "default": 0.18,
+          "min": 0.05,
+          "max": 0.45,
+          "step": 0.01,
+          "description": {
+            "zh": "弹簧追踪目标点与回归原点的恢复刚度。",
+            "en": "Spring pull force toward target position and rest origin."
+          },
+          "group": "motion",
+          "order": 40
+        },
+        "damping": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "阻尼系数",
+            "en": "Velocity Damping"
+          },
+          "default": 0.78,
+          "min": 0.5,
+          "max": 0.95,
+          "step": 0.01,
+          "description": {
+            "zh": "越高回弹越柔和有余韵，越低刹车越快。",
+            "en": "Higher values preserve momentum; lower values brake faster."
+          },
+          "group": "motion",
+          "order": 50
+        },
+        "scaleOnActive": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "按压缩放比",
+            "en": "Active Press Scale"
+          },
+          "default": 0.98,
+          "min": 0.9,
+          "max": 1,
+          "step": 0.005,
+          "description": {
+            "zh": "指针按下瞬间施加的微幅收缩比例。",
+            "en": "Subtle scale compression applied while pointer is pressed."
+          },
+          "group": "spatial",
+          "order": 60
+        }
+      },
+      "presets": [
+        {
+          "id": "restrained",
+          "name": {
+            "zh": "克制（Flat Glass 推荐）",
+            "en": "Restrained (Flat Glass)"
+          },
+          "description": {
+            "zh": "小范围、高阻尼、无夸张过冲，贴合极简深色玻璃语言。",
+            "en": "Short 4px travel and rapid settle aligned with Dark Minimalism."
+          },
+          "params": {
+            "range": 16,
+            "strength": 0.16,
+            "maxOffset": 4,
+            "stiffness": 0.24,
+            "damping": 0.82,
+            "scaleOnActive": 0.985
+          }
+        },
+        {
+          "id": "soft",
+          "name": {
+            "zh": "柔和平衡",
+            "en": "Soft Balanced"
+          },
+          "description": {
+            "zh": "中等范围与平滑随动，适合通用卡片与导航控件。",
+            "en": "Balanced magnetic responsiveness for general cards and controls."
+          },
+          "params": {
+            "range": 24,
+            "strength": 0.25,
+            "maxOffset": 8,
+            "stiffness": 0.18,
+            "damping": 0.78,
+            "scaleOnActive": 0.98
+          }
+        },
+        {
+          "id": "elastic",
+          "name": {
+            "zh": "弹性（Liquid Glass 推荐）",
+            "en": "Elastic (Liquid Glass)"
+          },
+          "description": {
+            "zh": "更宽感应场与明显弹簧余韵，突出液态悬浮质感。",
+            "en": "Wide attraction field and fluid spring bounce for Liquid Glass."
+          },
+          "params": {
+            "range": 36,
+            "strength": 0.42,
+            "maxOffset": 14,
+            "stiffness": 0.12,
+            "damping": 0.86,
+            "scaleOnActive": 0.96
+          }
+        },
+        {
+          "id": "strong",
+          "name": {
+            "zh": "强烈聚焦",
+            "en": "Strong Focus"
+          },
+          "description": {
+            "zh": "大行程、高吸力，适合单点品牌主行动按钮。",
+            "en": "High attraction and wide travel for focal hero CTA buttons."
+          },
+          "params": {
+            "range": 52,
+            "strength": 0.58,
+            "maxOffset": 20,
+            "stiffness": 0.15,
+            "damping": 0.84,
+            "scaleOnActive": 0.94
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Button",
+        "Icon",
+        "Card"
+      ],
+      "dependencies": [
+        "interaction-motion.behavior.pointer-track"
+      ],
+      "usedByThemes": [
+        "flat-glass"
+      ],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.physics.spring",
+          "kind": "transform-competition",
+          "condition": "When both attach directly to the same DOM element",
+          "note": "Both capabilities write transform CSS variables on the host; wrap in an outer carrier when combining."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Disables displacement and sets --veyra-mag-x/y to 0px while preserving focus outlines.",
+        "touchDevice": "Skips hover proximity pull on coarse touch pointers; retains press feedback.",
+        "noJs": "Carrier remains fully clickable at its static layout position."
+      },
+      "lifecycle": {
+        "attachApi": "attachMagnetic(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "注销 window 指针监听、停止 rAF 积分器并清除 --veyra-mag-* 变量。",
+          "en": "Removes window pointer listeners, stops rAF physics loop, and clears --veyra-mag-* CSS vars."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.physics.spring",
+      "category": "interaction-motion",
+      "subcategoryId": "physics-motion",
+      "subcategory": {
+        "zh": "物理动效",
+        "en": "Physics Motion"
+      },
+      "name": {
+        "zh": "弹簧谐振物理模型",
+        "en": "Harmonic Spring Physics"
+      },
+      "description": {
+        "zh": "基于经典二阶质量-刚度-阻尼方程（m·x'' + c·x' + k·x = 0）的实时物理积分器，支持初速度注入与阻尼比 ζ 实时计算。",
+        "en": "Second-order mass-stiffness-damping harmonic spring solver (m·x'' + c·x' + k·x = 0) with velocity injection and live damping ratio ζ telemetry."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "抽屉弹入、分段控制器滑块回弹、手势松手归位。",
+        "en": "Drawer spring entrance, segmented slider settle, and gesture release physics."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/spring.mjs",
+        "css": "./src/spring.css"
+      },
+      "triggers": [
+        "state",
+        "pointer",
+        "gesture"
+      ],
+      "motionModel": "spring",
+      "parameterContract": {
+        "mass": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "质量 m",
+            "en": "Mass (m)"
+          },
+          "default": 1,
+          "unit": "kg",
+          "min": 0.4,
+          "max": 4,
+          "step": 0.1,
+          "description": {
+            "zh": "惯性质量越大，加速越沉稳且回弹周期越长。",
+            "en": "Higher mass adds inertia and lengthens oscillation period."
+          },
+          "group": "motion",
+          "order": 10
+        },
+        "stiffness": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "刚度 k",
+            "en": "Stiffness (k)"
+          },
+          "default": 280,
+          "min": 60,
+          "max": 600,
+          "step": 10,
+          "description": {
+            "zh": "弹簧回复力强度，越大响应越凌厉。",
+            "en": "Restoring spring force constant; higher values snap faster."
+          },
+          "group": "motion",
+          "order": 20
+        },
+        "damping": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "阻尼 c",
+            "en": "Damping (c)"
+          },
+          "default": 10,
+          "min": 4,
+          "max": 60,
+          "step": 1,
+          "description": {
+            "zh": "阻力系数；阻尼比 ζ < 1 欠阻尼有明显弹性震荡，ζ >= 1 临界/过阻尼无过冲。",
+            "en": "Friction coefficient; ζ < 1 bounces vibrantly, ζ >= 1 settles without overshoot."
+          },
+          "group": "motion",
+          "order": 30
+        },
+        "initialVelocity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "初始冲击速度",
+            "en": "Initial Velocity"
+          },
+          "default": 680,
+          "unit": "px/s",
+          "min": 0,
+          "max": 1600,
+          "step": 40,
+          "description": {
+            "zh": "点击拨动或触发时注入弹簧系统的初速度脉冲。",
+            "en": "Velocity impulse injected when plucking or triggering a spring excursion."
+          },
+          "group": "motion",
+          "order": 40
+        },
+        "travelDistance": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "拨动行程",
+            "en": "Pluck Distance"
+          },
+          "default": 84,
+          "unit": "px",
+          "min": 16,
+          "max": 140,
+          "step": 4,
+          "description": {
+            "zh": "触发目标点切换时的水平位移距离。",
+            "en": "Horizontal target distance toggled on each trigger."
+          },
+          "group": "spatial",
+          "order": 50
+        }
+      },
+      "presets": [
+        {
+          "id": "restrained",
+          "name": {
+            "zh": "临界阻尼（克制）",
+            "en": "Critically Damped"
+          },
+          "description": {
+            "zh": "ζ ≈ 1.0，快速精准落位且零多余回弹。",
+            "en": "ζ ≈ 1.0 crisp settle with zero overshoot."
+          },
+          "params": {
+            "mass": 1,
+            "stiffness": 320,
+            "damping": 36,
+            "initialVelocity": 180,
+            "travelDistance": 56
+          }
+        },
+        {
+          "id": "soft",
+          "name": {
+            "zh": "柔和轻弹",
+            "en": "Soft Float"
+          },
+          "description": {
+            "zh": "低刚度轻盈过渡，带有一次轻微余振。",
+            "en": "Gentle low-stiffness glide with a single soft overshoot."
+          },
+          "params": {
+            "mass": 1.2,
+            "stiffness": 180,
+            "damping": 18,
+            "initialVelocity": 360,
+            "travelDistance": 72
+          }
+        },
+        {
+          "id": "elastic",
+          "name": {
+            "zh": "活力弹性",
+            "en": "Elastic Bounce"
+          },
+          "description": {
+            "zh": "欠阻尼 ζ ≈ 0.35，明显二次回弹，适合高趣味交互。",
+            "en": "Underdamped ζ ≈ 0.35 lively oscillation."
+          },
+          "params": {
+            "mass": 1,
+            "stiffness": 300,
+            "damping": 12,
+            "initialVelocity": 640,
+            "travelDistance": 84
+          }
+        },
+        {
+          "id": "snappy",
+          "name": {
+            "zh": "极速凌厉",
+            "en": "Fast Snappy"
+          },
+          "description": {
+            "zh": "高刚度短质量，瞬间响应状态切换。",
+            "en": "High stiffness and low mass for immediate state switches."
+          },
+          "params": {
+            "mass": 0.7,
+            "stiffness": 520,
+            "damping": 32,
+            "initialVelocity": 520,
+            "travelDistance": 64
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Button"
+      ],
+      "dependencies": [],
+      "usedByThemes": [
+        "soft-relief"
+      ],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.physics.magnetic",
+          "kind": "transform-competition",
+          "condition": "When applied directly to the same DOM element",
+          "note": "Use separate outer/inner wrapper nodes when combining harmonic spring and magnetic pull."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Jumps directly to target position with zero intermediate frames.",
+        "touchDevice": "Fully supported via click/tap and gesture velocity handoff.",
+        "noJs": "Carrier remains at its resting layout coordinates."
+      },
+      "lifecycle": {
+        "attachApi": "attachSpring(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "停止 rAF 弹簧积分并移除 --veyra-spring-x 与 data-veyra-spring 属性。",
+          "en": "Cancels rAF integration loop and removes --veyra-spring-x and data attributes."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.transition.flip-transition",
+      "category": "interaction-motion",
+      "subcategoryId": "transition-motion",
+      "subcategory": {
+        "zh": "转场动效",
+        "en": "Transition Motion"
+      },
+      "name": {
+        "zh": "FLIP 共享布局转场",
+        "en": "FLIP Shared Layout Transition"
+      },
+      "description": {
+        "zh": "在视图布局切换（网格 ↔ 列表 ↔ 聚焦卡片）前后测量真实 DOM 边界盒（First-Last-Invert-Play），自动生成平滑的位置与尺寸补间转场。",
+        "en": "Measures true First-Last DOM bounding boxes across layout changes (grid, list, featured) and plays smooth GPU-accelerated inverted transitions."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "网格与列表视图切换、卡片展开为详情区、筛选项动态重排。",
+        "en": "Grid-to-list view switches, card expansion transitions, and filtered catalog reflows."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/flip-transition.mjs",
+        "css": "./src/flip-transition.css"
+      },
+      "triggers": [
+        "state",
+        "pointer"
+      ],
+      "motionModel": "tween",
+      "parameterContract": {
+        "durationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "转场时长",
+            "en": "Transition Duration"
+          },
+          "default": 420,
+          "unit": "ms",
+          "min": 160,
+          "max": 900,
+          "step": 20,
+          "description": {
+            "zh": "元素从旧布局几何位置插值到新位置的总时间。",
+            "en": "Time taken to interpolate from previous to new layout geometry."
+          },
+          "group": "timing",
+          "order": 10
+        },
+        "staggerMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "交错延迟",
+            "en": "Stagger Offset"
+          },
+          "default": 35,
+          "unit": "ms",
+          "min": 0,
+          "max": 120,
+          "step": 5,
+          "description": {
+            "zh": "多个共享元素按序启动转场的错峰延迟。",
+            "en": "Incremental delay applied across transitioning items."
+          },
+          "group": "timing",
+          "order": 20
+        },
+        "easing": {
+          "type": "string",
+          "control": "easing",
+          "label": {
+            "zh": "转场缓动曲线",
+            "en": "Transition Easing"
+          },
+          "default": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "description": {
+            "zh": "控制布局形变过程中的加减速曲线。",
+            "en": "Cubic-bezier timing function for FLIP transform interpolation."
+          },
+          "group": "timing",
+          "order": 30
+        },
+        "scaleTransform": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "同步尺寸缩放插值",
+            "en": "Interpolate Scale Ratio"
+          },
+          "default": true,
+          "description": {
+            "zh": "开启后同时补偿宽高变化，关闭则仅插值位移坐标。",
+            "en": "When enabled, inverts width/height ratio in addition to X/Y translation."
+          },
+          "group": "motion",
+          "order": 40
+        }
+      },
+      "presets": [
+        {
+          "id": "snappy-switch",
+          "name": {
+            "zh": "快速视图切换",
+            "en": "Snappy Switch"
+          },
+          "description": {
+            "zh": "280ms 利落重排，适合工具栏视图切换按钮。",
+            "en": "Crisp 280ms reflow suited for workspace view toggles."
+          },
+          "params": {
+            "durationMs": 280,
+            "staggerMs": 15,
+            "easing": "cubic-bezier(0.2, 0, 0, 1)",
+            "scaleTransform": true
+          }
+        },
+        {
+          "id": "editorial-morph",
+          "name": {
+            "zh": "柔和形态转场",
+            "en": "Editorial Morph"
+          },
+          "description": {
+            "zh": "长缓出与逐项交错，展现优雅的空间连贯性。",
+            "en": "Fluid 520ms morph with subtle stagger for showcase galleries."
+          },
+          "params": {
+            "durationMs": 520,
+            "staggerMs": 45,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "scaleTransform": true
+          }
+        },
+        {
+          "id": "position-only",
+          "name": {
+            "zh": "纯位移无形变",
+            "en": "Position Only"
+          },
+          "description": {
+            "zh": "关闭尺寸缩放插值，保持内部排版零拉伸。",
+            "en": "Translates position cleanly without scaling inner typography."
+          },
+          "params": {
+            "durationMs": 360,
+            "staggerMs": 25,
+            "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+            "scaleTransform": false
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "List"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Switches layout classes immediately without inverted transform playback.",
+        "touchDevice": "Fully supported with GPU-only transform animations.",
+        "noJs": "Default grid layout remains accessible."
+      },
+      "lifecycle": {
+        "attachApi": "attachFlipTransition(container, options) => detach()",
+        "cleanupNote": {
+          "zh": "取消进行中的 WAAPI 补间并移除 data-veyra-flip* 状态属性。",
+          "en": "Cancels running WAAPI transitions and removes data-veyra-flip* attributes."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.scroll.scroll-reveal",
+      "category": "interaction-motion",
+      "subcategoryId": "scroll-motion",
+      "subcategory": {
+        "zh": "滚动动效",
+        "en": "Scroll Motion"
+      },
+      "name": {
+        "zh": "滚动驱动视差与揭示",
+        "en": "Scroll-Driven Parallax & Reveal"
+      },
+      "description": {
+        "zh": "追踪滚动容器的实时进度，以平滑阻尼驱动内部层级卡片产生双向视差位移、渐进缩放与可见度揭示。",
+        "en": "Tracks container scroll progress with configurable smoothing to drive multi-layer parallax offsets and progressive item reveals."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "产品叙事长页、案例画廊、可滚动侧栏与卡片流。",
+        "en": "Editorial storytelling sections, showcase feeds, and parallax card stacks."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/scroll-reveal.mjs",
+        "css": "./src/scroll-reveal.css"
+      },
+      "triggers": [
+        "scroll"
+      ],
+      "motionModel": "pointer-mapped",
+      "parameterContract": {
+        "parallaxDepth": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "视差景深幅度",
+            "en": "Parallax Depth"
+          },
+          "default": 28,
+          "unit": "px",
+          "min": 0,
+          "max": 72,
+          "step": 2,
+          "description": {
+            "zh": "滚动过程中奇偶层卡片之间的相对视差偏移量。",
+            "en": "Differential vertical parallax offset between staggered layers."
+          },
+          "group": "spatial",
+          "order": 10
+        },
+        "distance": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "揭示浮现距离",
+            "en": "Reveal Offset"
+          },
+          "default": 24,
+          "unit": "px",
+          "min": 0,
+          "max": 60,
+          "step": 2,
+          "description": {
+            "zh": "元素尚未进入视口时的初始纵向位移。",
+            "en": "Initial vertical travel offset before an item enters view."
+          },
+          "group": "spatial",
+          "order": 20
+        },
+        "revealThreshold": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "揭示阈值",
+            "en": "Reveal Threshold"
+          },
+          "default": 0.15,
+          "min": 0.05,
+          "max": 0.65,
+          "step": 0.05,
+          "description": {
+            "zh": "元素进入视口达到该比例时计为完全揭示。",
+            "en": "Viewport visibility ratio required to mark an item revealed."
+          },
+          "group": "trigger",
+          "order": 30
+        },
+        "smoothing": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "滚动平滑阻尼",
+            "en": "Scroll Smoothing"
+          },
+          "default": 0.22,
+          "min": 0.08,
+          "max": 1,
+          "step": 0.02,
+          "description": {
+            "zh": "1.0 为严格实时跟随，较低数值呈现顺滑惯性追随。",
+            "en": "1.0 tracks scroll instantaneously; lower values add inertial smoothing."
+          },
+          "group": "motion",
+          "order": 40
+        }
+      },
+      "presets": [
+        {
+          "id": "restrained-reveal",
+          "name": {
+            "zh": "克制揭示",
+            "en": "Restrained Reveal"
+          },
+          "description": {
+            "zh": "微弱视差与紧跟滚动，不干扰阅读重心。",
+            "en": "Minimal 10px parallax and crisp tracking for documentation feeds."
+          },
+          "params": {
+            "parallaxDepth": 10,
+            "distance": 14,
+            "revealThreshold": 0.15,
+            "smoothing": 0.4
+          }
+        },
+        {
+          "id": "cinematic-parallax",
+          "name": {
+            "zh": "电影感视差",
+            "en": "Cinematic Parallax"
+          },
+          "description": {
+            "zh": "显著分层景深与柔和惯性，突出视觉纵深。",
+            "en": "Deep 48px parallax with velvety 0.14 smoothing."
+          },
+          "params": {
+            "parallaxDepth": 48,
+            "distance": 36,
+            "revealThreshold": 0.2,
+            "smoothing": 0.14
+          }
+        },
+        {
+          "id": "direct-scrub",
+          "name": {
+            "zh": "零延迟 Scrub",
+            "en": "Direct Scrub"
+          },
+          "description": {
+            "zh": "1:1 绑定滚动条位置，适合精准进度联动。",
+            "en": "Zero-lag 1:1 scroll-linked mapping."
+          },
+          "params": {
+            "parallaxDepth": 26,
+            "distance": 20,
+            "revealThreshold": 0.1,
+            "smoothing": 1
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "ScrollBox"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Fixes all scroll items at opacity 1 and translateY 0 while keeping container scrollable.",
+        "touchDevice": "Uses passive scroll listener compatible with native iOS/Android momentum scrolling.",
+        "noJs": "All items render immediately at full opacity."
+      },
+      "lifecycle": {
+        "attachApi": "attachScrollReveal(container, options) => detach()",
+        "cleanupNote": {
+          "zh": "移除 passive scroll 监听、取消 rAF 并清理全部 --veyra-scroll-* 变量。",
+          "en": "Detaches scroll listener, cancels rAF loops, and clears --veyra-scroll-* CSS vars."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.text.text-scramble",
+      "category": "interaction-motion",
+      "subcategoryId": "text-motion",
+      "subcategory": {
+        "zh": "文字动效",
+        "en": "Text Motion"
+      },
+      "name": {
+        "zh": "字符扰动与逐字/数字揭示",
+        "en": "Text Scramble, Typewriter & Numeric Roll"
+      },
+      "description": {
+        "zh": "面向标题、状态读数与核心指标的文字动力学引擎，支持加密字符解码扰动、打字机逐字输出以及等宽数字滚动递增三种模式。",
+        "en": "Kinetic typography engine supporting cipher character scramble reveal, typewriter cadence, and tabular numeric roll."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "Hero 标题入场、实时遥测指标跳动、终端/AI 输出提示。",
+        "en": "Hero headline reveal, KPI counter updates, and AI/terminal streaming labels."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/text-scramble.mjs",
+        "css": "./src/text-scramble.css"
+      },
+      "triggers": [
+        "state",
+        "time",
+        "hover"
+      ],
+      "motionModel": "keyframe",
+      "parameterContract": {
+        "mode": {
+          "type": "string",
+          "control": "segmented",
+          "label": {
+            "zh": "文字模式",
+            "en": "Text Mode"
+          },
+          "default": "scramble",
+          "enum": [
+            "scramble",
+            "typewriter",
+            "numeric-roll"
+          ],
+          "enumLabels": {
+            "scramble": {
+              "zh": "字符扰动",
+              "en": "Scramble"
+            },
+            "typewriter": {
+              "zh": "打字机",
+              "en": "Typewriter"
+            },
+            "numeric-roll": {
+              "zh": "数字滚动",
+              "en": "Numeric Roll"
+            }
+          },
+          "description": {
+            "zh": "选择字符解码、逐字键入或数值滚动模式。",
+            "en": "Select character cipher scramble, typewriter, or numeric roll."
+          },
+          "group": "motion",
+          "order": 10
+        },
+        "durationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "揭示总时长",
+            "en": "Reveal Duration"
+          },
+          "default": 900,
+          "unit": "ms",
+          "min": 240,
+          "max": 2400,
+          "step": 60,
+          "description": {
+            "zh": "完整揭示目标文本或目标数值的总耗时。",
+            "en": "Total duration to resolve the final string or target metric."
+          },
+          "group": "timing",
+          "order": 20
+        },
+        "speedMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "字符刷新间隔",
+            "en": "Frame Cadence"
+          },
+          "default": 36,
+          "unit": "ms",
+          "min": 16,
+          "max": 120,
+          "step": 4,
+          "description": {
+            "zh": "两次字符替换之间的采样间隔。",
+            "en": "Minimum interval between successive glyph updates."
+          },
+          "group": "timing",
+          "order": 30
+        },
+        "charset": {
+          "type": "string",
+          "control": "select",
+          "label": {
+            "zh": "扰动字符集",
+            "en": "Scramble Charset"
+          },
+          "default": "alphanumeric",
+          "enum": [
+            "alphanumeric",
+            "symbols",
+            "hex"
+          ],
+          "enumLabels": {
+            "alphanumeric": {
+              "zh": "字母与数字",
+              "en": "Alphanumeric"
+            },
+            "symbols": {
+              "zh": "工业符号",
+              "en": "Technical Symbols"
+            },
+            "hex": {
+              "zh": "十六进制",
+              "en": "Hexadecimal"
+            }
+          },
+          "description": {
+            "zh": "字符扰动模式下未锁定位置使用的候选字符集。",
+            "en": "Glyph pool used for unresolved positions in scramble mode."
+          },
+          "group": "advanced",
+          "order": 40,
+          "advanced": true,
+          "visibleWhen": {
+            "param": "mode",
+            "equals": "scramble"
+          }
+        },
+        "loop": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "循环重播",
+            "en": "Loop Replay"
+          },
+          "default": false,
+          "description": {
+            "zh": "完成后间隔 900ms 自动重新播放。",
+            "en": "Automatically restarts 900ms after completion."
+          },
+          "group": "trigger",
+          "order": 50
+        }
+      },
+      "presets": [
+        {
+          "id": "cyber-decode",
+          "name": {
+            "zh": "精密解码",
+            "en": "Precision Decode"
+          },
+          "description": {
+            "zh": "高速字母数字解码，适合暗色科技标题。",
+            "en": "Crisp alphanumeric scramble for dark-tech headlines."
+          },
+          "params": {
+            "mode": "scramble",
+            "durationMs": 840,
+            "speedMs": 32,
+            "charset": "alphanumeric",
+            "loop": false
+          }
+        },
+        {
+          "id": "terminal-typewriter",
+          "name": {
+            "zh": "终端打字机",
+            "en": "Terminal Typewriter"
+          },
+          "description": {
+            "zh": "带闪烁光标的逐字敲击节奏。",
+            "en": "Measured character-by-character typing with blinking caret."
+          },
+          "params": {
+            "mode": "typewriter",
+            "durationMs": 1200,
+            "speedMs": 44,
+            "charset": "symbols",
+            "loop": false
+          }
+        },
+        {
+          "id": "telemetry-roll",
+          "name": {
+            "zh": "指标数字滚动",
+            "en": "KPI Numeric Roll"
+          },
+          "description": {
+            "zh": "等宽数字快速递增至目标吞吐指标。",
+            "en": "Tabular numeric count-up for real-time KPI dashboards."
+          },
+          "params": {
+            "mode": "numeric-roll",
+            "durationMs": 720,
+            "speedMs": 24,
+            "charset": "hex",
+            "loop": false
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Text"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Renders final text immediately without intermediate character flashing.",
+        "touchDevice": "Fully supported; tap or programmatic replay triggers clean reveal.",
+        "noJs": "Original DOM textContent displays as-is."
+      },
+      "lifecycle": {
+        "attachApi": "attachTextScramble(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "停止 rAF/循环定时器并立即还原宿主元素原始 textContent。",
+          "en": "Stops active timers/rAF loops and restores original textContent."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.lighting.pointer-glow",
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "name": {
+        "zh": "指针跟随聚光（Cursor Spotlight）",
+        "en": "Cursor Spotlight"
+      },
+      "description": {
+        "zh": "光源中心在组件内部表面随指针平滑移动，形成局部径向面光照与柔化渐变；语义上独立于「指针跟随边缘高光」，不以边框路径为主体。",
+        "en": "Radial surface illumination centered on the moving pointer across a component face; semantically distinct from Pointer-following Edge Highlight."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "特性展示卡片、暗色玻璃表面、大面积交互容器。",
+        "en": "Feature bento cards, dark glass surfaces, and large interactive containers."
+      },
+      "version": "2.1.0",
+      "entrypoints": {
+        "js": "./src/pointer-glow.mjs",
+        "css": "./src/pointer-glow.css"
+      },
+      "triggers": [
+        "pointer",
+        "hover"
+      ],
+      "motionModel": "pointer-mapped",
+      "parameterContract": {
+        "color": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "聚光色值",
+            "en": "Spotlight Color"
+          },
+          "default": "#ffffff",
+          "description": {
+            "zh": "表面径向光源中心色值。",
+            "en": "Core tint at the center of the surface spotlight."
+          },
+          "group": "visual",
+          "order": 10
+        },
+        "radius": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "光照半径",
+            "en": "Spotlight Radius"
+          },
+          "default": 180,
+          "unit": "px",
+          "min": 60,
+          "max": 420,
+          "step": 10,
+          "description": {
+            "zh": "表面径向光斑的有效覆盖半径。",
+            "en": "Radial reach of the surface illumination pool."
+          },
+          "group": "spatial",
+          "order": 20
+        },
+        "intensity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "光照强度",
+            "en": "Light Intensity"
+          },
+          "default": 0.22,
+          "min": 0.04,
+          "max": 0.7,
+          "step": 0.02,
+          "description": {
+            "zh": "表面聚光层的最大不透明度。",
+            "en": "Peak opacity of the surface spotlight overlay."
+          },
+          "group": "visual",
+          "order": 30
+        },
+        "spread": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "光晕羽化衰减",
+            "en": "Falloff Spread"
+          },
+          "default": 70,
+          "unit": "%",
+          "min": 25,
+          "max": 100,
+          "step": 5,
+          "description": {
+            "zh": "径向渐变过渡到完全透明的百分比位置。",
+            "en": "Gradient stop where spotlight fades to transparent."
+          },
+          "group": "spatial",
+          "order": 40
+        },
+        "followSpeed": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "跟随阻尼速度",
+            "en": "Follow Speed"
+          },
+          "default": 0.3,
+          "min": 0.08,
+          "max": 1,
+          "step": 0.02,
+          "description": {
+            "zh": "1.0 瞬间贴合指针，较低数值产生丝滑追踪延迟。",
+            "en": "1.0 snaps immediately; lower values add velvety trailing."
+          },
+          "group": "motion",
+          "order": 50
+        },
+        "blendMode": {
+          "type": "string",
+          "control": "select",
+          "label": {
+            "zh": "混合模式",
+            "en": "Blend Mode"
+          },
+          "default": "normal",
+          "enum": [
+            "normal",
+            "screen",
+            "soft-light",
+            "overlay"
+          ],
+          "enumLabels": {
+            "normal": {
+              "zh": "标准 normal",
+              "en": "Normal"
+            },
+            "screen": {
+              "zh": "滤色 screen",
+              "en": "Screen"
+            },
+            "soft-light": {
+              "zh": "柔光 soft-light",
+              "en": "Soft Light"
+            },
+            "overlay": {
+              "zh": "叠加 overlay",
+              "en": "Overlay"
+            }
+          },
+          "description": {
+            "zh": "聚光层与底层材质的混合计算方式。",
+            "en": "CSS mix-blend-mode between spotlight and underlying material."
+          },
+          "group": "advanced",
+          "order": 60,
+          "advanced": true
+        }
+      },
+      "presets": [
+        {
+          "id": "subtle-sheen",
+          "name": {
+            "zh": "克制微光",
+            "en": "Subtle Sheen"
+          },
+          "description": {
+            "zh": "小半径低不透明度局部柔光，不干扰密集文字阅读。",
+            "en": "Low-intensity localized sheen for dense reading surfaces."
+          },
+          "params": {
+            "radius": 150,
+            "intensity": 0.14,
+            "spread": 68,
+            "followSpeed": 0.35
+          }
+        },
+        {
+          "id": "balanced-spotlight",
+          "name": {
+            "zh": "标准聚光",
+            "en": "Balanced Spotlight"
+          },
+          "description": {
+            "zh": "适中光斑半径与平滑阻尼跟随。",
+            "en": "Balanced spotlight radius and smooth pointer damping."
+          },
+          "params": {
+            "radius": 220,
+            "intensity": 0.28,
+            "spread": 72,
+            "followSpeed": 0.26
+          }
+        },
+        {
+          "id": "wide-ambient",
+          "name": {
+            "zh": "宽幅漫照",
+            "en": "Wide Ambient"
+          },
+          "description": {
+            "zh": "大范围柔和环境受光，适合大尺寸指标或展示卡片。",
+            "en": "Broad ambient illumination for large hero or metric cards."
+          },
+          "params": {
+            "radius": 320,
+            "intensity": 0.42,
+            "spread": 80,
+            "followSpeed": 0.18
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Card",
+        "Button"
+      ],
+      "dependencies": [
+        "interaction-motion.behavior.pointer-track"
+      ],
+      "usedByThemes": [
+        "flat-glass"
+      ],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.lighting.laser-glow",
+          "kind": "pseudo-element",
+          "condition": "When applied to the same element",
+          "note": "Both pointer-glow and laser-glow render on ::after; apply to distinct wrapper layers."
+        },
+        {
+          "conflictWith": "interaction-motion.lighting.scan-light",
+          "kind": "pseudo-element",
+          "condition": "When applied to the same element",
+          "note": "Both capabilities occupy ::after on the host element."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Sets --veyra-glow-opacity to 0 and disables opacity transitions.",
+        "touchDevice": "Remains quiet on coarse touch input unless pulsed programmatically.",
+        "noJs": "Pseudo-element stays transparent (opacity: 0) with zero visual artifacts."
+      },
+      "lifecycle": {
+        "attachApi": "attachPointerGlow(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "释放指针跟踪、取消 rAF/定时器并清理全部 --veyra-glow-* 变量。",
+          "en": "Releases pointer tracker, cancels timers/rAF, and clears --veyra-glow-* CSS vars."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.lighting.lumen-rim",
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "name": {
+        "zh": "交互轮廓流光",
+        "en": "Physical Contour Lumen Rim"
+      },
+      "description": {
+        "zh": "基于圆角矩形连续周长参数化曲线（u ∈ [0,1)）与二阶阻尼弹簧的物理级交互流光引擎：在外扩 Retina 画布上分层绘制外场环境光晕、内腔柔和漫射、4 层离屏高斯光晕与锥形高亮灯丝，随指针丝滑绕过圆角并在点击时激发闪光脉冲。",
+        "en": "Canvas-rendered 4-layer physical contour rim lighting parameterized continuously along rounded-rectangle perimeters with second-order spring tracking, diffuse interior wash, 4-pass offscreen Gaussian halo, tapered core filament, and click flash pulse."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "主操作按钮轮廓流光、浮雕资源卡片悬停追光、激活筛选胶囊与高端导航交互容器。",
+        "en": "Primary action buttons, tactile resource cards, active filter pills, and interactive navigation shells."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/lumen-rim.mjs",
+        "css": "./src/lumen-rim.css"
+      },
+      "triggers": [
+        "pointer",
+        "hover",
+        "focus"
+      ],
+      "motionModel": "spring",
+      "parameterContract": {
+        "glowColor": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "流光主色",
+            "en": "Glow Color"
+          },
+          "default": "#ff9e12",
+          "description": {
+            "zh": "轮廓流光与 4 层外溢光晕的色相（高光灯丝自动混入高亮白芯）。",
+            "en": "Primary tint of the 4-pass contour halo and diffuse wash (core filament auto-derives a hot white-tinted center)."
+          },
+          "group": "visual",
+          "order": 10
+        },
+        "intensity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "流光能量强度",
+            "en": "Rim Intensity"
+          },
+          "default": 0.96,
+          "min": 0.2,
+          "max": 1.4,
+          "step": 0.02,
+          "description": {
+            "zh": "控制轮廓灯丝与离屏高斯光晕的整体发光功率。",
+            "en": "Overall optical power multiplier for the filament and offscreen halo passes."
+          },
+          "group": "visual",
+          "order": 20
+        },
+        "span": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "周长弧段占比",
+            "en": "Perimeter Arc Span"
+          },
+          "default": 0.2,
+          "min": 0.08,
+          "max": 0.42,
+          "step": 0.01,
+          "description": {
+            "zh": "流光沿元素整圈圆角周长展开的归一化比例。",
+            "en": "Normalized fraction of the rounded perimeter illuminated by the flowing arc."
+          },
+          "group": "spatial",
+          "order": 30
+        },
+        "haloScale": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "光晕弥散尺度",
+            "en": "Halo Bloom Scale"
+          },
+          "default": 0.52,
+          "min": 0.25,
+          "max": 0.85,
+          "step": 0.02,
+          "description": {
+            "zh": "4 层离屏阴影光晕向外扩散的物理半径比例。",
+            "en": "Scale factor governing the 4 offscreen Gaussian halo blur passes."
+          },
+          "group": "spatial",
+          "order": 40
+        },
+        "wash": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "内腔漫射柔光",
+            "en": "Interior Diffuse Wash"
+          },
+          "default": 0.78,
+          "min": 0,
+          "max": 1.2,
+          "step": 0.05,
+          "description": {
+            "zh": "向载体圆角内表面柔和投射的径向漫反射光泽强度。",
+            "en": "Strength of the clipped radial diffuse wash cast across the interior surface."
+          },
+          "group": "visual",
+          "order": 50
+        },
+        "restGlow": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "静息常驻辉光",
+            "en": "Resting Horizon Glow"
+          },
+          "default": 0.36,
+          "min": 0,
+          "max": 0.75,
+          "step": 0.02,
+          "description": {
+            "zh": "未悬停时在顶部中心保留的静息地平线微光比例（0 为完全熄灭）。",
+            "en": "Subtle resting horizon glow preserved at top-center before pointer hover (0 = off at rest)."
+          },
+          "group": "visual",
+          "order": 60
+        },
+        "stiffness": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "周长追随刚度",
+            "en": "Tracking Stiffness"
+          },
+          "default": 150,
+          "min": 60,
+          "max": 320,
+          "step": 5,
+          "description": {
+            "zh": "流光沿圆角周长追随指针位置的弹簧刚度 k。",
+            "en": "Second-order spring stiffness governing perimeter tracking speed."
+          },
+          "group": "motion",
+          "order": 70
+        },
+        "damping": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "周长追随阻尼",
+            "en": "Tracking Damping"
+          },
+          "default": 21,
+          "min": 10,
+          "max": 45,
+          "step": 1,
+          "description": {
+            "zh": "平滑绕过圆角时的流体阻尼系数 c。",
+            "en": "Spring damping coefficient smoothing corner wrap transitions."
+          },
+          "group": "motion",
+          "order": 80
+        },
+        "clickFlash": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "点击闪光脉冲",
+            "en": "Click Flash Pulse"
+          },
+          "default": true,
+          "description": {
+            "zh": "点击瞬间沿边缘触发一次高亮扩弧能量脉冲。",
+            "en": "Triggers a brief luminous arc expansion and flash impulse on click."
+          },
+          "group": "trigger",
+          "order": 90
+        }
+      },
+      "presets": [
+        {
+          "id": "subtle-rim",
+          "name": {
+            "zh": "克制细边",
+            "en": "Subtle Rim"
+          },
+          "description": {
+            "zh": "紧凑光弧跨度与收敛外晕，适合密集工具栏与次要按钮。",
+            "en": "Compact arc span and tight halo for dense controls."
+          },
+          "params": {
+            "intensity": 0.72,
+            "span": 0.14,
+            "haloScale": 0.38,
+            "wash": 0.42,
+            "restGlow": 0.15,
+            "stiffness": 190,
+            "damping": 24,
+            "clickFlash": true
+          }
+        },
+        {
+          "id": "balanced-flow",
+          "name": {
+            "zh": "标准流光",
+            "en": "Balanced Flow"
+          },
+          "description": {
+            "zh": "四层高斯光晕与温润圆角滑行阻尼平衡。",
+            "en": "Balanced 4-pass Gaussian halo and smooth corner glide."
+          },
+          "params": {
+            "intensity": 0.96,
+            "span": 0.2,
+            "haloScale": 0.52,
+            "wash": 0.78,
+            "restGlow": 0.36,
+            "stiffness": 150,
+            "damping": 21,
+            "clickFlash": true
+          }
+        },
+        {
+          "id": "expressive-bloom",
+          "name": {
+            "zh": "强烈漫射",
+            "en": "Expressive Bloom"
+          },
+          "description": {
+            "zh": "宽幅光弧、饱满内腔洗光与灵动弹性追随。",
+            "en": "Broad luminous arc, rich interior wash, and responsive spring."
+          },
+          "params": {
+            "intensity": 1.22,
+            "span": 0.3,
+            "haloScale": 0.68,
+            "wash": 1.05,
+            "restGlow": 0.48,
+            "stiffness": 130,
+            "damping": 16,
+            "clickFlash": true
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Button",
+        "Card",
+        "Icon"
+      ],
+      "dependencies": [
+        "interaction-motion.behavior.pointer-track"
+      ],
+      "usedByThemes": [
+        "soft-relief"
+      ],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.lighting.border-beam",
+          "kind": "visual-noise",
+          "condition": "When mounted on the same host element",
+          "note": "Avoid combining interactive contour lumen-rim with continuous looping border-beam on the same node."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Clears dynamic canvas halo and preserves crisp static surface borders.",
+        "touchDevice": "Renders clean resting glow and tap flash without sticky hover residue.",
+        "noJs": "Base embossed or glass surface renders cleanly without canvas layer."
+      },
+      "lifecycle": {
+        "attachApi": "attachLumenRim(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "销毁外扩 Canvas 与 ResizeObserver、停止弹簧 rAF 并清理 data-veyra-lumen-rim。",
+          "en": "Removes canvas node, disconnects ResizeObserver, cancels rAF, and cleans up attributes."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.lighting.border-beam",
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "name": {
+        "zh": "环绕边框流光（Border Beam）",
+        "en": "Border Beam"
+      },
+      "description": {
+        "zh": "不依赖指针触发的自主流光光束，利用 CSS @property 与圆锥渐变边框遮罩沿组件轮廓连续巡航，带彗尾渐变与柔和外晕。",
+        "en": "Autonomous luminous comet beam orbiting continuously along the component border via CSS @property and masked conic gradients."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "AI 处理中状态卡、尊享权益卡片、高亮主按钮与聚焦面板。",
+        "en": "AI processing status cards, premium pricing tiers, and highlighted focal containers."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/border-beam.mjs",
+        "css": "./src/border-beam.css"
+      },
+      "triggers": [
+        "time",
+        "state"
+      ],
+      "motionModel": "keyframe",
+      "parameterContract": {
+        "color": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "流光主色",
+            "en": "Beam Primary Color"
+          },
+          "default": "#f56a1c",
+          "description": {
+            "zh": "光束拖尾主体与外溢辉光色调。",
+            "en": "Primary hue of the orbiting beam trail and outer halo."
+          },
+          "group": "visual",
+          "order": 10
+        },
+        "secondaryColor": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "光核过渡色",
+            "en": "Beam Highlight Color"
+          },
+          "default": "#ffd4b2",
+          "description": {
+            "zh": "靠近光束头部的亮部过渡色。",
+            "en": "Bright transition hue leading into the beam head."
+          },
+          "group": "visual",
+          "order": 20
+        },
+        "durationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "巡航周期",
+            "en": "Orbit Duration"
+          },
+          "default": 3600,
+          "unit": "ms",
+          "min": 1200,
+          "max": 8000,
+          "step": 200,
+          "description": {
+            "zh": "流光沿边框完整环绕一圈所需时间。",
+            "en": "Time required for one complete 360-degree border orbit."
+          },
+          "group": "timing",
+          "order": 30
+        },
+        "beamLength": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "光束弧长",
+            "en": "Beam Arc Length"
+          },
+          "default": 72,
+          "unit": "deg",
+          "min": 24,
+          "max": 180,
+          "step": 4,
+          "description": {
+            "zh": "圆锥渐变中可见光束所占角度弧长。",
+            "en": "Angular span of the visible comet beam along the border."
+          },
+          "group": "spatial",
+          "order": 40
+        },
+        "borderWidth": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "边框线宽",
+            "en": "Border Width"
+          },
+          "default": 2,
+          "unit": "px",
+          "min": 1,
+          "max": 4,
+          "step": 0.5,
+          "description": {
+            "zh": "流光描边本身的像素厚度。",
+            "en": "Stroke width of the illuminated border track."
+          },
+          "group": "spatial",
+          "order": 50
+        },
+        "glowSpread": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "外晕扩散",
+            "en": "Outer Glow Spread"
+          },
+          "default": 10,
+          "unit": "px",
+          "min": 4,
+          "max": 24,
+          "step": 1,
+          "description": {
+            "zh": "伴随流光旋转的外侧柔化发光半径。",
+            "en": "Blur radius of the soft outer glow orbiting behind the beam."
+          },
+          "group": "spatial",
+          "order": 60
+        },
+        "direction": {
+          "type": "string",
+          "control": "segmented",
+          "label": {
+            "zh": "环绕方向",
+            "en": "Orbit Direction"
+          },
+          "default": "cw",
+          "enum": [
+            "cw",
+            "ccw"
+          ],
+          "enumLabels": {
+            "cw": {
+              "zh": "顺时针",
+              "en": "Clockwise"
+            },
+            "ccw": {
+              "zh": "逆时针",
+              "en": "Counter-CW"
+            }
+          },
+          "description": {
+            "zh": "选择光束沿轮廓顺时针或逆时针巡航。",
+            "en": "Orbit clockwise or counter-clockwise around the border."
+          },
+          "group": "motion",
+          "order": 70
+        },
+        "opacity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "整体亮度",
+            "en": "Opacity"
+          },
+          "default": 0.92,
+          "min": 0.25,
+          "max": 1,
+          "step": 0.02,
+          "description": {
+            "zh": "控制边框流光的整体不透明度。",
+            "en": "Overall opacity multiplier for the orbiting beam."
+          },
+          "group": "visual",
+          "order": 80
+        }
+      },
+      "presets": [
+        {
+          "id": "calm-orbit",
+          "name": {
+            "zh": "舒缓巡航",
+            "en": "Calm Orbit"
+          },
+          "description": {
+            "zh": "慢速细光束低干扰环绕。",
+            "en": "Slow, slender perimeter orbit for calm status indication."
+          },
+          "params": {
+            "durationMs": 5200,
+            "beamLength": 48,
+            "borderWidth": 1.5,
+            "glowSpread": 6,
+            "direction": "cw",
+            "opacity": 0.76
+          }
+        },
+        {
+          "id": "balanced-beam",
+          "name": {
+            "zh": "标准流束",
+            "en": "Balanced Beam"
+          },
+          "description": {
+            "zh": "均衡转速与彗尾跨度。",
+            "en": "Balanced rotation cadence and comet arc length."
+          },
+          "params": {
+            "durationMs": 3400,
+            "beamLength": 76,
+            "borderWidth": 2,
+            "glowSpread": 10,
+            "direction": "cw",
+            "opacity": 0.92
+          }
+        },
+        {
+          "id": "rapid-pulse",
+          "name": {
+            "zh": "疾速双耀",
+            "en": "Rapid Orbit"
+          },
+          "description": {
+            "zh": "高速逆时针宽光弧与外扩辉光，适合聚焦态或 AI 生成中提示。",
+            "en": "Fast counter-clockwise sweep for active AI/processing states."
+          },
+          "params": {
+            "durationMs": 1900,
+            "beamLength": 112,
+            "borderWidth": 2.5,
+            "glowSpread": 16,
+            "direction": "ccw",
+            "opacity": 1
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Card",
+        "Button"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.lighting.lumen-rim",
+          "kind": "visual-noise",
+          "condition": "When applied directly to the same DOM node",
+          "note": "Avoid combining continuous looping border-beam with interactive lumen-rim on the same element."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Pauses orbit animation and hides luminous pseudo-elements cleanly.",
+        "touchDevice": "Pure CSS @property animation runs smoothly at 60fps on mobile browsers.",
+        "noJs": "Works automatically once data-veyra-border-beam attribute is present."
+      },
+      "lifecycle": {
+        "attachApi": "applyBorderBeamConfig(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "移除 data-veyra-border-beam* 属性及全部 --veyra-beam-* 自定义变量。",
+          "en": "Removes data-veyra-border-beam* attributes and all --veyra-beam-* CSS custom properties."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Chromium 85+, Safari 16.4+, Firefox 128+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.lighting.laser-glow",
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "name": {
+        "zh": "表面扫光（Surface Shine）",
+        "en": "Surface Shine"
+      },
+      "description": {
+        "zh": "单次斜向反光带快速掠过组件内部表面，表现玻璃或金属镀膜的瞬时反光光泽；语义上独立于边框流光与周期激光扫描。",
+        "en": "Single-pass diagonal reflection sheen sweeping across the component surface on hover, focus, or imperative trigger; distinct from border beams and continuous laser scans."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "玻璃卡片悬停反光、CTA 按钮高光提示、支付卡表面镀膜光泽。",
+        "en": "Glass card hover sheen, CTA shimmer cues, and metallic payment card reflection."
+      },
+      "version": "2.1.0",
+      "entrypoints": {
+        "js": "./src/laser-glow.mjs",
+        "css": "./src/laser-glow.css"
+      },
+      "triggers": [
+        "hover",
+        "focus",
+        "state"
+      ],
+      "motionModel": "keyframe",
+      "parameterContract": {
+        "durationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "扫光时长",
+            "en": "Sweep Duration"
+          },
+          "default": 550,
+          "unit": "ms",
+          "min": 250,
+          "max": 1200,
+          "step": 50,
+          "description": {
+            "zh": "斜向反光带掠过载体表面的时间。",
+            "en": "Duration of one diagonal reflection pass."
+          },
+          "group": "timing",
+          "order": 10
+        },
+        "skewDeg": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "倾斜角度",
+            "en": "Skew Angle"
+          },
+          "default": -18,
+          "unit": "deg",
+          "min": -40,
+          "max": 40,
+          "step": 2,
+          "description": {
+            "zh": "反光带相对垂直轴的倾斜角。",
+            "en": "Diagonal inclination angle of the specular reflection band."
+          },
+          "group": "spatial",
+          "order": 20
+        },
+        "bandWidthPercent": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "光带宽度",
+            "en": "Band Width"
+          },
+          "default": 45,
+          "unit": "%",
+          "min": 15,
+          "max": 75,
+          "step": 5,
+          "description": {
+            "zh": "斜向反光带占载体宽度的百分比。",
+            "en": "Width of the specular band relative to the carrier width."
+          },
+          "group": "spatial",
+          "order": 30
+        },
+        "highlightColor": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "反光峰值色",
+            "en": "Highlight Color"
+          },
+          "default": "#ffffff",
+          "description": {
+            "zh": "斜向反光带中心峰值色调。",
+            "en": "Peak highlight color along the reflection band center."
+          },
+          "group": "visual",
+          "order": 40
+        },
+        "opacity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "反光强度",
+            "en": "Sheen Opacity"
+          },
+          "default": 0.95,
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "description": {
+            "zh": "控制表面反光的可见度。",
+            "en": "Peak opacity of the surface reflection band."
+          },
+          "group": "visual",
+          "order": 50
+        }
+      },
+      "presets": [
+        {
+          "id": "subtle-satin",
+          "name": {
+            "zh": "柔和绸光",
+            "en": "Subtle Satin"
+          },
+          "description": {
+            "zh": "宽幅低对比柔化扫光，模拟哑光陶瓷或金属微反光。",
+            "en": "Broad, low-contrast sweep for matte tactile surfaces."
+          },
+          "params": {
+            "durationMs": 720,
+            "skewDeg": -14,
+            "bandWidthPercent": 58,
+            "opacity": 0.52
+          }
+        },
+        {
+          "id": "crisp-sheen",
+          "name": {
+            "zh": "标准镀膜",
+            "en": "Crisp Sheen"
+          },
+          "description": {
+            "zh": "550ms 利落斜向掠光，表现平滑镜面反光。",
+            "en": "550ms angled specular sweep across glass or polished surfaces."
+          },
+          "params": {
+            "durationMs": 550,
+            "skewDeg": -18,
+            "bandWidthPercent": 45,
+            "opacity": 0.9
+          }
+        },
+        {
+          "id": "rapid-blade",
+          "name": {
+            "zh": "锐利快闪",
+            "en": "Rapid Blade"
+          },
+          "description": {
+            "zh": "窄光带高速划过，强调瞬时触发反馈。",
+            "en": "Narrow, high-velocity blade flash for crisp action feedback."
+          },
+          "params": {
+            "durationMs": 360,
+            "skewDeg": -24,
+            "bandWidthPercent": 28,
+            "opacity": 1
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Button",
+        "Card"
+      ],
+      "dependencies": [],
+      "usedByThemes": [
+        "flat-glass"
+      ],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.lighting.pointer-glow",
+          "kind": "pseudo-element",
+          "condition": "When applied to the same element",
+          "note": "Both capabilities render via ::after."
+        },
+        {
+          "conflictWith": "interaction-motion.lighting.scan-light",
+          "kind": "pseudo-element",
+          "condition": "When applied to the same element",
+          "note": "Both capabilities render via ::after."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Disables hover/focus sweep animation completely.",
+        "touchDevice": "Can be triggered imperatively on action confirmation without hover reliance.",
+        "noJs": "Pure CSS hover/focus sheen works when data-veyra-laser attribute is rendered."
+      },
+      "lifecycle": {
+        "attachApi": "applyLaserGlowConfig(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "清除触发定时器、data-veyra-laser* 属性及 --veyra-laser-* CSS 变量。",
+          "en": "Clears trigger timeout, data-veyra-laser* attributes, and --veyra-laser-* CSS vars."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.lighting.scan-light",
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "name": {
+        "zh": "激光扫描（Laser Scan）",
+        "en": "Laser Scan"
+      },
+      "description": {
+        "zh": "结构化的定向激光扫描线，按垂直或水平轨迹在组件内往复或单次巡检，具备可调光束宽度、色彩、衰减光晕与播放控制。",
+        "en": "Structured directional laser scan beam sweeping vertically or horizontally across a surface with configurable thickness, glow, cadence, and playback controls."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "设备巡检状态面板、身份校验卡片、实时监控仪表块。",
+        "en": "Device telemetry panels, identity verification cards, and live diagnostics."
+      },
+      "version": "2.1.0",
+      "entrypoints": {
+        "js": "./src/scan-light.mjs",
+        "css": "./src/scan-light.css"
+      },
+      "triggers": [
+        "time",
+        "state"
+      ],
+      "motionModel": "keyframe",
+      "parameterContract": {
+        "direction": {
+          "type": "string",
+          "control": "segmented",
+          "label": {
+            "zh": "扫描方向",
+            "en": "Scan Direction"
+          },
+          "default": "vertical",
+          "enum": [
+            "vertical",
+            "horizontal"
+          ],
+          "enumLabels": {
+            "vertical": {
+              "zh": "垂直扫描",
+              "en": "Vertical"
+            },
+            "horizontal": {
+              "zh": "水平扫描",
+              "en": "Horizontal"
+            }
+          },
+          "description": {
+            "zh": "选择激光束沿纵向或横向穿越组件。",
+            "en": "Sweep axis of the directional laser beam."
+          },
+          "group": "motion",
+          "order": 10
+        },
+        "durationMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "扫描周期",
+            "en": "Cycle Duration"
+          },
+          "default": 3400,
+          "unit": "ms",
+          "min": 800,
+          "max": 6000,
+          "step": 100,
+          "description": {
+            "zh": "单次完整扫描循环耗时。",
+            "en": "Duration of one full scan pass."
+          },
+          "group": "timing",
+          "order": 20
+        },
+        "beamSize": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "光束粗细",
+            "en": "Beam Thickness"
+          },
+          "default": 1,
+          "unit": "px",
+          "min": 1,
+          "max": 4,
+          "step": 0.5,
+          "description": {
+            "zh": "核心激光扫描线的像素宽度。",
+            "en": "Pixel thickness of the core laser scan line."
+          },
+          "group": "spatial",
+          "order": 30
+        },
+        "opacity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "光束亮度",
+            "en": "Beam Opacity"
+          },
+          "default": 0.9,
+          "min": 0.2,
+          "max": 1,
+          "step": 0.05,
+          "description": {
+            "zh": "激光线的整体可见度。",
+            "en": "Overall visibility of the scan beam."
+          },
+          "group": "visual",
+          "order": 40
+        },
+        "insetPercent": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "两端内缩",
+            "en": "Edge Inset"
+          },
+          "default": 8,
+          "unit": "%",
+          "min": 0,
+          "max": 24,
+          "step": 2,
+          "description": {
+            "zh": "光束两端距载体边缘的安全缩进比例。",
+            "en": "Inset percentage keeping the beam cleanly inside rounded corners."
+          },
+          "group": "spatial",
+          "order": 50
+        },
+        "lineColor": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "核心线色",
+            "en": "Beam Line Color"
+          },
+          "default": "#e9a77c",
+          "description": {
+            "zh": "激光线核心色值。",
+            "en": "Core laser line tint."
+          },
+          "group": "visual",
+          "order": 60
+        },
+        "glowColor": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "辉光色值",
+            "en": "Beam Glow Color"
+          },
+          "default": "#e98b51",
+          "description": {
+            "zh": "光束周边弥散辉光色值。",
+            "en": "Ambient glow color around the scan line."
+          },
+          "group": "visual",
+          "order": 70
+        },
+        "loop": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "持续循环",
+            "en": "Continuous Loop"
+          },
+          "default": true,
+          "description": {
+            "zh": "开启后持续周期巡检，关闭则仅触发单次扫描。",
+            "en": "Loop continuously or execute a single diagnostic pass."
+          },
+          "group": "trigger",
+          "order": 80
+        }
+      },
+      "presets": [
+        {
+          "id": "vertical-patrol",
+          "name": {
+            "zh": "纵向巡检",
+            "en": "Vertical Patrol"
+          },
+          "description": {
+            "zh": "3.4s 柔和纵向周期扫描，适合设备与监控卡片。",
+            "en": "Calm 3.4s vertical loop for telemetry and status cards."
+          },
+          "params": {
+            "direction": "vertical",
+            "durationMs": 3400,
+            "beamSize": 1,
+            "opacity": 0.88,
+            "insetPercent": 8,
+            "loop": true
+          }
+        },
+        {
+          "id": "horizontal-audit",
+          "name": {
+            "zh": "横向快扫",
+            "en": "Horizontal Audit"
+          },
+          "description": {
+            "zh": "横向快速核验扫描线，适合票据与凭证卡面。",
+            "en": " crisp horizontal verification sweep for passes and cards."
+          },
+          "params": {
+            "direction": "horizontal",
+            "durationMs": 2200,
+            "beamSize": 1.5,
+            "opacity": 0.94,
+            "insetPercent": 6,
+            "loop": true
+          }
+        },
+        {
+          "id": "single-pass",
+          "name": {
+            "zh": "单次脉冲",
+            "en": "Single Pulse"
+          },
+          "description": {
+            "zh": "触发时仅执行单次扫描后静默，零常驻开销。",
+            "en": "Single on-demand scan pass without continuous looping."
+          },
+          "params": {
+            "direction": "vertical",
+            "durationMs": 1600,
+            "beamSize": 2,
+            "opacity": 0.95,
+            "insetPercent": 6,
+            "loop": false
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Card",
+        "Button"
+      ],
+      "dependencies": [],
+      "usedByThemes": [
+        "flat-glass"
+      ],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.lighting.pointer-glow",
+          "kind": "pseudo-element",
+          "condition": "When applied directly to the same element",
+          "note": "Both scan-light and pointer-glow render on ::after."
+        },
+        {
+          "conflictWith": "interaction-motion.lighting.laser-glow",
+          "kind": "pseudo-element",
+          "condition": "When applied directly to the same element",
+          "note": "Both scan-light and laser-glow render on ::after."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Halts scan keyframe animation and hides the animated beam cleanly.",
+        "touchDevice": "Pure CSS keyframe animation runs with zero touch conflict.",
+        "noJs": "Works declaratively via data-veyra-scan CSS attribute."
+      },
+      "lifecycle": {
+        "attachApi": "applyScanLightConfig(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "移除 data-veyra-scan* 属性并清除全部 --veyra-scan-* CSS 变量。",
+          "en": "Removes data-veyra-scan* attributes and clears all --veyra-scan-* CSS variables."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.material.liquid-refraction",
+      "category": "interaction-motion",
+      "subcategoryId": "material-effects",
+      "subcategory": {
+        "zh": "材质特效",
+        "en": "Material Effects"
+      },
+      "name": {
+        "zh": "动态液态折射与扰动",
+        "en": "Dynamic Liquid Refraction"
+      },
+      "description": {
+        "zh": "通过程序化 SVG feTurbulence / feDisplacementMap 滤镜与指针焦散位移产生实时液态折射波纹；与静态玻璃材质配方严格解耦，可按需叠加。",
+        "en": "Real-time optical liquid refraction and caustic ripple driven by procedural SVG displacement filters and pointer motion; strictly separate from static glass surface recipes."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "液态玻璃焦点卡、媒体艺术封面、动态光学容器。",
+        "en": "Liquid glass focal cards, interactive media covers, and dynamic optical surfaces."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/liquid-refraction.mjs",
+        "css": "./src/liquid-refraction.css"
+      },
+      "triggers": [
+        "pointer",
+        "time"
+      ],
+      "motionModel": "procedural",
+      "parameterContract": {
+        "refractionStrength": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "折射位移强度",
+            "en": "Refraction Scale"
+          },
+          "default": 14,
+          "min": 2,
+          "max": 36,
+          "step": 1,
+          "description": {
+            "zh": "SVG 置换滤镜的像素级光学扭曲幅度。",
+            "en": "Displacement scale factor controlling optical lens warping."
+          },
+          "group": "motion",
+          "order": 10
+        },
+        "frequency": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "流体波纹频率",
+            "en": "Turbulence Frequency"
+          },
+          "default": 0.024,
+          "min": 0.008,
+          "max": 0.06,
+          "step": 0.002,
+          "description": {
+            "zh": "越低呈现舒展水波，越高呈现细密晶体折射。",
+            "en": "Lower values produce broad fluid waves; higher values yield fine ripples."
+          },
+          "group": "motion",
+          "order": 20
+        },
+        "speed": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "流动速率",
+            "en": "Flow Speed"
+          },
+          "default": 0.8,
+          "min": 0.1,
+          "max": 2.4,
+          "step": 0.1,
+          "description": {
+            "zh": "焦散纹理随时间演化的波动速度。",
+            "en": "Temporal oscillation velocity of the liquid caustic field."
+          },
+          "group": "motion",
+          "order": 30
+        },
+        "followSpeed": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "焦散跟随平滑",
+            "en": "Caustic Follow Speed"
+          },
+          "default": 0.2,
+          "min": 0.06,
+          "max": 0.8,
+          "step": 0.02,
+          "description": {
+            "zh": "折射焦散中心追踪指针坐标的阻尼平滑度。",
+            "en": "Smoothing factor for pointer-driven caustic refraction center."
+          },
+          "group": "motion",
+          "order": 40
+        },
+        "causticOpacity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "焦散透明度",
+            "en": "Caustic Opacity"
+          },
+          "default": 0.32,
+          "min": 0.1,
+          "max": 0.7,
+          "step": 0.02,
+          "description": {
+            "zh": "表面动态色散焦散层的可见强度。",
+            "en": "Opacity of the dynamic optical caustic layer."
+          },
+          "group": "visual",
+          "order": 50
+        }
+      },
+      "presets": [
+        {
+          "id": "calm-water",
+          "name": {
+            "zh": "静水微澜",
+            "en": "Calm Water"
+          },
+          "description": {
+            "zh": "低频率柔和慢波，保持卡片内容清晰可读。",
+            "en": "Gentle low-frequency refraction preserving high text readability."
+          },
+          "params": {
+            "refractionStrength": 8,
+            "frequency": 0.016,
+            "speed": 0.4,
+            "followSpeed": 0.16,
+            "causticOpacity": 0.22
+          }
+        },
+        {
+          "id": "prism-liquid",
+          "name": {
+            "zh": "棱镜液态",
+            "en": "Prism Liquid"
+          },
+          "description": {
+            "zh": "中等折射与鲜明焦散，适合液态玻璃主题封面。",
+            "en": "Balanced refraction and vivid prismatic caustics for liquid glass."
+          },
+          "params": {
+            "refractionStrength": 16,
+            "frequency": 0.026,
+            "speed": 0.9,
+            "followSpeed": 0.22,
+            "causticOpacity": 0.36
+          }
+        },
+        {
+          "id": "energetic-ripple",
+          "name": {
+            "zh": "高频波涌",
+            "en": "Energetic Ripple"
+          },
+          "description": {
+            "zh": "强扭曲高频流体扰动，突出实验艺术表现力。",
+            "en": "High-energy displacement ripple for expressive focal showcases."
+          },
+          "params": {
+            "refractionStrength": 28,
+            "frequency": 0.042,
+            "speed": 1.8,
+            "followSpeed": 0.35,
+            "causticOpacity": 0.48
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Card"
+      ],
+      "dependencies": [
+        "interaction-motion.behavior.pointer-track"
+      ],
+      "usedByThemes": [],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Removes SVG displacement filter and sets caustic opacity to 0.",
+        "touchDevice": "Continues subtle ambient fluid refraction without requiring hover.",
+        "noJs": "Base material renders cleanly without filter overhead."
+      },
+      "lifecycle": {
+        "attachApi": "attachLiquidRefraction(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "销毁动态注入的 SVG 滤镜节点、取消 rAF 并清理 --veyra-refract-* 变量。",
+          "en": "Removes the injected SVG filter element, stops rAF, and clears --veyra-refract-* CSS vars."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.particle.particle-burst",
+      "category": "interaction-motion",
+      "subcategoryId": "particle-effects",
+      "subcategory": {
+        "zh": "粒子特效",
+        "en": "Particle Effects"
+      },
+      "name": {
+        "zh": "交互粒子扩散与轨迹",
+        "en": "Interactive Particle Burst & Trail"
+      },
+      "description": {
+        "zh": "零依赖 HiDPI Canvas 2D 交互粒子引擎，支持点击爆发扩散、指针移动轨迹以及引力聚合三种真实物理模式。",
+        "en": "Zero-dependency HiDPI Canvas 2D particle simulation supporting click burst, pointer trail, and gravitational attraction modes."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "任务完成庆祝反馈、点赞/收藏交互、品牌动效实验卡片。",
+        "en": "Completion celebrations, favorite/like triggers, and interactive brand cards."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/particle-burst.mjs",
+        "css": "./src/particle-burst.css"
+      },
+      "triggers": [
+        "pointer",
+        "state"
+      ],
+      "motionModel": "physics-particle",
+      "parameterContract": {
+        "mode": {
+          "type": "string",
+          "control": "segmented",
+          "label": {
+            "zh": "粒子模式",
+            "en": "Particle Mode"
+          },
+          "default": "burst",
+          "enum": [
+            "burst",
+            "trail",
+            "attract"
+          ],
+          "enumLabels": {
+            "burst": {
+              "zh": "点击扩散",
+              "en": "Burst"
+            },
+            "trail": {
+              "zh": "指针轨迹",
+              "en": "Trail"
+            },
+            "attract": {
+              "zh": "引力吸引",
+              "en": "Attract"
+            }
+          },
+          "description": {
+            "zh": "切换粒子生成与运动场行为。",
+            "en": "Switch between click explosion, pointer trail, and pointer attraction."
+          },
+          "group": "motion",
+          "order": 10
+        },
+        "count": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "单次粒子数量",
+            "en": "Particle Count"
+          },
+          "default": 26,
+          "min": 8,
+          "max": 64,
+          "step": 2,
+          "description": {
+            "zh": "每次触发发射的粒子数量。",
+            "en": "Number of particles spawned per burst trigger."
+          },
+          "group": "spatial",
+          "order": 20
+        },
+        "size": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "粒子直径",
+            "en": "Particle Size"
+          },
+          "default": 3.5,
+          "unit": "px",
+          "min": 1.5,
+          "max": 8,
+          "step": 0.5,
+          "description": {
+            "zh": "粒子基础半径尺寸。",
+            "en": "Base particle radius in CSS pixels."
+          },
+          "group": "spatial",
+          "order": 30
+        },
+        "color": {
+          "type": "color",
+          "control": "color",
+          "label": {
+            "zh": "粒子色值",
+            "en": "Particle Color"
+          },
+          "default": "#f56a1c",
+          "description": {
+            "zh": "粒子填充颜色。",
+            "en": "Fill color rendered on the Canvas 2D layer."
+          },
+          "group": "visual",
+          "order": 40
+        },
+        "speed": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "初速度",
+            "en": "Launch Speed"
+          },
+          "default": 3.2,
+          "min": 1,
+          "max": 8,
+          "step": 0.2,
+          "description": {
+            "zh": "粒子初始发射速度标量。",
+            "en": "Initial radial velocity magnitude."
+          },
+          "group": "motion",
+          "order": 50
+        },
+        "lifetimeMs": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "生命周期",
+            "en": "Lifetime"
+          },
+          "default": 780,
+          "unit": "ms",
+          "min": 300,
+          "max": 1800,
+          "step": 60,
+          "description": {
+            "zh": "粒子从生成到淡出消失的时间。",
+            "en": "Time until each particle fades out completely."
+          },
+          "group": "timing",
+          "order": 60
+        },
+        "gravity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "重力加速度",
+            "en": "Gravity"
+          },
+          "default": 0.06,
+          "min": -0.08,
+          "max": 0.24,
+          "step": 0.02,
+          "description": {
+            "zh": "正值向下坠落，负值产生轻盈上浮微粒。",
+            "en": "Positive values pull downward; negative values float upward."
+          },
+          "group": "motion",
+          "order": 70
+        }
+      },
+      "presets": [
+        {
+          "id": "click-sparks",
+          "name": {
+            "zh": "点击迸发",
+            "en": "Click Sparks"
+          },
+          "description": {
+            "zh": "点击瞬时向外迸射微粒并受重力自然回落。",
+            "en": "Radial spark burst on click with natural gravity falloff."
+          },
+          "params": {
+            "mode": "burst",
+            "count": 24,
+            "size": 3.5,
+            "speed": 3.6,
+            "lifetimeMs": 760,
+            "gravity": 0.08
+          }
+        },
+        {
+          "id": "pointer-stardust",
+          "name": {
+            "zh": "跟随星尘",
+            "en": "Pointer Trail"
+          },
+          "description": {
+            "zh": "沿指针轨迹轻盈飘散微粒。",
+            "en": "Gentle particle trail spawned along pointer movement."
+          },
+          "params": {
+            "mode": "trail",
+            "count": 14,
+            "size": 2.5,
+            "speed": 1.8,
+            "lifetimeMs": 600,
+            "gravity": -0.04
+          }
+        },
+        {
+          "id": "orbital-gather",
+          "name": {
+            "zh": "向心聚拢",
+            "en": "Orbital Gather"
+          },
+          "description": {
+            "zh": "粒子由外围向交互中心汇聚吸收。",
+            "en": "Particles converge inward toward the interaction focal point."
+          },
+          "params": {
+            "mode": "attract",
+            "count": 22,
+            "size": 3,
+            "speed": 3,
+            "lifetimeMs": 840,
+            "gravity": 0
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Button",
+        "Card",
+        "Icon"
+      ],
+      "dependencies": [],
+      "usedByThemes": [],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Skips particle spawning and keeps canvas cleared.",
+        "touchDevice": "Spawns burst particles cleanly on tap.",
+        "noJs": "Carrier remains fully interactive without canvas overlay."
+      },
+      "lifecycle": {
+        "attachApi": "attachParticleBurst(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "断开 ResizeObserver、取消 rAF 并销毁动态创建的 Canvas 元素。",
+          "en": "Disconnects ResizeObserver, stops rAF loop, and removes the overlay canvas."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.spatial.tilt-3d",
+      "category": "interaction-motion",
+      "subcategoryId": "spatial-graphics",
+      "subcategory": {
+        "zh": "空间与图形特效",
+        "en": "Spatial & Graphics Effects"
+      },
+      "name": {
+        "zh": "3D 透视倾斜与景深跟随",
+        "en": "3D Perspective Tilt & Depth Parallax"
+      },
+      "description": {
+        "zh": "根据指针在载体内的归一化坐标驱动平滑 3D 透视旋转（rotateX/Y），并联动内层 Z 轴景深悬浮与随动镜面反光。",
+        "en": "Pointer-driven 3D perspective tilt with smooth rAF damping, Z-axis inner depth parallax, and directional specular glare."
+      },
+      "designSource": "original",
+      "scenarios": {
+        "zh": "VISA 信用卡展示、会员权益徽章、三维产品特征卡片。",
+        "en": "Credit card specimens, membership badges, and 3D product feature showcases."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "./src/tilt-3d.mjs",
+        "css": "./src/tilt-3d.css"
+      },
+      "triggers": [
+        "pointer",
+        "hover"
+      ],
+      "motionModel": "pointer-mapped",
+      "parameterContract": {
+        "perspective": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "透视视距",
+            "en": "Perspective Distance"
+          },
+          "default": 900,
+          "unit": "px",
+          "min": 400,
+          "max": 1800,
+          "step": 50,
+          "description": {
+            "zh": "视距越小透视纵深越强烈，越大越接近正交。",
+            "en": "Shorter perspective intensifies 3D foreshortening."
+          },
+          "group": "spatial",
+          "order": 10
+        },
+        "maxTilt": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "最大倾角",
+            "en": "Max Tilt Angle"
+          },
+          "default": 14,
+          "unit": "deg",
+          "min": 3,
+          "max": 26,
+          "step": 1,
+          "description": {
+            "zh": "X/Y 轴允许旋转的最大角度上限。",
+            "en": "Maximum pitch/yaw rotation angle at carrier corners."
+          },
+          "group": "spatial",
+          "order": 20
+        },
+        "scale": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "悬停抬升缩放",
+            "en": "Hover Lift Scale"
+          },
+          "default": 1.03,
+          "min": 1,
+          "max": 1.1,
+          "step": 0.01,
+          "description": {
+            "zh": "激活倾斜时的微幅前景放大比例。",
+            "en": "Subtle foreground scale uplift while tilting."
+          },
+          "group": "spatial",
+          "order": 30
+        },
+        "followSpeed": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "跟随阻尼",
+            "en": "Follow Damping"
+          },
+          "default": 0.2,
+          "min": 0.06,
+          "max": 0.8,
+          "step": 0.02,
+          "description": {
+            "zh": "控制倾角逼近指针与离场归平的顺滑度。",
+            "en": "Lerp smoothing factor for tilt response and level reset."
+          },
+          "group": "motion",
+          "order": 40
+        },
+        "glareOpacity": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "镜面反光强度",
+            "en": "Specular Glare"
+          },
+          "default": 0.28,
+          "min": 0,
+          "max": 0.6,
+          "step": 0.02,
+          "description": {
+            "zh": "随倾角联动的表面高光反光不透明度。",
+            "en": "Opacity of the directional specular sheen overlay."
+          },
+          "group": "visual",
+          "order": 50
+        },
+        "depthOffset": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "内层 Z 轴景深",
+            "en": "Inner Z-Depth"
+          },
+          "default": 24,
+          "unit": "px",
+          "min": 0,
+          "max": 56,
+          "step": 2,
+          "description": {
+            "zh": "内部标记 data-veyra-depth 元素的 Z 轴悬浮高度。",
+            "en": "TranslateZ elevation for inner [data-veyra-depth] foreground elements."
+          },
+          "group": "spatial",
+          "order": 60
+        }
+      },
+      "presets": [
+        {
+          "id": "restrained-card",
+          "name": {
+            "zh": "克制卡片",
+            "en": "Restrained Card"
+          },
+          "description": {
+            "zh": "微幅 7° 倾角与柔和反光，不牺牲文字清晰度。",
+            "en": "Subtle 7deg tilt and gentle glare preserving crisp legibility."
+          },
+          "params": {
+            "perspective": 1200,
+            "maxTilt": 7,
+            "scale": 1.01,
+            "followSpeed": 0.24,
+            "glareOpacity": 0.16,
+            "depthOffset": 14
+          }
+        },
+        {
+          "id": "holographic-badge",
+          "name": {
+            "zh": "全息景深卡",
+            "en": "Holographic Depth"
+          },
+          "description": {
+            "zh": "16° 倾角配合 36px 景深悬浮，突出立体层次。",
+            "en": "Expressive 16deg tilt with 36px inner Z-parallax."
+          },
+          "params": {
+            "perspective": 750,
+            "maxTilt": 16,
+            "scale": 1.04,
+            "followSpeed": 0.18,
+            "glareOpacity": 0.36,
+            "depthOffset": 36
+          }
+        },
+        {
+          "id": "dramatic-stage",
+          "name": {
+            "zh": "强烈空间透视",
+            "en": "Dramatic Spatial"
+          },
+          "description": {
+            "zh": "近视距 550px 与 22° 大倾角，适合品牌主视觉载体。",
+            "en": "Close 550px perspective and 22deg tilt for hero showcases."
+          },
+          "params": {
+            "perspective": 550,
+            "maxTilt": 22,
+            "scale": 1.06,
+            "followSpeed": 0.15,
+            "glareOpacity": 0.44,
+            "depthOffset": 44
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "Card",
+        "Button"
+      ],
+      "dependencies": [
+        "interaction-motion.behavior.pointer-track"
+      ],
+      "usedByThemes": [],
+      "compositionConstraints": [
+        {
+          "conflictWith": "interaction-motion.physics.magnetic",
+          "kind": "transform-competition",
+          "condition": "When both write transform directly on the same host element",
+          "note": "Use separate wrapper nodes if combining 3D tilt with magnetic translation."
+        }
+      ],
+      "fallbackStrategy": {
+        "reducedMotion": "Locks rotateX/Y to 0deg and hides glare overlay.",
+        "touchDevice": "Remains flat on static touch unless pulsed imperatively.",
+        "noJs": "Card displays flat in standard 2D layout."
+      },
+      "lifecycle": {
+        "attachApi": "attachTilt3D(element, options) => detach()",
+        "cleanupNote": {
+          "zh": "注销指针跟踪、取消 rAF/定时器并清理全部 --veyra-tilt-* 变量。",
+          "en": "Releases pointer tracking, stops rAF/timers, and clears all --veyra-tilt-* CSS vars."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte",
+          "Web Components"
+        ],
+        "browsers": "Evergreen Chromium, Safari 16+, Firefox 115+",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.basic.marquee",
+      "category": "interaction-motion",
+      "subcategoryId": "basic-motion",
+      "subcategory": {
+        "zh": "基础动效",
+        "en": "Basic Motion"
+      },
+      "name": {
+        "zh": "双向无缝跑马灯",
+        "en": "Bidirectional Continuous Marquee"
+      },
+      "description": {
+        "zh": "纯时间驱动的无限横向循环轨道，支持正反向速度、间距、边缘羽化遮罩与悬停暂停，适用于作品墙、徽标带与资源预览流。",
+        "en": "Time-driven infinite horizontal loop track with configurable direction, speed, gap, edge fade mask, and pause-on-hover."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "品牌墙、作品集画廊横幅、模板与技能展示流",
+        "en": "Logo strips, showcase walls, and continuous asset galleries."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "src/marquee.mjs",
+        "css": "src/marquee.css"
+      },
+      "triggers": [
+        "time",
+        "hover"
+      ],
+      "motionModel": "keyframe",
+      "parameterContract": {
+        "durationSec": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "循环周期",
+            "en": "Loop Duration"
+          },
+          "default": 28,
+          "unit": "s",
+          "min": 6,
+          "max": 80,
+          "step": 2,
+          "description": {
+            "zh": "完成一轮无缝循环所需秒数，数值越大越舒缓",
+            "en": "Seconds per seamless loop; larger values glide slower."
+          },
+          "group": "timing",
+          "order": 1
+        },
+        "direction": {
+          "type": "string",
+          "control": "segmented",
+          "label": {
+            "zh": "滚动方向",
+            "en": "Direction"
+          },
+          "default": "left",
+          "enum": [
+            "left",
+            "right"
+          ],
+          "enumLabels": {
+            "left": {
+              "zh": "向左",
+              "en": "Left"
+            },
+            "right": {
+              "zh": "向右",
+              "en": "Right"
+            }
+          },
+          "description": {
+            "zh": "轨道平移方向（多行可交错反向）",
+            "en": "Track scroll direction (alternate rows for parallax rhythm)."
+          },
+          "group": "motion",
+          "order": 1
+        },
+        "gap": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "单元间距",
+            "en": "Item Gap"
+          },
+          "default": 14,
+          "unit": "px",
+          "min": 4,
+          "max": 36,
+          "step": 2,
+          "description": {
+            "zh": "相邻轨道项之间的像素间隔",
+            "en": "Spacing between adjacent track tiles."
+          },
+          "group": "spatial",
+          "order": 1
+        },
+        "edgeFadePercent": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "边缘羽化",
+            "en": "Edge Fade"
+          },
+          "default": 9,
+          "unit": "%",
+          "min": 0,
+          "max": 22,
+          "step": 1,
+          "description": {
+            "zh": "左右端渐隐遮罩占比",
+            "en": "Horizontal edge fade mask percentage."
+          },
+          "group": "visual",
+          "order": 1
+        },
+        "pauseOnHover": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "悬停暂停",
+            "en": "Pause on Hover"
+          },
+          "default": true,
+          "description": {
+            "zh": "指针悬停轨道时暂停流动便于阅读",
+            "en": "Pause marquee smoothly on hover for legibility."
+          },
+          "group": "trigger",
+          "order": 1
+        }
+      },
+      "presets": [
+        {
+          "id": "gallery-glide",
+          "name": {
+            "zh": "画廊缓流",
+            "en": "Gallery Glide"
+          },
+          "description": {
+            "zh": "舒缓 34s 周期配 9% 边缘羽化与悬停暂停。",
+            "en": "Calm 34s loop with 9% edge fade and hover pause."
+          },
+          "params": {
+            "durationSec": 34,
+            "direction": "left",
+            "gap": 14,
+            "edgeFadePercent": 9,
+            "pauseOnHover": true
+          }
+        },
+        {
+          "id": "reverse-ticker",
+          "name": {
+            "zh": "反向快讯带",
+            "en": "Reverse Ticker"
+          },
+          "description": {
+            "zh": "16s 反向轻快滚动，适合双行交错展示。",
+            "en": "Crisp 16s reverse loop ideal for dual-row contrast."
+          },
+          "params": {
+            "durationSec": 16,
+            "direction": "right",
+            "gap": 12,
+            "edgeFadePercent": 6,
+            "pauseOnHover": true
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "List"
+      ],
+      "dependencies": [],
+      "usedByThemes": [
+        "soft-relief"
+      ],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Pauses keyframe animation cleanly and displays static row.",
+        "touchDevice": "Runs smoothly via GPU-composited translate3d.",
+        "noJs": "Pure CSS keyframes run with default 28s loop."
+      },
+      "lifecycle": {
+        "attachApi": "attachMarquee(containerEl, options)",
+        "cleanupNote": {
+          "zh": "卸载时移除 data-veyra-marquee 属性与 CSS 变量。",
+          "en": "Clears data-veyra-marquee attributes and CSS custom properties."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte"
+        ],
+        "browsers": "Modern Evergreen",
+        "externalPeers": []
+      }
+    },
+    {
+      "id": "interaction-motion.behavior.shelf-scroll",
+      "category": "interaction-motion",
+      "subcategoryId": "interaction-behavior",
+      "subcategory": {
+        "zh": "指针与拖拽手势",
+        "en": "Pointer & Drag Gestures"
+      },
+      "name": {
+        "zh": "横向吸附步进滚动",
+        "en": "Horizontal Snap-Step Scroll"
+      },
+      "description": {
+        "zh": "为横向资源货架与卡片轨道提供按比例平滑步进翻页、scroll-snap 吸附对齐、滚轮横向映射及起止边界状态回调。",
+        "en": "Horizontal shelf navigation with proportional smooth stepping, scroll-snap alignment, optional wheel translation, and boundary telemetry."
+      },
+      "designSource": "reconstructed",
+      "scenarios": {
+        "zh": "横向卡片货架、精选资源横排、相册与媒体条",
+        "en": "Horizontal card shelves, featured collections, and media rails."
+      },
+      "version": "1.0.0",
+      "entrypoints": {
+        "js": "src/shelf-scroll.mjs",
+        "css": "src/shelf-scroll.css"
+      },
+      "triggers": [
+        "scroll",
+        "pointer",
+        "gesture"
+      ],
+      "motionModel": "tween",
+      "parameterContract": {
+        "stepRatio": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "步进比例",
+            "en": "Step Ratio"
+          },
+          "default": 0.78,
+          "min": 0.25,
+          "max": 1,
+          "step": 0.05,
+          "description": {
+            "zh": "每次步进翻页占视口宽度的比例",
+            "en": "Fraction of viewport width scrolled per step."
+          },
+          "group": "motion",
+          "order": 1
+        },
+        "snapAlign": {
+          "type": "string",
+          "control": "segmented",
+          "label": {
+            "zh": "吸附对齐",
+            "en": "Snap Align"
+          },
+          "default": "start",
+          "enum": [
+            "start",
+            "center",
+            "end"
+          ],
+          "enumLabels": {
+            "start": {
+              "zh": "左对齐",
+              "en": "Start"
+            },
+            "center": {
+              "zh": "居中",
+              "en": "Center"
+            },
+            "end": {
+              "zh": "右对齐",
+              "en": "End"
+            }
+          },
+          "description": {
+            "zh": "子卡片滚动停止时的吸附锚点",
+            "en": "Scroll-snap alignment anchor for shelf items."
+          },
+          "group": "spatial",
+          "order": 1
+        },
+        "gap": {
+          "type": "number",
+          "control": "slider",
+          "label": {
+            "zh": "卡片间距",
+            "en": "Card Gap"
+          },
+          "default": 16,
+          "unit": "px",
+          "min": 8,
+          "max": 32,
+          "step": 2,
+          "description": {
+            "zh": "货架子项之间的横向间隔",
+            "en": "Horizontal gap between shelf cards."
+          },
+          "group": "spatial",
+          "order": 2
+        },
+        "wheelHorizontal": {
+          "type": "boolean",
+          "control": "switch",
+          "label": {
+            "zh": "滚轮横向映射",
+            "en": "Wheel Horizontal"
+          },
+          "default": true,
+          "description": {
+            "zh": "将桌面端纵向滚轮平滑映射为横向浏览",
+            "en": "Translate vertical mouse wheel gestures to horizontal scroll."
+          },
+          "group": "trigger",
+          "order": 1
+        }
+      },
+      "presets": [
+        {
+          "id": "catalog-shelf",
+          "name": {
+            "zh": "目录货架",
+            "en": "Catalog Shelf"
+          },
+          "description": {
+            "zh": "78% 视口步进 + 左对齐吸附，保留下一张卡片预览。",
+            "en": "78% viewport step with start snap keeping next card peeking."
+          },
+          "params": {
+            "stepRatio": 0.78,
+            "snapAlign": "start",
+            "gap": 16,
+            "wheelHorizontal": true
+          }
+        },
+        {
+          "id": "focused-carousel",
+          "name": {
+            "zh": "居中聚焦轨道",
+            "en": "Centered Carousel"
+          },
+          "description": {
+            "zh": "居中吸附配较大间距，突出当前视觉焦点。",
+            "en": "Center-snapped rail with generous spacing."
+          },
+          "params": {
+            "stepRatio": 0.6,
+            "snapAlign": "center",
+            "gap": 22,
+            "wheelHorizontal": true
+          }
+        }
+      ],
+      "applicableCarriers": [
+        "ScrollBox"
+      ],
+      "dependencies": [],
+      "usedByThemes": [
+        "soft-relief"
+      ],
+      "compositionConstraints": [],
+      "fallbackStrategy": {
+        "reducedMotion": "Switches scrollBy behavior from smooth to instant auto.",
+        "touchDevice": "Uses native momentum touch scrolling with CSS scroll-snap.",
+        "noJs": "Retains native CSS overflow-x scrolling and snap alignment."
+      },
+      "lifecycle": {
+        "attachApi": "attachShelfScroll(trackEl, options)",
+        "cleanupNote": {
+          "zh": "卸载时移除 scroll 与 wheel 监听并还原状态属性。",
+          "en": "Detaches scroll/wheel listeners and clears shelf data attributes."
+        }
+      },
+      "compatibility": {
+        "frameworks": [
+          "Vanilla JS",
+          "Vue 3",
+          "React",
+          "Svelte"
+        ],
+        "browsers": "Modern Evergreen",
+        "externalPeers": []
+      }
+    }
+  ]
+}

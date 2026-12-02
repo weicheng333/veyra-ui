@@ -1,0 +1,52 @@
+/* Shared Capability CSS: interaction-motion.basic.marquee */
+[data-veyra-marquee] {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--veyra-marquee-fade, 9%),
+    #000 calc(100% - var(--veyra-marquee-fade, 9%)),
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 var(--veyra-marquee-fade, 9%),
+    #000 calc(100% - var(--veyra-marquee-fade, 9%)),
+    transparent
+  );
+}
+
+[data-veyra-marquee] [data-veyra-marquee-track] {
+  display: flex;
+  align-items: stretch;
+  gap: var(--veyra-marquee-gap, 14px);
+  width: max-content;
+  animation: veyra-marquee-loop var(--veyra-marquee-duration, 28s) linear infinite;
+  animation-play-state: var(--veyra-marquee-play-state, running);
+  will-change: transform;
+}
+
+[data-veyra-marquee-direction='right'] [data-veyra-marquee-track] {
+  animation-direction: reverse;
+}
+
+[data-veyra-marquee-hover-pause='true']:hover [data-veyra-marquee-track] {
+  animation-play-state: paused;
+}
+
+@keyframes veyra-marquee-loop {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(calc(-50% - var(--veyra-marquee-gap, 14px) / 2), 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-marquee] [data-veyra-marquee-track] {
+    animation: none;
+    transform: none;
+  }
+}

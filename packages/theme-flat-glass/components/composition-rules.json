@@ -5,7 +5,7 @@
       "id": "element-plus-overlay-mount-context",
       "revision": 1,
       "status": "published",
-      "themeVersion": "flat-glass@0.3.0",
+      "themeVersion": "flat-glass@0.4.0",
       "when": {
         "all": [
           { "path": "adapter", "op": "eq", "value": "element-plus" },
@@ -21,7 +21,7 @@
       "id": "group-action-flat",
       "revision": 1,
       "status": "published",
-      "themeVersion": "flat-glass@0.3.0",
+      "themeVersion": "flat-glass@0.4.0",
       "when": { "path": "role", "op": "eq", "value": "group-action" },
       "assert": { "path": "material", "op": "in", "value": ["flat", "quiet"] },
       "severity": "warning",
@@ -32,7 +32,7 @@
       "id": "input-inset",
       "revision": 1,
       "status": "published",
-      "themeVersion": "flat-glass@0.3.0",
+      "themeVersion": "flat-glass@0.4.0",
       "when": {
         "all": [
           { "path": "role", "op": "eq", "value": "input" },
@@ -48,7 +48,7 @@
       "id": "layout-glass",
       "revision": 1,
       "status": "published",
-      "themeVersion": "flat-glass@0.3.0",
+      "themeVersion": "flat-glass@0.4.0",
       "when": {
         "all": [
           { "path": "role", "op": "eq", "value": "layout" },
@@ -64,7 +64,7 @@
       "id": "nested-glass-context",
       "revision": 1,
       "status": "published",
-      "themeVersion": "flat-glass@0.3.0",
+      "themeVersion": "flat-glass@0.4.0",
       "when": {
         "all": [
           { "path": "material", "op": "eq", "value": "glass" },
@@ -80,7 +80,7 @@
       "id": "select-options-surface",
       "revision": 1,
       "status": "published",
-      "themeVersion": "flat-glass@0.3.0",
+      "themeVersion": "flat-glass@0.4.0",
       "when": {
         "all": [
           { "path": "role", "op": "eq", "value": "overlay" },
@@ -96,7 +96,7 @@
       "id": "supporting-light-surface",
       "revision": 1,
       "status": "published",
-      "themeVersion": "flat-glass@0.3.0",
+      "themeVersion": "flat-glass@0.4.0",
       "when": { "path": "role", "op": "in", "value": ["supporting", "short-feedback", "skeleton"] },
       "assert": { "path": "material", "op": "eq", "value": "surface" },
       "severity": "warning",

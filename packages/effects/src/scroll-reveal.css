@@ -1,0 +1,19 @@
+/* Shared Capability CSS: interaction-motion.scroll.scroll-reveal */
+[data-veyra-scroll-reveal] {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+[data-veyra-scroll-reveal] [data-veyra-scroll-item] {
+  opacity: var(--veyra-scroll-opacity, 1);
+  transform: translate3d(0, var(--veyra-scroll-y, 0px), 0) scale(var(--veyra-scroll-scale, 1));
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-scroll-reveal] [data-veyra-scroll-item] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

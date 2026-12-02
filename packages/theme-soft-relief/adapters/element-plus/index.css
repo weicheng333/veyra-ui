@@ -1,0 +1,959 @@
+@import "../../dist/capabilities.css";
+@import "./official-components.css";
+
+/*
+ * Element Plus style layer for Soft Relief (@veyra-ui/theme-soft-relief/components).
+ *
+ * Scoped under `html[data-veyra-theme="soft-relief"]` / `:is(.veyra-soft-relief, .mg-scope)`
+ * (and `.mg-popper` for teleported body poppers) so it coexists cleanly alongside other Veyra
+ * themes and automatically adapts to Light Porcelain (`--p: 1`, warm amber glow) and Dark Raised
+ * (`[data-theme="dark"]`, `--p: 0`, indigo glow).
+ */
+
+html[data-veyra-theme="soft-relief"],
+:is(.veyra-soft-relief, .mg-scope),
+:is(.veyra-soft-relief, .mg-scope)[data-theme="dark"],
+.mg-popper {
+  --el-color-primary: rgb(var(--glow, 255 158 18));
+  --el-color-primary-light-3: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 74%, var(--lk-panel, #ece9e5));
+  --el-color-primary-light-5: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 52%, var(--lk-panel, #ece9e5));
+  --el-color-primary-light-7: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 32%, var(--lk-panel, #ece9e5));
+  --el-color-primary-light-8: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 20%, var(--lk-panel, #ece9e5));
+  --el-color-primary-light-9: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 14%, var(--lk-panel, #ece9e5));
+  --el-color-primary-dark-2: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 82%, var(--fg, #3a3531));
+  /* Semantic ladders derived from Soft Relief surface so html.dark never leaks pitch-black tints. */
+  --el-color-success: #46b249;
+  --el-color-success-light-3: color-mix(in srgb, #46b249 72%, var(--lk-panel, #ece9e5));
+  --el-color-success-light-5: color-mix(in srgb, #46b249 50%, var(--lk-panel, #ece9e5));
+  --el-color-success-light-7: color-mix(in srgb, #46b249 30%, var(--lk-panel, #ece9e5));
+  --el-color-success-light-8: color-mix(in srgb, #46b249 20%, var(--lk-panel, #ece9e5));
+  --el-color-success-light-9: color-mix(in srgb, #46b249 13%, var(--lk-panel, #ece9e5));
+  --el-color-success-dark-2: color-mix(in srgb, #46b249 82%, var(--fg, #3a3531));
+  --el-color-warning: #d98218;
+  --el-color-warning-light-3: color-mix(in srgb, #d98218 72%, var(--lk-panel, #ece9e5));
+  --el-color-warning-light-5: color-mix(in srgb, #d98218 50%, var(--lk-panel, #ece9e5));
+  --el-color-warning-light-7: color-mix(in srgb, #d98218 30%, var(--lk-panel, #ece9e5));
+  --el-color-warning-light-8: color-mix(in srgb, #d98218 20%, var(--lk-panel, #ece9e5));
+  --el-color-warning-light-9: color-mix(in srgb, #d98218 13%, var(--lk-panel, #ece9e5));
+  --el-color-warning-dark-2: color-mix(in srgb, #d98218 82%, var(--fg, #3a3531));
+  --el-color-danger: #d94b4b;
+  --el-color-danger-light-3: color-mix(in srgb, #d94b4b 72%, var(--lk-panel, #ece9e5));
+  --el-color-danger-light-5: color-mix(in srgb, #d94b4b 50%, var(--lk-panel, #ece9e5));
+  --el-color-danger-light-7: color-mix(in srgb, #d94b4b 30%, var(--lk-panel, #ece9e5));
+  --el-color-danger-light-8: color-mix(in srgb, #d94b4b 20%, var(--lk-panel, #ece9e5));
+  --el-color-danger-light-9: color-mix(in srgb, #d94b4b 13%, var(--lk-panel, #ece9e5));
+  --el-color-danger-dark-2: color-mix(in srgb, #d94b4b 82%, var(--fg, #3a3531));
+  --el-color-error: #d94b4b;
+  --el-color-error-light-3: color-mix(in srgb, #d94b4b 72%, var(--lk-panel, #ece9e5));
+  --el-color-error-light-5: color-mix(in srgb, #d94b4b 50%, var(--lk-panel, #ece9e5));
+  --el-color-error-light-7: color-mix(in srgb, #d94b4b 30%, var(--lk-panel, #ece9e5));
+  --el-color-error-light-8: color-mix(in srgb, #d94b4b 20%, var(--lk-panel, #ece9e5));
+  --el-color-error-light-9: color-mix(in srgb, #d94b4b 13%, var(--lk-panel, #ece9e5));
+  --el-color-error-dark-2: color-mix(in srgb, #d94b4b 82%, var(--fg, #3a3531));
+  --el-color-info: var(--muted, #675e56);
+  --el-color-info-light-3: color-mix(in srgb, var(--muted, #675e56) 70%, var(--lk-panel, #ece9e5));
+  --el-color-info-light-5: color-mix(in srgb, var(--muted, #675e56) 48%, var(--lk-panel, #ece9e5));
+  --el-color-info-light-7: color-mix(in srgb, var(--muted, #675e56) 30%, var(--lk-panel, #ece9e5));
+  --el-color-info-light-8: color-mix(in srgb, var(--muted, #675e56) 20%, var(--lk-panel, #ece9e5));
+  --el-color-info-light-9: color-mix(in srgb, var(--muted, #675e56) 13%, var(--lk-panel, #ece9e5));
+  --el-color-info-dark-2: color-mix(in srgb, var(--muted, #675e56) 82%, var(--fg, #3a3531));
+  /* Override :root-evaluated Element Plus defaults so radio/checkbox buttons & disabled states follow theme tokens. */
+  --el-radio-button-checked-bg-color: var(--accent, #9a5a00);
+  --el-radio-button-checked-text-color: var(--surface, #f7f4f0);
+  --el-radio-button-checked-border-color: var(--accent, #9a5a00);
+  --el-radio-button-disabled-checked-fill: color-mix(in srgb, var(--accent, #9a5a00) 24%, var(--soft, #d8d4ce));
+  --el-disabled-bg-color: var(--soft, #d8d4ce);
+  --el-disabled-text-color: var(--muted, #675e56);
+  --el-disabled-border-color: var(--line, rgba(70, 58, 45, 0.15));
+  --el-bg-color: var(--lk-panel, #ece9e5);
+  --el-bg-color-page: var(--bg, #e3e0db);
+  --el-bg-color-overlay: var(--lk-panel, #ece9e5);
+  --el-text-color-primary: var(--fg, #3a3531);
+  --el-text-color-regular: var(--fg, #3a3531);
+  --el-text-color-secondary: var(--muted, #675e56);
+  --el-text-color-placeholder: var(--muted, #675e56);
+  --el-border-color: var(--line, rgba(70, 58, 45, 0.15));
+  --el-border-color-light: var(--line, rgba(70, 58, 45, 0.15));
+  --el-border-color-lighter: color-mix(in srgb, var(--fg, #3a3531) 7%, transparent);
+  --el-fill-color: var(--soft, #d8d4ce);
+  --el-fill-color-light: color-mix(in srgb, var(--fg, #3a3531) 5%, transparent);
+  --el-fill-color-lighter: color-mix(in srgb, var(--fg, #3a3531) 3%, transparent);
+  --el-fill-color-blank: transparent;
+  --el-border-radius-base: 13px;
+  --el-border-radius-small: 10px;
+  --el-border-radius-round: 999px;
+  --el-font-family: var(--sans);
+}
+
+/* ---- Buttons (.v-button / .el-button) → Sculpted Soft/Raised Embossed + Primary Lumen Glow ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link) {
+  --el-button-text-color: var(--fg);
+  --el-button-hover-text-color: var(--fg);
+  --el-button-active-text-color: var(--fg);
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border: 0;
+  border-radius: 13px;
+  min-height: 38px;
+  padding-inline: 18px;
+  font-weight: 600;
+  background: var(--lk-soft);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / calc(0.1 * var(--q))),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.13 * var(--q) + 0.95 * var(--p))),
+    0 5px 12px rgb(0 0 0 / calc(0.42 * var(--q))),
+    0 5px 10px rgb(70 58 45 / calc(0.18 * var(--p))),
+    0 1px 2px rgb(70 58 45 / calc(0.14 * var(--p)));
+  transition: transform 180ms cubic-bezier(0.3, 0.7, 0.3, 1), background 160ms ease-out;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.el-button--small:not(.is-text, .is-link) {
+  min-height: 32px;
+  padding-inline: 12px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.el-button--large:not(.is-text, .is-link) {
+  min-height: 44px;
+  padding-inline: 22px;
+  font-size: 15px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.is-circle:not(.is-text, .is-link) {
+  width: 38px;
+  min-width: 38px;
+  padding-inline: 0;
+  border-radius: 50%;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.is-plain:not(.is-text, .is-link) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--strong-line);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link, .is-disabled, .is-loading, :disabled):hover {
+  background: var(--lk-raised);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link, .is-disabled, .is-loading, :disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button).el-button--primary:not(.is-text, .is-link, .is-plain, .is-disabled, .is-loading, :disabled) {
+  color: var(--fg);
+  background:
+    radial-gradient(90% 130% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(0.11 + 0.06 * var(--p))), rgb(var(--glow) / 0) 70%),
+    var(--lk-raised);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--glow) / 0.28),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.16 * var(--q) + 0.95 * var(--p))),
+    0 3px 9px rgb(var(--glow) / 0.10),
+    0 5px 12px rgb(0 0 0 / calc(0.42 * var(--q)));
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button).el-button--primary:not(.is-text, .is-link, .is-plain, .is-disabled, .is-loading, :disabled):hover {
+  background:
+    radial-gradient(110% 150% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(0.18 + 0.08 * var(--p))), rgb(var(--glow) / 0) 72%),
+    var(--lk-raised);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button:is(.is-disabled, :disabled):not(.is-loading) {
+  color: var(--muted);
+  background: var(--lk-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transform: none;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.is-loading:not(.is-disabled) { cursor: progress; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button:not(.is-text, .is-link) { transition: none; }
+}
+
+/* ---- Inputs, Selects & Textareas → Recessed Well (.lk-well) + Glowing Focus Halo ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input .el-input__wrapper {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input__wrapper,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-select__wrapper,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-textarea__inner {
+  border: 0 !important;
+  border-radius: 14px !important;
+  background: var(--lk-well) !important;
+  color: var(--fg) !important;
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / calc(0.85 * var(--q))),
+    inset 0 0 0 1px rgb(0 0 0 / calc(0.55 * var(--q))),
+    0 1.5px 0 rgb(255 255 255 / calc(0.08 * var(--q))),
+    inset 0 2px 5px rgb(80 68 55 / calc(0.2 * var(--p))),
+    inset 0 -1.5px 2px rgb(255 255 255 / calc(0.95 * var(--p))),
+    0 0 0 1px rgb(255 255 255 / calc(0.4 * var(--p))) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input__wrapper.is-focus, .el-input__wrapper:focus-within, .el-select__wrapper.is-focused, .el-textarea__inner:focus),
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input[data-sr-caret-glow="off"] .el-input__wrapper:is(.is-focus, :focus-within) {
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / calc(0.85 * var(--q))),
+    inset 0 2px 5px rgb(80 68 55 / calc(0.2 * var(--p))),
+    0 0 0 1.5px rgb(var(--glow) / 0.8),
+    0 calc(var(--q) * 10px - 5px) 16px -6px rgb(var(--glow) / 0.5) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-form-item.is-error :is(.el-input__wrapper, .el-select__wrapper, .el-textarea__inner) {
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / calc(0.85 * var(--q))),
+    inset 0 2px 5px rgb(80 68 55 / calc(0.2 * var(--p))),
+    0 0 0 1.5px var(--el-color-danger, #f56c6c) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input__inner,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag__input,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-cascader__search-input,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-select__input,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-select__selected-item {
+  color: var(--fg);
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  caret-color: rgb(var(--glow));
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input-tag__input, .el-cascader__search-input):focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* InputTag shares the single sculpted recessed well without inner left/right edge clutter. */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag {
+  --el-input-tag-padding: 4px 10px;
+  --el-input-tag-inner-padding: 4px;
+  border: 0 !important;
+  border-radius: 14px;
+  background: var(--lk-well) !important;
+  color: var(--fg);
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / calc(0.85 * var(--q))),
+    inset 0 0 0 1px rgb(0 0 0 / calc(0.45 * var(--q))),
+    0 1.5px 0 rgb(255 255 255 / calc(0.08 * var(--q))),
+    inset 0 2px 5px rgb(80 68 55 / calc(0.18 * var(--p))),
+    inset 0 -1.5px 2px rgb(255 255 255 / calc(0.95 * var(--p))),
+    0 0 0 1px rgb(255 255 255 / calc(0.35 * var(--p))) !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag.is-focused {
+  box-shadow:
+    inset 0 3px 8px rgb(0 0 0 / calc(0.85 * var(--q))),
+    inset 0 2px 5px rgb(80 68 55 / calc(0.18 * var(--p))),
+    0 0 0 1.5px rgb(var(--glow) / 0.8),
+    0 calc(var(--q) * 10px - 5px) 16px -6px rgb(var(--glow) / 0.5) !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag.is-disabled {
+  background: var(--soft) !important;
+  box-shadow: inset 0 0 0 1px var(--line) !important;
+  opacity: 0.76;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag__inner.is-left-space {
+  margin-left: 2px;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag__inner.is-right-space {
+  margin-right: 2px;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input-tag__prefix, .el-input-tag__suffix) {
+  padding-inline: 4px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input__inner::placeholder,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-select__placeholder {
+  color: var(--muted);
+}
+
+/* Compound Input Prepend/Append & Range Date Editors → Seamless Sculpted Dock */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-group--prepend > .el-input__wrapper {
+  border-top-left-radius: 0 !important;
+  border-bottom-left-radius: 0 !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-group--append > .el-input__wrapper {
+  border-top-right-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input-group__prepend, .el-input-group__append) {
+  background: var(--soft) !important;
+  color: var(--fg) !important;
+  border: 0 !important;
+  box-shadow:
+    inset 0 2px 5px rgb(0 0 0 / calc(0.42 * var(--q))),
+    inset 0 1px 3px rgb(80 68 55 / calc(0.14 * var(--p))),
+    inset 0 0 0 1px var(--line) !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-group__prepend {
+  border-radius: 14px 0 0 14px !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-group__append {
+  border-radius: 0 14px 14px 0 !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input-group__prepend, .el-input-group__append) .el-select__wrapper {
+  box-shadow: none !important;
+  background: transparent !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-range-editor.el-input__wrapper {
+  padding-inline: 12px;
+  gap: 6px;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-range-editor .el-range-input {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  color: var(--fg) !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-range-editor .el-range-input::placeholder {
+  color: var(--muted);
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-range-editor .el-range-separator {
+  color: var(--muted);
+}
+
+/* ---- Sliders, Switches, Checkboxes & Number Controls → Dynamic Theme Glow (Amber Light / Indigo Dark) ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-slider {
+  --el-slider-main-bg-color: rgb(var(--glow, 255 158 18));
+  --el-slider-runway-bg-color: var(--lk-well);
+  --el-slider-stop-bg-color: var(--line);
+  --el-slider-disabled-color: var(--muted);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-slider .el-slider__runway {
+  background: var(--lk-well) !important;
+  box-shadow:
+    inset 0 2px 4px rgb(0 0 0 / calc(0.75 * var(--q))),
+    inset 0 1.5px 3px rgb(80 68 55 / calc(0.2 * var(--p)));
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-slider .el-slider__bar {
+  background-color: rgb(var(--glow, 255 158 18)) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-slider .el-slider__button {
+  background: var(--lk-raised) !important;
+  border: 2px solid rgb(var(--glow, 255 158 18)) !important;
+  box-shadow: 0 2px 8px rgb(var(--glow, 255 158 18) / 0.35);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-slider__runway.is-disabled .el-slider__bar {
+  background-color: var(--muted) !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-slider__runway.is-disabled .el-slider__button {
+  border-color: var(--muted) !important;
+  box-shadow: none !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-switch {
+  --el-switch-on-color: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 76%, var(--fg, #3a3531));
+  --el-switch-off-color: var(--soft);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-switch .el-switch__core {
+  border-color: var(--strong-line);
+  box-shadow: inset 0 1px 3px rgb(0 0 0 / calc(0.18 * var(--p) + 0.55 * var(--q)));
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-switch.is-checked .el-switch__core {
+  background-color: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 76%, var(--fg, #3a3531)) !important;
+  border-color: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 76%, var(--fg, #3a3531)) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-checkbox {
+  --el-checkbox-checked-bg-color: var(--accent);
+  --el-checkbox-checked-input-border-color: var(--accent);
+  --el-checkbox-checked-text-color: var(--fg);
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-checkbox .el-checkbox__inner {
+  border-radius: 4px !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-checkbox.el-checkbox--large .el-checkbox__inner {
+  border-radius: 5px !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner {
+  background-color: color-mix(in srgb, var(--accent) 36%, var(--soft)) !important;
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line)) !important;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-checkbox__input.is-disabled.is-checked .el-checkbox__inner::after {
+  border-color: var(--fg) !important;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-checkbox-button, .el-radio-button) {
+  --el-checkbox-button-checked-bg-color: var(--accent);
+  --el-checkbox-button-checked-text-color: var(--surface);
+  --el-checkbox-button-checked-border-color: var(--accent);
+  --el-radio-button-checked-bg-color: var(--accent);
+  --el-radio-button-checked-text-color: var(--surface);
+  --el-radio-button-checked-border-color: var(--accent);
+  --el-button-bg-color: var(--lk-panel);
+  --el-button-text-color: var(--fg);
+  --el-border-color: var(--strong-line);
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-checkbox-button, .el-radio-button).is-disabled.is-checked :is(.el-checkbox-button__inner, .el-radio-button__inner) {
+  background-color: color-mix(in srgb, var(--accent) 30%, var(--soft)) !important;
+  border-color: var(--line) !important;
+  color: var(--fg) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-number :is(.el-input-number__increase, .el-input-number__decrease) {
+  background: color-mix(in srgb, var(--fg) 5%, transparent) !important;
+  border-color: var(--line) !important;
+  color: var(--muted) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-number :is(.el-input-number__increase, .el-input-number__decrease):hover:not(.is-disabled) {
+  color: var(--accent) !important;
+}
+
+/* ---- Segmented Control → Recessed Track + Raised Thumb ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented {
+  background: var(--lk-well);
+  padding: 4px;
+  border-radius: 15px;
+  box-shadow:
+    inset 0 3px 7px rgb(0 0 0 / calc(0.8 * var(--q))),
+    inset 0 2px 5px rgb(80 68 55 / calc(0.18 * var(--p))),
+    inset 0 -1.5px 2px rgb(255 255 255 / calc(0.9 * var(--p)));
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented__item {
+  color: var(--muted);
+  border-radius: 11px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented__item.is-selected {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented__item-selected {
+  border-radius: 11px;
+  background: var(--lk-raised);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.14 * var(--q) + 0.95 * var(--p))),
+    0 3px 8px rgb(0 0 0 / calc(0.38 * var(--q) + 0.14 * var(--p)));
+}
+
+/* Source-faithful subscription switch: Element Plus supplies the radio semantics. */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) {
+  padding: 5px;
+  border-radius: 16px;
+  overflow: visible;
+  --el-segmented-item-hover-bg-color: transparent;
+  --el-segmented-item-active-bg-color: transparent;
+  --el-segmented-item-hover-color: var(--fg);
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__group { gap: 4px; }
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item-selected { visibility: hidden; }
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item {
+  position: relative;
+  isolation: isolate;
+  padding: 8px 18px;
+  border-radius: 11px;
+  overflow: visible;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item.is-selected {
+  color: var(--fg);
+  background: radial-gradient(90% 130% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(.3 + .12 * var(--p))), rgb(var(--glow) / 0) 70%), var(--lk-raised);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / calc(.14 * var(--q) + .95 * var(--p))), 0 3px 8px rgb(0 0 0 / calc(.4 * var(--q) + .14 * var(--p)));
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item.is-selected:not(.is-disabled)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 22%;
+  top: calc(var(--q) * 100% - 1px);
+  height: 2px;
+  border-radius: 2px;
+  pointer-events: none;
+  background: radial-gradient(50% 100% at 50% 50%, color-mix(in srgb, #fff 55%, rgb(var(--glow))), rgb(var(--glow) / 0));
+  box-shadow: 0 0 10px 1px rgb(var(--glow) / .75), 0 0 26px 4px rgb(var(--glow) / .38);
+  opacity: 1;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+/* ---- Sidebar Menu (.el-menu) → Variable-Driven Surface (preserves custom background-color props) ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-menu {
+  --el-menu-bg-color: var(--lk-panel);
+  --el-menu-text-color: var(--fg);
+  --el-menu-hover-bg-color: color-mix(in srgb, var(--fg) 6%, transparent);
+  --el-menu-active-color: var(--accent);
+  border-right: 0;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-menu-item {
+  height: 40px;
+  line-height: 40px;
+  margin-bottom: 2px;
+  border-radius: 11px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-menu-item.is-active {
+  background: rgb(var(--glow) / 0.14);
+  font-weight: 600;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-menu-item.is-disabled {
+  opacity: 0.56 !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-menu--vertical .el-menu-item.is-active::before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--el-menu-active-color, var(--accent));
+  margin-right: 8px;
+}
+
+/* ---- Cards & Tables → Soft Raised Card / Clean Readable Panel Table ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-card {
+  overflow: visible;
+  border: 0;
+  border-radius: 22px;
+  background: var(--lk-soft);
+  color: var(--fg);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / calc(0.09 * var(--q))),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.12 * var(--q) + 0.95 * var(--p))),
+    0 10px 22px rgb(0 0 0 / calc(0.42 * var(--q))),
+    0 8px 18px rgb(70 58 45 / calc(0.16 * var(--p)));
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-card__header {
+  border-bottom: 1px solid var(--line);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-table {
+  --el-table-bg-color: var(--lk-panel);
+  --el-table-tr-bg-color: var(--lk-panel);
+  --el-table-header-bg-color: var(--soft);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--accent) 6%, var(--lk-panel));
+  --el-table-border-color: var(--line);
+  --el-table-text-color: var(--fg);
+  --el-table-header-text-color: var(--muted);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--lk-panel) !important;
+  color: var(--fg) !important;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-table tr,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-table td.el-table__cell {
+  background: var(--lk-panel) !important;
+  color: var(--fg) !important;
+  border-bottom-color: var(--line) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-table th.el-table__cell {
+  background: color-mix(in srgb, var(--fg) 4%, var(--lk-panel)) !important;
+  color: var(--muted) !important;
+  border-bottom-color: var(--line) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-table td.el-table__cell .cell {
+  color: var(--fg) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-table th.el-table__cell .cell {
+  color: var(--muted) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-table--enable-row-hover .el-table__body tr:hover > td.el-table__cell {
+  background: color-mix(in srgb, rgb(var(--glow)) 9%, var(--lk-panel)) !important;
+}
+
+/* ---- Tabs (.el-tabs) → Soft Relief Recessed Well + Raised Pill Indicator (.auth-tabs style) ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs {
+  --el-tabs-header-height: auto;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs__active-bar,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs__nav-wrap::after {
+  display: none;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs__header {
+  border-bottom: 0 !important;
+  margin-bottom: 16px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs__nav {
+  display: inline-flex;
+  gap: 4px;
+  padding: 5px;
+  border: 0 !important;
+  border-radius: 15px !important;
+  background: var(--lk-well);
+  box-shadow:
+    inset 0 3.5px 8px rgb(0 0 0 / calc(0.85 * var(--q))),
+    inset 0 0 0 1px rgb(0 0 0 / calc(0.55 * var(--q))),
+    0 1.5px 0 rgb(255 255 255 / calc(0.08 * var(--q))),
+    inset 0 2px 5px rgb(80 68 55 / calc(0.2 * var(--p))),
+    inset 0 -1.5px 2px rgb(255 255 255 / calc(0.95 * var(--p))),
+    0 0 0 1px rgb(255 255 255 / calc(0.4 * var(--p)));
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-tabs--left, .el-tabs--right) .el-tabs__nav {
+  flex-direction: column;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  height: auto;
+  padding: 7px 16px !important;
+  border: 0 !important;
+  border-radius: 11px !important;
+  color: var(--muted);
+  font-weight: 500;
+  background: transparent;
+  transition: color 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs__item:not(.is-disabled):hover {
+  color: var(--fg);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs__item.is-active {
+  color: var(--fg);
+  font-weight: 600;
+  background: var(--lk-raised) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.14 * var(--q) + 0.95 * var(--p))),
+    0 3px 8px rgb(0 0 0 / calc(0.4 * var(--q) + 0.14 * var(--p))),
+    inset 0 calc(2px - var(--q) * 4px) 0 rgb(var(--glow) / 0.8);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs--border-card {
+  background: var(--lk-panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tabs--border-card > .el-tabs__header {
+  background: transparent;
+  padding: 12px 14px 0;
+  margin-bottom: 0;
+}
+
+/* ---- Pagination (.el-pagination) → Raised Porcelain / Frosted Tactile Controls ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-button-bg-color: transparent;
+  --el-pagination-text-color: var(--fg);
+  --el-pagination-button-color: var(--fg);
+  --el-pagination-button-disabled-color: var(--muted);
+  --el-pagination-button-disabled-bg-color: transparent;
+  gap: 6px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination :is(.btn-prev, .btn-next, .el-pager li) {
+  min-width: 34px;
+  height: 34px;
+  line-height: 34px;
+  border: 0;
+  border-radius: 11px;
+  background: var(--lk-soft);
+  color: var(--fg);
+  font-weight: 550;
+  margin: 0 2px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / calc(0.1 * var(--q))),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.13 * var(--q) + 0.95 * var(--p))),
+    0 4px 10px rgb(0 0 0 / calc(0.36 * var(--q))),
+    0 4px 8px rgb(70 58 45 / calc(0.16 * var(--p))),
+    0 1px 2px rgb(70 58 45 / calc(0.12 * var(--p)));
+  transition: transform 180ms cubic-bezier(0.3, 0.7, 0.3, 1), background 160ms ease-out;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination :is(.btn-prev, .btn-next) {
+  border-radius: 50%;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination :is(.btn-prev, .btn-next, .el-pager li):not(.is-disabled, :disabled, .is-active):hover {
+  background: var(--lk-raised);
+  color: var(--fg);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination :is(.btn-prev, .btn-next, .el-pager li):not(.is-disabled, :disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination :is(.btn-prev, .btn-next, .el-pager li):is(.is-disabled, :disabled) {
+  opacity: 0.45;
+  background: var(--lk-panel);
+  color: var(--muted);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination .el-pager li.is-active {
+  background: var(--accent);
+  color: var(--surface);
+  font-weight: 750;
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.16 * var(--q) + 0.35 * var(--p))),
+    0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination :is(.el-pagination__editor .el-input__wrapper, .el-pagination__sizes .el-select__wrapper) {
+  min-height: 32px;
+  border-radius: 11px !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-overlay {
+  background-color: var(--el-mask-color, rgb(9 10 14 / 0.56));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-dialog,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-drawer {
+  border: 0 !important;
+  border-radius: 24px !important;
+  background: var(--lk-panel) !important;
+  color: var(--fg) !important;
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.14 * var(--q) + 0.95 * var(--p))),
+    0 24px 64px rgb(0 0 0 / calc(0.24 + 0.36 * var(--q))) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-dialog__title,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-drawer__title {
+  color: var(--fg);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-dialog__body,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-drawer__body {
+  color: var(--muted);
+}
+
+/* Teleported overlays inherit theme tokens from html[data-veyra-theme="soft-relief"] automatically;
+   .mg-popper / .mg-popper--dark remain supported for explicit local multi-theme scopes. */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-popper {
+  --mg-pop-bg: var(--lk-panel, #ece9e5);
+  --mg-pop-fg: var(--fg, #3a3531);
+  --mg-pop-muted: var(--muted, #675e56);
+  --mg-pop-line: var(--line, rgba(70, 58, 45, 0.16));
+  --mg-pop-glow: var(--glow, 255 158 18);
+  --mg-pop-accent: var(--accent, #9a5a00);
+  --el-bg-color-overlay: var(--mg-pop-bg);
+  --el-text-color-regular: var(--mg-pop-fg);
+  --el-text-color-primary: var(--mg-pop-fg);
+  border: 1px solid var(--mg-pop-line) !important;
+  border-radius: 18px !important;
+  background: var(--mg-pop-bg) !important;
+  color: var(--mg-pop-fg) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.14 * var(--q, 0) + 0.92 * var(--p, 1))),
+    0 20px 54px rgb(0 0 0 / calc(0.18 + 0.42 * var(--q, 0))) !important;
+}
+
+.el-popper.mg-popper {
+  --mg-pop-bg: #ece9e5;
+  --mg-pop-fg: #3a3531;
+  --mg-pop-muted: #675e56;
+  --mg-pop-line: rgba(70, 58, 45, 0.16);
+  --mg-pop-glow: 255 158 18;
+  --mg-pop-accent: #9a5a00;
+  --el-bg-color-overlay: var(--mg-pop-bg);
+  --el-text-color-regular: var(--mg-pop-fg);
+  border: 1px solid var(--mg-pop-line) !important;
+  border-radius: 18px !important;
+  background: var(--mg-pop-bg) !important;
+  color: var(--mg-pop-fg) !important;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 20px 54px rgba(70, 58, 45, 0.22) !important;
+}
+
+.el-popper.mg-popper.mg-popper--dark {
+  --mg-pop-bg: #14151b;
+  --mg-pop-fg: #eef0f7;
+  --mg-pop-muted: #a3a7b6;
+  --mg-pop-line: rgba(255, 255, 255, 0.12);
+  --mg-pop-glow: 108 120 255;
+  --mg-pop-accent: #b4bbff;
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.16),
+    0 24px 64px rgba(0, 0, 0, 0.6) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-popper :is(.el-select-dropdown__wrap, .el-select-dropdown__list),
+.el-popper.mg-popper :is(.el-select-dropdown__wrap, .el-select-dropdown__list) {
+  background: var(--mg-pop-bg) !important;
+  padding: 6px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-popper .el-select-dropdown__item,
+.el-popper.mg-popper .el-select-dropdown__item {
+  border-radius: 10px;
+  color: var(--mg-pop-fg) !important;
+  background: transparent !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-popper .el-select-dropdown__item:is(.is-hovering, :hover),
+.el-popper.mg-popper .el-select-dropdown__item:is(.is-hovering, :hover) {
+  background: color-mix(in srgb, var(--mg-pop-fg) 7%, transparent) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-popper .el-select-dropdown__item.is-selected,
+.el-popper.mg-popper .el-select-dropdown__item.is-selected {
+  background: rgb(var(--mg-pop-glow) / 0.16) !important;
+  color: var(--mg-pop-accent) !important;
+  font-weight: 600;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-popper :is(.el-popover__title, .el-popconfirm__main, .el-dropdown-menu__item),
+.el-popper.mg-popper :is(.el-popover__title, .el-popconfirm__main, .el-dropdown-menu__item) {
+  color: var(--mg-pop-fg) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-popper .el-dropdown-menu,
+.el-popper.mg-popper .el-dropdown-menu {
+  background: var(--mg-pop-bg) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-popper .el-popper__arrow::before,
+.el-popper.mg-popper .el-popper__arrow::before {
+  background: var(--mg-pop-bg) !important;
+  border-color: var(--mg-pop-line) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-form-item__label {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+
+/* Standard catalog completion. Keep depths meaningful: content is raised,
+   editable tracks are recessed, and transient panels stay opaque. */
+html[data-veyra-theme="soft-relief"],
+.veyra-soft-relief {
+  --el-fill-color-blank: var(--lk-panel);
+  --el-mask-color: rgb(9 10 14 / 0.56);
+  --el-box-shadow-light: 0 5px 14px color-mix(in srgb, var(--fg) 18%, transparent);
+  --el-color-primary: var(--accent);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-card, .el-calendar, .el-collapse, .el-transfer-panel,
+  .el-descriptions__body, .el-date-picker-panel, .el-color-picker-panel,
+  .el-tour__content, .el-message-box, .el-notification, .el-message) {
+  background: var(--lk-panel);
+  color: var(--fg);
+  border-color: var(--line);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-card, .el-transfer-panel, .el-tour__content, .el-message-box) {
+  border-radius: var(--el-border-radius-base);
+  box-shadow: var(--el-box-shadow-light);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-loading-parent--relative {
+  isolation: isolate;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-checkbox__inner, .el-radio__inner, .el-input-otp__input,
+  .el-slider__runway, .el-progress-bar__outer,
+  .el-skeleton__item) {
+  background-color: var(--soft);
+  border-color: var(--strong-line);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-checkbox__input, .el-radio__input).is-checked
+  :is(.el-checkbox__inner, .el-radio__inner) {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-date-table td.available:hover, .el-select-dropdown__item.is-hovering,
+  .el-tree-node__content:hover, .el-calendar-table .el-calendar-day:hover) {
+  background-color: var(--el-fill-color-light);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-drawer, .el-dialog, .el-table-v2) {
+  background: var(--lk-panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-collapse-item__header, .el-collapse-item__wrap) {
+  background: var(--lk-panel);
+  border-color: var(--line);
+  color: var(--fg);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) .el-transfer__buttons .el-button:is(.is-disabled, :disabled) {
+  color: var(--muted) !important;
+  background: var(--lk-panel) !important;
+  box-shadow: inset 0 0 0 1px var(--line) !important;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-statistic__number, .el-result__title) {
+  color: var(--fg);
+}
+
+/* Soft Relief Alert WCAG AA contrast: derive text & icon from var(--fg) while keeping soft tinted surfaces. */
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert {
+  --sr-alert-hue: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--sr-alert-hue) 26%, var(--line));
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert--primary { --sr-alert-hue: var(--el-color-primary); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert--success { --sr-alert-hue: var(--el-color-success); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert--warning { --sr-alert-hue: var(--el-color-warning); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert--error { --sr-alert-hue: var(--el-color-error); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert--info { --sr-alert-hue: var(--muted); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert.is-light {
+  background-color: color-mix(in srgb, var(--sr-alert-hue) 12%, var(--lk-panel));
+  color: color-mix(in srgb, var(--sr-alert-hue) 52%, var(--fg));
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert.is-light :is(.el-alert__title, .el-alert__description, .el-alert__icon, .el-alert__close-btn) {
+  color: color-mix(in srgb, var(--sr-alert-hue) 52%, var(--fg));
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert.is-dark {
+  background-color: color-mix(in srgb, var(--sr-alert-hue) 68%, var(--fg));
+  border-color: color-mix(in srgb, var(--sr-alert-hue) 74%, var(--fg));
+  color: var(--surface);
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-alert.is-dark :is(.el-alert__title, .el-alert__description, .el-alert__icon, .el-alert__close-btn) {
+  color: var(--surface);
+}
+
+/* Hide browser native search cancel icon when VInput supplies clearable/theme controls. */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Body-teleported content under the application theme root. */
+html[data-veyra-theme="soft-relief"] :is(.v-overlay.el-popper, .v-dialog .el-dialog, .v-drawer .el-drawer) {
+  background: var(--lk-panel);
+  color: var(--fg);
+  border: 1px solid var(--line);
+}
+
+/* Disabled input surfaces stay visually distinct and quiet instead of active recessed wells. */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input.is-disabled :is(.el-input__wrapper, .el-textarea__inner) {
+  background: var(--soft) !important;
+  box-shadow: inset 0 0 0 1px var(--line) !important;
+  opacity: 0.76;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input.is-disabled :is(.el-input__inner, .el-textarea__inner) {
+  color: var(--muted);
+  -webkit-text-fill-color: var(--muted);
+}

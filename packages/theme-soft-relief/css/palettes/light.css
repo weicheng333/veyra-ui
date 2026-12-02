@@ -1,0 +1,37 @@
+/* Margin / Lumen — Light Porcelain Palette (default) */
+:root,
+[data-palette="light"] {
+  --mg-p: 1;
+  --mg-q: 0;
+  --mg-mq: 0%;
+  --mg-glow: 255 158 18;
+  --mg-glow-hex: #ff9e12;
+  --mg-canvas: #e3e0db;
+  --mg-canvas-radial: radial-gradient(120% 90% at 50% 35%, #ece9e5 0%, #ddd9d4 58%, #d0ccc6 100%);
+  --mg-fg: #3a3531;
+  --mg-muted: #675e56;
+  --mg-accent: #9a5a00;
+  --mg-surface: #f5f3f0;
+  --mg-soft: #d8d4ce;
+  --mg-panel: #ece9e5;
+  --mg-line: rgba(70, 58, 45, 0.15);
+  --mg-strong-line: rgba(70, 58, 45, 0.42);
+  --mg-edge: rgb(255 158 18 / 0.75);
+  --mg-raised: linear-gradient(175deg, #fefdfc, #efece8);
+  --mg-soft-raised: linear-gradient(175deg, #f3f0ec, #e7e3de);
+  --mg-well: linear-gradient(180deg, #dcd9d4, #ebe9e6);
+  --mg-frosted-bg: rgba(227, 224, 219, 0.72);
+  --mg-shadow-raised:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.95),
+    0 8px 18px rgba(70, 58, 45, 0.18),
+    0 1px 3px rgba(70, 58, 45, 0.14);
+  --mg-shadow-well:
+    inset 0 2.5px 6px rgba(80, 68, 55, 0.2),
+    inset 0 -2px 3px rgba(255, 255, 255, 0.95),
+    0 0 0 1px rgba(255, 255, 255, 0.4);
+  --mg-shadow-panel:
+    inset 0 0 0 1px rgba(70, 58, 45, 0.15),
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.92),
+    0 20px 50px rgba(70, 58, 45, 0.18);
+  color-scheme: light;
+}

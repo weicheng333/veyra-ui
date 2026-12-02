@@ -1,28 +1,35 @@
+@import "../../dist/capabilities.css";
+@import "./official-components.css";
+
 /*
- * Optional Element Plus adapter for Flat Glass V5.
- * Import Element Plus base CSS first, then this file.
- * Supported peer range: element-plus >=2.8.0 <3.
- * This file styles Element Plus DOM; it does not bundle Element Plus.
+ * Element Plus style layer for Flat Glass V5 (@veyra-ui/theme-flat-glass/components).
+ * Import Element Plus base CSS and @veyra-ui/theme-flat-glass/css first, then this file.
  *
  * Palette-driven colors resolve through the --fg-* hooks in css/index.css.
- * Independent cards and major overlays share the V5 material. Controls and
- * short-lived feedback use quieter surfaces.
+ * Element Plus uses opaque surfaces; native V5 material is not applied here.
  */
 /* Element Plus reads its colours from --el-* variables. Mapping them to the
    theme's palette hooks means a palette applied to :root *or* to any
-   [data-palette] ancestor repaints Element Plus together with the native
+   .veyra-flat-glass ancestor repaints Element Plus together with the native
    components, instead of leaving third-party widgets in the default palette.
-   `:root:root` outranks Element Plus's own `html.dark` variable block (0,1,1),
-   and `[data-palette]` re-declares the same mapping inside a palette scope. */
-:root:root,
-[data-palette] {
+   Declare the mapping only where the Flat Glass adapter is selected. */
+html[data-veyra-theme="flat-glass"],
+.veyra-flat-glass {
   --el-color-primary: var(--fg-accent-primary, #f56a1c);
-  --el-color-primary-light-3: var(--fg-accent-light-3, #f89155);
-  --el-color-primary-light-5: var(--fg-accent-light-5, #fab18a);
-  --el-color-primary-light-7: var(--fg-accent-light-7, #fcd0ba);
-  --el-color-primary-light-8: var(--fg-accent-light-8, #fde0d0);
-  --el-color-primary-light-9: var(--fg-accent-light-9, #fff0e7);
-  --el-color-primary-dark-2: var(--fg-accent-dark-2, #d9540d);
+  --el-color-primary-light-3: color-mix(in srgb, var(--fg-accent-primary, #f56a1c) 72%, var(--fg-surface-base, #29292e));
+  --el-color-primary-light-5: color-mix(in srgb, var(--fg-accent-primary, #f56a1c) 52%, var(--fg-surface-base, #29292e));
+  --el-color-primary-light-7: color-mix(in srgb, var(--fg-accent-primary, #f56a1c) 34%, var(--fg-surface-base, #29292e));
+  --el-color-primary-light-8: color-mix(in srgb, var(--fg-accent-primary, #f56a1c) 22%, var(--fg-surface-base, #29292e));
+  --el-color-primary-light-9: color-mix(in srgb, var(--fg-accent-primary, #f56a1c) 14%, var(--fg-surface-base, #29292e));
+  --el-color-primary-dark-2: color-mix(in srgb, var(--fg-accent-primary, #f56a1c) 80%, black);
+  /* Override :root-evaluated Element Plus defaults that otherwise freeze on #409eff. */
+  --el-radio-button-checked-bg-color: color-mix(in srgb, var(--fg-accent-primary, #f56a1c) 76%, black);
+  --el-radio-button-checked-text-color: #fff;
+  --el-radio-button-checked-border-color: var(--fg-accent-primary, #f56a1c);
+  --el-radio-button-disabled-checked-fill: color-mix(in srgb, var(--fg-accent-primary, #f56a1c) 24%, var(--fg-surface-deep, #202024));
+  --el-disabled-bg-color: var(--fg-surface-deep, #202024);
+  --el-disabled-text-color: var(--fg-text-muted, #6f6f78);
+  --el-disabled-border-color: var(--fg-divider, rgba(255, 255, 255, 0.08));
   /* Focus is neutral, never accent-coloured: Element Plus derives its focus
      rings from --el-color-primary by default, which paints an orange border. */
   --el-input-focus-border-color: var(--fg-focus-light, #d4d6e0);
@@ -38,6 +45,7 @@
   --el-border-color: var(--fg-border-strong, #4a4a52);
   --el-border-color-light: var(--fg-border-soft, #3b3b42);
   --el-fill-color: var(--fg-surface-base, #29292e);
+  --el-fill-color-blank: var(--fg-surface-base, #29292e);
   --el-fill-color-light: var(--fg-fill-light, #303036);
   --el-fill-color-lighter: var(--fg-fill-lighter, #35353b);
   --el-mask-color: var(--fg-overlay-mask, rgba(0, 0, 0, 0.58));
@@ -47,14 +55,14 @@
 
 /* Element Plus applies these variables to its own hover, active and disabled
    states. Keep round, dashed, grouped and loading behavior in the library. */
-.el-button--primary { --fg-ep-button-tone: var(--fg-accent-primary); }
-.el-button--success { --fg-ep-button-tone: var(--fg-status-success); }
-.el-button--warning { --fg-ep-button-tone: var(--fg-status-warning); }
-.el-button--danger { --fg-ep-button-tone: var(--fg-status-danger); }
-.el-button--info { --fg-ep-button-tone: var(--fg-text-secondary); }
-.el-button:not(.is-text, .is-link) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-button--primary { --fg-ep-button-tone: var(--fg-accent-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-button--success { --fg-ep-button-tone: var(--fg-status-success); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-button--warning { --fg-ep-button-tone: var(--fg-status-warning); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-button--danger { --fg-ep-button-tone: var(--fg-status-danger); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-button--info { --fg-ep-button-tone: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link) {
   --el-button-text-color: var(--fg-text-regular);
-  --el-button-bg-color: var(--fg-surface-tint-start);
+  --el-button-bg-color: var(--fg-surface-base);
   --el-button-border-color: var(--fg-ep-button-tone, var(--fg-border-strong));
   --el-button-hover-text-color: var(--fg-text-primary);
   --el-button-hover-bg-color: var(--fg-fill-light);
@@ -63,15 +71,32 @@
   --el-button-active-bg-color: var(--fg-fill-lighter);
   --el-button-active-border-color: var(--el-button-hover-border-color);
   --el-button-disabled-text-color: var(--fg-text-muted);
-  --el-button-disabled-bg-color: var(--fg-surface-tint-start);
+  --el-button-disabled-bg-color: var(--fg-surface-base);
   --el-button-disabled-border-color: var(--fg-divider);
   box-shadow: none;
   transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
-.el-button:is(.is-plain, .is-dashed):not(.is-text, .is-link) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-button:is(.is-plain, .is-dashed):not(.is-text, .is-link) {
   --el-button-bg-color: transparent;
 }
-.el-button:not(.is-text, .is-link):focus-visible {
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-button:is(.is-plain, .is-dashed).is-disabled:not(.is-text, .is-link) {
+  --el-button-disabled-bg-color: transparent;
+  --el-button-disabled-border-color: var(--fg-divider);
+  --el-button-disabled-text-color: var(--fg-text-muted);
+  background-color: transparent;
+  border-color: var(--fg-divider);
+  color: var(--fg-text-muted);
+}
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-button.is-disabled:not(.is-text, .is-link, .is-plain, .is-dashed),
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-transfer__buttons .el-button:is(.is-disabled, :disabled) {
+  --el-button-disabled-bg-color: var(--fg-surface-deep);
+  --el-button-disabled-border-color: var(--fg-divider);
+  --el-button-disabled-text-color: var(--fg-text-muted);
+  background-color: var(--fg-surface-deep);
+  border-color: var(--fg-divider);
+  color: var(--fg-text-muted);
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-button:not(.is-text, .is-link):focus-visible {
   outline: 2px solid var(--fg-focus-light);
   outline-offset: 2px;
 }
@@ -79,7 +104,7 @@
 /* Keep white labels readable on a solid accent, including the brightest
    hover state of the smoked palette. Older engines keep the outlined style. */
 @supports (color: color-mix(in srgb, black, white)) {
-  .el-button--primary:not(.is-text, .is-link, .is-plain, .is-dashed) {
+  :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) :is(.v-button, .el-message-box__btns .el-button).el-button--primary:not(.is-text, .is-link, .is-plain, .is-dashed, .is-disabled, .is-loading) {
     --el-button-text-color: #fff;
     --el-button-bg-color: color-mix(in srgb, var(--fg-accent-primary) 76%, black);
     --el-button-border-color: var(--el-button-bg-color);
@@ -93,33 +118,33 @@
 }
 
 /* Inputs and textareas */
-.el-input__wrapper, .el-select__wrapper {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input .el-input__wrapper, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-select__wrapper {
   background: var(--fg-surface-base, #29292e) !important;
   box-shadow: inset 0 1px 0 rgba(0,0,0,.24), inset 0 -1px 0 rgba(255,255,255,.055), 0 0 0 1px var(--fg-border-strong, #4a4a52) !important;
   border-radius: 10px;
 }
-.el-input__wrapper:is(.is-focus, :focus-within),
-.el-select__wrapper.is-focused,
-.el-textarea .el-textarea__inner:focus {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input__wrapper:is(.is-focus, :focus-within),
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-select__wrapper.is-focused,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-textarea .el-textarea__inner:focus {
   box-shadow: inset 0 1px 0 rgba(0,0,0,.24), 0 0 0 1px var(--fg-focus-light, #d4d6e0), 0 0 6px var(--fg-focus-halo, rgba(212,214,224,.2)) !important;
 }
-.el-input .el-input__inner:focus,
-.el-textarea .el-textarea__inner:focus { outline: none; }
-.el-input__inner, .el-textarea__inner { color: var(--fg-text-primary, #e7e7e9); }
-.el-input__inner::placeholder, .el-textarea__inner::placeholder { color: var(--fg-placeholder, #85858e); }
-.el-textarea__inner {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input .el-input__inner:focus,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-textarea .el-textarea__inner:focus { outline: none; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input__inner, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-textarea__inner { color: var(--fg-text-primary, #e7e7e9); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input__inner::placeholder, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-textarea__inner::placeholder { color: var(--fg-placeholder, #85858e); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-textarea__inner {
   background: var(--fg-surface-base, #29292e);
   border: 1px solid var(--fg-border-strong, #4a4a52);
   border-radius: 10px;
   box-shadow: inset 0 1px 0 rgba(0,0,0,.24);
 }
-.el-textarea .el-textarea__inner:focus { border-color: transparent; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-textarea .el-textarea__inner:focus { border-color: transparent; }
 
 /* Element Plus paints focus outlines from --el-color-primary on many widgets.
    One catch-all keeps every focused el-* element on the neutral ring, including
    ones whose selector we do not enumerate below. */
-[class^="el-"]:focus-visible,
-[class*=" el-"]:focus-visible {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) [class^="el-"]:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) [class*=" el-"]:focus-visible {
   outline: none !important;
   box-shadow: var(--fg-focus-soft, inset 0 1px 0 rgba(0, 0, 0, .24), 0 0 0 1px rgba(212, 214, 224, .6), 0 0 6px rgba(212, 214, 224, .24)) !important;
 }
@@ -128,95 +153,100 @@
    input (its class starts with "el-"), which paints a SECOND rectangle around
    the text — the "middle box" seen in date/text inputs. Cancel it so focus
    feedback stays on the outer capsule only. */
-.el-input__inner:focus-visible,
-.el-textarea__inner:focus-visible,
-.el-select__input:focus-visible,
-.el-range-editor .el-input__inner:focus-visible {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input__inner:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag__input:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-cascader__search-input:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-textarea__inner:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-select__input:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-range-editor .el-input__inner:focus-visible {
   outline: none !important;
   box-shadow: none !important;
 }
 /* The remaining cases put the ring in box-shadow or a border rather than an
    outline, so they need their own declarations. */
-.el-anchor__link:focus-visible,
-.el-table .caret-wrapper:focus-visible,
-.el-table__expand-icon:focus-visible,
-.el-table__column-filter-trigger:focus-visible,
-.el-pagination .btn-prev:focus-visible,
-.el-pagination .btn-next:focus-visible,
-.el-pagination .el-pager li:focus-visible,
-.el-table-filter__bottom button:focus-visible,
-.el-color-predefine__color-selector:focus-visible,
-.el-color-hue-slider__thumb:focus-visible,
-.el-color-svpanel__cursor:focus-visible,
-.el-color-alpha-slider__thumb:focus-visible,
-.el-color-picker:focus-visible:not(.is-disabled) .el-color-picker__trigger,
-.el-radio-button__original-radio:focus-visible + .el-radio-button__inner {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-anchor__link:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table .caret-wrapper:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table__expand-icon:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table__column-filter-trigger:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-pagination .btn-prev:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-pagination .btn-next:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-pagination .el-pager li:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table-filter__bottom button:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-predefine__color-selector:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-hue-slider__thumb:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-svpanel__cursor:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-alpha-slider__thumb:focus-visible,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-picker:focus-visible:not(.is-disabled) .el-color-picker__trigger,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-radio-button__original-radio:focus-visible + .el-radio-button__inner {
   outline: none !important;
   box-shadow: var(--fg-focus-soft, inset 0 1px 0 rgba(0, 0, 0, .24), 0 0 0 1px rgba(212, 214, 224, .6), 0 0 6px rgba(212, 214, 224, .24)) !important;
 }
-.el-color-picker.is-focused .el-color-picker__trigger {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-picker.is-focused .el-color-picker__trigger {
   box-shadow: var(--fg-focus-soft, inset 0 1px 0 rgba(0, 0, 0, .24), 0 0 0 1px rgba(212, 214, 224, .6), 0 0 6px rgba(212, 214, 224, .24)) !important;
 }
-.el-input-otp__input-field:focus-within,
-.el-input-tag.is-focused,
-.el-date-editor.is-focus .el-input__wrapper,
-.el-range-editor.is-active,
-.el-cascader .el-input.is-focus .el-input__wrapper {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-otp__input-field:focus-within,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag.is-focused,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-date-editor.is-focus .el-input__wrapper,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-range-editor.is-active,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-cascader .el-input.is-focus .el-input__wrapper {
   box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.24), 0 0 0 1px var(--fg-focus-light, #d4d6e0),
     0 0 6px var(--fg-focus-halo, rgba(212, 214, 224, 0.24)) !important;
 }
 
 /* Cards, tags and switches */
-.el-card {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-card {
   --el-card-bg-color: var(--fg-surface-base, #29292e);
-  --el-box-shadow-light: var(--fg-shadow-v5);
-  background: var(--fg-glass-background);
-  border: 1px solid transparent;
+  --el-box-shadow-light: var(--fg-popper-shadow);
+  background: var(--fg-surface-base, #29292e);
+  border: 1px solid var(--fg-border-soft, #3b3b42);
   color: var(--fg-text-primary, #e7e7e9);
-  box-shadow: var(--fg-shadow-v5);
 }
-.el-card__header { border-bottom-color: var(--fg-divider, rgba(255,255,255,.08)); }
-.el-tag { border-color: var(--fg-border-soft, #3b3b42); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-card__header { border-bottom-color: var(--fg-divider, rgba(255,255,255,.08)); }
 
 /* Dividers. Element Plus reads --el-border-color (mapped above), but that maps
    to the strong border used on inputs; a divider must sit at the quiet weight
    instead, otherwise every section break reads as a form field edge. */
-.el-divider { border-color: var(--fg-divider) !important; }
-.el-divider__text { background: var(--fg-surface-base); color: var(--fg-text-secondary); }
-.el-switch__core { background: var(--fg-switch-off, #45454d); border-color: var(--fg-switch-off-border, #65656e); }
-.el-switch.is-checked .el-switch__core { background: var(--fg-accent-primary, #f56a1c); border-color: var(--fg-accent-primary, #f56a1c); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-divider { border-color: var(--fg-divider) !important; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-divider__text { background: var(--fg-surface-base); color: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-switch__core { background: var(--fg-switch-off, #45454d); border-color: var(--fg-switch-off-border, #65656e); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-switch.is-checked .el-switch__core { background: var(--fg-accent-primary, #f56a1c); border-color: var(--fg-accent-primary, #f56a1c); }
 
 /* Tables */
-.el-table, .el-table tr, .el-table th.el-table__cell, .el-table td.el-table__cell {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table tr, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table th.el-table__cell, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table td.el-table__cell {
   background: transparent;
   color: var(--fg-table-text, #d9d9de);
 }
-.el-table {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table {
+  background: var(--fg-surface-base, #29292e);
+  border-radius: 6px;
+  font-size: 14px;
   --el-table-border-color: var(--fg-table-border, rgba(255,255,255,.09));
-  --el-table-header-bg-color: var(--fg-table-header-bg, rgba(255,255,255,.035));
-  --el-table-row-hover-bg-color: var(--fg-table-row-hover, rgba(255,255,255,.055));
+  --el-table-header-bg-color: var(--fg-surface-deep, #202024);
+  --el-table-row-hover-bg-color: color-mix(in srgb, var(--fg-accent-primary) 6%, var(--fg-surface-base));
   --el-table-current-row-bg-color: var(--fg-accent-soft, rgba(245,106,28,.10));
 }
-.el-table__inner-wrapper::before { background-color: var(--fg-table-border, rgba(255,255,255,.10)); }
-.el-table th.el-table__cell { color: var(--fg-table-head-text, #a9a9b1); font-weight: 600; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table__inner-wrapper::before { background-color: var(--fg-table-border, rgba(255,255,255,.10)); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table th.el-table__cell { color: var(--fg-table-head-text, #a9a9b1); font-weight: 600; }
 
 /* Dialog and drawer surfaces. Overlay is kept separate from the material. */
-.el-overlay { background-color: var(--fg-overlay-mask, rgba(0,0,0,.58)); }
-.el-dialog, .el-drawer {
-  background: var(--fg-glass-background, linear-gradient(135deg, var(--fg-surface-base, #29292e), var(--fg-surface-lower-right, #2e2e33)));
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-overlay { background-color: var(--fg-overlay-mask, rgba(0,0,0,.58)); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-dialog, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-drawer {
+  background: var(--fg-surface-base, #29292e);
   color: var(--fg-text-primary, #e7e7e9);
-  border: 1px solid transparent;
+  border: 1px solid var(--fg-border-soft, #3b3b42);
   box-shadow: var(--fg-overlay-shadow, 0 18px 50px rgba(0,0,0,.48), inset 0 1px 0 rgba(255,255,255,.035));
 }
-.el-dialog { border-radius: 22px; }
-.el-drawer { border-radius: 22px 0 0 22px; }
-.el-dialog__header, .el-drawer__header { color: var(--fg-text-primary, #e7e7e9); border-bottom: 1px solid var(--fg-divider, rgba(255,255,255,.07)); }
-.el-dialog__body, .el-drawer__body { color: var(--fg-text-regular, #c5c5ca); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-dialog { border-radius: 22px; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-drawer { border-radius: 22px 0 0 22px; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-dialog__header, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-drawer__header { color: var(--fg-text-primary, #e7e7e9); border-bottom: 1px solid var(--fg-divider, rgba(255,255,255,.07)); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-drawer__header { margin-bottom: 0; padding-bottom: 18px; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-dialog__body, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-drawer__body { color: var(--fg-text-regular, #c5c5ca); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-drawer__body { padding: 20px; }
 
 /* Short-lived poppers need an opaque surface and one boundary. Match the
    arrow to the popup while leaving Element Plus in charge of its placement. */
-.el-popper:is(.is-light, .is-dark, .fg-ep-popper),
-.el-popover.el-popper.is-dark {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper:is(.is-light, .is-dark, .fg-ep-popper),
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popover.el-popper.is-dark {
   --el-fill-color-blank: var(--fg-surface-base);
   background: var(--fg-surface-base);
   border: 1px solid var(--fg-border-strong);
@@ -224,56 +254,24 @@
   color: var(--fg-text-primary, #e7e7e9);
   box-shadow: var(--fg-popper-shadow, 0 12px 30px rgba(0,0,0,.42));
 }
-.el-popper:is(.is-light, .is-dark, .fg-ep-popper) > .el-popper__arrow::before {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper:is(.is-light, .is-dark, .fg-ep-popper) > .el-popper__arrow::before {
   background: var(--fg-surface-base);
   border-color: var(--fg-border-strong);
 }
-.el-popper .el-select-dropdown__item:not(.is-disabled) { color: var(--fg-text-regular); }
-.el-popper .el-select-dropdown__item:is(.hover, .is-hovering, :hover):not(.is-disabled) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper .el-select-dropdown__item:not(.is-disabled) { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper .el-select-dropdown__item:is(.hover, .is-hovering, :hover):not(.is-disabled) {
   background: var(--fg-popper-hover-bg);
 }
-.el-popper .el-select-dropdown__item:is(.selected, .is-selected):not(.is-disabled) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper .el-select-dropdown__item:is(.selected, .is-selected):not(.is-disabled) {
   background: var(--fg-accent-soft);
   color: var(--fg-text-primary);
   font-weight: 600;
 }
 
-/* Inner rim on Element Plus material surfaces, matching the native ::before rim.
-   Only `.el-card` is static by default; the other surfaces are already positioned
-   by the library, and overriding their position would break their placement. */
-.el-card { position: relative; }
-.el-card::before,
-.el-dialog::before,
-.el-drawer::before,
-.el-message-box::before,
-.el-tour__content::before {
-  content: "";
-  position: absolute;
-  inset: 1.5px;
-  border: 1px solid var(--fg-edge-inner, rgba(255,255,255,.035));
-  border-radius: inherit;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Flat Card opts into the same quiet surface as a nested card. Keep ElCard's
-   slots, shadow API and DOM. An overlay still starts a separate surface. */
-.el-card.fg-appearance--flat,
-:is(.fg-glass, .fg-card, .fg-panel, .fg-list-item, .fg-credit-card, .el-card, .el-dialog, .el-drawer, .el-message-box, .el-tour__content) .el-card {
-  --el-box-shadow-light: none;
-  background: var(--fg-surface-tint-start);
-  border-color: var(--fg-surface-border);
-  box-shadow: none;
-}
-.el-card.fg-appearance--flat::before,
-:is(.fg-glass, .fg-card, .fg-panel, .fg-list-item, .fg-credit-card, .el-card, .el-dialog, .el-drawer, .el-message-box, .el-tour__content) .el-card::before {
-  content: none;
-}
-
 /* Keep feedback readable above the page with one flat surface and a shadow. */
-.el-message,
-.el-message.is-plain,
-.el-notification {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message.is-plain,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification {
   background: var(--fg-surface-base);
   border: 1px solid var(--fg-border-strong);
   color: var(--fg-text-primary, #e7e7e9);
@@ -282,50 +280,50 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .el-button { transition: none !important; }
+  :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-button { transition: none !important; }
 }
 
 /* Data display */
-.el-collapse {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-collapse {
   --el-collapse-border-color: var(--fg-divider);
-  --el-collapse-header-bg-color: var(--fg-surface-tint-start);
+  --el-collapse-header-bg-color: var(--fg-surface-base);
   --el-collapse-header-text-color: var(--fg-text-primary);
   --el-collapse-content-bg-color: transparent;
   --el-collapse-content-text-color: var(--fg-text-regular);
 }
-.el-collapse-item__header, .el-collapse-item__content { padding-inline: 12px; }
-.el-descriptions { --el-descriptions-table-border: 1px solid var(--fg-divider); }
-.el-descriptions .el-descriptions__body { background: transparent; }
-.el-descriptions .el-descriptions__label.el-descriptions__cell.is-bordered-label {
-  background: var(--fg-surface-tint-start);
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-collapse-item__header, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-collapse-item__content { padding-inline: 12px; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-descriptions { --el-descriptions-table-border: 1px solid var(--fg-divider); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-descriptions .el-descriptions__body { background: transparent; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-descriptions .el-descriptions__label.el-descriptions__cell.is-bordered-label {
+  background: var(--fg-surface-base);
   color: var(--fg-text-secondary);
 }
-.el-progress .el-progress-bar__outer { background: var(--fg-surface-base); }
-.el-progress:not(.is-success, .is-warning, .is-exception) .el-progress-bar__inner { background: var(--fg-accent-primary); }
-.el-progress .el-progress__text { color: var(--fg-text-regular); }
-.el-timeline .el-timeline-item__tail { border-color: var(--fg-border-strong); }
-.el-timeline .el-timeline-item__node:not([class*="el-timeline-item__node--primary"], [class*="el-timeline-item__node--success"], [class*="el-timeline-item__node--warning"], [class*="el-timeline-item__node--danger"], [class*="el-timeline-item__node--info"]) { background: var(--fg-accent-primary); }
-.el-timeline .el-timeline-item__content { color: var(--fg-text-regular); }
-.el-statistic {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-progress .el-progress-bar__outer { background: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-progress:not(.is-success, .is-warning, .is-exception) .el-progress-bar__inner { background: var(--fg-accent-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-progress .el-progress__text { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-timeline .el-timeline-item__tail { border-color: var(--fg-border-strong); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-timeline .el-timeline-item__node:not([class*="el-timeline-item__node--primary"], [class*="el-timeline-item__node--success"], [class*="el-timeline-item__node--warning"], [class*="el-timeline-item__node--danger"], [class*="el-timeline-item__node--info"]) { background: var(--fg-accent-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-timeline .el-timeline-item__content { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-statistic {
   --el-statistic-title-color: var(--fg-text-secondary);
   --el-statistic-content-color: var(--fg-text-primary);
 }
-.el-empty { --el-empty-description-color: var(--fg-text-secondary); }
-.el-empty .el-empty__description p { color: var(--fg-text-secondary); }
-.el-skeleton {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-empty { --el-empty-description-color: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-empty .el-empty__description p { color: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-skeleton {
   --el-skeleton-color: var(--fg-skeleton-start);
   --el-skeleton-to-color: var(--fg-skeleton-mid);
 }
-.el-skeleton .el-skeleton__item.fg-skeleton-line {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-skeleton .el-skeleton__item.fg-skeleton-line {
   height: 8px;
   border-radius: var(--fg-radius-pill);
 }
-.el-skeleton.is-animated .el-skeleton__item.fg-skeleton-line {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-skeleton.is-animated .el-skeleton__item.fg-skeleton-line {
   background: linear-gradient(90deg, var(--fg-skeleton-start), var(--fg-skeleton-mid), var(--fg-skeleton-end));
   background-size: 200% 100%;
   animation: fg-shimmer 1.4s ease-in-out infinite;
 }
-.el-skeleton .el-skeleton__item.fg-skeleton-dot {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-skeleton .el-skeleton__item.fg-skeleton-dot {
   width: 26px;
   height: 26px;
   border-radius: var(--uds-radius-compact, 8px);
@@ -333,106 +331,128 @@
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
-  .el-skeleton.is-animated .el-skeleton__item,
-  .el-skeleton.is-animated .el-skeleton__item.fg-skeleton-line { animation: none; }
+  :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-skeleton.is-animated .el-skeleton__item,
+  :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-skeleton.is-animated .el-skeleton__item.fg-skeleton-line { animation: none; }
 }
-.el-badge .el-badge__content--danger { border-color: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-badge .el-badge__content--danger { border-color: var(--fg-surface-base); }
 
 /* Data navigation */
-.el-tree {
-  --el-tree-node-hover-bg-color: var(--fg-surface-tint-start);
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tree {
+  --el-tree-node-hover-bg-color: var(--fg-surface-base);
   --el-tree-text-color: var(--fg-text-regular);
   --el-tree-expand-icon-color: var(--fg-text-secondary);
   --el-tree-node-content-height: 34px;
   background: transparent;
 }
-.el-tree .el-tree-node__content { border-radius: var(--fg-radius-compact); }
-.el-tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tree .el-tree-node__content { border-radius: var(--fg-radius-compact); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
   background: var(--fg-accent-soft);
   color: var(--fg-text-primary);
 }
-.el-tree .el-tree-node:focus-visible > .el-tree-node__content {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tree .el-tree-node:focus-visible > .el-tree-node__content {
   box-shadow: inset 0 0 0 1px var(--fg-focus-light);
 }
 
-.el-pagination {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-pagination {
   --el-pagination-bg-color: transparent;
-  --el-pagination-button-bg-color: var(--fg-surface-tint-start);
+  --el-pagination-button-bg-color: var(--fg-surface-base);
   --el-pagination-button-disabled-bg-color: transparent;
   --el-pagination-text-color: var(--fg-text-regular);
   --el-pagination-hover-color: var(--fg-text-primary);
 }
-.el-pagination .el-pager li {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-pagination .el-pager li {
   border-radius: var(--fg-radius-compact);
 }
-.el-pagination .el-pager li.is-active {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-pagination .el-pager li.is-active {
   background: var(--fg-accent-soft);
   color: var(--fg-text-primary);
 }
-.el-pagination .el-pager li:focus-visible {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-pagination .el-pager li:focus-visible {
   outline: 1px solid var(--fg-focus-light);
   outline-offset: -1px;
 }
 
-.el-steps .el-step__head:is(.is-wait, .is-process) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-steps .el-step__head:is(.is-wait, .is-process) {
   border-color: var(--fg-border-strong);
 }
-.el-steps .el-step__icon.is-text { background: var(--fg-surface-base); }
-.el-steps .el-step__head.is-process .el-step__icon.is-text {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-steps .el-step__icon.is-text { background: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-steps .el-step__head.is-process .el-step__icon.is-text {
   border-color: var(--fg-accent-primary);
   background: var(--fg-accent-soft);
 }
-.el-steps .el-step__title.is-process { color: var(--fg-text-primary); }
-.el-steps .el-step__title.is-wait { color: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-steps .el-step__title.is-process { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-steps .el-step__title.is-wait { color: var(--fg-text-secondary); }
 
-.el-tabs .el-tabs__nav-wrap::after { background: var(--fg-divider); }
-.el-tabs .el-tabs__active-bar { background: var(--fg-accent-primary); }
-.el-tabs .el-tabs__item { color: var(--fg-text-secondary); }
-.el-tabs .el-tabs__item:is(.is-active, :hover) { color: var(--fg-text-primary); }
-.el-tabs .el-tabs__item:focus-visible { box-shadow: 0 0 0 1px var(--fg-focus-light) inset; }
-.el-tabs .el-tabs__content { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs .el-tabs__nav-wrap::after { background: var(--fg-divider); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs .el-tabs__active-bar { background: var(--fg-accent-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs .el-tabs__item { color: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs .el-tabs__item:is(.is-active, :hover) { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs .el-tabs__item:focus-visible { box-shadow: 0 0 0 1px var(--fg-focus-light) inset; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs .el-tabs__content { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs--border-card {
+  background: var(--fg-surface-base);
+  border-color: var(--fg-divider);
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs--border-card > .el-tabs__header {
+  background: var(--fg-surface-deep);
+  border-bottom-color: var(--fg-divider);
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tabs--border-card > .el-tabs__header .el-tabs__item.is-active {
+  background: var(--fg-surface-base);
+  border-inline-color: var(--fg-divider);
+  color: var(--fg-accent-light-3);
+}
 
 /* Inline feedback stays on a quiet surface; icons carry semantic color. */
-.el-alert {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert {
   --el-alert-border-radius-base: var(--fg-radius-compact);
-  --el-alert-bg-color: var(--fg-surface-tint-start);
-  background: var(--fg-surface-tint-start);
+  --el-alert-bg-color: var(--fg-surface-base);
+  background: var(--fg-surface-base);
   border: 1px solid var(--fg-divider);
   color: var(--fg-text-primary);
 }
-.el-alert.el-alert:is(.is-light, .is-dark) { background: var(--fg-surface-tint-start); }
-.el-alert .el-alert__description,
-.el-message .el-message__content,
-.el-notification .el-notification__content { color: var(--fg-text-regular); }
-.el-notification .el-notification__title { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert.el-alert.is-light { background: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert.el-alert.is-dark {
+  background: color-mix(in srgb, var(--fg-feedback-color, var(--fg-text-secondary)) 24%, var(--fg-surface-base));
+  border-color: color-mix(in srgb, var(--fg-feedback-color, var(--fg-text-secondary)) 55%, var(--fg-divider));
+  color: var(--fg-text-primary);
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert.el-alert.is-dark .el-alert__close-btn {
+  color: var(--fg-text-regular);
+}
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert .el-alert__description,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message .el-message__content,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification .el-notification__content { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification .el-notification__title { color: var(--fg-text-primary); }
 
-.el-alert--info,
-.el-message--info,
-.el-notification { --fg-feedback-color: var(--fg-text-secondary); }
-.el-message--primary,
-.el-notification:has(.el-notification--primary) { --fg-feedback-color: var(--fg-accent-primary); }
-.el-alert--success,
-.el-message--success,
-.el-notification:has(.el-notification--success) { --fg-feedback-color: var(--fg-status-success); }
-.el-alert--warning,
-.el-message--warning,
-.el-notification:has(.el-notification--warning) { --fg-feedback-color: var(--fg-status-warning); }
-.el-alert--error,
-.el-message--error,
-.el-notification:has(.el-notification--error) { --fg-feedback-color: var(--fg-status-danger); }
-.el-alert .el-alert__icon,
-.el-message .el-message__icon,
-.el-notification .el-notification__icon { color: var(--fg-feedback-color, var(--fg-text-secondary)); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert--info,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message--info,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification { --fg-feedback-color: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert--primary,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message--primary,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification:has(.el-notification--primary) { --fg-feedback-color: var(--fg-accent-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert--success,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message--success,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification:has(.el-notification--success) { --fg-feedback-color: var(--fg-status-success); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert--warning,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message--warning,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification:has(.el-notification--warning) { --fg-feedback-color: var(--fg-status-warning); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert--error,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message--error,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification:has(.el-notification--error) { --fg-feedback-color: var(--fg-status-danger); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert .el-alert__icon,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message .el-message__icon,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification .el-notification__icon { color: var(--fg-feedback-color, var(--fg-text-secondary)); }
 
-.el-alert .el-alert__close-btn,
-.el-message .el-message__closeBtn,
-.el-notification .el-notification__closeBtn { color: var(--fg-text-secondary); }
-.el-alert .el-alert__close-btn:hover,
-.el-message .el-message__closeBtn:hover,
-.el-notification .el-notification__closeBtn:hover { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert .el-alert__close-btn,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message .el-message__closeBtn,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification .el-notification__closeBtn { color: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-alert .el-alert__close-btn:hover,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message .el-message__closeBtn:hover,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-notification .el-notification__closeBtn:hover { color: var(--fg-text-primary); }
 
 /* Form controls */
-.el-checkbox {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-checkbox {
   --el-checkbox-text-color: var(--fg-text-regular);
   --el-checkbox-bg-color: var(--fg-surface-base);
   --el-checkbox-input-border: 1px solid var(--fg-border-strong);
@@ -440,169 +460,208 @@
   --el-checkbox-checked-bg-color: var(--fg-accent-primary);
   --el-checkbox-checked-input-border-color: var(--fg-accent-primary);
   --el-checkbox-checked-text-color: var(--fg-text-primary);
-  --el-checkbox-disabled-input-fill: var(--fg-surface-tint-start);
+  --el-checkbox-disabled-input-fill: var(--fg-surface-base);
   --el-checkbox-disabled-border-color: var(--fg-divider);
 }
-.el-radio {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-radio {
   --el-radio-text-color: var(--fg-text-regular);
   --el-radio-input-bg-color: var(--fg-surface-base);
   --el-radio-input-border: 1px solid var(--fg-border-strong);
   --el-radio-input-border-color-hover: var(--fg-focus-light);
 }
-.el-radio .el-radio__input.is-checked + .el-radio__label { color: var(--fg-text-primary); }
-.el-checkbox .el-checkbox__input input:focus-visible + .el-checkbox__inner,
-.el-radio .el-radio__input input:focus-visible + .el-radio__inner {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-radio .el-radio__input.is-checked + .el-radio__label { color: var(--fg-text-primary); }
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) :is(.el-radio-button, .el-checkbox-button) {
+  --el-radio-button-checked-bg-color: color-mix(in srgb, var(--fg-accent-primary) 76%, black);
+  --el-radio-button-checked-text-color: #fff;
+  --el-radio-button-checked-border-color: var(--fg-accent-primary);
+  --el-radio-button-disabled-checked-fill: color-mix(in srgb, var(--fg-accent-primary) 24%, var(--fg-surface-deep));
+  --el-button-bg-color: var(--fg-surface-base);
+  --el-button-text-color: var(--fg-text-regular);
+  --el-border-color: var(--fg-border-strong);
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-checkbox-button.is-checked .el-checkbox-button__inner {
+  background-color: color-mix(in srgb, var(--fg-accent-primary) 76%, black);
+  border-color: var(--fg-accent-primary);
+  color: #fff;
+  box-shadow: -1px 0 0 0 var(--fg-accent-primary);
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) :is(.el-checkbox-button, .el-radio-button).is-disabled.is-checked :is(.el-checkbox-button__inner, .el-radio-button__inner) {
+  background-color: color-mix(in srgb, var(--fg-accent-primary) 24%, var(--fg-surface-deep));
+  border-color: var(--fg-divider);
+  color: var(--fg-text-muted);
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-checkbox .el-checkbox__input input:focus-visible + .el-checkbox__inner,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-radio .el-radio__input input:focus-visible + .el-radio__inner {
   outline: 1px solid var(--fg-focus-light);
   outline-offset: 3px;
 }
 
-.el-slider {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-slider {
   --el-slider-main-bg-color: var(--fg-accent-primary);
   --el-slider-runway-bg-color: var(--fg-surface-base);
   --el-slider-stop-bg-color: var(--fg-border-strong);
   --el-slider-disabled-color: var(--fg-text-muted);
 }
-.el-slider .el-slider__button { background: var(--fg-surface-base); }
-.el-slider .el-slider__button-wrapper:focus-visible { outline: none; }
-.el-slider .el-slider__button-wrapper:focus-visible .el-slider__button {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-slider .el-slider__button { background: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-slider .el-slider__button-wrapper:focus-visible { outline: none; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-slider .el-slider__button-wrapper:focus-visible .el-slider__button {
   outline: 1px solid var(--fg-focus-light);
   outline-offset: 3px;
 }
 
-.el-input-number :is(.el-input-number__increase, .el-input-number__decrease) {
-  background: var(--fg-surface-tint-start);
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-number :is(.el-input-number__increase, .el-input-number__decrease) {
+  background: var(--fg-surface-base);
   border-color: var(--fg-divider);
   color: var(--fg-text-regular);
 }
-.el-input-number :is(.el-input-number__increase, .el-input-number__decrease):hover:not(.is-disabled) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-number :is(.el-input-number__increase, .el-input-number__decrease):hover:not(.is-disabled) {
   color: var(--fg-text-primary);
 }
-.el-input-number :is(.el-input-number__increase, .el-input-number__decrease).is-disabled {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-number :is(.el-input-number__increase, .el-input-number__decrease).is-disabled {
   color: var(--fg-text-muted);
 }
 
 /* Data and navigation */
-.el-segmented {
-  --el-segmented-bg-color: var(--fg-surface-tint-start);
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-segmented {
+  --el-segmented-bg-color: var(--fg-surface-base);
   --el-segmented-color: var(--fg-text-regular);
   --el-segmented-item-hover-bg-color: var(--fg-accent-soft);
   --el-segmented-item-hover-color: var(--fg-text-primary);
   --el-segmented-item-selected-bg-color: var(--fg-accent-soft);
   --el-segmented-item-selected-color: var(--fg-text-primary);
 }
-.el-segmented .el-segmented__item-selected { box-shadow: inset 0 0 0 1px var(--fg-border-strong); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-segmented .el-segmented__item-selected { box-shadow: inset 0 0 0 1px var(--fg-border-strong); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-segmented [data-veyra-goo-host] > .el-segmented__item-selected { opacity: 0; pointer-events: none; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-segmented [data-veyra-goo-host] .el-segmented__item.is-selected { background: transparent; }
 
-.el-result .el-result__icon :is(.icon-success, .icon-warning, .icon-error, .icon-info) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-result .el-result__icon :is(.icon-success, .icon-warning, .icon-error, .icon-info) {
   fill: var(--fg-result-icon);
 }
-.el-result .el-result__icon .icon-success { --fg-result-icon: var(--fg-status-success); }
-.el-result .el-result__icon .icon-warning { --fg-result-icon: var(--fg-status-warning); }
-.el-result .el-result__icon .icon-error { --fg-result-icon: var(--fg-status-danger); }
-.el-result .el-result__icon .icon-info { --fg-result-icon: var(--fg-text-secondary); }
-.el-result .el-result__title p { color: var(--fg-text-primary); }
-.el-result .el-result__subtitle p { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-result .el-result__icon .icon-success { --fg-result-icon: var(--fg-status-success); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-result .el-result__icon .icon-warning { --fg-result-icon: var(--fg-status-warning); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-result .el-result__icon .icon-error { --fg-result-icon: var(--fg-status-danger); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-result .el-result__icon .icon-info { --fg-result-icon: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-result .el-result__title p { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-result .el-result__subtitle p { color: var(--fg-text-regular); }
 
-.el-breadcrumb .el-breadcrumb__inner:is(.is-link, :has(a)),
-.el-breadcrumb .el-breadcrumb__inner a { color: var(--fg-text-regular); }
-.el-breadcrumb .el-breadcrumb__inner.is-link:hover,
-.el-breadcrumb .el-breadcrumb__inner a:hover,
-.el-breadcrumb .el-breadcrumb__item:last-child .el-breadcrumb__inner { color: var(--fg-text-primary); }
-.el-breadcrumb .el-breadcrumb__separator { color: var(--fg-text-muted); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-breadcrumb .el-breadcrumb__inner:is(.is-link, :has(a)),
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-breadcrumb .el-breadcrumb__inner a { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-breadcrumb .el-breadcrumb__inner.is-link:hover,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-breadcrumb .el-breadcrumb__inner a:hover,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-breadcrumb .el-breadcrumb__item:last-child .el-breadcrumb__inner { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-breadcrumb .el-breadcrumb__separator { color: var(--fg-text-muted); }
 
 /* Catalog controls share the theme's inset surface and focus treatment. */
-.el-input-tag,
-.el-input-otp__item,
-.el-color-picker__trigger,
-.el-color-picker-panel,
-.el-date-picker-panel,
-.el-cascader-panel,
-.el-transfer-panel,
-.el-calendar {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-otp__item,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-picker__trigger,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-picker-panel,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-date-picker-panel,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-cascader-panel,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-transfer-panel,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-calendar {
   --el-fill-color-blank: var(--fg-surface-base);
-  --el-fill-color-light: var(--fg-surface-tint-start);
+  --el-fill-color-light: var(--fg-surface-base);
   --el-border-color-light: var(--fg-divider);
   color: var(--fg-text-primary);
 }
-.el-input-tag,
-.el-input-otp__item {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-otp__item {
   background-color: var(--fg-surface-base);
-  box-shadow: inset 0 0 0 1px var(--fg-border-strong);
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, .24), inset 0 0 0 1px color-mix(in srgb, var(--fg-border-strong) 72%, transparent);
 }
-.el-input-tag:focus-within,
-.el-input-otp__item:focus {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag {
+  --el-input-tag-padding: 4px 10px;
+  --el-input-tag-inner-padding: 4px;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag__inner.is-left-space {
+  margin-left: 2px;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag__inner.is-right-space {
+  margin-right: 2px;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag :is(.el-input-tag__prefix, .el-input-tag__suffix) {
+  padding-inline: 4px;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag:focus-within,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-otp__item:focus {
   outline: none;
   box-shadow: inset 0 0 0 1px var(--fg-focus-light), 0 0 6px var(--fg-focus-halo);
 }
-.el-form .el-form-item__label { color: var(--fg-text-regular); }
-.el-rate { --el-rate-fill-color: var(--fg-status-warning); --el-rate-void-color: var(--fg-border-strong); }
-.el-avatar { --el-avatar-bg-color: var(--fg-surface-base); --el-avatar-text-color: var(--fg-text-primary); }
-.el-link { --el-link-text-color: var(--fg-text-regular); --el-link-hover-text-color: var(--fg-text-primary); }
-.el-text.el-text--info { --el-text-color: var(--fg-text-secondary); }
-.el-scrollbar { --el-scrollbar-bg-color: var(--fg-text-secondary); --el-scrollbar-hover-bg-color: var(--fg-text-primary); }
-.el-splitter {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-form .el-form-item__label { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-rate { --el-rate-fill-color: var(--fg-status-warning); --el-rate-void-color: var(--fg-border-strong); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-avatar { --el-avatar-bg-color: var(--fg-surface-base); --el-avatar-text-color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-link { --el-link-text-color: var(--fg-text-regular); --el-link-hover-text-color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-text.el-text--info { --el-text-color: var(--fg-text-secondary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-scrollbar { --el-scrollbar-bg-color: var(--fg-text-secondary); --el-scrollbar-hover-bg-color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-splitter {
   --el-border-color-light: var(--fg-divider);
-  --el-fill-color-light: var(--fg-surface-tint-start);
+  --el-fill-color-light: var(--fg-surface-base);
 }
-.el-transfer-panel, .el-calendar { background: var(--fg-surface-base); }
-.el-calendar-table td.is-selected { background: var(--fg-accent-soft); }
-.el-calendar-table .el-calendar-day:hover { background: var(--fg-surface-tint-start); }
-.el-upload-list__item:hover { background-color: var(--fg-surface-tint-start); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-transfer-panel, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-calendar { background: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-calendar-table td.is-selected { background: var(--fg-accent-soft); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-calendar-table .el-calendar-day:hover { background: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-upload-list__item:hover { background-color: var(--fg-surface-base); }
 
-.el-table-v2 {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-table-v2 {
+  /* Draw the frame without changing the dimensions measured by AutoResizer. */
+  outline: 1px solid var(--fg-table-border, var(--fg-divider));
+  outline-offset: -1px;
   --el-table-bg-color: var(--fg-surface-base);
   --el-table-header-bg-color: var(--fg-surface-base);
   --el-table-border-color: var(--fg-divider);
-  --el-table-row-hover-bg-color: var(--fg-surface-tint-start);
+  --el-table-row-hover-bg-color: var(--fg-surface-base);
   --el-table-text-color: var(--fg-text-regular);
   --el-table-header-text-color: var(--fg-text-primary);
 }
-.el-tree-v2 .el-tree-node.is-current > .el-tree-node__content { background: var(--fg-accent-soft); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tree-v2 .el-tree-node.is-current > .el-tree-node__content { background: var(--fg-accent-soft); }
 
-.el-menu {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-menu {
   --el-menu-bg-color: transparent;
   --el-menu-text-color: var(--fg-text-regular);
-  --el-menu-hover-bg-color: var(--fg-surface-tint-start);
+  --el-menu-hover-bg-color: var(--fg-surface-base);
   --el-menu-active-color: var(--fg-accent-primary);
   --el-menu-border-color: var(--fg-divider);
 }
-.el-anchor { --el-anchor-bg-color: transparent; --el-anchor-color: var(--fg-text-regular); }
-.el-backtop {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-anchor { --el-anchor-bg-color: transparent; --el-anchor-color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-backtop {
   --el-backtop-bg-color: var(--fg-surface-base);
   --el-backtop-hover-bg-color: var(--fg-surface-lower-right);
   --el-backtop-text-color: var(--fg-text-primary);
 }
-.el-page-header .el-page-header__content { color: var(--fg-text-primary); }
-.el-page-header .el-page-header__back { color: var(--fg-text-regular); }
-.el-carousel .el-carousel__arrow { background: var(--fg-surface-base); color: var(--fg-text-primary); }
-.el-image .el-image__placeholder, .el-image .el-image__error { background: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-page-header .el-page-header__content { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-page-header .el-page-header__back { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-carousel .el-carousel__arrow { background: var(--fg-surface-base); color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-image .el-image__placeholder, :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-image .el-image__error { background: var(--fg-surface-base); }
 
-.el-loading-mask { background-color: var(--fg-overlay-mask); }
-.el-loading-mask .el-loading-spinner .path { stroke: var(--fg-accent-primary); }
-.el-message-box,
-.el-tour .el-tour__content {
-  background: var(--fg-glass-background);
-  border: 1px solid transparent;
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-loading-parent--relative { isolation: isolate; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-loading-mask { background-color: var(--fg-overlay-mask); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-loading-mask .el-loading-spinner .path { stroke: var(--fg-accent-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message-box,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tour .el-tour__content {
+  background: var(--fg-surface-base, #29292e);
+  border: 1px solid var(--fg-border-soft, #3b3b42);
   border-radius: var(--fg-radius-card);
   box-shadow: var(--fg-overlay-shadow);
   color: var(--fg-text-primary);
 }
-.el-message-box .el-message-box__title,
-.el-tour .el-tour__title { color: var(--fg-text-primary); }
-.el-message-box .el-message-box__message,
-.el-tour .el-tour__body { color: var(--fg-text-regular); }
-.el-tour .el-tour__arrow { background: var(--fg-surface-base); }
-.el-popper .el-popover__title { color: var(--fg-text-primary); }
-.el-popper .el-dropdown-menu__item:not(.is-disabled) { color: var(--fg-text-regular); }
-.el-popper .el-dropdown-menu__item:not(.is-disabled):is(:hover, :focus) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message-box .el-message-box__title,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tour .el-tour__title { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-message-box .el-message-box__message,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tour .el-tour__body { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tour .el-tour__arrow { background: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper .el-popover__title { color: var(--fg-text-primary); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper .el-dropdown-menu__item:not(.is-disabled) { color: var(--fg-text-regular); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper .el-dropdown-menu__item:not(.is-disabled):is(:hover, :focus) {
   background: var(--fg-popper-hover-bg);
   color: var(--fg-text-primary);
 }
 
 /* Picker panels share the quiet overlay, including inline panel variants. */
-.el-date-picker,
-.el-date-range-picker,
-.el-time-panel,
-.el-date-picker-panel {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-date-picker,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-date-range-picker,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-time-panel,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-date-picker-panel {
   --el-datepicker-text-color: var(--fg-text-regular);
   --el-datepicker-off-text-color: var(--fg-text-muted);
   --el-datepicker-header-text-color: var(--fg-text-primary);
@@ -614,40 +673,57 @@
   --el-datepicker-active-color: var(--fg-accent-primary);
   --el-datepicker-icon-color: var(--fg-text-regular);
 }
-.el-date-picker-panel,
-.el-picker-panel.el-date-picker.is-border {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-date-picker-panel,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-picker-panel.el-date-picker.is-border {
   border-radius: var(--fg-radius-standard);
   background: var(--fg-surface-base);
 }
 /* The popup paints the rounded surface. Keep its arrow and nested time list free to overflow. */
-.el-picker__popper .el-picker-panel.el-date-picker,
-.el-picker__popper .el-date-picker > .el-picker-panel__footer,
-.el-popper .el-color-picker-panel {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-picker__popper .el-picker-panel.el-date-picker,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-picker__popper .el-date-picker > .el-picker-panel__footer,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-popper .el-color-picker-panel {
   background-color: transparent;
 }
-.el-transfer-panel {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-transfer-panel {
   --el-transfer-panel-border-color: var(--fg-divider);
   --el-transfer-panel-header-bg-color: var(--fg-fill-light);
   border-radius: var(--fg-radius-compact);
 }
-.el-color-picker__trigger,
-.el-input-tag,
-.el-input-otp__item {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-picker__trigger,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-tag,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input-otp__item {
   border-radius: var(--fg-radius-compact);
 }
-.el-color-picker:focus-visible .el-color-picker__trigger {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-color-picker:focus-visible .el-color-picker__trigger {
   outline: 1px solid var(--fg-focus-light);
   outline-offset: 2px;
 }
-.el-form-item.is-error :is(.el-input__wrapper, .el-select__wrapper) {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-form-item.is-error :is(.el-input__wrapper, .el-select__wrapper) {
   box-shadow: inset 0 0 0 1px var(--fg-status-danger) !important;
 }
-.el-form-item.is-error :is(.el-input__wrapper, .el-select__wrapper):focus-within {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-form-item.is-error :is(.el-input__wrapper, .el-select__wrapper):focus-within {
   box-shadow: inset 0 0 0 1px var(--fg-status-danger), 0 0 6px var(--fg-focus-halo) !important;
 }
-.el-input__wrapper.is-disabled,
-.el-input.is-disabled .el-input__wrapper,
-.el-select__wrapper.is-disabled {
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input__wrapper.is-disabled,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-input.is-disabled .el-input__wrapper,
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-select__wrapper.is-disabled {
   color: var(--fg-text-muted);
-  background: var(--fg-surface-tint-start) !important;
+  background: var(--fg-surface-base) !important;
+}
+
+
+/* Public wrapper state contract: keep disabled and loading distinct. */
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-button.is-loading:not(.is-disabled) {
+  cursor: progress;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input.is-disabled :is(.el-input__wrapper, .el-textarea__inner) {
+  background: var(--fg-surface-deep) !important;
+  box-shadow: 0 0 0 1px var(--fg-divider) inset !important;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input.is-disabled :is(.el-input__inner, .el-textarea__inner) {
+  color: var(--fg-text-muted);
+  -webkit-text-fill-color: var(--fg-text-muted);
+}
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link) { transition: none; }
 }

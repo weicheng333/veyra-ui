@@ -1,13 +1,14 @@
 {
   "name": "@veyra-ui/core",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Veyra UI core design foundations: style-independent tokens shared by Veyra themes.",
   "license": "MIT",
   "files": [
     "tokens/",
     "css/",
     "schemas/",
-    "taxonomy/"
+    "taxonomy/",
+    "src/"
   ],
   "exports": {
     "./tokens": "./tokens/core.tokens.json",
@@ -16,7 +17,23 @@
     "./schema": "./schemas/core.tokens.schema.json",
     "./schema/taxonomy": "./schemas/taxonomy.schema.json",
     "./schema/theme-manifest": "./schemas/theme-manifest.schema.json",
-    "./schema/theme-extension": "./schemas/theme-extension.schema.json"
+    "./schema/theme-extension": "./schemas/theme-extension.schema.json",
+    "./vue": {
+      "types": "./src/vue-wrap.d.mts",
+      "default": "./src/vue-wrap.mjs"
+    },
+    "./element-plus": {
+      "types": "./src/element-plus.d.mts",
+      "default": "./src/element-plus.mjs"
+    }
+  },
+  "peerDependencies": {
+    "vue": "^3.5.13"
+  },
+  "peerDependenciesMeta": {
+    "vue": {
+      "optional": true
+    }
   },
   "publishConfig": {
     "access": "public"

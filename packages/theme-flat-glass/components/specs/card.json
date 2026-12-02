@@ -4,57 +4,11 @@
   "name": "Card",
   "status": "implemented",
   "category": "basic",
-  "summary": "Non-interactive content surface using the card shape role. Independent ElCard can use the default V5 appearance or the flat quiet surface.",
-  "appearanceRecipes": {
-    "elementPlus": [
-      {
-        "appearance": "solid",
-        "scopes": [
-          "independent card surface"
-        ],
-        "styleMaterials": [
-          "surface"
-        ],
-        "evidence": [
-          ".el-card.fg-appearance--flat",
-          "var(--fg-surface-tint-start)"
-        ],
-        "previewClass": "fg-appearance--flat",
-        "tokens": [
-          "--fg-surface-tint-start",
-          "--fg-surface-border",
-          "--fg-divider"
-        ],
-        "verifiedBy": "foundations-browser/card"
-      },
-      {
-        "appearance": "glass",
-        "scopes": [
-          "independent card surface"
-        ],
-        "styleMaterials": [
-          "surface"
-        ],
-        "evidence": [
-          ".el-card",
-          "var(--fg-glass-background)",
-          "var(--fg-edge-inner"
-        ],
-        "previewClass": "",
-        "tokens": [
-          "--fg-glass-background",
-          "--fg-edge-inner",
-          "--fg-shadow-v5",
-          "--fg-divider"
-        ],
-        "verifiedBy": "foundations-browser/card"
-      }
-    ]
-  },
+  "summary": "Native card material and opaque Element Plus card for content display.",
   "anatomy": [
     {
       "part": "surface",
-      "description": "Card-radius surface. The inner rim belongs to the V5 appearance.",
+      "description": "Card-radius content surface.",
       "required": true
     },
     {
@@ -95,7 +49,7 @@
     {
       "id": "element-plus",
       "label": "Element Plus card",
-      "description": "ElCard themed by the adapter. The optional fg-appearance--flat class selects the quiet surface without changing the component API.",
+      "description": "ElCard uses the adapter’s opaque surface without an additional class.",
       "classes": [
         "el-card"
       ]

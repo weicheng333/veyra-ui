@@ -1,0 +1,290 @@
+/* Universal L3 Component Recipes for @veyra-ui/theme-soft-relief
+ * Zero site-specific business rules (membership/payment/paywall/account live in Showcase L4 scenes).
+ * Every selector here remains valid when domain copy is replaced (admin consoles, docs, AI tools, portals).
+ */
+
+/* ---- L3: Grouped Navigation & Filter Sidebar (.mg-sidebar / .portal-filters) ---- */
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar,
+:is(.veyra-soft-relief, .mg-scope) .portal-filters {
+  display: grid;
+  gap: 22px;
+  min-width: 0;
+  padding: 4px 2px;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-group,
+:is(.veyra-soft-relief, .mg-scope) .portal-filter-group {
+  min-width: 0;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-group h3,
+:is(.veyra-soft-relief, .mg-scope) .portal-filter-group h3 {
+  margin: 0 0 8px 12px;
+  font: 600 12px/1.5 var(--sans);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-list,
+:is(.veyra-soft-relief, .mg-scope) .portal-filters .category-filters {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-item,
+:is(.veyra-soft-relief, .mg-scope) .portal-filters .filter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 11px;
+  background: none !important;
+  box-shadow: none !important;
+  font: 400 14px/1.45 var(--sans);
+  text-align: left;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color 160ms ease-out, color 160ms ease-out;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-item span,
+:is(.veyra-soft-relief, .mg-scope) .portal-filters .filter span {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  margin-left: auto;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-item:hover,
+:is(.veyra-soft-relief, .mg-scope) .portal-filters .filter:hover {
+  background: color-mix(in srgb, var(--fg) 6%, transparent) !important;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-item.is-active,
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-item[aria-current="page"],
+:is(.veyra-soft-relief, .mg-scope) .portal-filters .filter.active {
+  background: rgb(var(--glow) / 0.16) !important;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-item.is-active::after,
+:is(.veyra-soft-relief, .mg-scope) .portal-filters .filter.active::after {
+  display: none;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-item.is-active::before,
+:is(.veyra-soft-relief, .mg-scope) .mg-sidebar-item[aria-current="page"]::before,
+:is(.veyra-soft-relief, .mg-scope) .portal-filters .filter.active::before {
+  content: "";
+  flex: none;
+  order: -1;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-right: -4px;
+}
+
+/* ---- L3: Search Input Bars (.hero-search & .input-search) ---- */
+:is(.veyra-soft-relief, .mg-scope) .hero-search {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 640px;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .hero-search input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .hero-search .hero-submit {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .input-search .el-icon,
+:is(.veyra-soft-relief, .mg-scope) .hero-search .el-icon {
+  flex: none;
+  color: var(--muted);
+}
+
+/* ---- L3: Breadcrumb (.portal-crumbs) ---- */
+:is(.veyra-soft-relief, .mg-scope) .portal-crumbs {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 40px;
+  font-size: 13px;
+  color: var(--muted);
+  min-width: 0;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .portal-crumbs ol {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  flex: 1;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .portal-crumbs li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .portal-crumbs li + li::before {
+  content: "/";
+  opacity: 0.5;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .portal-crumbs li[aria-current] {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+:is(.veyra-soft-relief, .mg-scope) .portal-back {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--lk-soft);
+}
+
+/* ---- L3: Dropdown Menu Panel (.portal-ai-menu) ---- */
+:is(.veyra-soft-relief, .mg-scope) .portal-ai-menu {
+  width: 340px;
+  max-width: 100%;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--lk-panel);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.12 * var(--q) + 0.9 * var(--p))),
+    0 24px 60px rgb(0 0 0 / calc(0.2 + 0.4 * var(--q)));
+}
+
+:is(.veyra-soft-relief, .mg-scope) .portal-ai-menu > a {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  font: 400 13px/1.5 var(--sans);
+  color: var(--fg);
+}
+
+:is(.veyra-soft-relief, .mg-scope) .portal-ai-menu > a strong { font-weight: 600; }
+:is(.veyra-soft-relief, .mg-scope) .portal-ai-menu > a span { font-size: 11px; color: var(--muted); }
+
+/* ---- L3: Accordion / Collapse (.portal-faq) ---- */
+:is(.veyra-soft-relief, .mg-scope) .portal-faq { width: 100%; max-width: 720px; }
+:is(.veyra-soft-relief, .mg-scope) .portal-faq-list { border-top: 1px solid var(--line); }
+:is(.veyra-soft-relief, .mg-scope) .portal-faq details { border-bottom: 1px solid var(--line); }
+:is(.veyra-soft-relief, .mg-scope) .portal-faq summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 16px 4px;
+  font: 500 15px/1.5 var(--sans);
+  cursor: pointer;
+  list-style: none;
+}
+:is(.veyra-soft-relief, .mg-scope) .portal-faq summary::-webkit-details-marker { display: none; }
+:is(.veyra-soft-relief, .mg-scope) .portal-faq summary::after {
+  content: "+";
+  flex: none;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--muted);
+  transition: transform 0.2s ease;
+}
+:is(.veyra-soft-relief, .mg-scope) .portal-faq details[open] summary::after { transform: rotate(45deg); }
+:is(.veyra-soft-relief, .mg-scope) .portal-faq details p {
+  margin: 0;
+  padding: 0 4px 18px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+/* ---- L3: Universal Resource / Info Card Shell (.portal-card) & Metric Card (.capability) ---- */
+:is(.veyra-soft-relief, .mg-scope) .portal-cover {
+  aspect-ratio: 16 / 9;
+  border-radius: 15px;
+  border: 0;
+  padding: 0;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+:is(.veyra-soft-relief, .mg-scope) .portal-title-row { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+:is(.veyra-soft-relief, .mg-scope) .portal-card-title { flex: 1; min-width: 0; font: 600 14px/1.45 var(--sans); margin: 0; }
+:is(.veyra-soft-relief, .mg-scope) .portal-card-footer { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 8px; }
+:is(.veyra-soft-relief, .mg-scope) .portal-card-pricing { display: flex; align-items: center; gap: 8px; min-width: 0; }
+:is(.veyra-soft-relief, .mg-scope) .skill-free-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--surface);
+  color: var(--fg);
+  font: 600 10px/1.4 var(--sans);
+}
+:is(.veyra-soft-relief, .mg-scope) .capability-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+/* ---- L3: Inline Dialog Panel Preview Helper ---- */
+:is(.veyra-soft-relief, .mg-scope) .mg-dialog-inline {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 26px;
+  background: var(--lk-panel);
+  color: var(--fg);
+  border: 0;
+  border-radius: 26px;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / calc(0.1 * var(--q))),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.16 * var(--q) + 0.95 * var(--p))),
+    0 24px 64px rgb(0 0 0 / calc(0.22 + 0.36 * var(--q)));
+}

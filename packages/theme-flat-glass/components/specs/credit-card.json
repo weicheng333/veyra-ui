@@ -18,14 +18,14 @@
   ],
   "variants": [
     { "id": "plain", "label": "Plain card", "description": "Glass surface only.", "classes": ["fg-credit-card"] },
-    { "id": "scanned", "label": "Scanning card", "description": "Adds the horizontal laser sweep.", "classes": ["fg-credit-card", "fg-scan--horizontal"] }
+    { "id": "scanned", "label": "Scanning card", "description": "Adds the horizontal laser sweep via applyThemeScanLight({ direction: 'horizontal' }).", "classes": ["fg-credit-card"] }
   ],
   "sizes": [
     { "id": "standard", "label": "Standard", "width": "360px", "aspectRatio": "85.6 / 53.98", "minWidth": "260px" }
   ],
   "states": {
     "default": { "description": "Seven-layer glass with inner rim." },
-    "scanned": { "description": "--fg-scan-line sweep across the surface via .fg-scan--horizontal." },
+    "scanned": { "description": "--fg-scan-line sweep across the surface via applyThemeScanLight({ direction: 'horizontal' }) from @veyra-ui/theme-flat-glass/capabilities." },
     "disabled": { "description": "Not applicable — the card is a display object, not interactive." }
   },
   "tokens": {
@@ -59,6 +59,6 @@
     ]
   },
   "examples": {
-    "html": "<div class=\"fg-credit-card fg-scan--horizontal\">\n  <div class=\"fg-credit-card-top\">\n    <span class=\"fg-credit-card-chip\"></span>\n    <span class=\"fg-credit-card-contactless\">)))</span>\n  </div>\n  <div class=\"fg-credit-card-number\">4242 4242 4242 4242</div>\n  <div class=\"fg-credit-card-bottom\">\n    <div class=\"fg-credit-card-field\"><small>CARD HOLDER</small><strong>ALEX MORGAN</strong></div>\n    <div class=\"fg-credit-card-field\"><small>VALID THRU</small><strong>08/29</strong></div>\n    <span class=\"fg-credit-card-brand\">VISA</span>\n  </div>\n</div>"
+    "html": "<div class=\"fg-credit-card\">\n  <div class=\"fg-credit-card-top\">\n    <span class=\"fg-credit-card-chip\"></span>\n    <span class=\"fg-credit-card-contactless\">)))</span>\n  </div>\n  <div class=\"fg-credit-card-number\">4242 4242 4242 4242</div>\n  <div class=\"fg-credit-card-bottom\">\n    <div class=\"fg-credit-card-field\"><small>CARD HOLDER</small><strong>ALEX MORGAN</strong></div>\n    <div class=\"fg-credit-card-field\"><small>VALID THRU</small><strong>08/29</strong></div>\n    <span class=\"fg-credit-card-brand\">VISA</span>\n  </div>\n</div>"
   }
 }

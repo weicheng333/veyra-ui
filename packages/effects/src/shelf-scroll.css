@@ -1,0 +1,22 @@
+/* Shared Capability CSS: interaction-motion.behavior.shelf-scroll */
+[data-veyra-shelf-scroll] {
+  display: flex;
+  gap: var(--veyra-shelf-gap, 16px);
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  padding-bottom: 10px;
+}
+
+[data-veyra-shelf-scroll] > * {
+  flex: none;
+  scroll-snap-align: var(--veyra-shelf-snap, start);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-shelf-scroll] {
+    scroll-behavior: auto;
+  }
+}

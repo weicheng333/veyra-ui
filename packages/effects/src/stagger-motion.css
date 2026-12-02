@@ -1,0 +1,11 @@
+/* Shared Capability CSS: interaction-motion.basic.stagger-motion */
+[data-veyra-stagger] [data-veyra-motion-item] {
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-stagger] [data-veyra-motion-item] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

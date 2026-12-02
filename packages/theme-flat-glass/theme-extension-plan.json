@@ -1,15 +1,15 @@
 {
   "$schema": "../core/schemas/theme-extension.schema.json",
-  "schemaVersion": "1.0.0",
+  "schemaVersion": "2.0.0",
   "themeId": "flat-glass",
   "designLanguageAnalysis": {
     "colorLanguage": "Three peer palettes (Smoked dark default, Rose warm dark, Polar Lavender cool light) switching only L2 --fg-* variables while keeping semantic roles and physical metallic tokens decoupled from accent hues.",
     "typographyLanguage": "Inter UI sans-serif with Chinese fallback stack and DM Mono for technical/code values across an 8-step Core type scale (Display 48px down to Caption 12px).",
-    "visualMaterialLanguage": "Three-tier hierarchy: A-tier seven-layer blur-free V5 Glass for independent objects and primary overlays, B-tier quiet solid surface (.fg-surface) for nested regions and short poppers, C-tier inset/flat surfaces for form fields and routine actions.",
+    "visualMaterialLanguage": "Four-material system in three tiers: A-tier seven-layer blur-free V5 Glass for independent objects and primary overlays, B-tier quiet solid surface (.fg-surface) for nested regions and short poppers, C-tier inset/embossed groove surfaces for form fields and routine actions, plus physical Metallic Highlight (.fg-metallic-highlight) reserved for hardware/chip accents.",
     "lightingAndSpatialHierarchy": "Strict diagonal corner lighting (top-left & bottom-right bright, top-right & bottom-left dark), subtle lower-right surface glow, 1.5px inner rim, soft depth shadows, zero backdrop-filter blur.",
     "interactionBehavior": "Restrained neutral smoked hover lift and soft downward-blooming focus halo without harsh outline flashes; keyboard focus always stays stronger than hover.",
     "motionLaws": "Fast 120ms control transitions and 180ms overlay reveals using Core standard easing; derived physics stays tightly damped (4px cap) and all ambient/interactive effects degrade cleanly under prefers-reduced-motion.",
-    "componentDesignLanguage": "Element Plus 2.14.7 APIs preserved intact via CSS variable mapping and selective surface overrides; Native CSS recipes provide framework-agnostic equivalents.",
+    "componentDesignLanguage": "Element Plus 2.14.7 APIs preserved intact via CSS variable mapping and selective surface overrides; Native CSS recipes and original theme components follow the same 3-tier surface discipline.",
     "layoutAndPageStyle": "Full-page theme ownership (.fg-canvas + .fg-code), generous breathing room around glass objects, hairline dividers, 820px responsive single-column collapse.",
     "scenariosAndConstraints": {
       "suitableScenarios": [
@@ -29,7 +29,10 @@
     {
       "componentId": "button",
       "baseLibrary": "native-css + element-plus",
-      "supportedAppearances": ["solid", "glass"],
+      "supportedAppearances": [
+        "solid",
+        "glass"
+      ],
       "supportedCapabilities": [
         "interaction-motion.physics.magnetic",
         "interaction-motion.lighting.laser-glow"
@@ -43,7 +46,10 @@
     {
       "componentId": "card",
       "baseLibrary": "element-plus + native-css",
-      "supportedAppearances": ["glass", "solid"],
+      "supportedAppearances": [
+        "glass",
+        "solid"
+      ],
       "supportedCapabilities": [
         "interaction-motion.lighting.pointer-glow",
         "interaction-motion.lighting.scan-light",
@@ -57,7 +63,9 @@
     {
       "componentId": "input",
       "baseLibrary": "element-plus + native-css",
-      "supportedAppearances": ["solid"],
+      "supportedAppearances": [
+        "solid"
+      ],
       "supportedCapabilities": [],
       "excludedCapabilities": [
         "interaction-motion.physics.magnetic",
@@ -70,7 +78,9 @@
     {
       "componentId": "dialog",
       "baseLibrary": "element-plus",
-      "supportedAppearances": ["glass"],
+      "supportedAppearances": [
+        "glass"
+      ],
       "supportedCapabilities": [
         "interaction-motion.lighting.pointer-glow"
       ],
@@ -84,7 +94,9 @@
     {
       "componentId": "table",
       "baseLibrary": "element-plus",
-      "supportedAppearances": ["solid"],
+      "supportedAppearances": [
+        "solid"
+      ],
       "supportedCapabilities": [],
       "excludedCapabilities": [
         "interaction-motion.physics.magnetic",
@@ -98,29 +110,118 @@
   "derivedCandidates": [
     {
       "assetId": "components.system.theme-switcher",
-      "name": "Theme Palette & Surface Switcher",
+      "name": "主题切换器 (Theme Palette Switcher)",
       "category": "components",
       "subcategory": "系统功能",
       "designSource": "derived",
       "implementationSource": "shared",
-      "reusedPrimitives": ["fg-surface", "fg-segmented", "fg-button--flat", "ElIcon"],
-      "sharedCapabilities": ["interaction-motion.physics.magnetic"],
+      "reusedPrimitives": [
+        "fg-surface",
+        "fg-segmented",
+        "fg-button",
+        "ElIcon"
+      ],
+      "sharedCapabilities": [
+        "interaction-motion.physics.magnetic"
+      ],
+      "materials": [
+        "flat",
+        "glass"
+      ],
+      "api": {
+        "props": [
+          "palette"
+        ],
+        "events": [
+          "update:palette"
+        ],
+        "slots": []
+      },
       "justification": "Provides a reusable system control for switching Flat Glass peer palettes and inspecting surface hierarchy using shared restrained magnetic triggers.",
       "status": "implemented"
     },
     {
-      "assetId": "components.business.device-control-panel",
-      "name": "Specular Device Control Panel",
+      "assetId": "components.data-visualization.telemetry-gauge",
+      "name": "指标仪表卡 (Telemetry Gauge)",
       "category": "components",
-      "subcategory": "业务",
-      "designSource": "derived",
+      "subcategory": "数据可视化",
+      "designSource": "original",
       "implementationSource": "shared",
-      "reusedPrimitives": ["fg-card", "fg-surface", "ElSwitch", "ElSlider", "fg-button--v5"],
+      "reusedPrimitives": [
+        "fg-card",
+        "fg-surface",
+        "ElSlider",
+        "ElSegmented",
+        "ElSwitch"
+      ],
       "sharedCapabilities": [
-        "interaction-motion.lighting.pointer-glow",
+        "interaction-motion.lighting.pointer-glow"
+      ],
+      "materials": [
+        "glass",
+        "flat"
+      ],
+      "api": {
+        "props": [
+          "label",
+          "value",
+          "max",
+          "unit",
+          "material",
+          "enableGlow",
+          "threshold"
+        ],
+        "events": [
+          "update:value",
+          "threshold-exceeded"
+        ],
+        "slots": [
+          "default",
+          "footer"
+        ]
+      },
+      "justification": "Fills Flat Glass's data-visualization subcategory with a precision radial telemetry gauge supporting live Glass/Flat material switching and optional subtle pointer glow without violating V5 blur-free rules.",
+      "status": "implemented"
+    },
+    {
+      "assetId": "components.system.command-bar",
+      "name": "快捷指令栏 (Command Bar)",
+      "category": "components",
+      "subcategory": "系统功能",
+      "designSource": "original",
+      "implementationSource": "shared",
+      "reusedPrimitives": [
+        "fg-card",
+        "fg-surface",
+        "ElInput",
+        "fg-button",
+        "ElIcon"
+      ],
+      "sharedCapabilities": [
         "interaction-motion.physics.magnetic"
       ],
-      "justification": "Combines a single V5 Glass outer card with pointer glow, quiet nested Element Plus controls (no nested glass), and one magnetic standalone action button without overlapping effect layers.",
+      "materials": [
+        "glass",
+        "flat",
+        "embossed"
+      ],
+      "api": {
+        "props": [
+          "commands",
+          "placeholder",
+          "material",
+          "enableMagnetic"
+        ],
+        "events": [
+          "select",
+          "search"
+        ],
+        "slots": [
+          "prefix",
+          "empty"
+        ]
+      },
+      "justification": "Demonstrates Flat Glass's 3-tier surface hierarchy (V5 Glass shell -> Inset search input -> Quiet Flat command list) with keyboard navigation and leaf-only 4px magnetic action trigger.",
       "status": "implemented"
     }
   ],
@@ -130,7 +231,7 @@
       "scope": "nesting",
       "severity": "warning",
       "condition": "A full V5 Glass container directly nests another full V5 Glass surface.",
-      "guidance": "Switch the inner container to .fg-surface or .fg-appearance--flat to preserve hierarchy."
+      "guidance": "Switch the inner container to .fg-surface to preserve hierarchy."
     },
     {
       "id": "comp-no-same-node-after-conflict",

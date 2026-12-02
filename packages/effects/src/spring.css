@@ -1,0 +1,20 @@
+/* Shared Capability CSS: interaction-motion.physics.spring */
+[data-veyra-spring] {
+  translate: var(--veyra-spring-x, 0px) 0px;
+  scale: var(--veyra-spring-sx, 1) var(--veyra-spring-sy, 1);
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  will-change: translate, scale;
+}
+
+[data-veyra-spring="dragging"] {
+  cursor: grabbing;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-spring] {
+    scale: 1 1;
+    will-change: auto;
+  }
+}

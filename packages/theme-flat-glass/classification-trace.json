@@ -1,0 +1,883 @@
+{
+  "$schema": "../core/schemas/classification-trace.schema.json",
+  "schemaVersion": "2.2",
+  "taxonomyAuthority": "veyra-ui",
+  "themeId": "flat-glass",
+  "scope": "Full current workspace + Git history (backup/pre-spec-reset-20261128, f9acee9, 322861f, 12e8d70) audit of Dark Minimal Glass (Flat Glass) assets. Showcase pairs each demo with its own animated code disclosure without automatic scrolling and omits specification/adapter blocks from component details and keeps API linkable; Input, Table and Credit Card have purpose-specific display pilots with no asset reclassification; source objects and classifications are unchanged. Showcase uses the Flat Glass family class and data-theme palette; Element Plus surfaces and native action buttons no longer expose a Glass/Solid switch. Table previews use visible borders and responsive width caps; asset IDs and classifications are unchanged. 「组件」一级保留，二级按 Element Plus 官方七组与 VEYRUI 三组重新归类；保留物料 ID 与锚点。 HTML root now identifies the active component theme; catalog assignments remain unchanged. Button/Input visual states and overlay class handling are covered by the wrapper migration; asset IDs and categories are unchanged. Showcase-only theme-specific preview/code visual polish; no asset, classification, API, effect, or theme CSS recipe changes. Polish of previously unrefined primitive icon/color/type previews: remove accidental color-swatch borders on icon elements; add specimen spacing and correct theme VIcon. Existing border layout and asset classification unchanged. Official 2.14.7 Tag/Divider/Breadcrumb/Link/Text cases share upstream sources and theme V* wrappers; public theme CSS preserves semantic Tag variants and round props. No asset/category/API changes. Soft Relief excluded controls unchanged.",
+  "sourceObjects": [
+    {
+      "id": "src.fg.foundations-tokens",
+      "originalName": "Flat Glass 11 Foundation Token Groups",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css",
+        "packages/core/css/index.css",
+        "apps/showcase/src/data/flatGlassFoundations.ts"
+      ],
+      "observedFacts": [
+        "Defines color, typography, icon, spacing, sizing, radius, border, shadow, opacity, spatial-responsive, and motion-params tokens across 3 peer palettes."
+      ],
+      "candidateNature": "Global design rules & tokens",
+      "limitations": [
+        "No standalone z-index elevation token scale shipped; elevation omitted without fabrication."
+      ]
+    },
+    {
+      "id": "src.fg.gradient-and-canvas-glow",
+      "originalName": "强调渐变与画布环境光 (Gradient & Ambient)",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L14,L88,L1018-L1028",
+        "apps/showcase/src/components/FlatGlassMaterials.vue"
+      ],
+      "observedFacts": [
+        "--fg-accent-gradient is a 2-stop accent color linear gradient; --fg-canvas-glow is a canvas ambient tint color token. Neither defines an independent reusable multi-layer surface recipe."
+      ],
+      "candidateNature": "Color / ambient tint tokens previously misclassified under materials/gradient",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.quiet-solid",
+      "originalName": "安静轻表面 (Quiet Solid / .fg-surface)",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L471-L486",
+        "packages/theme-flat-glass/css/index.css#L1282-L1294"
+      ],
+      "observedFacts": [
+        ".fg-surface defines a standalone B-tier quiet solid nested surface with 1px subtle border and low-contrast fill; .fg-button provides its flat solid control variant."
+      ],
+      "candidateNature": "Static flat surface material + flat control variant",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.inset-and-flat-group",
+      "originalName": "凹槽与平面控件表面 (Inset / Flat)",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L1104-L1138",
+        "packages/theme-flat-glass/css/index.css#L1282-L1294"
+      ],
+      "observedFacts": [
+        ".fg-input explicitly implements a recessed C-inset groove (inset top shadow + inset bottom highlight); .fg-button is a flat solid fill with box-shadow: none."
+      ],
+      "candidateNature": "Mixed showcase group combining recessed embossed groove and flat surface",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.v5-glass-surface",
+      "originalName": "Flat Glass V5 七层无模糊玻璃 (.fg-glass / .fg-card)",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L205-L244",
+        "packages/theme-flat-glass/tokens/theme.tokens.json"
+      ],
+      "observedFacts": [
+        "Seven-layer blur-free glass stack with TL/BR bright and TR/BL dark diagonal edge lighting, 1.5px inner rim (::before), and --fg-shadow-v5 depth."
+      ],
+      "candidateNature": "Static glass surface material with internal rim/depth properties",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.glass-inner-rim-and-states",
+      "originalName": "V5 1.5px 内缘高光与悬停/聚焦光晕 (--fg-edge-inner / --fg-hover-glow / --fg-focus-glow)",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L46-L61,L170-L186,L232-L244,L271-L275"
+      ],
+      "observedFacts": [
+        "--fg-edge-inner is an internal ::before layer of V5 Glass; --fg-hover-glow and --fg-focus-glow are static interactive box-shadow states on :hover and :focus-visible."
+      ],
+      "candidateNature": "Material internal property & interactive component states",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.goo-indicator",
+      "originalName": "GooIndicator 液态融合指示器",
+      "sourceRefs": [
+        "apps/showcase/src/components/GooIndicator.vue",
+        "packages/effects/src/goo-indicator.mjs",
+        "packages/effects/src/goo-indicator.css"
+      ],
+      "observedFacts": [
+        "SVG feGaussianBlur + feColorMatrix gooey metaball blob coupled with a moving .fg-glass pill indicator (0.5s lead / 0.75s tail) with reduced-motion fallback."
+      ],
+      "candidateNature": "Theme-specific micro-interaction indicator morphing motion previously unregistered",
+      "limitations": [
+        "Promoted to independent @veyra-ui/effects package (interaction-motion.micro.goo-indicator); GooIndicator.vue acts as a thin Showcase Vue adapter."
+      ]
+    },
+    {
+      "id": "src.fg.shared-motion-bindings",
+      "originalName": "Flat Glass 共享交互动效引用 (Magnetic / Cursor Spotlight / Surface Shine / Laser Scan)",
+      "sourceRefs": [
+        "packages/theme-flat-glass/capabilities.config.json",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
+      ],
+      "observedFacts": [
+        "References 4 direct shared capabilities (+ transitive pointer-track) with restrained Flat Glass presets; Pointer Glow semantically refined to Cursor Spotlight, Laser Glow to Surface Shine, Scan Light to Laser Scan."
+      ],
+      "candidateNature": "Theme-bound shared interaction & lighting capabilities",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.visa-credit-card",
+      "originalName": "VISA 信用卡 (.fg-credit-card / VisaCardShowcase.vue)",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L909-L1009",
+        "apps/showcase/src/components/VisaCardShowcase.vue"
+      ],
+      "observedFacts": [
+        "Complete payment card specimen with ISO 85.6:53.98 aspect ratio, metallic EMV chip, contactless emblem, 16-digit PAN, holder/expiry fields, VISA brand, V5 Glass shell, and horizontal scan beam."
+      ],
+      "candidateNature": "Complete business component previously buried inside metallic material usage example",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.theme-switcher-and-device-panel",
+      "originalName": "主题配色切换器与流光设备控制面板",
+      "sourceRefs": [
+        "apps/showcase/src/components/FlatGlassThemeComponents.vue"
+      ],
+      "observedFacts": [
+        "Theme Switcher switches Smoked/Rose/Polar Lavender palettes live; Specular Device Control Panel controls power, brightness, scene mode and sync count."
+      ],
+      "candidateNature": "System component and Business component",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.adapted-element-plus-78",
+      "originalName": "Element Plus / Native CSS 78 项适配组件",
+      "sourceRefs": [
+        "apps/showcase/src/data/flatGlassShowcase.json",
+        "packages/theme-flat-glass/adapters/element-plus/index.css"
+      ],
+      "observedFacts": [
+        "78 live functional components mapped to 11 official components subcategories; 4 reference-only entries (color, typography, icon, border) point to Foundations."
+      ],
+      "candidateNature": "Adapted standard UI components",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.glass-objects-showcase",
+      "originalName": "GlassObjectsShowcase 双列玻璃卡片与面板示例",
+      "sourceRefs": [
+        "apps/showcase/src/components/GlassObjectsShowcase.vue"
+      ],
+      "observedFacts": [
+        "Places one .fg-card (with nested .fg-surface) beside one .fg-panel (with ElStatistic) solely to demonstrate A-tier vs B-tier material layering."
+      ],
+      "candidateNature": "Material layering usage example previously misclassified as spatial-layout",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.device-nav-and-elements",
+      "originalName": "DeviceNavigationShowcase 与内嵌 ElementsShowcase",
+      "sourceRefs": [
+        "apps/showcase/src/components/DeviceNavigationShowcase.vue",
+        "apps/showcase/src/components/ElementsShowcase.vue"
+      ],
+      "observedFacts": [
+        "DeviceNavigationShowcase combines NavSegmented + live device status summary in a quiet surface nav block; ElementsShowcase only demos .fg-text-muted and .fg-device-icon primitive tokens."
+      ],
+      "candidateNature": "Navigation block mixed with foundation token preview snippets",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.git-admin-console",
+      "originalName": "Git 历史页面模板：Crypto Admin Console (commit f9acee9)",
+      "sourceRefs": [
+        "git:f9acee9:apps/showcase/src/scenes/admin-console/AdminConsole.vue",
+        "apps/showcase/src/scenes/admin-console/AdminConsole.vue"
+      ],
+      "observedFacts": [
+        "Complete bilingual full-page admin console template featuring sidebar nav, 5 KPI cards with sparklines, area chart, activity log, and multi-view sortable tables using Flat Glass tokens; deleted in 869ef92."
+      ],
+      "candidateNature": "Historical full page template missing from manifest",
+      "limitations": [
+        "NavIcon.vue upgraded from custom inline SVG paths to official @element-plus/icons-vue during recovery to honor repo icon hygiene."
+      ]
+    },
+    {
+      "id": "src.fg.git-media-library",
+      "originalName": "Git 历史早期原型：Media Library Demo (deleted in 322861f)",
+      "sourceRefs": [
+        "git:322861f:apps/showcase/src/scenes/media-library/"
+      ],
+      "observedFacts": [
+        "Early card-gallery prototype explicitly replaced by the Crypto Admin Console in commit 322861f before V5 Flat Glass stabilization."
+      ],
+      "candidateNature": "Superseded historical prototype",
+      "limitations": [
+        "Explicitly superseded by Crypto Admin Console; preserved as historical source context rather than active template."
+      ]
+    },
+    {
+      "id": "src.fg.components-boundary-reclass",
+      "originalName": "边界组件重审（Upload / 日期时间族 / Progress / Skeleton / Empty / Result / Segmented / Affix / Infinite Scroll / Rate / Message Box / Steps）",
+      "sourceRefs": [
+        "apps/showcase/src/data/flatGlassShowcase.json",
+        "apps/showcase/src/components/ElementPlusCatalogPreview.vue"
+      ],
+      "observedFacts": [
+        "Upload & 5 Date/Time field pickers (date-picker, datetime-picker, date-picker-panel, time-picker, time-select) are structured form field controls.",
+        "Progress, Skeleton, Empty, and Result communicate asynchronous loading, progress, empty or outcome feedback states.",
+        "Segmented (<el-segmented v-model>) is a discrete mutually-exclusive option selector with no tab panels.",
+        "Affix (<el-affix>) pins arbitrary content to scroll viewport offsets (layout positioning wrapper, not route navigation).",
+        "Rate inputs bounded numeric ratings like Slider; Message Box is an imperative modal confirmation feedback service; Steps tracks multi-step flow navigation; Infinite Scroll drives progressive list loading."
+      ],
+      "candidateNature": "Boundary component taxonomy calibration & canonical body naming",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.components-independent-variants",
+      "originalName": "具有独立功能接口的组件变体（Virtualized Select/Table/Tree, Color/Date Picker Panel, DateTime Picker, Time Select, Tree Select）",
+      "sourceRefs": [
+        "apps/showcase/src/components/ElementPlusCatalogPreview.vue",
+        "packages/theme-flat-glass/theme-manifest.json"
+      ],
+      "observedFacts": [
+        "8 components expose independent Element Plus component tags/contracts (<el-select-v2>, <el-table-v2>, <el-tree-v2>, <el-color-picker-panel>, <el-date-picker-panel>, <el-time-select>, <el-tree-select>, datetime mode) distinct from simple prop toggles."
+      ],
+      "candidateNature": "Independent component variants linked via VARIANT_OF",
+      "limitations": []
+    },
+    {
+      "id": "src.fg.original-extension-components",
+      "originalName": "Flat Glass 原创扩展组件（指标仪表卡 + 快捷指令栏）",
+      "sourceRefs": [
+        "apps/showcase/src/components/original/FgTelemetryGauge.vue",
+        "apps/showcase/src/components/original/FgCommandBar.vue",
+        "packages/theme-flat-glass/theme-extension-plan.json"
+      ],
+      "observedFacts": [
+        "Derived directly from Flat Glass V5 design language analysis and material/motion adaptation matrices with verified 3-tier nesting and zero ::after/magnetic conflicts."
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.theme-demo-border",
+      "originalName": "Theme border demonstration",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing theme tokens."
+      ],
+      "candidateNature": "Theme-specific basic component example",
+      "limitations": []
+    },
+    {
+      "id": "src.theme-demo-color",
+      "originalName": "Theme color demonstration",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing theme tokens."
+      ],
+      "candidateNature": "Theme-specific basic component example",
+      "limitations": []
+    },
+    {
+      "id": "src.theme-demo-icon",
+      "originalName": "Theme icon demonstration",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing theme tokens."
+      ],
+      "candidateNature": "Theme-specific basic component example",
+      "limitations": []
+    },
+    {
+      "id": "src.theme-demo-typography",
+      "originalName": "Theme typography demonstration",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing theme tokens."
+      ],
+      "candidateNature": "Theme-specific basic component example",
+      "limitations": []
+    }
+  ],
+  "traces": [
+    {
+      "sourceObjectId": "src.fg.foundations-tokens",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.color",
+          "role": "色彩规范"
+        },
+        {
+          "kind": "ASSET",
+          "id": "foundations.typography",
+          "role": "字体规范"
+        },
+        {
+          "kind": "ASSET",
+          "id": "foundations.icon",
+          "role": "图标规范"
+        },
+        {
+          "kind": "ASSET",
+          "id": "foundations.spacing",
+          "role": "间距规范"
+        },
+        {
+          "kind": "ASSET",
+          "id": "foundations.sizing",
+          "role": "尺寸规范"
+        },
+        {
+          "kind": "ASSET",
+          "id": "foundations.radius",
+          "role": "圆角规范"
+        },
+        {
+          "kind": "ASSET",
+          "id": "foundations.border",
+          "role": "边框规范"
+        }
+      ],
+      "rationale": "All 7 active foundation token groups (color, typography, icon, spacing, sizing, radius, border) satisfy V2.2 foundation admission rules after removing shadow, opacity, and spatial-responsive.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css",
+        "packages/core/css/index.css",
+        "apps/showcase/src/components/ThemeTaxonomySection.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.gradient-and-canvas-glow",
+      "disposition": "RECLASSIFIED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.color",
+          "role": "回归基础规范/色彩（强调渐变与画布环境光色值）"
+        }
+      ],
+      "rationale": "Per V2.2 classification-boundaries §1, accent color gradients and ambient canvas tint values are color tokens rather than standalone gradient surface materials.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L14,L88,L1018-L1028"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.quiet-solid",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "materials.flat.quiet-surface",
+          "role": "平面安静实底材质主体"
+        }
+      ],
+      "rationale": ".fg-surface defines a distinct B-tier flat solid surface recipe with independent nested surface role. The Showcase presents this asset in the searchable taxonomy catalog and three-column detail workbench. Detail navigation uses the catalog row style, with collapsible taxonomy groups, 12px nested entries, and a toolbar search field that matches the view buttons in height.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L471-L486",
+        "apps/showcase/src/components/ThemeTaxonomySection.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.inset-and-flat-group",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "materials.flat.quiet-surface",
+          "attachmentType": "VARIANT",
+          "locator": "usage:flat-control-variant",
+          "role": "平面控件变体（.fg-button）"
+        }
+      ],
+      "rationale": "Per V2.2 classification-boundaries §1, genuine recessed groove (.fg-input with inset shadow) and flat control fill (.fg-button) are distinct surface natures and must not be merged.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L1104-L1138,L1282-L1294"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.v5-glass-surface",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "materials.glass.v5-surface",
+          "role": "V5 无模糊玻璃材质主体"
+        }
+      ],
+      "rationale": "Verified blur-free 7-layer glass surface recipe; backdrop-filter is not required for Visual Materials / Glass.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L205-L244"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.glass-inner-rim-and-states",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "materials.glass.v5-surface",
+          "attachmentType": "PROPERTY",
+          "locator": "tokens:--fg-edge-inner,--fg-shadow-v5",
+          "role": "V5 玻璃内部属性（内缘高光与物件深度）"
+        },
+        {
+          "kind": "ATTACHMENT",
+          "id": "materials.glass.v5-surface",
+          "attachmentType": "STATE",
+          "locator": "states:--fg-hover-glow,--fg-focus-glow",
+          "role": "静态悬停与聚焦交互状态"
+        }
+      ],
+      "rationale": "Internal rim layers and static hover/focus shadow states are attached as PROPERTY and STATE rather than standalone materials or dynamic motion.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L46-L61,L170-L186,L232-L244"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.goo-indicator",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.micro.goo-indicator",
+          "role": "共享液态融合指示器微交互动效（Flat Glass 引用共享能力）"
+        }
+      ],
+      "rationale": "Originally a theme-specific SVG gooey filter + sliding glass pill. Moved into the shared capability library as interaction-motion.micro.goo-indicator (framework-agnostic, parameterised); Flat Glass references it with its .fg-glass surface and orange liquid preset. The Showcase category navigation attaches the same theme preset through ThemeComponents.vue. GooIndicator.vue remains a thin Vue adapter. Reworked in place as Rubber Segment (橡胶段) with stretch, landing compression and relaxation; legacy capability ID and exports are retained.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/GooIndicator.vue",
+        "packages/effects/src/goo-indicator.mjs",
+        "packages/effects/src/goo-indicator.css"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.shared-motion-bindings",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.physics.magnetic",
+          "role": "磁吸物理场（Flat Glass 预设）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.lighting.scan-light",
+          "role": "激光扫描（Flat Glass 预设）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.lighting.laser-glow",
+          "role": "表面扫光（Flat Glass 预设）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.lighting.pointer-glow",
+          "role": "指针跟随聚光（Flat Glass 预设）"
+        }
+      ],
+      "rationale": "Each capability has distinct motion/lighting semantics and is referenced on demand from the independent @veyra-ui/effects package.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/capabilities.config.json"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.visa-credit-card",
+      "disposition": "SPLIT",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.business.credit-card",
+          "role": "完整 VISA 信用卡业务组件主体（已恢复）"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-credit-card-uses-glass",
+          "role": "引用 V5 玻璃材质"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-credit-card-uses-scan",
+          "role": "引用横向激光扫描光效"
+        }
+      ],
+      "rationale": "Per V2.2 asset-identification §4 & classification-boundaries §3, extracting internal metallic/glass/scan abilities must never erase the complete VISA Credit Card business component. Component previews and source panels remain available in the Showcase component workbench. The Showcase presents this asset in the searchable taxonomy catalog and three-column detail workbench. Its directory is bounded by the visible viewport and keeps the selected item in view. Detail navigation uses the catalog row style, with collapsible taxonomy groups, 12px nested entries, and a toolbar search field that matches the view buttons in height.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/css/index.css#L909-L1009",
+        "apps/showcase/src/components/VisaCardShowcase.vue",
+        "apps/showcase/src/components/ThemeTaxonomySection.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.theme-switcher-and-device-panel",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.system.theme-switcher",
+          "role": "系统功能组件"
+        }
+      ],
+      "rationale": "Retain the theme palette switcher; retire the device panel by request.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/FlatGlassThemeComponents.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.adapted-element-plus-78",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.button",
+          "role": "78 项细粒度适配组件代表（完整列表见 theme-manifest.json）"
+        }
+      ],
+      "rationale": "All 78 live Element Plus / Native CSS components are registered individually across 11 official components subcategories; 4 reference-only entries resolve to Foundations.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.glass-objects-showcase",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "materials.glass.v5-surface",
+          "attachmentType": "EXAMPLE",
+          "locator": "usage:glass-layering-example",
+          "role": "玻璃卡片与内嵌安静表面组合应用示例"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-flat-quiet-nested-glass",
+          "role": "记录玻璃与安静表面的嵌套关系"
+        }
+      ],
+      "rationale": "Per V2.2 classification-boundaries §3, two glass cards placed side by side solely to demonstrate material layering constitute a material usage example, not an independent spatial layout.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/GlassObjectsShowcase.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.device-nav-and-elements",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "foundations.icon",
+          "attachmentType": "EXAMPLE",
+          "locator": "usage:device-icon-and-muted-text",
+          "role": ".fg-device-icon 与 .fg-text-muted 基础元素示例"
+        }
+      ],
+      "rationale": "Separated the regional navigation block (NavSegmented + status summary) from unrelated text/icon token snippets (ElementsShowcase).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/DeviceNavigationShowcase.vue",
+        "apps/showcase/src/components/ElementsShowcase.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.git-admin-console",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "page-templates.admin.crypto-console",
+          "role": "恢复历史完整后台管理页面模板"
+        }
+      ],
+      "rationale": "Complete multi-view bilingual Admin Console template built with Flat Glass tokens recovered from Git commit f9acee9 and registered under Page Templates / Admin. Admin Console cards open a full-viewport route with the active palette and a shared edge-snap return link; the catalog retains source inspection.",
+      "evidenceType": "CONFIRMED",
+      "sourceRefs": [
+        "git:f9acee9:apps/showcase/src/scenes/admin-console/AdminConsole.vue",
+        "apps/showcase/src/scenes/admin-console/AdminConsole.vue",
+        "apps/showcase/src/components/TemplateReturnControl.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.git-media-library",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "SOURCE_CONTEXT",
+          "id": "git:322861f:apps/showcase/src/scenes/media-library/",
+          "locator": "commit:322861f",
+          "role": "已被 AdminConsole 取代的早期原型",
+          "note": "Explicitly replaced by Crypto Admin Console in commit 322861f; retained in trace for conservation audit."
+        }
+      ],
+      "rationale": "Superseded prototype explicitly replaced in Git history; not restored as an active page template.",
+      "evidenceType": "CONFIRMED",
+      "sourceRefs": [
+        "git:322861f:apps/showcase/src/scenes/media-library/"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.components-boundary-reclass",
+      "disposition": "RECLASSIFIED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.form.upload",
+          "role": "输入 → 表单（V2.2 表单字段专用输入）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.form.date-picker",
+          "role": "选择 → 表单（统一日期时间字段口径）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.form.datetime-picker",
+          "role": "选择 → 表单（统一日期时间字段口径）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.form.date-picker-panel",
+          "role": "选择 → 表单（独立日期选择面板变体）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.form.time-picker",
+          "role": "选择 → 表单（统一时间字段口径）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.form.time-select",
+          "role": "选择 → 表单（统一离散时间字段口径）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.progress",
+          "role": "数据展示 → 反馈（V2.2 进度反馈正例）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.skeleton",
+          "role": "数据展示 → 反馈（V2.2 加载占位反馈正例）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.empty",
+          "role": "数据展示 → 反馈（无数据状态反馈）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.result",
+          "role": "数据展示 → 反馈（操作结果状态反馈）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.selection.segmented",
+          "role": "导航 → 选择（离散单选 v-model 控件）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.layout.affix",
+          "role": "导航 → 布局（滚动吸顶定位容器）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.input.rate",
+          "role": "复核保留于输入（数值评分输入，对齐 Slider）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.message-box",
+          "role": "复核保留于反馈（命令式模态确认反馈服务）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.navigation.steps",
+          "role": "复核保留于导航（线性流程步骤定位）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.infinite-scroll",
+          "role": "复核保留于数据展示（渐进列表加载行为）"
+        }
+      ],
+      "rationale": "Calibrated all 12 boundary components against VEYRUI 分类字典 definitions, unified date/time controls under Form, normalized component body names (e.g., Text, Grid Layout, Space, Divider, Result, Credit Card, Device Control Panel), and added cross-theme semanticIds.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/data/flatGlassShowcase.json",
+        "packages/theme-flat-glass/theme-manifest.json"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.components-independent-variants",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "RELATION",
+          "id": "rel-variant-vselect",
+          "role": "虚拟化选择器 VARIANT_OF 选择器"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-variant-treeselect",
+          "role": "树形选择器 VARIANT_OF 选择器"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-variant-vtable",
+          "role": "虚拟化表格 VARIANT_OF 表格"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-variant-vtree",
+          "role": "虚拟化树 VARIANT_OF 树形控件"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-variant-color-panel",
+          "role": "颜色选择面板 VARIANT_OF 颜色选择器"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-variant-date-panel",
+          "role": "日期选择面板 VARIANT_OF 日期选择器"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-variant-datetime",
+          "role": "日期时间选择器 VARIANT_OF 日期选择器"
+        },
+        {
+          "kind": "RELATION",
+          "id": "rel-variant-time-select",
+          "role": "时间选择框 VARIANT_OF 时间选择器"
+        }
+      ],
+      "rationale": "Independent variants with distinct component APIs stay registered and explicitly declare VARIANT_OF relationships to their base component bodies.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-flat-glass/theme-manifest.json"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.fg.original-extension-components",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-visualization.telemetry-gauge",
+          "role": "Flat Glass 原创指标仪表卡（数据可视化）"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.system.command-bar",
+          "role": "Flat Glass 原创快捷指令栏（系统功能）"
+        }
+      ],
+      "rationale": "Two original components derived via Flat Glass Material & Motion Adaptation Matrices, strictly obeying V5 blur-free glass and 3-tier surface hierarchy.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/original/FgTelemetryGauge.vue",
+        "apps/showcase/src/components/original/FgCommandBar.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.theme-demo-border",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.border",
+          "role": "Theme-native example"
+        }
+      ],
+      "rationale": "Document the theme realization of a catalog entry without a dedicated Element Plus control.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.theme-demo-color",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.color",
+          "role": "Theme-native example"
+        }
+      ],
+      "rationale": "Document the theme realization of a catalog entry without a dedicated Element Plus control.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.theme-demo-icon",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.icon",
+          "role": "Theme-native example"
+        }
+      ],
+      "rationale": "Document the theme realization of a catalog entry without a dedicated Element Plus control.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.theme-demo-typography",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.typography",
+          "role": "Theme-native example"
+        }
+      ],
+      "rationale": "Document the theme realization of a catalog entry without a dedicated Element Plus control.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "limitations": []
+    }
+  ],
+  "unresolved": []
+}

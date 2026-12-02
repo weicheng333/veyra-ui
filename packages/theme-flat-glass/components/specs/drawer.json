@@ -4,7 +4,7 @@
   "name": "Drawer",
   "status": "implemented",
   "category": "feedback",
-  "summary": "Element Plus drawer themed by the V5 adapter for inspector and contextual editing surfaces.",
+  "summary": "Element Plus drawer themed by the opaque Flat Glass adapter for inspector and contextual editing surfaces.",
   "anatomy": [
     {
       "part": "overlay",
@@ -98,7 +98,7 @@
     }
   },
   "tokens": {
-    "surface": "--fg-glass-background",
+    "surface": "--fg-surface-base",
     "overlay": "rgba(0,0,0,.58)",
     "radius": "22px 0 0 22px",
     "shadow": "0 18px 50px rgba(0,0,0,.48)"
@@ -121,5 +121,5 @@
     "elementPlus": "<el-drawer v-model=\"visible\" title=\"Node inspector\" direction=\"rtl\" size=\"380px\">\n  <el-input v-model=\"name\" />\n</el-drawer>",
     "html": "<section role=\"dialog\" aria-modal=\"true\" aria-labelledby=\"drawer-title\">\n  <h2 id=\"drawer-title\">Node inspector</h2>\n</section>"
   },
-  "materialTier": "A-glass"
+  "materialTier": "B-surface"
 }

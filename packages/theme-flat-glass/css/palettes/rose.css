@@ -2,12 +2,11 @@
 
 /* Rose — experimental palette for the Flat Glass family.
    Same V5 structure (seven layers, top-left / bottom-right light, no blur);
-   only the color variables change. Apply with `class="fg-palette--rose"` or
-   `data-palette="rose"` on any ancestor, then the existing `.fg-*` classes
+   only the color variables change. Apply with `.veyra-flat-glass[data-theme="rose"]` on an ancestor, then the existing `.fg-*` classes
    immediately render in rose. The shared smoked scope above makes nesting
    `rose > smoked` work without duplicating the default values here. */
-.fg-palette--rose,
-[data-palette="rose"] {
+html[data-veyra-theme="flat-glass"][data-theme="rose"],
+.veyra-flat-glass[data-theme="rose"] {
   color-scheme: dark;
   --fg-canvas: #1c1218;
   --fg-surface-base: #3a2330;

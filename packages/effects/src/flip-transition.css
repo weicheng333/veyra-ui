@@ -1,0 +1,25 @@
+/* Shared Capability CSS: interaction-motion.transition.flip-transition */
+[data-veyra-flip] {
+  display: grid;
+  gap: 10px;
+}
+
+[data-veyra-flip-layout="grid"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+[data-veyra-flip-layout="list"] {
+  grid-template-columns: 1fr;
+}
+
+[data-veyra-flip-layout="featured"] {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+[data-veyra-flip-layout="featured"] [data-veyra-flip-item]:first-child {
+  grid-column: 1 / -1;
+}
+
+[data-veyra-flip] [data-veyra-flip-item] {
+  will-change: transform;
+}

@@ -1,0 +1,21 @@
+/* Full runtime stylesheet for @veyra-ui/effects. For minimal bundles, import individual subpath stylesheets such as @veyra-ui/effects/magnetic.css. */
+@import './edge-snap-drag.css';
+@import './drag-sort.css';
+@import './stagger-motion.css';
+@import './press-ripple.css';
+@import './goo-indicator.css';
+@import './magnetic.css';
+@import './spring.css';
+@import './flip-transition.css';
+@import './scroll-reveal.css';
+@import './text-scramble.css';
+@import './pointer-glow.css';
+@import './lumen-rim.css';
+@import './border-beam.css';
+@import './scan-light.css';
+@import './laser-glow.css';
+@import './liquid-refraction.css';
+@import './particle-burst.css';
+@import './tilt-3d.css';
+@import './marquee.css';
+@import './shelf-scroll.css';

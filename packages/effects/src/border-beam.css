@@ -1,0 +1,95 @@
+/* Shared Capability CSS: interaction-motion.lighting.border-beam
+ * Autonomous luminous beam orbiting along the border perimeter via CSS @property. */
+@property --veyra-beam-angle {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+@keyframes veyra-border-beam-orbit {
+  from {
+    --veyra-beam-angle: 0deg;
+  }
+  to {
+    --veyra-beam-angle: 360deg;
+  }
+}
+
+[data-veyra-border-beam] {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+[data-veyra-border-beam]::before,
+[data-veyra-border-beam]::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  pointer-events: none;
+  box-sizing: border-box;
+  animation: veyra-border-beam-orbit var(--veyra-beam-duration, 3600ms) linear infinite;
+}
+
+[data-veyra-border-beam="ccw"]::before,
+[data-veyra-border-beam="ccw"]::after {
+  animation-direction: reverse;
+}
+
+[data-veyra-border-beam-state="paused"]::before,
+[data-veyra-border-beam-state="paused"]::after {
+  animation-play-state: paused;
+}
+
+[data-veyra-border-beam]::before {
+  inset: 0;
+  z-index: 3;
+  padding: var(--veyra-beam-width, 2px);
+  opacity: var(--veyra-beam-opacity, 0.92);
+  background: conic-gradient(
+    from var(--veyra-beam-angle),
+    transparent 0deg,
+    var(--veyra-beam-color, #f56a1c) calc(var(--veyra-beam-arc, 72deg) * 0.45),
+    var(--veyra-beam-secondary, #ffd4b2) calc(var(--veyra-beam-arc, 72deg) * 0.85),
+    #ffffff calc(var(--veyra-beam-arc, 72deg) * 0.96),
+    transparent var(--veyra-beam-arc, 72deg)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+}
+
+[data-veyra-border-beam]::after {
+  inset: calc(var(--veyra-beam-glow, 10px) * -0.4);
+  z-index: 0;
+  padding: calc(var(--veyra-beam-width, 2px) + var(--veyra-beam-glow, 10px) * 0.5);
+  opacity: calc(var(--veyra-beam-opacity, 0.92) * 0.58);
+  background: conic-gradient(
+    from var(--veyra-beam-angle),
+    transparent 0deg,
+    var(--veyra-beam-color, #f56a1c) calc(var(--veyra-beam-arc, 72deg) * 0.72),
+    transparent var(--veyra-beam-arc, 72deg)
+  );
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  filter: blur(calc(var(--veyra-beam-glow, 10px) * 0.65));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-border-beam]::before,
+  [data-veyra-border-beam]::after {
+    animation: none;
+    opacity: 0;
+  }
+}

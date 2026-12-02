@@ -1,0 +1,3803 @@
+{
+  "$schema": "../core/schemas/classification-trace.schema.json",
+  "schemaVersion": "2.2",
+  "taxonomyAuthority": "veyra-ui",
+  "themeId": "soft-relief",
+  "scope": "Phase D complete L1–L4 Soft Relief architecture: 7 foundations (motion-params permanently removed), 4 materials, 7 shared @veyra-ui/effects capabilities, 22 universal L3 components (incl. Element Plus adapter), and 1 interactive L4 page template scene with copyable Blocks source. Showcase pairs each demo with its own animated code disclosure without automatic scrolling and omits specification/adapter blocks from component details and keeps API linkable; search variants share the original input asset and use borderless focus feedback and round the search surface while leaving clearance for the caret light and inherit the host theme in Showcase without registering additional assets. Source objects and classifications are unchanged. Showcase consumes shared Veyra Vue component wrappers. Theme examples use the Soft Relief family class and data-theme mode; no asset was reclassified. Table previews use visible borders and responsive width caps; asset IDs and classifications are unchanged. 「组件」一级保留，二级按 Element Plus 官方七组与 VEYRUI 三组重新归类；保留物料 ID 与锚点。 Soft Relief now demonstrates all 82 standard catalog entries and ten foundations; existing asset IDs are unchanged. HTML root now identifies the active component theme; catalog assignments remain unchanged. Button/Input visual states and overlay class handling are covered by the wrapper migration; asset IDs and categories are unchanged. 用户确认：语言切换器由常用交互模式移动至主题必备组件，独立目录条目 language-switcher；保留资产 ID、语义 ID、锚点和实现。 Showcase-only theme-specific preview/code visual polish; no asset, classification, API, effect, or theme CSS recipe changes. Search Input, Button, Segmented and Appearance Mode pages explicitly excluded from these styles. Polish of previously unrefined primitive icon/color/type previews: remove accidental color-swatch borders on icon elements; add specimen spacing and correct theme VIcon. Existing border layout and asset classification unchanged. Catalog preview inner spacing excludes Search Input, Button, Segmented and Appearance Mode. Official 2.14.7 Tag/Divider/Breadcrumb/Link/Text cases share upstream sources and theme V* wrappers; public theme CSS preserves semantic Tag variants and round props. No asset/category/API changes. Soft Relief excluded controls unchanged.",
+  "sourceObjects": [
+    {
+      "id": "src.mg.foundations-color-palette",
+      "originalName": "主题色彩 (foundations.color.palette)",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L11 [--bg: color-mix]",
+        "source/margin/src/styles/base.css:L5 [--bg: #f8fcf9]",
+        "source/margin/src/engine/lumen-engine.js:L68 [const GLOWS]"
+      ],
+      "observedFacts": [
+        "深浅色语义色及兼容回退色定义"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.foundations-typography",
+      "originalName": "字体与排版 (foundations.typography)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L18 [--brand-font]",
+        "source/margin/src/styles/base.css:L31 [body { margin]",
+        "source/margin/src/styles/lumen.css:L37 [html.lk h1]"
+      ],
+      "observedFacts": [
+        "统一字体族与标题、正文排版规则"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.foundations-icons",
+      "originalName": "线性图标语言 (foundations.icons)",
+      "sourceRefs": [
+        "source/margin/index.html:L30 [<symbol id=\"i-arrow\"]",
+        "source/margin/src/styles/base.css:L44 [svg.icon {]"
+      ],
+      "observedFacts": [
+        "共享内联 SVG symbol 集合及线宽、尺寸规则"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.foundations-spacing",
+      "originalName": "通用间距 (foundations.spacing)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L82 [.section { padding-block]",
+        "source/margin/src/styles/base.css:L83 [.section-heading]",
+        "source/margin/src/styles/base.css:L66 [.nav-actions {]"
+      ],
+      "observedFacts": [
+        "跨页面区段及通用导航间距规则（非独立 token 表）"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.foundations-sizing",
+      "originalName": "交互控件尺寸 (foundations.sizing)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L53 [.button {]",
+        "source/margin/src/styles/base.css:L57 [.icon-button {]",
+        "source/margin/src/styles/lumen.css:L108 [html.lk .nav-actions :is]"
+      ],
+      "observedFacts": [
+        "按钮及图标控件的共用尺寸约定"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.foundations-border",
+      "originalName": "通用描边与焦点轮廓 (foundations.border)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L12 [--line:]",
+        "source/margin/src/styles/lumen.css:L27 [--lk-edge:]",
+        "source/margin/src/styles/lumen.css:L36 [html.lk :focus-visible]"
+      ],
+      "observedFacts": [
+        "通用描边色与键盘焦点轮廓"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.foundations-responsive",
+      "originalName": "容器与响应式 (foundations.responsive)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L47 [.wrap {]",
+        "source/margin/src/styles/base.css:L196 [@media (max-width: 1199px)]",
+        "source/margin/src/styles/layout.css:L119 [@media]",
+        "source/margin/src/styles/portal.css:L84 [@media (max-width: 1023px)]"
+      ],
+      "observedFacts": [
+        "通用容器最大宽度、边距与跨视口规则"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.foundations-motion",
+      "originalName": "通用过渡参数 (foundations.motion)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L40 [button, a { transition]",
+        "source/margin/src/styles/base.css:L200 [@media (prefers-reduced-motion]",
+        "source/margin/src/styles/lumen.css:L46 [transition: transform .18s]"
+      ],
+      "observedFacts": [
+        "共享控件过渡时长及 reduced-motion 规则"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.materials-soft-raised",
+      "originalName": "瓷感／半透明凸起表面 (materials.soft-raised)",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L41 [/* ---- materials: raised]",
+        "source/margin/src/styles/lumen.css:L23 [--lk-raised:]",
+        "source/margin/src/styles/lumen.css:L25 [--lk-well:]"
+      ],
+      "observedFacts": [
+        "共享控件凸起表面：深色半透明、浅色瓷感，soft/raised 为同一表面状态变体"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.materials-recessed",
+      "originalName": "内凹凹槽表面 (materials.recessed)",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L52 [/* ---- lit: static]",
+        "source/margin/src/styles/lumen.css:L23 [--lk-raised:]",
+        "source/margin/src/styles/lumen.css:L25 [--lk-well:]",
+        "source/margin/src/styles/lumen.css:L71 [--d: .5; position: relative; isolation: isolate; border: 0; background: var(--lk-well)]"
+      ],
+      "observedFacts": [
+        "跨输入框及内容容器使用的内凹表面（--lk-well）"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.materials-frosted",
+      "originalName": "磨砂玻璃表面 (materials.frosted)",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L97 [html.lk .site-header {]",
+        "source/margin/src/styles/lumen.css:L23 [--lk-raised:]",
+        "source/margin/src/styles/lumen.css:L25 [--lk-well:]"
+      ],
+      "observedFacts": [
+        "半透明背景及 backdrop-filter 形成真正磨砂玻璃表面"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.materials-panel",
+      "originalName": "实色面板表面 (materials.panel)",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L26 [--lk-panel:]",
+        "source/margin/src/styles/lumen.css:L23 [--lk-raised:]",
+        "source/margin/src/styles/lumen.css:L25 [--lk-well:]"
+      ],
+      "observedFacts": [
+        "深浅色面板基底的独立表面角色"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-spring",
+      "originalName": "二阶阻尼弹簧 (interaction-motion.spring)",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L33 [class Spring]",
+        "source/margin/src/engine/lumen-engine.js:L65 [const stepAll]"
+      ],
+      "observedFacts": [
+        "可独立描述且被多个驱动复用的二阶阻尼弹簧求解"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-pointer-tracking",
+      "originalName": "指针局部坐标跟踪 (interaction-motion.pointer-tracking)",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L432 [function pointerState]",
+        "source/margin/src/engine/lumen-engine.js:L158 [function nearestU]"
+      ],
+      "observedFacts": [
+        "跨多个驱动复用的指针/焦点状态监听及局部坐标映射"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-edge-follow",
+      "originalName": "指针跟随轮廓高光 (interaction-motion.edge-follow)",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L459 [function Follower]",
+        "source/margin/src/engine/lumen-engine.js:L175 [class Lit]",
+        "source/margin/src/engine/lumen-engine.js:L545 [const KINDS]",
+        "source/margin/src/styles/lumen.css:L62 [.lk-live::after]"
+      ],
+      "observedFacts": [
+        "光弧沿圆角矩形最近轮廓点移动，含内外辉光；不是载体磁吸或表面聚光"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-caret-edge",
+      "originalName": "插入光标跟随边缘高光 (interaction-motion.caret-edge)",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L499 [function Field]",
+        "source/margin/src/engine/lumen-engine.js:L513 [mctx.measureText]",
+        "source/margin/src/engine/lumen-engine.js:L544 [const FIELD]"
+      ],
+      "observedFacts": [
+        "由文本插入点而非鼠标轮廓位置驱动的边缘光弧"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-theme-transition",
+      "originalName": "深浅色连续插值转场 (interaction-motion.theme-transition)",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L72 [const T = new Spring]",
+        "source/margin/src/engine/lumen-engine.js:L75 [function applyTheme]",
+        "source/margin/src/styles/lumen.css:L10 [--mq:]",
+        "source/margin/src/styles/lumen.css:L31 [html.lk body::before]"
+      ],
+      "observedFacts": [
+        "以主题状态变化驱动全局色彩、表面和背景连续插值"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-knob-stretch",
+      "originalName": "速度驱动滑块伸缩 (interaction-motion.knob-stretch)",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L570 [function ThemeSwitch]",
+        "source/margin/src/engine/lumen-engine.js:L585 [const kw = KN]"
+      ],
+      "observedFacts": [
+        "主题开关滑块随弹簧速度和按压力度伸缩，作为切换反馈"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-dot-morph",
+      "originalName": "月亮太阳点阵粒子变形 (interaction-motion.dot-morph)",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L308 [function morph(A, B)]",
+        "source/margin/src/engine/lumen-engine.js:L330 [function drawMorph]",
+        "source/margin/src/engine/lumen-engine.js:L358 [function moonDots]",
+        "source/margin/src/engine/lumen-engine.js:L372 [function sunDots]"
+      ],
+      "observedFacts": [
+        "点阵粒子独立轨迹、延迟、旋转与透明度变化实现图形变形"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-press-feedback",
+      "originalName": "按压缩放反馈 (interaction-motion.press-feedback)",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L48 [:active { transform: translateY(1px) scale(.985)]"
+      ],
+      "observedFacts": [
+        "控件按压时位移缩放提供短时反馈"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-marquee",
+      "originalName": "双向连续跑马灯 (interaction-motion.marquee)",
+      "sourceRefs": [
+        "source/margin/src/styles/layout.css:L70 [animation: home-marquee 70s]",
+        "source/margin/src/styles/layout.css:L74 [@keyframes home-marquee]",
+        "source/margin/src/app/app.js:L284 [const marqueeRowA]"
+      ],
+      "observedFacts": [
+        "复制轨道内容并按时间匀速循环平移；两行反向"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-shelf-scroll",
+      "originalName": "横向吸附步进滚动 (interaction-motion.shelf-scroll)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L251 [function shelfMarkup]",
+        "source/margin/src/app/app.js:L261 [data-shelf-step]",
+        "source/margin/src/styles/layout.css:L34 [scroll-snap-type]",
+        "source/margin/src/app/app.js:L1170 [track.scrollBy]"
+      ],
+      "observedFacts": [
+        "横向轨道支持原生吸附及按钮步进"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-card-hover",
+      "originalName": "卡片悬停抬升与信息揭示 (interaction-motion.card-hover)",
+      "sourceRefs": [
+        "source/margin/src/styles/portal.css:L8 [.portal-cover-preview {]",
+        "source/margin/src/app/app.js:L1373 [// Hover preview indicator]",
+        "source/margin/src/styles/lumen.css:L139 [html.lk .portal-card]"
+      ],
+      "observedFacts": [
+        "悬停反馈及本地封面信息层渐显"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-button",
+      "originalName": "按钮 (components.button)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L53 [.button {]",
+        "source/margin/src/engine/lumen-engine.js:L545 [const KINDS]",
+        "source/margin/src/app/app.js:L283 [function renderHome]"
+      ],
+      "observedFacts": [
+        "通用操作按钮和图标按钮"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-link",
+      "originalName": "链接 (components.link)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L56 [.text-link {]",
+        "source/margin/index.html:L26 [skip-link]"
+      ],
+      "observedFacts": [
+        "链接及跳转操作"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-input-search",
+      "originalName": "输入框 (components.input-search)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L543 [class=\"input-search\"]",
+        "source/margin/src/engine/lumen-engine.js:L499 [function Field]",
+        "source/margin/src/styles/base.css:L90 [.input-search {]"
+      ],
+      "observedFacts": [
+        "按输入插入点、文本宽度和滚动偏移定位光弧，焦点与横向位置独立更新"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-segmented",
+      "originalName": "分段控制器 (components.segmented)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L299 [const hotTabs]",
+        "source/margin/src/app/app.js:L551 [data-portal-sort]",
+        "source/margin/src/app/app.js:L882 [data-membership-period]"
+      ],
+      "observedFacts": [
+        "从离散分组、排序或套餐周期中选择。普通按钮与已选按钮分别使用 Margin Follower 的 0.4 和 0.34 光晕缩放，离场后释放画布"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-pagination",
+      "originalName": "分页 (components.pagination)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L433 [function computePages]",
+        "source/margin/src/app/app.js:L576 [function renderListingGrid]"
+      ],
+      "observedFacts": [
+        "页码窗口、省略号、前后翻页及首尾禁用"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-accordion",
+      "originalName": "折叠面板 (components.accordion)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L271 [function faqMarkup]",
+        "source/margin/src/app/app.js:L732 [portal-product-files]",
+        "source/margin/src/styles/layout.css:L49 [.portal-faq]"
+      ],
+      "observedFacts": [
+        "原生 details/summary 折叠内容"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-menu",
+      "originalName": "下拉菜单 (components.menu)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L106 [function aiMenuLinks]",
+        "source/margin/src/app/app.js:L120 [function renderChrome]",
+        "source/margin/src/styles/portal.css:L26 [.portal-ai-menu {]"
+      ],
+      "observedFacts": [
+        "AI 视频入口菜单，支持展开收起与键盘/外部点击"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-breadcrumb",
+      "originalName": "面包屑 (components.breadcrumb)",
+      "sourceRefs": [
+        "source/margin/index.html:L80 [portal-crumbs]",
+        "source/margin/src/app/app.js:L611 [function renderDetailView]"
+      ],
+      "observedFacts": [
+        "详情页面位置与返回路径"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-tabs",
+      "originalName": "标签页 (components.tabs)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L936 [function renderAuthDialog]",
+        "source/margin/src/app/app.js:L1020 [function renderAccountCenter]",
+        "source/margin/src/styles/base.css:L186 [.detail-tabs {]"
+      ],
+      "observedFacts": [
+        "登录注册及账号中心视图切换"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-empty",
+      "originalName": "空状态 (components.empty)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L594 [No matching items]",
+        "source/margin/src/app/app.js:L594 [data-portal-reset]"
+      ],
+      "observedFacts": [
+        "无匹配结果时提示并提供重置"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-toast",
+      "originalName": "轻提示 (components.toast)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L69 [function showToast]",
+        "source/margin/index.html:L148 [id=\"toast\"]"
+      ],
+      "observedFacts": [
+        "全局短时操作反馈"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-dialog",
+      "originalName": "对话框 (components.dialog)",
+      "sourceRefs": [
+        "source/margin/index.html:L110 [<dialog]",
+        "source/margin/src/app/app.js:L90 [function openModal]",
+        "source/margin/src/app/app.js:L1413 [$$('dialog')]"
+      ],
+      "observedFacts": [
+        "通用原生 dialog 壳体及打开关闭焦点管理"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-form-auth",
+      "originalName": "登录注册表单 (components.form-auth)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L936 [function renderAuthDialog]",
+        "source/margin/src/app/app.js:L1346 [// Auth form submit]"
+      ],
+      "observedFacts": [
+        "邮箱及密码等字段提交与校验、密码显隐"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-theme-switch",
+      "originalName": "主题切换器 (components.theme-switch)",
+      "sourceRefs": [
+        "source/margin/index.html:L61 [data-theme-toggle]",
+        "source/margin/src/engine/lumen-engine.js:L570 [function ThemeSwitch]",
+        "source/margin/src/app/app.js:L79 [function setTheme]"
+      ],
+      "observedFacts": [
+        "切换深浅色主题的完整功能单元"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-language-switch",
+      "originalName": "语言切换器 (components.language-switch)",
+      "sourceRefs": [
+        "source/margin/index.html:L52 [id=\"language-toggle\"]",
+        "source/margin/src/app/app.js:L120 [function renderChrome]"
+      ],
+      "observedFacts": [
+        "中英文 UI 切换"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-command-palette",
+      "originalName": "命令搜索面板 (components.command-palette)",
+      "sourceRefs": [
+        "source/margin/index.html:L110 [id=\"command-dialog\"]",
+        "source/margin/src/app/app.js:L818 [function renderCommandResults]",
+        "source/margin/src/app/app.js:L1383 [// Keyboard shortcuts]"
+      ],
+      "observedFacts": [
+        "全局搜索、键盘导航、选择目录条目"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-portal-card",
+      "originalName": "资源展示卡片 (components.portal-card)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L195 [function shelfCardMarkup]",
+        "source/margin/src/app/app.js:L216 [function gridCardMarkup]",
+        "source/margin/src/styles/portal.css:L10 [.portal-card-info]"
+      ],
+      "observedFacts": [
+        "具有技能/视频目录业务语义的资源卡片，含标题、类别、价格及收藏/点赞"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-capability-card",
+      "originalName": "点阵能力卡 (components.capability-card)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L357 [class=\"capability ${]",
+        "source/margin/src/engine/lumen-engine.js:L388 [function Numerals]",
+        "source/margin/src/engine/lumen-engine.js:L603 [function decorate]"
+      ],
+      "observedFacts": [
+        "学科/模型入口及计数展示"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-catalog-filter",
+      "originalName": "资源筛选器 (components.catalog-filter)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L455 [function getFilteredItems]",
+        "source/margin/src/app/app.js:L486 [function renderCatalog]"
+      ],
+      "observedFacts": [
+        "多维目录筛选、排序、搜索与收藏联动的独立业务操作"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-shelf",
+      "originalName": "横向资源货架 (components.shelf)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L251 [function shelfMarkup]",
+        "source/margin/src/styles/layout.css:L34 [scroll-snap-type]"
+      ],
+      "observedFacts": [
+        "可复用资源列表浏览功能，带横向步进与可选分组"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-membership",
+      "originalName": "会员方案选择面板 (components.membership)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L858 [function renderMembershipDialog]",
+        "source/margin/src/app/app.js:L882 [data-membership-period]"
+      ],
+      "observedFacts": [
+        "会员套餐展示、周期选择与购买入口"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-payment",
+      "originalName": "支付核验面板 (components.payment)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L914 [function openPaymentDialog]",
+        "source/margin/src/app/app.js:L928 [mock-confirm-payment]"
+      ],
+      "observedFacts": [
+        "本地模拟支付确认并改变会员解锁状态"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-paywall",
+      "originalName": "资源权限解锁面板 (components.paywall)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L611 [function renderDetailView]",
+        "source/margin/src/app/app.js:L712 [data-paid-download]",
+        "source/margin/src/app/app.js:L711 [data-agent-install]"
+      ],
+      "observedFacts": [
+        "访客/登录/会员权限门控与资源操作"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-account-center",
+      "originalName": "账号中心面板 (components.account-center)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L1020 [function renderAccountCenter]",
+        "source/margin/src/app/app.js:L1052 [data-account-tab]"
+      ],
+      "observedFacts": [
+        "本地账号资料、资源及订单视图"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-media-preview",
+      "originalName": "资源媒体预览 (components.media-preview)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L611 [function renderDetailView]",
+        "source/margin/src/styles/portal.css:L47 [.portal-product-viewer]",
+        "source/margin/src/app/app.js:L668 [data-media-mode]"
+      ],
+      "observedFacts": [
+        "详情媒体/包内预览切换"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-step-indicator",
+      "originalName": "步骤指示器 (components.step-indicator)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L848 [function flowStepsMarkup]",
+        "source/margin/src/styles/lumen.css:L184 [.flow-steps]"
+      ],
+      "observedFacts": [
+        "会员或下载操作步骤进度表达"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-dialog-enter",
+      "originalName": "浮层淡入位移 (interaction-motion.dialog-enter)",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L128 [@keyframes dialog-in]",
+        "source/margin/src/styles/base.css:L127 [dialog[open]]"
+      ],
+      "observedFacts": [
+        "跨多个原生 dialog 的统一入场转场"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-switch-rim",
+      "originalName": "主题滑块状态光弧 (interaction-motion.switch-rim)",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L570 [function ThemeSwitch]",
+        "source/margin/src/engine/lumen-engine.js:L593 [0.25 + 0.11 * speed]",
+        "source/margin/src/engine/lumen-engine.js:L175 [class Lit]"
+      ],
+      "observedFacts": [
+        "以主题状态、滑块速度和悬停程度驱动常驻光弧；随滑块矩形移动，而非指针轮廓跟随"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.interaction-motion-filter-flow",
+      "originalName": "多维筛选联动 (interaction-motion.filter-flow)",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L455 [function getFilteredItems]",
+        "source/margin/src/app/app.js:L576 [function renderListingGrid]",
+        "source/margin/src/app/app.js:L1197 [el.hasAttribute('data-portal-reset')]"
+      ],
+      "observedFacts": [
+        "多个筛选、搜索、排序与分页重置形成完整交互流程"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.components-badge",
+      "originalName": "徽标 (components.badge)",
+      "sourceRefs": [
+        "source/margin/index.html:L59 [id=\"nav-shelf-count\"]",
+        "source/margin/src/app/app.js:L188 [function priceBadge]",
+        "source/margin/src/styles/portal.css:L17 [.skill-free-badge]"
+      ],
+      "observedFacts": [
+        "独立可识别的数量徽标与价格/免费标签的通用信息表达"
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.ep-admin-adapter",
+      "originalName": "Margin Element Plus Admin Adapter (Select & Table)",
+      "sourceRefs": [
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ],
+      "observedFacts": [
+        "Adds dual-mode Element Plus skins for admin staples (Select, Table, Button, Input, Menu, Dialog, Pagination, Tabs, Tag)."
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.mg.page-template-portal",
+      "originalName": "Margin AI Resource Portal L4 Scene (page-templates.catalog)",
+      "sourceRefs": [
+        "apps/showcase/src/scenes/margin-portal/MarginPortalScene.vue"
+      ],
+      "observedFacts": [
+        "Complete interactive catalog scene with frosted header, glowing filter sidebar, recessed search, card grid, and membership/payment/auth modal flows."
+      ],
+      "candidateNature": "ASSET",
+      "limitations": []
+    },
+    {
+      "id": "src.theme-demo-border",
+      "originalName": "Theme border demonstration",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing theme tokens."
+      ],
+      "candidateNature": "Theme-specific basic component example",
+      "limitations": []
+    },
+    {
+      "id": "src.theme-demo-color",
+      "originalName": "Theme color demonstration",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing theme tokens."
+      ],
+      "candidateNature": "Theme-specific basic component example",
+      "limitations": []
+    },
+    {
+      "id": "src.theme-demo-icon",
+      "originalName": "Theme icon demonstration",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing theme tokens."
+      ],
+      "candidateNature": "Theme-specific basic component example",
+      "limitations": []
+    },
+    {
+      "id": "src.theme-demo-typography",
+      "originalName": "Theme typography demonstration",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing theme tokens."
+      ],
+      "candidateNature": "Theme-specific basic component example",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.basic.text",
+      "originalName": "Text",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.layout.layout",
+      "originalName": "Layout",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.layout.layout-container",
+      "originalName": "Container",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.layout.space",
+      "originalName": "Space",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.layout.scrollbar",
+      "originalName": "Scrollbar",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.layout.splitter",
+      "originalName": "Splitter",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.layout.divider",
+      "originalName": "Divider",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.input.auto-complete",
+      "originalName": "Autocomplete",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.cascader",
+      "originalName": "Cascader",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.checkbox",
+      "originalName": "Checkbox",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.color-picker-panel",
+      "originalName": "Color Picker Panel",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.color-picker",
+      "originalName": "Color Picker",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.form.date-picker-panel",
+      "originalName": "Date Picker Panel",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.form.date-picker",
+      "originalName": "Date Picker",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.form.datetime-picker",
+      "originalName": "DateTime Picker",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.form.form",
+      "originalName": "Form",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.input.input-number",
+      "originalName": "Input Number",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.input.input-tag",
+      "originalName": "Input Tag",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.input.input-otp",
+      "originalName": "Input OTP",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.input.mention",
+      "originalName": "Mention",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.radio",
+      "originalName": "Radio",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.input.rate",
+      "originalName": "Rate",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.virtualized-select",
+      "originalName": "Virtualized Select",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.input.slider",
+      "originalName": "Slider",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.switch",
+      "originalName": "Switch",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.form.time-picker",
+      "originalName": "Time Picker",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.form.time-select",
+      "originalName": "Time Select",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.transfer",
+      "originalName": "Transfer",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.selection.tree-select",
+      "originalName": "TreeSelect",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.form.upload",
+      "originalName": "Upload",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.avatar",
+      "originalName": "Avatar",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.calendar",
+      "originalName": "Calendar",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.card",
+      "originalName": "Card",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.media.carousel",
+      "originalName": "Carousel",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.descriptions",
+      "originalName": "Descriptions",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.media.image",
+      "originalName": "Image",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.infinite-scroll",
+      "originalName": "Infinite Scroll",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.feedback.progress",
+      "originalName": "Progress",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.feedback.result",
+      "originalName": "Result",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.feedback.skeleton",
+      "originalName": "Skeleton",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.virtualized-table",
+      "originalName": "Virtualized Table",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.tag",
+      "originalName": "Tag",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.timeline",
+      "originalName": "Timeline",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.tree",
+      "originalName": "Tree",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.virtualized-tree",
+      "originalName": "Virtualized Tree",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.data-display.statistic",
+      "originalName": "Statistic",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.layout.affix",
+      "originalName": "Affix",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.navigation.anchor",
+      "originalName": "Anchor",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.navigation.backtop",
+      "originalName": "Backtop",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.navigation.menu",
+      "originalName": "Menu",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.navigation.page-header",
+      "originalName": "Page Header",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.feedback.alert",
+      "originalName": "Alert",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.overlay.drawer",
+      "originalName": "Drawer",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.feedback.loading",
+      "originalName": "Loading",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.feedback.message-box",
+      "originalName": "Message Box",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.feedback.notification",
+      "originalName": "Notification",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.overlay.popconfirm",
+      "originalName": "Popconfirm",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.overlay.popover",
+      "originalName": "Popover",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.overlay.tooltip",
+      "originalName": "Tooltip",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.overlay.tour",
+      "originalName": "Tour",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.system.config-provider",
+      "originalName": "Config Provider",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.components.system.watermark",
+      "originalName": "Watermark",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.foundations.radius",
+      "originalName": "Border Radius",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefFoundations.vue"
+      ],
+      "observedFacts": [
+        "Uses existing Veyra wrappers and the Soft Relief theme scope."
+      ],
+      "candidateNature": "Theme example or foundation",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.foundations.shadow",
+      "originalName": "Shadows & Depth Tokens",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefFoundations.vue"
+      ],
+      "observedFacts": [
+        "Archived record of removed foundations/shadow subcategory."
+      ],
+      "candidateNature": "SOURCE_CONTEXT",
+      "limitations": []
+    },
+    {
+      "id": "src.sr.coverage.foundations.opacity",
+      "originalName": "Opacity & Mask Tokens",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefFoundations.vue"
+      ],
+      "observedFacts": [
+        "Archived record of removed foundations/opacity subcategory."
+      ],
+      "candidateNature": "SOURCE_CONTEXT",
+      "limitations": []
+    }
+  ],
+  "traces": [
+    {
+      "sourceObjectId": "src.mg.foundations-color-palette",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.color",
+          "role": "主题色彩"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (foundations.color.palette). The Showcase presents this asset in the searchable taxonomy catalog and three-column detail workbench. Detail navigation uses the catalog row style, with collapsible taxonomy groups, 12px nested entries, and a toolbar search field that matches the view buttons in height.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L11 [--bg: color-mix]",
+        "source/margin/src/styles/base.css:L5 [--bg: #f8fcf9]",
+        "source/margin/src/engine/lumen-engine.js:L68 [const GLOWS]",
+        "apps/showcase/src/components/ThemeTaxonomySection.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.foundations-typography",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.typography",
+          "role": "字体与排版"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (foundations.typography).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L18 [--brand-font]",
+        "source/margin/src/styles/base.css:L31 [body { margin]",
+        "source/margin/src/styles/lumen.css:L37 [html.lk h1]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.foundations-icons",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.icons",
+          "role": "线性图标语言"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (foundations.icons).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/index.html:L30 [<symbol id=\"i-arrow\"]",
+        "source/margin/src/styles/base.css:L44 [svg.icon {]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.foundations-spacing",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.spacing",
+          "role": "通用间距"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (foundations.spacing).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L82 [.section { padding-block]",
+        "source/margin/src/styles/base.css:L83 [.section-heading]",
+        "source/margin/src/styles/base.css:L66 [.nav-actions {]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.foundations-sizing",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.sizing",
+          "role": "交互控件尺寸"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (foundations.sizing).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L53 [.button {]",
+        "source/margin/src/styles/base.css:L57 [.icon-button {]",
+        "source/margin/src/styles/lumen.css:L108 [html.lk .nav-actions :is]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.foundations-border",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.border",
+          "role": "通用描边与焦点轮廓"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (foundations.border).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L12 [--line:]",
+        "source/margin/src/styles/lumen.css:L27 [--lk-edge:]",
+        "source/margin/src/styles/lumen.css:L36 [html.lk :focus-visible]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.foundations-responsive",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "SOURCE_CONTEXT",
+          "id": "margin-classification:foundations.responsive",
+          "role": "foundations/spatial-responsive 已移除，仅保留历史来源追溯上下文"
+        }
+      ],
+      "rationale": "foundations/spatial-responsive removed from authoritative taxonomy; historical source refs preserved as SOURCE_CONTEXT.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L47 [.wrap {]",
+        "source/margin/src/styles/base.css:L196 [@media (max-width: 1199px)]",
+        "source/margin/src/styles/layout.css:L119 [@media]",
+        "source/margin/src/styles/portal.css:L84 [@media (max-width: 1023px)]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.foundations-motion",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "interaction-motion.physics.spring",
+          "role": "通用过渡时长/阻尼基准（foundations/motion-params 已永久移除，归并至动效体系）"
+        }
+      ],
+      "rationale": "foundations/motion-params permanently removed by project decision; conserved as attachment to Margin motion physics.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L40 [button, a { transition]",
+        "source/margin/src/styles/base.css:L200 [@media (prefers-reduced-motion]",
+        "source/margin/src/styles/lumen.css:L46 [transition: transform .18s]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.materials-soft-raised",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "materials.soft-raised",
+          "role": "瓷感／半透明凸起表面"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (materials.soft-raised). The Showcase presents this asset in the searchable taxonomy catalog and three-column detail workbench. Detail navigation uses the catalog row style, with collapsible taxonomy groups, 12px nested entries, and a toolbar search field that matches the view buttons in height.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L41 [/* ---- materials: raised]",
+        "source/margin/src/styles/lumen.css:L23 [--lk-raised:]",
+        "source/margin/src/styles/lumen.css:L25 [--lk-well:]",
+        "apps/showcase/src/components/ThemeTaxonomySection.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.materials-recessed",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "materials.recessed",
+          "role": "内凹凹槽表面"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (materials.recessed).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L52 [/* ---- lit: static]",
+        "source/margin/src/styles/lumen.css:L23 [--lk-raised:]",
+        "source/margin/src/styles/lumen.css:L25 [--lk-well:]",
+        "source/margin/src/styles/lumen.css:L71 [--d: .5; position: relative; isolation: isolate; border: 0; background: var(--lk-well)]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.materials-frosted",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "materials.frosted",
+          "role": "磨砂玻璃表面"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (materials.frosted).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L97 [html.lk .site-header {]",
+        "source/margin/src/styles/lumen.css:L23 [--lk-raised:]",
+        "source/margin/src/styles/lumen.css:L25 [--lk-well:]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.materials-panel",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "materials.panel",
+          "role": "实色面板表面"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (materials.panel).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L26 [--lk-panel:]",
+        "source/margin/src/styles/lumen.css:L23 [--lk-raised:]",
+        "source/margin/src/styles/lumen.css:L25 [--lk-well:]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-spring",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.physics.spring",
+          "role": "二阶阻尼弹簧"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (interaction-motion.spring).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L33 [class Spring]",
+        "source/margin/src/engine/lumen-engine.js:L65 [const stepAll]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-pointer-tracking",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.behavior.pointer-track",
+          "role": "指针局部坐标跟踪"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (interaction-motion.pointer-tracking).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L432 [function pointerState]",
+        "source/margin/src/engine/lumen-engine.js:L158 [function nearestU]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-edge-follow",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.lighting.lumen-rim",
+          "role": "交互轮廓流光"
+        }
+      ],
+      "rationale": "Promoted authentic Canvas 4-layer offscreen Gaussian halo & rounded-perimeter flow into @veyra-ui/effects/lumen-rim.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L459 [function Follower]",
+        "source/margin/src/engine/lumen-engine.js:L175 [class Lit]",
+        "source/margin/src/engine/lumen-engine.js:L545 [const KINDS]",
+        "source/margin/src/styles/lumen.css:L62 [.lk-live::after]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-caret-edge",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "components.input-search",
+          "role": "输入框聚焦内部附属光弧细节（不作为独立交互动效）"
+        }
+      ],
+      "rationale": "Attached directly to Margin recessed search input (.input-search / .hero-search) rather than standalone motion library.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L499 [function Field]",
+        "source/margin/src/engine/lumen-engine.js:L513 [mctx.measureText]",
+        "source/margin/src/engine/lumen-engine.js:L544 [const FIELD]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-theme-transition",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "foundations.color",
+          "role": "双模式连续色温插值机制（归属色彩基础规范与主题切换器）"
+        }
+      ],
+      "rationale": "Phase A ingestion triage: non-standalone theme/component state or sub-mechanism attached to foundations.color instead of polluting @veyra-ui/effects.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L72 [const T = new Spring]",
+        "source/margin/src/engine/lumen-engine.js:L75 [function applyTheme]",
+        "source/margin/src/styles/lumen.css:L10 [--mq:]",
+        "source/margin/src/styles/lumen.css:L31 [html.lk body::before]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-knob-stretch",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "components.theme-switch",
+          "role": "主题切换器速度拉伸滑块（归属主题切换器内部实现）"
+        }
+      ],
+      "rationale": "Phase A ingestion triage: non-standalone theme/component state or sub-mechanism attached to components.theme-switch instead of polluting @veyra-ui/effects.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L570 [function ThemeSwitch]",
+        "source/margin/src/engine/lumen-engine.js:L585 [const kw = KN]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-dot-morph",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "components.theme-switch",
+          "role": "主题切换器点阵粒子变形（归属主题切换器内部实现）"
+        }
+      ],
+      "rationale": "Phase A ingestion triage: non-standalone theme/component state or sub-mechanism attached to components.theme-switch instead of polluting @veyra-ui/effects.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L308 [function morph(A, B)]",
+        "source/margin/src/engine/lumen-engine.js:L330 [function drawMorph]",
+        "source/margin/src/engine/lumen-engine.js:L358 [function moonDots]",
+        "source/margin/src/engine/lumen-engine.js:L372 [function sunDots]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-press-feedback",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.micro.press-ripple",
+          "role": "按压缩放反馈"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (interaction-motion.press-feedback).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/lumen.css:L48 [:active { transform: translateY(1px) scale(.985)]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-marquee",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.basic.marquee",
+          "role": "双向连续跑马灯"
+        }
+      ],
+      "rationale": "Promoted to shared @veyra-ui/effects capability (interaction-motion.basic.marquee) and bound via capabilities.config.json.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/layout.css:L70 [animation: home-marquee 70s]",
+        "source/margin/src/styles/layout.css:L74 [@keyframes home-marquee]",
+        "source/margin/src/app/app.js:L284 [const marqueeRowA]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-shelf-scroll",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "interaction-motion.behavior.shelf-scroll",
+          "role": "横向吸附步进滚动"
+        }
+      ],
+      "rationale": "Promoted to shared @veyra-ui/effects capability (interaction-motion.behavior.shelf-scroll) and bound via capabilities.config.json.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L251 [function shelfMarkup]",
+        "source/margin/src/app/app.js:L261 [data-shelf-step]",
+        "source/margin/src/styles/layout.css:L34 [scroll-snap-type]",
+        "source/margin/src/app/app.js:L1170 [track.scrollBy]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-card-hover",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "components.portal-card",
+          "role": "卡片悬停 -2px 抬升态（归属资源展示卡片交互态）"
+        }
+      ],
+      "rationale": "Phase A ingestion triage: non-standalone theme/component state or sub-mechanism attached to components.portal-card instead of polluting @veyra-ui/effects.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/portal.css:L8 [.portal-cover-preview {]",
+        "source/margin/src/app/app.js:L1373 [// Hover preview indicator]",
+        "source/margin/src/styles/lumen.css:L139 [html.lk .portal-card]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-button",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.button",
+          "role": "按钮"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.button). Component previews and source panels remain available in the Showcase component workbench. The Showcase presents this asset in the searchable taxonomy catalog and three-column detail workbench, with an inset preview of action variants and interactive states and a separate inspector for material and motion references. Detail navigation uses the catalog row style, with collapsible taxonomy groups, 12px nested entries, and a toolbar search field that matches the view buttons in height.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L53 [.button {]",
+        "source/margin/src/engine/lumen-engine.js:L545 [const KINDS]",
+        "source/margin/src/app/app.js:L283 [function renderHome]",
+        "apps/showcase/src/components/ThemeTaxonomySection.vue",
+        "apps/showcase/src/views/SoftReliefKit.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-link",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.link",
+          "role": "链接"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.link).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L56 [.text-link {]",
+        "source/margin/index.html:L26 [skip-link]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-input-search",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.input-search",
+          "role": "输入框"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.input-search).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L543 [class=\"input-search\"]",
+        "source/margin/src/engine/lumen-engine.js:L499 [function Field]",
+        "source/margin/src/styles/base.css:L90 [.input-search {]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-segmented",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.segmented",
+          "role": "分段控制器"
+        }
+      ],
+      "rationale": "Retains the original Soft Relief surface and selected/idle Lumen Rim profiles. Showcase uses Element Plus Segmented for native radio selection, with a scoped CSS adapter and no taxonomy change.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L299 [const hotTabs]",
+        "source/margin/src/app/app.js:L551 [data-portal-sort]",
+        "source/margin/src/app/app.js:L882 [data-membership-period]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-pagination",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.pagination",
+          "role": "分页"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.pagination).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L433 [function computePages]",
+        "source/margin/src/app/app.js:L576 [function renderListingGrid]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-accordion",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.accordion",
+          "role": "折叠面板"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.accordion).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L271 [function faqMarkup]",
+        "source/margin/src/app/app.js:L732 [portal-product-files]",
+        "source/margin/src/styles/layout.css:L49 [.portal-faq]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-menu",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.menu",
+          "role": "下拉菜单"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.menu).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L106 [function aiMenuLinks]",
+        "source/margin/src/app/app.js:L120 [function renderChrome]",
+        "source/margin/src/styles/portal.css:L26 [.portal-ai-menu {]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-breadcrumb",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.breadcrumb",
+          "role": "面包屑"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.breadcrumb).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/index.html:L80 [portal-crumbs]",
+        "source/margin/src/app/app.js:L611 [function renderDetailView]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-tabs",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.tabs",
+          "role": "标签页"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.tabs).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L936 [function renderAuthDialog]",
+        "source/margin/src/app/app.js:L1020 [function renderAccountCenter]",
+        "source/margin/src/styles/base.css:L186 [.detail-tabs {]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-empty",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.empty",
+          "role": "空状态"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.empty).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L594 [No matching items]",
+        "source/margin/src/app/app.js:L594 [data-portal-reset]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-toast",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.toast",
+          "role": "轻提示"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.toast).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L69 [function showToast]",
+        "source/margin/index.html:L148 [id=\"toast\"]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-dialog",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.dialog",
+          "role": "对话框"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.dialog).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/index.html:L110 [<dialog]",
+        "source/margin/src/app/app.js:L90 [function openModal]",
+        "source/margin/src/app/app.js:L1413 [$$('dialog')]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-form-auth",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "page-templates.ecommerce.ai-portal",
+          "role": "L4 场景样板间内嵌业务区块（Showcase ?raw 源码可检视复制，不进 NPM 包）"
+        }
+      ],
+      "rationale": "Phase D L4 scene consolidation: domain-specific business block housed in MarginPortalScene.vue instead of theme NPM package.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L936 [function renderAuthDialog]",
+        "source/margin/src/app/app.js:L1346 [// Auth form submit]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-theme-switch",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.theme-switch",
+          "role": "主题切换器"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.theme-switch).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/index.html:L61 [data-theme-toggle]",
+        "source/margin/src/engine/lumen-engine.js:L570 [function ThemeSwitch]",
+        "source/margin/src/app/app.js:L79 [function setTheme]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-language-switch",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.language-switch",
+          "role": "语言切换器"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.language-switch). 用户明确归类至 theme-essentials / language-switcher，不再归入 toolbar；原实现与资产保持不变。",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/index.html:L52 [id=\"language-toggle\"]",
+        "source/margin/src/app/app.js:L120 [function renderChrome]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-command-palette",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.command-palette",
+          "role": "命令搜索面板"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.command-palette).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/index.html:L110 [id=\"command-dialog\"]",
+        "source/margin/src/app/app.js:L818 [function renderCommandResults]",
+        "source/margin/src/app/app.js:L1383 [// Keyboard shortcuts]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-portal-card",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.portal-card",
+          "role": "资源展示卡片"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.portal-card).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L195 [function shelfCardMarkup]",
+        "source/margin/src/app/app.js:L216 [function gridCardMarkup]",
+        "source/margin/src/styles/portal.css:L10 [.portal-card-info]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-capability-card",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.capability-card",
+          "role": "点阵能力卡"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.capability-card).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L357 [class=\"capability ${]",
+        "source/margin/src/engine/lumen-engine.js:L388 [function Numerals]",
+        "source/margin/src/engine/lumen-engine.js:L603 [function decorate]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-catalog-filter",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.catalog-filter",
+          "role": "资源筛选器"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.catalog-filter).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L455 [function getFilteredItems]",
+        "source/margin/src/app/app.js:L486 [function renderCatalog]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-shelf",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "page-templates.ecommerce.ai-portal",
+          "role": "L4 场景样板间内嵌业务区块（Showcase ?raw 源码可检视复制，不进 NPM 包）"
+        }
+      ],
+      "rationale": "Phase D L4 scene consolidation: domain-specific business block housed in MarginPortalScene.vue instead of theme NPM package.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L251 [function shelfMarkup]",
+        "source/margin/src/styles/layout.css:L34 [scroll-snap-type]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-membership",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "page-templates.ecommerce.ai-portal",
+          "role": "L4 场景样板间内嵌业务区块（Showcase ?raw 源码可检视复制，不进 NPM 包）"
+        }
+      ],
+      "rationale": "Phase D L4 scene consolidation: domain-specific business block housed in MarginPortalScene.vue instead of theme NPM package.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L858 [function renderMembershipDialog]",
+        "source/margin/src/app/app.js:L882 [data-membership-period]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-payment",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "page-templates.ecommerce.ai-portal",
+          "role": "L4 场景样板间内嵌业务区块（Showcase ?raw 源码可检视复制，不进 NPM 包）"
+        }
+      ],
+      "rationale": "Phase D L4 scene consolidation: domain-specific business block housed in MarginPortalScene.vue instead of theme NPM package.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L914 [function openPaymentDialog]",
+        "source/margin/src/app/app.js:L928 [mock-confirm-payment]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-paywall",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "page-templates.ecommerce.ai-portal",
+          "role": "L4 场景样板间内嵌业务区块（Showcase ?raw 源码可检视复制，不进 NPM 包）"
+        }
+      ],
+      "rationale": "Phase D L4 scene consolidation: domain-specific business block housed in MarginPortalScene.vue instead of theme NPM package.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L611 [function renderDetailView]",
+        "source/margin/src/app/app.js:L712 [data-paid-download]",
+        "source/margin/src/app/app.js:L711 [data-agent-install]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-account-center",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "page-templates.ecommerce.ai-portal",
+          "role": "L4 场景样板间内嵌业务区块（Showcase ?raw 源码可检视复制，不进 NPM 包）"
+        }
+      ],
+      "rationale": "Phase D L4 scene consolidation: domain-specific business block housed in MarginPortalScene.vue instead of theme NPM package.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L1020 [function renderAccountCenter]",
+        "source/margin/src/app/app.js:L1052 [data-account-tab]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-media-preview",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "page-templates.ecommerce.ai-portal",
+          "role": "L4 场景样板间内嵌业务区块（Showcase ?raw 源码可检视复制，不进 NPM 包）"
+        }
+      ],
+      "rationale": "Phase D L4 scene consolidation: domain-specific business block housed in MarginPortalScene.vue instead of theme NPM package.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L611 [function renderDetailView]",
+        "source/margin/src/styles/portal.css:L47 [.portal-product-viewer]",
+        "source/margin/src/app/app.js:L668 [data-media-mode]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-step-indicator",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.step-indicator",
+          "role": "步骤指示器"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.step-indicator).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L848 [function flowStepsMarkup]",
+        "source/margin/src/styles/lumen.css:L184 [.flow-steps]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-dialog-enter",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "components.dialog",
+          "role": "浮层 6px 淡入位移态（归属对话框组件过渡态）"
+        }
+      ],
+      "rationale": "Phase A ingestion triage: non-standalone theme/component state or sub-mechanism attached to components.dialog instead of polluting @veyra-ui/effects.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/styles/base.css:L128 [@keyframes dialog-in]",
+        "source/margin/src/styles/base.css:L127 [dialog[open]]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-switch-rim",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "components.theme-switch",
+          "role": "主题切换器状态光弧（归属主题切换器内部实现）"
+        }
+      ],
+      "rationale": "Phase A ingestion triage: non-standalone theme/component state or sub-mechanism attached to components.theme-switch instead of polluting @veyra-ui/effects.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/engine/lumen-engine.js:L570 [function ThemeSwitch]",
+        "source/margin/src/engine/lumen-engine.js:L593 [0.25 + 0.11 * speed]",
+        "source/margin/src/engine/lumen-engine.js:L175 [class Lit]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.interaction-motion-filter-flow",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "ATTACHMENT",
+          "id": "components.catalog-filter",
+          "role": "多维筛选状态联动（归属资源筛选器交互逻辑）"
+        }
+      ],
+      "rationale": "Phase A ingestion triage: non-standalone theme/component state or sub-mechanism attached to components.catalog-filter instead of polluting @veyra-ui/effects.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/src/app/app.js:L455 [function getFilteredItems]",
+        "source/margin/src/app/app.js:L576 [function renderListingGrid]",
+        "source/margin/src/app/app.js:L1197 [el.hasAttribute('data-portal-reset')]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.components-badge",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.badge",
+          "role": "徽标"
+        }
+      ],
+      "rationale": "Source-faithful migration from margin-classification.zip (components.badge).",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "source/margin/index.html:L59 [id=\"nav-shelf-count\"]",
+        "source/margin/src/app/app.js:L188 [function priceBadge]",
+        "source/margin/src/styles/portal.css:L17 [.skill-free-badge]"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.ep-admin-adapter",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.select",
+          "role": "Element Plus 选择器 Margin 皮肤适配"
+        },
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.table",
+          "role": "Element Plus 数据表格 Margin 皮肤适配"
+        }
+      ],
+      "rationale": "Phase B Element Plus adapter delivery enabling zero-guesswork admin console development with Margin theme.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "packages/theme-soft-relief/adapters/element-plus/index.css",
+        "apps/showcase/src/components/ThemeTaxonomySection.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.mg.page-template-portal",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "page-templates.ecommerce.ai-portal",
+          "role": "AI 资源目录与会员闭环门户（L4 场景样板间）"
+        }
+      ],
+      "rationale": "Preserves high-value original page composition under Page Templates / E-commerce with fullscreen preview and Blocks source inspection. Portal cards open the full-viewport scene directly; its return link reuses shared edge-snap dragging and source inspection stays available in the catalog.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/scenes/margin-portal/MarginPortalScene.vue",
+        "apps/showcase/src/components/TemplateReturnControl.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.theme-demo-border",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.border",
+          "role": "Theme-native example"
+        }
+      ],
+      "rationale": "Document the theme realization of a catalog entry without a dedicated Element Plus control.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.theme-demo-color",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.color",
+          "role": "Theme-native example"
+        }
+      ],
+      "rationale": "Document the theme realization of a catalog entry without a dedicated Element Plus control.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.theme-demo-icon",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.icon",
+          "role": "Theme-native example"
+        }
+      ],
+      "rationale": "Document the theme realization of a catalog entry without a dedicated Element Plus control.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.theme-demo-typography",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.typography",
+          "role": "Theme-native example"
+        }
+      ],
+      "rationale": "Document the theme realization of a catalog entry without a dedicated Element Plus control.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.basic.text",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.basic.text",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.layout.layout",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.layout.layout",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.layout.layout-container",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.layout.layout-container",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.layout.space",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.layout.space",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.layout.scrollbar",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.layout.scrollbar",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.layout.splitter",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.layout.splitter",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.layout.divider",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.layout.divider",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.input.auto-complete",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.input.auto-complete",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.cascader",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.cascader",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.checkbox",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.checkbox",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.color-picker-panel",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.color-picker-panel",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.color-picker",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.color-picker",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.form.date-picker-panel",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.form.date-picker-panel",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.form.date-picker",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.form.date-picker",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.form.datetime-picker",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.form.datetime-picker",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.form.form",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.form.form",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.input.input-number",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.input.input-number",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.input.input-tag",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.input.input-tag",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.input.input-otp",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.input.input-otp",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.input.mention",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.input.mention",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.radio",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.radio",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.input.rate",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.input.rate",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.virtualized-select",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.virtualized-select",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.input.slider",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.input.slider",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.switch",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.switch",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.form.time-picker",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.form.time-picker",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.form.time-select",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.form.time-select",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.transfer",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.transfer",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.selection.tree-select",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.selection.tree-select",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.form.upload",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.form.upload",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.avatar",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.avatar",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.calendar",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.calendar",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.card",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.card",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.media.carousel",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.media.carousel",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.descriptions",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.descriptions",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.media.image",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.media.image",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.infinite-scroll",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.infinite-scroll",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.feedback.progress",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.progress",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.feedback.result",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.result",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.feedback.skeleton",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.skeleton",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.virtualized-table",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.virtualized-table",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.tag",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.tag",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.timeline",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.timeline",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.tree",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.tree",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.virtualized-tree",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.virtualized-tree",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.data-display.statistic",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.data-display.statistic",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.layout.affix",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.layout.affix",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.navigation.anchor",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.navigation.anchor",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.navigation.backtop",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.navigation.backtop",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.navigation.menu",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.navigation.menu",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.navigation.page-header",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.navigation.page-header",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.feedback.alert",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.alert",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.overlay.drawer",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.overlay.drawer",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.feedback.loading",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.loading",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.feedback.message-box",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.message-box",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.feedback.notification",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.feedback.notification",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.overlay.popconfirm",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.overlay.popconfirm",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.overlay.popover",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.overlay.popover",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.overlay.tooltip",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.overlay.tooltip",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.overlay.tour",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.overlay.tour",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.system.config-provider",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.system.config-provider",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.components.system.watermark",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "components.system.watermark",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.foundations.radius",
+      "disposition": "RETAINED",
+      "targets": [
+        {
+          "kind": "ASSET",
+          "id": "foundations.radius",
+          "role": "Soft Relief demonstration"
+        }
+      ],
+      "rationale": "Complete the existing standard inventory without duplicating component APIs.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefFoundations.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.foundations.shadow",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "SOURCE_CONTEXT",
+          "id": "soft-relief:foundations.shadow",
+          "role": "foundations/shadow 已移除"
+        }
+      ],
+      "rationale": "foundations/shadow removed from authoritative taxonomy.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefFoundations.vue"
+      ],
+      "limitations": []
+    },
+    {
+      "sourceObjectId": "src.sr.coverage.foundations.opacity",
+      "disposition": "ATTACHED",
+      "targets": [
+        {
+          "kind": "SOURCE_CONTEXT",
+          "id": "soft-relief:foundations.opacity",
+          "role": "foundations/opacity 已移除"
+        }
+      ],
+      "rationale": "foundations/opacity removed from authoritative taxonomy.",
+      "evidenceType": "OBSERVED",
+      "sourceRefs": [
+        "apps/showcase/src/components/SoftReliefFoundations.vue"
+      ],
+      "limitations": []
+    }
+  ],
+  "unresolved": []
+}

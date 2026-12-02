@@ -1,7 +1,7 @@
 {
   "$schema": "../core/schemas/theme-manifest.schema.json",
   "schemaVersion": "2.0.0",
-  "taxonomyAuthority": "ui-theme-classification",
+  "taxonomyAuthority": "veyra-ui",
   "themeId": "flat-glass",
   "themeName": {
     "zh": "极简深色玻璃（Flat Glass）",
@@ -12,500 +12,3518 @@
     "materials",
     "interaction-motion",
     "components",
-    "layouts-blocks",
     "page-templates"
   ],
   "assets": [
     {
       "id": "foundations.color",
-      "anchorId": "foundation-colors",
-      "name": { "zh": "色彩", "en": "Color" },
-      "category": "foundations",
+      "anchorId": "foundation-color",
       "subcategoryId": "color",
-      "subcategory": { "zh": "色彩", "en": "Color" },
+      "name": {
+        "zh": "色彩体系",
+        "en": "Color System"
+      },
       "designSource": "reconstructed",
+      "purpose": {
+        "zh": "品牌主色、强调色渐变（--fg-accent-gradient）、画布环境光色值（--fg-canvas-glow）、语义状态色、表面底色与文字边界 Token（三套平级配色）",
+        "en": "Brand accent, accent gradient (--fg-accent-gradient), canvas ambient tint (--fg-canvas-glow), semantic status, surface and text/border tokens across three peer palettes."
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/css/index.css",
+        "packages/theme-flat-glass/css/palettes/"
+      ],
+      "legacyAliases": [
+        "foundation-colors",
+        "component-color"
+      ],
+      "category": "foundations",
+      "subcategory": {
+        "zh": "色彩",
+        "en": "Color"
+      },
       "implementationSource": "theme-specific",
-      "purpose": { "zh": "品牌主色、语义状态色、表面底色与文字边界 Token（Smoked / Rose / Polar Lavender 三套平级配色）", "en": "Accent, semantic, surface and text/border tokens across the three peer palettes." },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css", "packages/theme-flat-glass/css/palettes/"]
+      "tokens": [
+        "--fg-accent-primary",
+        "--fg-accent-gradient",
+        "--fg-canvas",
+        "--fg-canvas-glow",
+        "--fg-surface-base",
+        "--fg-text-primary"
+      ]
     },
     {
       "id": "foundations.typography",
       "anchorId": "foundation-typography",
-      "name": { "zh": "字体", "en": "Typography" },
-      "category": "foundations",
       "subcategoryId": "typography",
-      "subcategory": { "zh": "字体", "en": "Typography" },
+      "name": {
+        "zh": "字体与排版尺度",
+        "en": "Typography Scale"
+      },
       "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "八级排版尺度与主字体回退栈", "en": "Eight-step type scale and UI font fallback stack." },
-      "implementationRefs": ["packages/core/css/index.css"]
+      "purpose": {
+        "zh": "八级排版尺度与主字体回退栈（Display → Caption）",
+        "en": "Eight-step type scale and UI font fallback stack."
+      },
+      "implementationRefs": [
+        "packages/core/css/index.css"
+      ],
+      "legacyAliases": [
+        "component-typography"
+      ],
+      "category": "foundations",
+      "subcategory": {
+        "zh": "字体",
+        "en": "Typography"
+      },
+      "implementationSource": "theme-specific"
     },
     {
       "id": "foundations.icon",
-      "anchorId": "foundation-icons",
-      "name": { "zh": "图标", "en": "Iconography" },
-      "category": "foundations",
+      "anchorId": "foundation-icon",
       "subcategoryId": "icon",
-      "subcategory": { "zh": "图标", "en": "Iconography" },
+      "name": {
+        "zh": "图标语义与尺寸",
+        "en": "Iconography"
+      },
       "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "复用 Element Plus Icons 语义图标、尺寸与 currentColor 规范", "en": "Element Plus Icons sizing, semantics and currentColor rules." },
-      "implementationRefs": ["apps/showcase/src/components/foundations/FoundationGeometry.vue"]
+      "purpose": {
+        "zh": "复用 Element Plus Icons 语义图标、16/20/24px 尺寸与 currentColor 继承规范",
+        "en": "Element Plus Icons sizing, semantics and currentColor inheritance."
+      },
+      "implementationRefs": [
+        "apps/showcase/src/components/foundations/FoundationGeometry.vue"
+      ],
+      "legacyAliases": [
+        "foundation-icons",
+        "component-icon"
+      ],
+      "category": "foundations",
+      "subcategory": {
+        "zh": "图标",
+        "en": "Iconography"
+      },
+      "implementationSource": "theme-specific"
     },
     {
       "id": "foundations.spacing",
       "anchorId": "foundation-spacing",
-      "name": { "zh": "间距", "en": "Spacing" },
-      "category": "foundations",
       "subcategoryId": "spacing",
-      "subcategory": { "zh": "间距", "en": "Spacing" },
+      "name": {
+        "zh": "间距标尺",
+        "en": "Spacing Scale"
+      },
       "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "基础间距标尺（--uds-space-* / --fg-space-*）与间隙规则", "en": "Base spacing scale (--uds-space-* / --fg-space-*) and gap rhythm." },
-      "implementationRefs": ["packages/core/css/index.css", "packages/theme-flat-glass/css/index.css"]
+      "purpose": {
+        "zh": "八档基础间距标尺（--uds-space-* / --fg-space-*）与页面/组件间隙节奏",
+        "en": "Eight-step spacing scale (--uds-space-* / --fg-space-*) and rhythm tokens."
+      },
+      "implementationRefs": [
+        "packages/core/css/index.css",
+        "packages/theme-flat-glass/css/index.css"
+      ],
+      "category": "foundations",
+      "subcategory": {
+        "zh": "间距",
+        "en": "Spacing"
+      },
+      "implementationSource": "theme-specific"
     },
     {
       "id": "foundations.sizing",
       "anchorId": "foundation-sizing",
-      "name": { "zh": "尺寸", "en": "Sizing" },
-      "category": "foundations",
       "subcategoryId": "sizing",
-      "subcategory": { "zh": "尺寸", "en": "Sizing" },
+      "name": {
+        "zh": "控件与字段尺寸",
+        "en": "Control & Field Sizing"
+      },
       "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "控件高度、字段高度与三档密度尺寸尺度（compact / standard / comfortable）", "en": "Control and field height scales across compact, standard and comfortable densities." },
-      "implementationRefs": ["packages/core/css/index.css"]
+      "purpose": {
+        "zh": "compact / standard / comfortable 三档密度高度与 Native CSS / Element Plus 实测对照",
+        "en": "Three density scales comparing Native CSS and Element Plus control/field heights."
+      },
+      "implementationRefs": [
+        "packages/core/css/index.css"
+      ],
+      "category": "foundations",
+      "subcategory": {
+        "zh": "尺寸",
+        "en": "Sizing"
+      },
+      "implementationSource": "theme-specific"
     },
     {
       "id": "foundations.radius",
       "anchorId": "foundation-radius",
-      "name": { "zh": "圆角", "en": "Radius" },
-      "category": "foundations",
       "subcategoryId": "radius",
-      "subcategory": { "zh": "圆角", "en": "Radius" },
+      "name": {
+        "zh": "圆角角色",
+        "en": "Border Radius"
+      },
       "designSource": "reconstructed",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "紧凑、标准、卡片、面板与胶囊五档通用圆角角色", "en": "Compact, standard, card, panel and pill radius roles." },
-      "implementationRefs": ["packages/core/css/index.css", "packages/theme-flat-glass/css/index.css"]
+      "purpose": {
+        "zh": "紧凑、标准、卡片、面板、胶囊五档圆角角色与圆形规范",
+        "en": "Compact, standard, card, panel, pill radius roles and circle geometry."
+      },
+      "implementationRefs": [
+        "packages/core/css/index.css",
+        "packages/theme-flat-glass/css/index.css"
+      ],
+      "category": "foundations",
+      "subcategory": {
+        "zh": "圆角",
+        "en": "Radius"
+      },
+      "implementationSource": "theme-specific"
     },
     {
       "id": "foundations.border",
-      "anchorId": "foundation-borders",
-      "name": { "zh": "边框", "en": "Borders" },
-      "category": "foundations",
+      "anchorId": "foundation-border",
       "subcategoryId": "border",
-      "subcategory": { "zh": "边框", "en": "Borders" },
+      "name": {
+        "zh": "边框与描边",
+        "en": "Borders & Focus Ring"
+      },
+      "designSource": "reconstructed",
+      "purpose": {
+        "zh": "1px 实线分隔线、安静表面边界、控件边界与聚焦描边参数",
+        "en": "1px solid dividers, quiet surface borders, control borders and focus ring."
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/css/index.css"
+      ],
+      "legacyAliases": [
+        "foundation-borders",
+        "component-border"
+      ],
+      "category": "foundations",
+      "subcategory": {
+        "zh": "边框",
+        "en": "Borders"
+      },
+      "implementationSource": "theme-specific"
+    },
+    {
+      "id": "materials.flat.quiet-surface",
+      "anchorId": "material-flat-quiet",
+      "category": "materials",
+      "subcategoryId": "flat",
+      "subcategory": {
+        "zh": "平面",
+        "en": "Flat / Solid"
+      },
+      "name": {
+        "zh": "安静实底平面（Quiet Solid / Flat）",
+        "en": "Quiet Solid & Flat Surface"
+      },
       "designSource": "reconstructed",
       "implementationSource": "theme-specific",
-      "purpose": { "zh": "1px 实线分隔线、安静表面边界、控件边界与聚焦描边", "en": "1px solid dividers, quiet borders, control borders and focus rings." },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css"]
-    },
-    {
-      "id": "foundations.shadow",
-      "anchorId": "foundation-shadows",
-      "name": { "zh": "阴影", "en": "Shadows" },
-      "category": "foundations",
-      "subcategoryId": "shadow",
-      "subcategory": { "zh": "阴影", "en": "Shadows" },
-      "designSource": "reconstructed",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "短浮层基础投影（--fg-popper-shadow）与焦点光晕参数", "en": "Short popper lift shadow (--fg-popper-shadow) and focus halo tokens." },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css"]
-    },
-    {
-      "id": "foundations.opacity",
-      "anchorId": "foundation-effects",
-      "name": { "zh": "透明度与基础效果参数", "en": "Opacity & Base Effect Tokens" },
-      "category": "foundations",
-      "subcategoryId": "opacity",
-      "subcategory": { "zh": "透明度", "en": "Opacity" },
-      "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "禁用态透明度、半透明强调叠色、浮层遮罩与环境光参数", "en": "Disabled opacity, translucent accent tint, overlay mask and ambient glow tokens." },
-      "implementationRefs": ["packages/core/css/index.css", "packages/theme-flat-glass/css/index.css"]
-    },
-    {
-      "id": "foundations.spatial-responsive",
-      "anchorId": "foundation-grid",
-      "name": { "zh": "空间与响应式", "en": "Spatial & Responsive" },
-      "category": "foundations",
-      "subcategoryId": "spatial-responsive",
-      "subcategory": { "zh": "空间与响应式", "en": "Spatial & Responsive" },
-      "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "容器最大宽度、边距、列数、间隙与 820px 响应式断点参数", "en": "Container max-width, padding, columns, gutters and 820px breakpoint." },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css"]
-    },
-    {
-      "id": "foundations.motion-params",
-      "anchorId": "foundation-motion",
-      "name": { "zh": "动效参数", "en": "Motion Parameters" },
-      "category": "foundations",
-      "subcategoryId": "motion-params",
-      "subcategory": { "zh": "动效参数", "en": "Motion Parameters" },
-      "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "120ms/180ms 基础时长、标准缓动曲线与减弱动效原则", "en": "120ms/180ms base durations, standard easing and reduced-motion rules." },
-      "implementationRefs": ["packages/core/css/index.css"]
+      "purpose": {
+        "zh": "B 级嵌套安静实底表面（.fg-surface / --spec / --note）及常规平面控件变体（.fg-button），无对角边光与重投影，用于玻璃容器内层及短浮层",
+        "en": "B-tier quiet solid nested surface (.fg-surface) and flat control fill variant (.fg-button) without diagonal lighting or heavy shadows."
+      },
+      "tags": [
+        "static-surface",
+        "solid",
+        "b-tier"
+      ],
+      "tokens": [
+        "--fg-surface-tint-start",
+        "--fg-surface-deep",
+        "--fg-surface-base",
+        "--fg-surface-border"
+      ],
+      "references": {
+        "foundations": [
+          "color",
+          "radius",
+          "border"
+        ]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/css/index.css"
+      ],
+      "carriers": [
+        "Alert",
+        "Collapse",
+        "Skeleton",
+        "Popover",
+        "Button",
+        "CodeBlock"
+      ],
+      "legacyAliases": [
+        "component-flat-surface"
+      ]
     },
     {
       "id": "materials.glass.v5-surface",
       "anchorId": "component-surface",
-      "name": { "zh": "V5 Glass 独立玻璃表面", "en": "V5 Glass Surface" },
       "category": "materials",
       "subcategoryId": "glass",
-      "subcategory": { "zh": "玻璃", "en": "Glass" },
+      "subcategory": {
+        "zh": "玻璃",
+        "en": "Glass"
+      },
+      "name": {
+        "zh": "V5 无模糊平面玻璃（Flat Glass V5）",
+        "en": "V5 Blur-Free Flat Glass"
+      },
       "designSource": "reconstructed",
       "implementationSource": "theme-specific",
-      "purpose": { "zh": "七层无模糊扁平玻璃（A 级独立物件）静态表面配方、对角光照与柔和深度", "en": "Seven-layer blur-free flat glass (A-tier object) static recipe, diagonal lighting and soft depth." },
-      "tags": ["static-surface", "no-blur", "diagonal-lighting"],
+      "purpose": {
+        "zh": "A 级独立物件玻璃配方：七层背景层序、左上/右下亮对角光照、内置 1.5px 内缘高光与物件深度属性，严禁 backdrop-filter；悬停/聚焦光晕作为交互状态附着",
+        "en": "A-tier independent blur-free glass recipe: seven-layer background stack, diagonal lighting, internal 1.5px rim & depth properties; hover/focus glows attach as interactive states."
+      },
+      "tags": [
+        "static-surface",
+        "no-blur",
+        "diagonal-lighting",
+        "a-tier"
+      ],
       "tokens": [
         "--fg-glass-background",
         "--fg-edge-inner",
         "--fg-shadow-v5",
-        "--fg-hover-glow",
-        "--fg-focus-glow",
-        "--fg-overlay-shadow",
         "--fg-border-start",
         "--fg-border-end"
       ],
       "references": {
-        "foundations": ["colors", "radius", "borders", "effects"]
+        "foundations": [
+          "color",
+          "radius",
+          "border"
+        ]
       },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css", "packages/theme-flat-glass/tokens/theme.tokens.json"],
-      "carriers": ["Card", "Dialog", "Drawer", "Button"]
+      "implementationRefs": [
+        "packages/theme-flat-glass/css/index.css",
+        "packages/theme-flat-glass/tokens/theme.tokens.json"
+      ],
+      "carriers": [
+        "Card",
+        "Panel",
+        "Dialog",
+        "Drawer",
+        "Button",
+        "PaymentCard"
+      ]
     },
     {
-      "id": "materials.flat.quiet-surface",
-      "anchorId": "component-flat-surface",
-      "name": { "zh": "安静表面与凹槽实底", "en": "Quiet Solid & Inset Surface" },
-      "category": "materials",
-      "subcategoryId": "flat",
-      "subcategory": { "zh": "平面", "en": "Flat / Solid" },
+      "id": "interaction-motion.micro.goo-indicator",
+      "anchorId": "component-goo-indicator",
+      "category": "interaction-motion",
+      "subcategoryId": "micro-interaction",
+      "subcategory": {
+        "zh": "微交互动效",
+        "en": "Micro-interaction"
+      },
+      "name": {
+        "zh": "橡胶段",
+        "en": "Rubber Segment"
+      },
       "designSource": "reconstructed",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "B 级嵌套安静轻表面（.fg-surface）与 C 级控件凹槽/平面表面（.fg-input / .fg-button--flat）", "en": "B-tier quiet nested surface (.fg-surface) and C-tier inset/flat control surfaces." },
-      "tags": ["static-surface", "solid", "inset"],
+      "implementationSource": "shared",
+      "purpose": {
+        "zh": "共享橡胶段：切换时滑块跨段拉伸、压缩回弹；工作台支持拖拽与吸附，减弱动效时直接定位。",
+        "en": "Shared Rubber Segment: stretch and rebound on selection, with drag and snap in the workbench and a reduced-motion fallback."
+      },
+      "tags": [
+        "state-driven",
+        "rubber-stretch",
+        "indicator",
+        "reduced-motion-safe"
+      ],
       "tokens": [
-        "--fg-surface-tint-start",
-        "--fg-surface-deep",
-        "--fg-surface-base"
+        "--fg-accent-light-3",
+        "--fg-surface-border"
       ],
       "references": {
-        "foundations": ["colors", "radius", "borders"]
+        "foundations": [
+          "radius"
+        ],
+        "materials": [
+          "glass"
+        ]
       },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css"],
-      "carriers": ["Input", "Select", "Button", "Alert", "Skeleton"]
-    },
-    {
-      "id": "materials.metallic.highlight",
-      "anchorId": "component-metallic",
-      "name": { "zh": "金属高光", "en": "Metallic Highlight" },
-      "category": "materials",
-      "subcategoryId": "metallic",
-      "subcategory": { "zh": "金属", "en": "Metallic" },
-      "designSource": "reconstructed",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "独立物理金属材质质感（金 / 玫瑰金 / 拉丝银），不随强调色偏移", "en": "Physical metallic sheen (gold, rose gold, brushed silver) decoupled from accent hues." },
-      "tags": ["static-surface", "physical-color", "metallic"],
-      "tokens": [
-        "--fg-card-chip-face",
-        "--fg-card-chip-edge",
-        "--fg-card-chip-line"
+      "implementationRefs": [
+        "packages/theme-flat-glass/capabilities.config.json",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
       ],
-      "references": {
-        "foundations": ["colors", "radius", "effects"]
-      },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css"],
-      "carriers": ["PaymentCard", "Badge"]
+      "carriers": [
+        "Navigation"
+      ],
+      "capabilityId": "interaction-motion.micro.goo-indicator"
     },
     {
       "id": "interaction-motion.physics.magnetic",
       "anchorId": "component-magnetic",
-      "name": { "zh": "磁吸动效（克制极简预设）", "en": "Magnetic Pull (Restrained Preset)" },
       "category": "interaction-motion",
       "subcategoryId": "physics-motion",
-      "subcategory": { "zh": "物理动效", "en": "Physics Motion" },
+      "subcategory": {
+        "zh": "物理动效",
+        "en": "Physics Motion"
+      },
+      "name": {
+        "zh": "磁吸动效（克制极简预设）",
+        "en": "Magnetic Pull (Restrained Preset)"
+      },
       "designSource": "derived",
       "implementationSource": "shared",
       "capabilityId": "interaction-motion.physics.magnetic",
-      "purpose": { "zh": "引用共享磁吸物理引擎，按 Dark Minimal Glass 克制语言配置 4px 最大偏移与高阻尼参数", "en": "References the shared magnetic physics engine tuned with a restrained 4px max travel and crisp damping." },
-      "tags": ["pointer-driven", "spring", "reduced-motion-safe"],
+      "purpose": {
+        "zh": "引用共享磁吸物理引擎，按 Dark Minimal Glass 克制语言配置 16px 作用范围、4px 最大偏移与高阻尼参数",
+        "en": "Shared magnetic spring engine tuned with 16px proximity range, 4px max travel and crisp damping."
+      },
+      "tags": [
+        "pointer-driven",
+        "spring",
+        "reduced-motion-safe"
+      ],
       "tokens": [],
       "references": {
-        "foundations": ["motion"],
-        "materials": ["surface"]
+        "foundations": [],
+        "materials": [
+          "glass"
+        ]
       },
-      "implementationRefs": ["packages/theme-flat-glass/capabilities.config.json", "packages/theme-flat-glass/dist/capabilities.mjs"],
-      "carriers": ["Button", "IconButton"]
+      "implementationRefs": [
+        "packages/theme-flat-glass/capabilities.config.json",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
+      ],
+      "carriers": [
+        "Button",
+        "Icon",
+        "Card",
+        "Navigation"
+      ]
     },
     {
       "id": "interaction-motion.lighting.scan-light",
       "anchorId": "component-scan",
-      "name": { "zh": "扫描光", "en": "Scan Light" },
       "category": "interaction-motion",
       "subcategoryId": "lighting-effects",
-      "subcategory": { "zh": "光影特效", "en": "Lighting Effects" },
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "name": {
+        "zh": "激光扫描（Laser Scan）",
+        "en": "Laser Scan"
+      },
       "designSource": "reconstructed",
       "implementationSource": "shared",
       "capabilityId": "interaction-motion.lighting.scan-light",
-      "purpose": { "zh": "3.4s 循环纵向/横向扫描光线，颜色跟随当前配色，减弱动效时隐藏", "en": "3.4s looping vertical or horizontal scan beam following the active palette, hidden under reduced motion." },
-      "tags": ["time-driven", "lighting", "loop", "reduced-motion-safe"],
-      "tokens": ["--fg-scan-line", "--fg-scan-glow"],
-      "references": {
-        "foundations": ["colors", "effects", "motion"],
-        "materials": ["surface"]
+      "purpose": {
+        "zh": "3.4s 循环纵向/横向定向激光扫描线，颜色跟随当前配色，减弱动效时隐藏",
+        "en": "3.4s looping vertical/horizontal directional laser scan beam following active palette, hidden under reduced motion."
       },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css", "packages/theme-flat-glass/dist/capabilities.mjs"],
-      "carriers": ["Card", "DeviceStatusBlock", "PaymentCardBlock"],
-      "legacyAliases": ["materials/scan"]
+      "tags": [
+        "time-driven",
+        "lighting",
+        "loop",
+        "reduced-motion-safe"
+      ],
+      "tokens": [
+        "--fg-scan-line",
+        "--fg-scan-glow"
+      ],
+      "references": {
+        "foundations": [
+          "color"
+        ],
+        "materials": [
+          "glass"
+        ]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/css/index.css",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
+      ],
+      "carriers": [
+        "Card",
+        "Container",
+        "PaymentCard"
+      ],
+      "legacyAliases": [
+        "materials/scan",
+        "扫描光"
+      ]
     },
     {
       "id": "interaction-motion.lighting.laser-glow",
       "anchorId": "component-laser",
-      "name": { "zh": "激光高光", "en": "Laser Glow" },
       "category": "interaction-motion",
       "subcategoryId": "lighting-effects",
-      "subcategory": { "zh": "光影特效", "en": "Lighting Effects" },
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "name": {
+        "zh": "表面扫光（Surface Shine）",
+        "en": "Surface Shine (Laser Glow)"
+      },
       "designSource": "reconstructed",
       "implementationSource": "shared",
       "capabilityId": "interaction-motion.lighting.laser-glow",
-      "purpose": { "zh": "悬停或键盘聚焦触发 0.55s 单次倾斜白色激光高光扫过", "en": "0.55s single diagonal white laser sheen triggered on hover or keyboard focus." },
-      "tags": ["pointer-driven", "focus-driven", "lighting", "reduced-motion-safe"],
+      "purpose": {
+        "zh": "悬停或键盘聚焦触发 0.55s 单次斜向白色反光带掠过表面，表现玻璃镀膜瞬时光泽",
+        "en": "0.55s single diagonal white surface reflection sweep triggered on hover or keyboard focus."
+      },
+      "tags": [
+        "pointer-driven",
+        "focus-driven",
+        "lighting",
+        "reduced-motion-safe"
+      ],
       "tokens": [],
       "references": {
-        "foundations": ["effects", "motion"],
-        "materials": ["surface"]
+        "foundations": [],
+        "materials": [
+          "glass"
+        ]
       },
-      "implementationRefs": ["packages/theme-flat-glass/css/index.css", "packages/theme-flat-glass/dist/capabilities.mjs"],
-      "carriers": ["Card", "Button", "Panel"],
-      "legacyAliases": ["materials/laser"]
+      "implementationRefs": [
+        "packages/theme-flat-glass/css/index.css",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
+      ],
+      "carriers": [
+        "Card",
+        "Button",
+        "Container"
+      ],
+      "legacyAliases": [
+        "materials/laser",
+        "激光高光"
+      ]
     },
     {
       "id": "interaction-motion.lighting.pointer-glow",
       "anchorId": "component-pointer-glow",
-      "name": { "zh": "指针跟随流光（中性烟熏预设）", "en": "Pointer Glow (Smoked Specular Preset)" },
       "category": "interaction-motion",
       "subcategoryId": "lighting-effects",
-      "subcategory": { "zh": "光影特效", "en": "Lighting Effects" },
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "name": {
+        "zh": "指针跟随聚光（中性烟熏预设）",
+        "en": "Cursor Spotlight (Smoked Specular Preset)"
+      },
       "designSource": "derived",
       "implementationSource": "shared",
       "capabilityId": "interaction-motion.lighting.pointer-glow",
-      "purpose": { "zh": "引用共享指针跟随流光引擎，采用中性烟熏色与低强度 160px 半径，兼容无模糊 V5 玻璃材质", "en": "References the shared pointer glow engine with neutral smoked tint and low-intensity 160px radius." },
-      "tags": ["pointer-driven", "lighting", "reduced-motion-safe"],
-      "tokens": ["--fg-text-primary"],
-      "references": {
-        "foundations": ["colors", "effects", "motion"],
-        "materials": ["surface"]
+      "purpose": {
+        "zh": "引用共享指针跟随聚光引擎，在组件内部表面呈现 160px 半径中性烟熏径向聚光与 normal 混合，语义上独立于边缘高光",
+        "en": "Shared Cursor Spotlight engine illuminating the component face with a 160px neutral smoked radial pool; semantically distinct from Edge Highlight."
       },
-      "implementationRefs": ["packages/theme-flat-glass/capabilities.config.json", "packages/theme-flat-glass/dist/capabilities.mjs"],
-      "carriers": ["Card", "Panel"]
+      "tags": [
+        "pointer-driven",
+        "lighting",
+        "reduced-motion-safe"
+      ],
+      "tokens": [
+        "--fg-text-primary"
+      ],
+      "references": {
+        "foundations": [
+          "color"
+        ],
+        "materials": [
+          "glass"
+        ]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/capabilities.config.json",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
+      ],
+      "carriers": [
+        "Card",
+        "Container",
+        "Button"
+      ],
+      "legacyAliases": [
+        "指针跟随流光"
+      ]
     },
     {
-      "id": "components.catalog.element-plus",
-      "anchorId": "components",
-      "name": { "zh": "标准组件目录（78 项实景预览，按 14 类标准组件子类归类）", "en": "Standard Component Catalog (78 live previews across official component subcategories)" },
+      "id": "components.basic.text",
+      "anchorId": "component-text",
+      "name": {
+        "zh": "文本",
+        "en": "Text"
+      },
       "category": "components",
       "subcategoryId": "basic",
-      "subcategory": { "zh": "基础", "en": "Basic" },
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
       "designSource": "adapted",
       "implementationSource": "theme-specific",
-      "purpose": { "zh": "Element Plus 2.14.7 全量主题适配与 Native CSS 对照，逐项映射至官方组件二级分类", "en": "Element Plus 2.14.7 theme adapter coverage with Native CSS comparisons grouped by official component subcategories." },
+      "purpose": {
+        "zh": "文本截断组件（Element Plus 适配）：Inline content with optional single-line truncation",
+        "en": "Text truncation (Inline content with optional single-line truncation)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
       "references": {
-        "foundations": ["colors", "typography", "icons", "spacing", "radius", "borders", "grid", "motion"],
-        "materials": ["surface"]
+        "foundations": [
+          "typography"
+        ]
       },
       "implementationRefs": [
         "packages/theme-flat-glass/adapters/element-plus/index.css",
-        "packages/theme-flat-glass/components/coverage.json",
         "apps/showcase/src/data/flatGlassShowcase.json"
-      ]
+      ],
+      "semanticId": "ui.component.text",
+      "legacyAliases": [
+        "文本截断"
+      ],
+      "catalogEntryId": "text"
+    },
+    {
+      "id": "components.layout.layout",
+      "anchorId": "component-layout",
+      "name": {
+        "zh": "布局",
+        "en": "Layout"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "栅格列与偏移组件（Element Plus 适配）：Row holding a column with adjustable span offset",
+        "en": "Grid column offsets (Row holding a column with adjustable span offset)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "references": {
+        "foundations": [
+          "spacing"
+        ]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.layout",
+      "legacyAliases": [
+        "栅格列与偏移"
+      ],
+      "catalogEntryId": "layout"
+    },
+    {
+      "id": "components.layout.layout-container",
+      "anchorId": "component-layout-container",
+      "name": {
+        "zh": "布局容器",
+        "en": "Container"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "结构布局容器组件（Element Plus 适配）：Header, main content and footer regions",
+        "en": "Layout container regions (Header, main content and footer regions)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "references": {
+        "foundations": [
+          "spacing"
+        ]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.layout-container",
+      "legacyAliases": [
+        "结构布局容器"
+      ],
+      "catalogEntryId": "layout-container"
+    },
+    {
+      "id": "components.layout.space",
+      "anchorId": "component-space",
+      "name": {
+        "zh": "间距",
+        "en": "Space"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "Space 排列方向组件（Element Plus 适配）：Items in a horizontal or vertical flow",
+        "en": "Space direction (Items in a horizontal or vertical flow)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "references": {
+        "foundations": [
+          "spacing"
+        ]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.space",
+      "legacyAliases": [
+        "Space 排列方向"
+      ],
+      "catalogEntryId": "space"
+    },
+    {
+      "id": "components.layout.scrollbar",
+      "anchorId": "component-scrollbar",
+      "name": {
+        "zh": "滚动条",
+        "en": "Scrollbar"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "滚动条组件（Element Plus 适配）：Scrollable viewport, rail and thumb",
+        "en": "Scrollbar (Scrollable viewport, rail and thumb)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.scrollbar",
+      "catalogEntryId": "scrollbar"
+    },
+    {
+      "id": "components.layout.splitter",
+      "anchorId": "component-splitter",
+      "name": {
+        "zh": "分隔面板",
+        "en": "Splitter"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "分隔布局组件（Element Plus 适配）：Panels and draggable separator",
+        "en": "Splitter (Panels and draggable separator)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.splitter",
+      "legacyAliases": [
+        "分隔布局"
+      ],
+      "catalogEntryId": "splitter"
+    },
+    {
+      "id": "components.layout.divider",
+      "anchorId": "component-divider",
+      "name": {
+        "zh": "分割线",
+        "en": "Divider"
+      },
+      "category": "components",
+      "subcategoryId": "others",
+      "subcategory": {
+        "zh": "其他",
+        "en": "Others"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "带内容的分割线组件（Element Plus 适配）：Separator with a label slot and content alignment",
+        "en": "Divider with label (Separator with a label slot and content alignment)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "references": {
+        "foundations": [
+          "border"
+        ]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.divider",
+      "legacyAliases": [
+        "带内容的分割线"
+      ],
+      "catalogEntryId": "divider"
+    },
+    {
+      "id": "components.basic.button",
+      "anchorId": "component-button",
+      "name": {
+        "zh": "按钮",
+        "en": "Button"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "按钮组件（Element Plus 适配）：Label, surface and optional loading indicator",
+        "en": "Button (Label, surface and optional loading indicator)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.button",
+      "catalogEntryId": "button"
+    },
+    {
+      "id": "components.basic.link",
+      "anchorId": "component-link",
+      "name": {
+        "zh": "链接",
+        "en": "Link"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "链接组件（Element Plus 适配）：Link label and destination",
+        "en": "Link (Link label and destination)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.link",
+      "catalogEntryId": "link"
+    },
+    {
+      "id": "components.input.auto-complete",
+      "anchorId": "component-auto-complete",
+      "name": {
+        "zh": "自动补全",
+        "en": "Autocomplete"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "自动补全组件（Element Plus 适配）：Input, suggestions popper and option",
+        "en": "Autocomplete (Input, suggestions popper and option)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.auto-complete",
+      "catalogEntryId": "auto-complete"
+    },
+    {
+      "id": "components.selection.cascader",
+      "anchorId": "component-cascader",
+      "name": {
+        "zh": "级联选择器",
+        "en": "Cascader"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "级联选择组件（Element Plus 适配）：Trigger, levels of options and selection",
+        "en": "Cascader (Trigger, levels of options and selection)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.cascader",
+      "catalogEntryId": "cascader"
+    },
+    {
+      "id": "components.selection.checkbox",
+      "anchorId": "component-checkbox",
+      "name": {
+        "zh": "多选框",
+        "en": "Checkbox"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "复选框组件（Element Plus 适配）：Indicator and label",
+        "en": "Checkbox (Indicator and label)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.checkbox",
+      "catalogEntryId": "checkbox"
+    },
+    {
+      "id": "components.selection.color-picker-panel",
+      "anchorId": "component-color-picker-panel",
+      "name": {
+        "zh": "颜色选择器面板",
+        "en": "Color Picker Panel"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "颜色选择面板组件（Element Plus 适配）：Color selector and channel input",
+        "en": "Color Picker Panel (Color selector and channel input)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.color-picker-panel",
+      "catalogEntryId": "color-picker-panel"
+    },
+    {
+      "id": "components.selection.color-picker",
+      "anchorId": "component-color-picker",
+      "name": {
+        "zh": "颜色选择器",
+        "en": "Color Picker"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "颜色选择组件（Element Plus 适配）：Trigger swatch and color panel",
+        "en": "Color Picker (Trigger swatch and color panel)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.color-picker",
+      "legacyAliases": [
+        "颜色选择"
+      ],
+      "catalogEntryId": "color-picker"
+    },
+    {
+      "id": "components.form.date-picker-panel",
+      "anchorId": "component-date-picker-panel",
+      "name": {
+        "zh": "日期选择器面板",
+        "en": "Date Picker Panel"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "日期选择面板组件（Element Plus 适配）：Month controls, weekdays and day grid",
+        "en": "Date Picker Panel (Month controls, weekdays and day grid)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.date-picker-panel",
+      "legacyAliases": [
+        "components.selection.date-picker-panel"
+      ],
+      "catalogEntryId": "date-picker-panel"
+    },
+    {
+      "id": "components.form.date-picker",
+      "anchorId": "component-date-picker",
+      "name": {
+        "zh": "日期选择器",
+        "en": "Date Picker"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "日期选择组件（Element Plus 适配）：Trigger, calendar popper and day",
+        "en": "Date Picker (Trigger, calendar popper and day)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.date-picker",
+      "legacyAliases": [
+        "日期选择",
+        "components.selection.date-picker"
+      ],
+      "catalogEntryId": "date-picker"
+    },
+    {
+      "id": "components.form.datetime-picker",
+      "anchorId": "component-datetime-picker",
+      "name": {
+        "zh": "日期时间选择器",
+        "en": "DateTime Picker"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "日期时间选择组件（Element Plus 适配）：Date grid, time field and confirmation",
+        "en": "DateTime Picker (Date grid, time field and confirmation)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.datetime-picker",
+      "legacyAliases": [
+        "日期时间选择",
+        "components.selection.datetime-picker"
+      ],
+      "catalogEntryId": "datetime-picker"
+    },
+    {
+      "id": "components.form.form",
+      "anchorId": "component-form",
+      "name": {
+        "zh": "表单",
+        "en": "Form"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "表单组件（Element Plus 适配）：Form item, label and input",
+        "en": "Form (Form item, label and input)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.form",
+      "catalogEntryId": "form"
+    },
+    {
+      "id": "components.input.input",
+      "anchorId": "component-input",
+      "name": {
+        "zh": "输入框",
+        "en": "Input"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "输入框组件（Element Plus 适配）：Input wrapper, editable control and label",
+        "en": "Input (Input wrapper, editable control and label)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.input",
+      "catalogEntryId": "input"
+    },
+    {
+      "id": "components.input.input-number",
+      "anchorId": "component-input-number",
+      "name": {
+        "zh": "数字输入框",
+        "en": "Input Number"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "数字输入框组件（Element Plus 适配）：Numeric field and increment controls",
+        "en": "Input Number (Numeric field and increment controls)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.input-number",
+      "catalogEntryId": "input-number"
+    },
+    {
+      "id": "components.input.input-tag",
+      "anchorId": "component-input-tag",
+      "name": {
+        "zh": "标签输入框",
+        "en": "Input Tag"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "标签输入组件（Element Plus 适配）：Tag list, text field and remove action",
+        "en": "Input Tag (Tag list, text field and remove action)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.input-tag",
+      "catalogEntryId": "input-tag"
+    },
+    {
+      "id": "components.input.input-otp",
+      "anchorId": "component-input-otp",
+      "name": {
+        "zh": "验证码输入",
+        "en": "Input OTP"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "验证码输入组件（Element Plus 适配）：Ordered code cells",
+        "en": "Input OTP (Ordered code cells)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.input-otp",
+      "catalogEntryId": "input-otp"
+    },
+    {
+      "id": "components.input.mention",
+      "anchorId": "component-mention",
+      "name": {
+        "zh": "提及",
+        "en": "Mention"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "提及组件（Element Plus 适配）：Text field, suggestion list and options",
+        "en": "Mention (Text field, suggestion list and options)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.mention",
+      "catalogEntryId": "mention"
+    },
+    {
+      "id": "components.selection.radio",
+      "anchorId": "component-radio",
+      "name": {
+        "zh": "单选框",
+        "en": "Radio"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "单选框组件（Element Plus 适配）：Mutually exclusive indicators and labels",
+        "en": "Radio (Mutually exclusive indicators and labels)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.radio",
+      "catalogEntryId": "radio"
+    },
+    {
+      "id": "components.input.rate",
+      "anchorId": "component-rate",
+      "name": {
+        "zh": "评分",
+        "en": "Rate"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "评分组件（Element Plus 适配）：Rating marks and selected value",
+        "en": "Rate (Rating marks and selected value)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.rate",
+      "catalogEntryId": "rate"
+    },
+    {
+      "id": "components.selection.select",
+      "anchorId": "component-select",
+      "name": {
+        "zh": "选择器",
+        "en": "Select"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "选择器组件（Element Plus 适配）：Inset trigger, option list and selection",
+        "en": "Select (Inset trigger, option list and selection)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.select",
+      "catalogEntryId": "select"
+    },
+    {
+      "id": "components.selection.virtualized-select",
+      "anchorId": "component-virtualized-select",
+      "name": {
+        "zh": "虚拟化选择器",
+        "en": "Virtualized Select"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "虚拟化选择组件（Element Plus 适配）：Trigger and virtualized option viewport",
+        "en": "Virtualized Select (Trigger and virtualized option viewport)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.virtualized-select",
+      "legacyAliases": [
+        "虚拟化选择"
+      ],
+      "catalogEntryId": "virtualized-select"
+    },
+    {
+      "id": "components.input.slider",
+      "anchorId": "component-slider",
+      "name": {
+        "zh": "滑块",
+        "en": "Slider"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "滑块组件（Element Plus 适配）：Track, thumb and value tooltip",
+        "en": "Slider (Track, thumb and value tooltip)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.slider",
+      "catalogEntryId": "slider"
+    },
+    {
+      "id": "components.selection.switch",
+      "anchorId": "component-switch",
+      "name": {
+        "zh": "开关",
+        "en": "Switch"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "开关组件（Element Plus 适配）：Track, thumb and state label",
+        "en": "Switch (Track, thumb and state label)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.switch",
+      "catalogEntryId": "switch"
+    },
+    {
+      "id": "components.form.time-picker",
+      "anchorId": "component-time-picker",
+      "name": {
+        "zh": "时间选择器",
+        "en": "Time Picker"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "时间选择组件（Element Plus 适配）：Trigger, time scroller and confirmation",
+        "en": "Time Picker (Trigger, time scroller and confirmation)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.time-picker",
+      "legacyAliases": [
+        "时间选择",
+        "components.selection.time-picker"
+      ],
+      "catalogEntryId": "time-picker"
+    },
+    {
+      "id": "components.form.time-select",
+      "anchorId": "component-time-select",
+      "name": {
+        "zh": "时间选项",
+        "en": "Time Select"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "时间选项组件（Element Plus 适配）：Trigger and discrete time options",
+        "en": "Time Select (Trigger and discrete time options)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.time-select",
+      "legacyAliases": [
+        "时间选项",
+        "components.selection.time-select"
+      ],
+      "catalogEntryId": "time-select"
+    },
+    {
+      "id": "components.selection.transfer",
+      "anchorId": "component-transfer",
+      "name": {
+        "zh": "穿梭框",
+        "en": "Transfer"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "穿梭框组件（Element Plus 适配）：Available and selected lists with move actions",
+        "en": "Transfer (Available and selected lists with move actions)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.transfer",
+      "catalogEntryId": "transfer"
+    },
+    {
+      "id": "components.selection.tree-select",
+      "anchorId": "component-tree-select",
+      "name": {
+        "zh": "树形选择",
+        "en": "TreeSelect"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "树形选择组件（Element Plus 适配）：Trigger and hierarchical options",
+        "en": "Tree Select (Trigger and hierarchical options)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.tree-select",
+      "legacyAliases": [
+        "树形选择"
+      ],
+      "catalogEntryId": "tree-select"
+    },
+    {
+      "id": "components.form.upload",
+      "anchorId": "component-upload",
+      "name": {
+        "zh": "上传器",
+        "en": "Upload"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "上传组件（Element Plus 适配）：File-selection action and local file list",
+        "en": "Upload (File-selection action and local file list)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.upload",
+      "legacyAliases": [
+        "components.input.upload"
+      ],
+      "catalogEntryId": "upload"
+    },
+    {
+      "id": "components.data-display.avatar",
+      "anchorId": "component-avatar",
+      "name": {
+        "zh": "头像",
+        "en": "Avatar"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "头像组件（Element Plus 适配）：Avatar surface and initials",
+        "en": "Avatar (Avatar surface and initials)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.avatar",
+      "catalogEntryId": "avatar"
+    },
+    {
+      "id": "components.data-display.badge",
+      "anchorId": "component-badge",
+      "name": {
+        "zh": "徽章",
+        "en": "Badge"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "徽标组件（Element Plus 适配）：Host content and count bubble",
+        "en": "Badge (Host content and count bubble)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.badge",
+      "catalogEntryId": "badge"
+    },
+    {
+      "id": "components.data-display.calendar",
+      "anchorId": "component-calendar",
+      "name": {
+        "zh": "日历",
+        "en": "Calendar"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "日历组件（Element Plus 适配）：Month toolbar and date grid",
+        "en": "Calendar (Month toolbar and date grid)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.calendar",
+      "catalogEntryId": "calendar"
+    },
+    {
+      "id": "components.data-display.card",
+      "anchorId": "component-card",
+      "name": {
+        "zh": "卡片",
+        "en": "Card"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "卡片组件（Element Plus 适配）：Header, body and opaque surface",
+        "en": "Card (Header, body and opaque surface)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.card",
+      "catalogEntryId": "card"
+    },
+    {
+      "id": "components.media.carousel",
+      "anchorId": "component-carousel",
+      "name": {
+        "zh": "走马灯",
+        "en": "Carousel"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "轮播组件（Element Plus 适配）：Viewport, content slides and controls",
+        "en": "Carousel (Viewport, content slides and controls)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.carousel",
+      "catalogEntryId": "carousel"
+    },
+    {
+      "id": "components.data-display.collapse",
+      "anchorId": "component-collapse",
+      "name": {
+        "zh": "折叠面板",
+        "en": "Collapse"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "折叠面板组件（Element Plus 适配）：Expandable headers and details areas",
+        "en": "Collapse (Expandable headers and details areas)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.collapse",
+      "catalogEntryId": "collapse"
+    },
+    {
+      "id": "components.data-display.descriptions",
+      "anchorId": "component-descriptions",
+      "name": {
+        "zh": "描述列表",
+        "en": "Descriptions"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "描述列表组件（Element Plus 适配）：Labeled rows and values",
+        "en": "Descriptions (Labeled rows and values)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.descriptions",
+      "catalogEntryId": "descriptions"
+    },
+    {
+      "id": "components.feedback.empty",
+      "anchorId": "component-empty",
+      "name": {
+        "zh": "空状态",
+        "en": "Empty"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "空状态组件（Element Plus 适配）：Empty-state indicator and description",
+        "en": "Empty state (Empty-state indicator and description)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.empty",
+      "legacyAliases": [
+        "components.data-display.empty"
+      ],
+      "catalogEntryId": "empty"
+    },
+    {
+      "id": "components.media.image",
+      "anchorId": "component-image",
+      "name": {
+        "zh": "图片",
+        "en": "Image"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "图片组件（Element Plus 适配）：Image container and media",
+        "en": "Image (Image container and media)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.image",
+      "catalogEntryId": "image"
+    },
+    {
+      "id": "components.data-display.infinite-scroll",
+      "anchorId": "component-infinite-scroll",
+      "name": {
+        "zh": "无限滚动",
+        "en": "Infinite Scroll"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "无限滚动组件（Element Plus 适配）：Scrollable region, visible items and end-reached handler",
+        "en": "Infinite Scroll (Scrollable region, visible items and end-reached handler)"
+      },
+      "tags": [
+        "element-plus",
+        "behavior"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.infinite-scroll",
+      "catalogEntryId": "infinite-scroll"
+    },
+    {
+      "id": "components.feedback.progress",
+      "anchorId": "component-progress",
+      "name": {
+        "zh": "进度条",
+        "en": "Progress"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "进度条组件（Element Plus 适配）：Track, filled indicator and value",
+        "en": "Progress (Track, filled indicator and value)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.progress",
+      "legacyAliases": [
+        "components.data-display.progress"
+      ],
+      "catalogEntryId": "progress"
+    },
+    {
+      "id": "components.feedback.result",
+      "anchorId": "component-result",
+      "name": {
+        "zh": "结果",
+        "en": "Result"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "结果页组件（Element Plus 适配）：Status icon, title and supporting text",
+        "en": "Result (Status icon, title and supporting text)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.result",
+      "legacyAliases": [
+        "结果页",
+        "components.data-display.result"
+      ],
+      "catalogEntryId": "result"
+    },
+    {
+      "id": "components.feedback.skeleton",
+      "anchorId": "component-skeleton",
+      "name": {
+        "zh": "骨架屏",
+        "en": "Skeleton"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "骨架屏组件（Element Plus 适配）：Text and leading placeholder shapes",
+        "en": "Skeleton (Text and leading placeholder shapes)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.skeleton",
+      "legacyAliases": [
+        "components.data-display.skeleton"
+      ],
+      "catalogEntryId": "skeleton"
+    },
+    {
+      "id": "components.data-display.table",
+      "anchorId": "component-table",
+      "name": {
+        "zh": "表格",
+        "en": "Table"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "表格组件（Element Plus 适配）：Header, sortable column and data rows",
+        "en": "Table (Header, sortable column and data rows)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.table",
+      "catalogEntryId": "table"
+    },
+    {
+      "id": "components.data-display.virtualized-table",
+      "anchorId": "component-virtualized-table",
+      "name": {
+        "zh": "虚拟化表格",
+        "en": "Virtualized Table"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "虚拟化表格组件（Element Plus 适配）：Column headers and bounded scrolling rows",
+        "en": "Virtualized Table (Column headers and bounded scrolling rows)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.virtualized-table",
+      "catalogEntryId": "virtualized-table"
+    },
+    {
+      "id": "components.data-display.tag",
+      "anchorId": "component-tag",
+      "name": {
+        "zh": "标签",
+        "en": "Tag"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "标签组件（Element Plus 适配）：Status label and background",
+        "en": "Tag (Status label and background)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.tag",
+      "catalogEntryId": "tag"
+    },
+    {
+      "id": "components.data-display.timeline",
+      "anchorId": "component-timeline",
+      "name": {
+        "zh": "时间线",
+        "en": "Timeline"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "时间线组件（Element Plus 适配）：Milestone markers, line and content",
+        "en": "Timeline (Milestone markers, line and content)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.timeline",
+      "catalogEntryId": "timeline"
+    },
+    {
+      "id": "components.data-display.tree",
+      "anchorId": "component-tree",
+      "name": {
+        "zh": "树形控件",
+        "en": "Tree"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "树形控件组件（Element Plus 适配）：Expandable nodes, children and current row",
+        "en": "Tree (Expandable nodes, children and current row)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.tree",
+      "catalogEntryId": "tree"
+    },
+    {
+      "id": "components.data-display.virtualized-tree",
+      "anchorId": "component-virtualized-tree",
+      "name": {
+        "zh": "虚拟化树形控件",
+        "en": "Virtualized Tree"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "虚拟化树组件（Element Plus 适配）：Bounded viewport and virtualized nodes",
+        "en": "Virtualized Tree (Bounded viewport and virtualized nodes)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.virtualized-tree",
+      "catalogEntryId": "virtualized-tree"
+    },
+    {
+      "id": "components.data-display.statistic",
+      "anchorId": "component-statistic",
+      "name": {
+        "zh": "统计组件",
+        "en": "Statistic"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "数值展示组件（Element Plus 适配）：Label and number",
+        "en": "Statistic (Label and number)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.statistic",
+      "legacyAliases": [
+        "数值展示"
+      ],
+      "catalogEntryId": "statistic"
+    },
+    {
+      "id": "components.layout.affix",
+      "anchorId": "component-affix",
+      "name": {
+        "zh": "固钉",
+        "en": "Affix"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "固钉组件（Element Plus 适配）：Scroll boundary and sticky content",
+        "en": "Affix (Scroll boundary and sticky content)"
+      },
+      "tags": [
+        "element-plus",
+        "behavior"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.affix",
+      "legacyAliases": [
+        "components.navigation.affix"
+      ],
+      "catalogEntryId": "affix"
+    },
+    {
+      "id": "components.navigation.anchor",
+      "anchorId": "component-anchor",
+      "name": {
+        "zh": "锚点",
+        "en": "Anchor"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "锚点组件（Element Plus 适配）：Navigation list and target anchor",
+        "en": "Anchor (Navigation list and target anchor)"
+      },
+      "tags": [
+        "element-plus",
+        "behavior"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.anchor",
+      "catalogEntryId": "anchor"
+    },
+    {
+      "id": "components.navigation.backtop",
+      "anchorId": "component-backtop",
+      "name": {
+        "zh": "回到顶部",
+        "en": "Backtop"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "回到顶部组件（Element Plus 适配）：Scroll target and visible return control",
+        "en": "Backtop (Scroll target and visible return control)"
+      },
+      "tags": [
+        "element-plus",
+        "behavior"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.backtop",
+      "catalogEntryId": "backtop"
+    },
+    {
+      "id": "components.navigation.breadcrumb",
+      "anchorId": "component-breadcrumb",
+      "name": {
+        "zh": "面包屑",
+        "en": "Breadcrumb"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "面包屑组件（Element Plus 适配）：Location links and separators",
+        "en": "Breadcrumb (Location links and separators)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.breadcrumb",
+      "catalogEntryId": "breadcrumb"
+    },
+    {
+      "id": "components.navigation.dropdown",
+      "anchorId": "component-dropdown",
+      "name": {
+        "zh": "下拉菜单",
+        "en": "Dropdown"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "下拉菜单组件（Element Plus 适配）：Trigger, menu and menu item",
+        "en": "Dropdown (Trigger, menu and menu item)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.dropdown",
+      "catalogEntryId": "dropdown"
+    },
+    {
+      "id": "components.navigation.menu",
+      "anchorId": "component-menu",
+      "name": {
+        "zh": "菜单",
+        "en": "Menu"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "菜单组件（Element Plus 适配）：Navigation list and active item",
+        "en": "Menu (Navigation list and active item)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.menu",
+      "catalogEntryId": "menu"
+    },
+    {
+      "id": "components.navigation.page-header",
+      "anchorId": "component-page-header",
+      "name": {
+        "zh": "页头",
+        "en": "Page Header"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "页头组件（Element Plus 适配）：Back action and title",
+        "en": "Page Header (Back action and title)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.page-header",
+      "catalogEntryId": "page-header"
+    },
+    {
+      "id": "components.navigation.steps",
+      "anchorId": "component-steps",
+      "name": {
+        "zh": "步骤条",
+        "en": "Steps"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "步骤条组件（Element Plus 适配）：Step indicators and progress line",
+        "en": "Steps (Step indicators and progress line)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.steps",
+      "catalogEntryId": "steps"
+    },
+    {
+      "id": "components.navigation.tabs",
+      "anchorId": "component-tabs",
+      "name": {
+        "zh": "标签页",
+        "en": "Tabs"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "标签页组件（Element Plus 适配）：Tab triggers and active panel",
+        "en": "Tabs (Tab triggers and active panel)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.tabs",
+      "catalogEntryId": "tabs"
+    },
+    {
+      "id": "components.navigation.pagination",
+      "anchorId": "component-pagination",
+      "name": {
+        "zh": "分页",
+        "en": "Pagination"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "分页组件（Element Plus 适配）：Previous and next actions with page numbers",
+        "en": "Pagination (Previous and next actions with page numbers)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.pagination",
+      "catalogEntryId": "pagination"
+    },
+    {
+      "id": "components.selection.segmented",
+      "anchorId": "component-segmented",
+      "name": {
+        "zh": "分段控制器",
+        "en": "Segmented"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "分段控制组件（Element Plus 适配）：Option labels and selected segment",
+        "en": "Segmented (Option labels and selected segment)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.segmented",
+      "legacyAliases": [
+        "分段控制",
+        "components.navigation.segmented"
+      ],
+      "catalogEntryId": "segmented"
+    },
+    {
+      "id": "components.feedback.alert",
+      "anchorId": "component-alert",
+      "name": {
+        "zh": "提示",
+        "en": "Alert"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "警告提示组件（Element Plus 适配）：Semantic icon, title and optional close action",
+        "en": "Alert (Semantic icon, title and optional close action)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.alert",
+      "catalogEntryId": "alert"
+    },
+    {
+      "id": "components.overlay.dialog",
+      "anchorId": "component-dialog",
+      "name": {
+        "zh": "对话框",
+        "en": "Dialog"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "对话框组件（Element Plus 适配）：Trigger, overlay, dialog heading and body",
+        "en": "Dialog (Trigger, overlay, dialog heading and body)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.dialog",
+      "catalogEntryId": "dialog"
+    },
+    {
+      "id": "components.overlay.drawer",
+      "anchorId": "component-drawer",
+      "name": {
+        "zh": "抽屉",
+        "en": "Drawer"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "抽屉组件（Element Plus 适配）：Trigger, side surface, form and actions",
+        "en": "Drawer (Trigger, side surface, form and actions)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.drawer",
+      "catalogEntryId": "drawer"
+    },
+    {
+      "id": "components.feedback.loading",
+      "anchorId": "component-loading",
+      "name": {
+        "zh": "加载",
+        "en": "Loading"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "加载组件（Element Plus 适配）：Content region, mask and spinner",
+        "en": "Loading (Content region, mask and spinner)"
+      },
+      "tags": [
+        "element-plus",
+        "service"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.loading",
+      "catalogEntryId": "loading"
+    },
+    {
+      "id": "components.feedback.message",
+      "anchorId": "component-message",
+      "name": {
+        "zh": "消息提示",
+        "en": "Message"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "轻提示组件（Element Plus 适配）：Semantic icon, status text and dismissal",
+        "en": "Message (Semantic icon, status text and dismissal)"
+      },
+      "tags": [
+        "element-plus",
+        "service"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.message",
+      "catalogEntryId": "message"
+    },
+    {
+      "id": "components.feedback.message-box",
+      "anchorId": "component-message-box",
+      "name": {
+        "zh": "消息弹出框",
+        "en": "Message Box"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "消息弹框组件（Element Plus 适配）：Title, message and cancel or confirm action",
+        "en": "Message Box (Title, message and cancel or confirm action)"
+      },
+      "tags": [
+        "element-plus",
+        "service"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.message-box",
+      "catalogEntryId": "message-box"
+    },
+    {
+      "id": "components.feedback.notification",
+      "anchorId": "component-notification",
+      "name": {
+        "zh": "通知",
+        "en": "Notification"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "通知组件（Element Plus 适配）：Title, description and close action",
+        "en": "Notification (Title, description and close action)"
+      },
+      "tags": [
+        "element-plus",
+        "service"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.notification",
+      "catalogEntryId": "notification"
+    },
+    {
+      "id": "components.overlay.popconfirm",
+      "anchorId": "component-popconfirm",
+      "name": {
+        "zh": "气泡确认框",
+        "en": "Popconfirm"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "气泡确认组件（Element Plus 适配）：Trigger, popper and decision actions",
+        "en": "Popconfirm (Trigger, popper and decision actions)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.popconfirm",
+      "catalogEntryId": "popconfirm"
+    },
+    {
+      "id": "components.overlay.popover",
+      "anchorId": "component-popover",
+      "name": {
+        "zh": "弹出框",
+        "en": "Popover"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "气泡卡片组件（Element Plus 适配）：Trigger, short title and content",
+        "en": "Popover (Trigger, short title and content)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.popover",
+      "catalogEntryId": "popover"
+    },
+    {
+      "id": "components.overlay.tooltip",
+      "anchorId": "component-tooltip",
+      "name": {
+        "zh": "文字提示",
+        "en": "Tooltip"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "文字提示组件（Element Plus 适配）：Trigger, tooltip text and placement arrow",
+        "en": "Tooltip (Trigger, tooltip text and placement arrow)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.tooltip",
+      "catalogEntryId": "tooltip"
+    },
+    {
+      "id": "components.overlay.tour",
+      "anchorId": "component-tour",
+      "name": {
+        "zh": "漫游式引导",
+        "en": "Tour"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "漫游引导组件（Element Plus 适配）：Trigger and step card",
+        "en": "Tour (Trigger and step card)"
+      },
+      "tags": [
+        "element-plus",
+        "component"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.tour",
+      "catalogEntryId": "tour"
+    },
+    {
+      "id": "components.system.config-provider",
+      "anchorId": "component-config-provider",
+      "name": {
+        "zh": "全局配置",
+        "en": "Config Provider"
+      },
+      "category": "components",
+      "subcategoryId": "configuration",
+      "subcategory": {
+        "zh": "配置组件",
+        "en": "Configuration"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "全局配置组件（Element Plus 适配）：Inherited configuration with a compact action",
+        "en": "Config Provider (Inherited configuration with a compact action)"
+      },
+      "tags": [
+        "element-plus",
+        "behavior"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.config-provider",
+      "catalogEntryId": "config-provider"
+    },
+    {
+      "id": "components.system.watermark",
+      "anchorId": "component-watermark",
+      "name": {
+        "zh": "水印",
+        "en": "Watermark"
+      },
+      "category": "components",
+      "subcategoryId": "others",
+      "subcategory": {
+        "zh": "其他",
+        "en": "Others"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "水印组件（Element Plus 适配）：Repeated text layer and content region",
+        "en": "Watermark (Repeated text layer and content region)"
+      },
+      "tags": [
+        "element-plus",
+        "behavior"
+      ],
+      "implementationRefs": [
+        "packages/theme-flat-glass/adapters/element-plus/index.css",
+        "apps/showcase/src/data/flatGlassShowcase.json"
+      ],
+      "semanticId": "ui.component.watermark",
+      "catalogEntryId": "watermark"
     },
     {
       "id": "components.system.theme-switcher",
       "anchorId": "component-theme-switcher",
-      "name": { "zh": "主题配色切换器", "en": "Theme Palette Switcher" },
+      "name": {
+        "zh": "主题配色切换器",
+        "en": "Theme Palette"
+      },
       "category": "components",
-      "subcategoryId": "system",
-      "subcategory": { "zh": "系统功能", "en": "System" },
+      "subcategoryId": "theme-essentials",
+      "subcategory": {
+        "zh": "主题必备组件",
+        "en": "Theme Essentials"
+      },
       "designSource": "derived",
       "implementationSource": "theme-specific",
-      "purpose": { "zh": "基于 Flat Glass 三档表面构建的系统级配色切换组件，引用共享磁吸能力", "en": "System palette switcher component built on Flat Glass surfaces referencing shared magnetic pull." },
-      "references": {
-        "foundations": ["colors", "spacing", "motion"],
-        "materials": ["surface"],
-        "interactionMotion": ["magnetic"]
+      "purpose": {
+        "zh": "在 B 级安静托盘内实时切换 Smoked / Rose / Polar Lavender 三套平级配色，并引用共享磁吸物理能力",
+        "en": "Switches peer Smoked / Rose / Polar Lavender palettes live inside a quiet tray with restrained 4px shared magnetic pull."
       },
-      "implementationRefs": ["apps/showcase/src/components/FlatGlassDerivedComponents.vue", "packages/theme-flat-glass/dist/capabilities.mjs"]
+      "tags": [
+        "theme-component",
+        "palette",
+        "system"
+      ],
+      "references": {
+        "foundations": [
+          "color",
+          "radius"
+        ],
+        "materials": [
+          "flat",
+          "glass"
+        ],
+        "interactionMotion": [
+          "magnetic"
+        ],
+        "components": [
+          "button"
+        ]
+      },
+      "implementationRefs": [
+        "apps/showcase/src/components/FlatGlassThemeComponents.vue",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
+      ],
+      "semanticId": "ui.component.theme-switcher",
+      "legacyAliases": [
+        "主题配色切换器"
+      ],
+      "catalogEntryId": "theme-palette"
     },
     {
-      "id": "components.business.device-control-panel",
-      "anchorId": "component-device-control-panel",
-      "name": { "zh": "流光设备控制面板", "en": "Specular Device Control Panel" },
+      "id": "components.business.credit-card",
+      "anchorId": "component-credit-card",
+      "name": {
+        "zh": "信用卡",
+        "en": "Credit Card"
+      },
       "category": "components",
-      "subcategoryId": "business",
-      "subcategory": { "zh": "业务", "en": "Business" },
+      "subcategoryId": "signature-components",
+      "subcategory": {
+        "zh": "标志性组件",
+        "en": "Signature Components"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "按真实银行卡 ISO 85.6:53.98 比例构建的完整支付卡业务组件（.fg-credit-card），聚合 V5 玻璃主体、物理金属芯片、非接标识、等宽卡号、持卡人/有效期信息与横向激光扫描",
+        "en": "Complete payment card business component (.fg-credit-card) in ISO 85.6:53.98 ratio composing V5 Glass body, physical metallic EMV chip, contactless emblem, PAN, holder/expiry metadata and horizontal laser scan."
+      },
+      "tags": [
+        "theme-component",
+        "payment",
+        "business",
+        "recovered"
+      ],
+      "tokens": [
+        "--fg-glass-background",
+        "--fg-card-chip-face",
+        "--fg-scan-line"
+      ],
+      "references": {
+        "foundations": [
+          "typography",
+          "radius"
+        ],
+        "materials": [
+          "glass"
+        ],
+        "interactionMotion": [
+          "scan-light"
+        ]
+      },
+      "implementationRefs": [
+        "packages/theme-flat-glass/css/index.css",
+        "apps/showcase/src/components/VisaCardShowcase.vue"
+      ],
+      "legacyAliases": [
+        "visa-card",
+        "payment-card",
+        "VISA 玻璃金属信用卡"
+      ],
+      "semanticId": "ui.component.credit-card",
+      "catalogEntryId": "credit-card-design"
+    },
+    {
+      "id": "page-templates.admin.crypto-console",
+      "anchorId": "template-crypto-admin-console",
+      "name": {
+        "zh": "加密资产后台管理控制台（Crypto Admin Console）",
+        "en": "Crypto Admin Console"
+      },
+      "category": "page-templates",
+      "subcategoryId": "admin-console",
+      "subcategory": {
+        "zh": "后台管理",
+        "en": "Admin Console"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "从 Git 历史（f9acee9）恢复的完整多视图后台管理页面模板，集成侧栏导航、顶部检索与用户栏、5 张 KPI 趋势卡、净值面积图、近期动态流及持仓/委托/风控多标签排序表格，完整响应三套 Flat Glass 配色",
+        "en": "Full multi-view bilingual Admin Console page template recovered from Git (f9acee9): sidebar nav, search topbar, 5 KPI sparkline cards, net-worth area chart, live activity feed and sortable multi-view tables responding to all 3 Flat Glass palettes."
+      },
+      "tags": [
+        "admin",
+        "dashboard",
+        "multi-view",
+        "full-page",
+        "recovered"
+      ],
+      "references": {
+        "foundations": [
+          "color",
+          "typography",
+          "spacing"
+        ],
+        "materials": [
+          "glass",
+          "flat"
+        ],
+        "components": [
+          "table",
+          "input",
+          "button",
+          "card",
+          "statistic"
+        ],
+        "layoutsBlocks": [
+          "sidebar-page-shell",
+          "responsive-column-grid"
+        ]
+      },
+      "implementationRefs": [
+        "apps/showcase/src/scenes/admin-console/AdminConsole.vue",
+        "apps/showcase/src/views/ThemeAdminTemplateView.vue"
+      ],
+      "legacyAliases": [
+        "scenes/admin-console"
+      ]
+    },
+    {
+      "id": "components.data-visualization.telemetry-gauge",
+      "anchorId": "component-telemetry-gauge",
+      "category": "components",
+      "subcategoryId": "signature-components",
+      "subcategory": {
+        "zh": "标志性组件",
+        "en": "Signature Components"
+      },
+      "name": {
+        "zh": "指标仪表卡",
+        "en": "Telemetry Gauge"
+      },
+      "semanticId": "ui.component.telemetry-gauge",
       "designSource": "derived",
       "implementationSource": "theme-specific",
-      "purpose": { "zh": "设备控制复合组件：外层玻璃引用指针流光 + 内层静默控件 + 叶节点按钮引用磁吸能力", "en": "Device control panel referencing outer pointer glow and leaf magnetic pull over quiet nested Element Plus controls." },
-      "references": {
-        "foundations": ["colors", "spacing", "motion"],
-        "materials": ["surface"],
-        "interactionMotion": ["pointer-glow", "magnetic"],
-        "components": ["switch", "slider", "radio"]
+      "purpose": {
+        "zh": "Flat Glass 原创数据可视化组件：270° 矢量弧形遥测仪表，使用 V5 玻璃外壳，支持阈值告警与可选指针聚光",
+        "en": "Original Flat Glass data-visualization gauge with 270° radial arc, a fixed V5 Glass carrier, threshold status, and optional pointer glow."
       },
-      "implementationRefs": ["apps/showcase/src/components/FlatGlassDerivedComponents.vue", "packages/theme-flat-glass/dist/capabilities.mjs"]
+      "references": {
+        "materials": [
+          "glass",
+          "flat"
+        ],
+        "interactionMotion": [
+          "pointer-glow"
+        ]
+      },
+      "implementationRefs": [
+        "apps/showcase/src/components/original/FgTelemetryGauge.vue",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
+      ],
+      "catalogEntryId": "other-signature-designs"
     },
     {
-      "id": "layouts-blocks.spatial.nested-surfaces",
-      "anchorId": "component-nested-surfaces",
-      "name": { "zh": "独立玻璃物件与嵌套表面", "en": "Glass Objects & Nested Surfaces" },
-      "category": "layouts-blocks",
-      "subcategoryId": "spatial-layout",
-      "subcategory": { "zh": "空间布局", "en": "Spatial Layout" },
-      "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "展示独立玻璃卡片与嵌套安静表面的空间分层组合，避免双层完整玻璃叠加", "en": "Demonstrates spatial layering of standalone glass objects with quiet nested surfaces." },
-      "references": {
-        "foundations": ["grid", "spacing"],
-        "materials": ["surface"],
-        "components": ["card", "statistic"]
+      "id": "components.system.command-bar",
+      "anchorId": "component-command-bar",
+      "category": "components",
+      "subcategoryId": "interaction-patterns",
+      "subcategory": {
+        "zh": "常用交互模式",
+        "en": "Interaction Patterns"
       },
-      "implementationRefs": ["apps/showcase/src/components/GlassObjectsShowcase.vue"],
-      "legacyAliases": ["examples/nested-surfaces", "patterns/nested-surfaces"]
+      "name": {
+        "zh": "快捷指令栏",
+        "en": "Command Bar"
+      },
+      "semanticId": "ui.component.command-bar",
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "Flat Glass 原创系统组件：展示三层材质协作（V5 玻璃外框 + 凹槽搜索输入 + 安静平面指令列表），支持键盘导航与叶节点 4px 磁吸执行按钮",
+        "en": "Original Flat Glass system command bar demonstrating 3-tier surface hierarchy (V5 Glass shell + Inset input + Quiet Flat list) with keyboard navigation and leaf-only 4px magnetic action."
+      },
+      "references": {
+        "materials": [
+          "glass",
+          "flat"
+        ],
+        "interactionMotion": [
+          "magnetic"
+        ]
+      },
+      "implementationRefs": [
+        "apps/showcase/src/components/original/FgCommandBar.vue",
+        "packages/theme-flat-glass/dist/capabilities.mjs"
+      ],
+      "catalogEntryId": "command-palette"
     },
     {
-      "id": "layouts-blocks.form.device-filter",
-      "anchorId": "component-device-filter",
-      "name": { "zh": "设备筛选面板", "en": "Device Filter Panel" },
-      "category": "layouts-blocks",
-      "subcategoryId": "form-block",
-      "subcategory": { "zh": "表单区块", "en": "Form Block" },
-      "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "输入、选择器、单选、操作按钮与提示组合的筛选区块", "en": "Filter block combining inset inputs, select popper, radios, actions and alert feedback." },
-      "references": {
-        "foundations": ["grid", "spacing", "colors"],
-        "materials": ["surface"],
-        "components": ["input", "select", "radio", "button", "alert"]
+      "id": "components.basic.border",
+      "semanticId": "ui.component.border",
+      "anchorId": "component-border",
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
       },
-      "implementationRefs": ["apps/showcase/src/components/DeviceFilterShowcase.vue"],
-      "legacyAliases": ["examples/device-filter", "patterns/device-filter"]
+      "catalogEntryId": "border",
+      "name": {
+        "zh": "边框",
+        "en": "Border"
+      },
+      "purpose": {
+        "zh": "展示当前主题对应的设计样式与令牌用法。",
+        "en": "Demonstrates the active theme styles and tokens."
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ]
     },
     {
-      "id": "layouts-blocks.navigation.status-bar",
-      "anchorId": "component-elements",
-      "name": { "zh": "状态与导航区块", "en": "Status & Navigation Block" },
-      "category": "layouts-blocks",
-      "subcategoryId": "navigation-block",
-      "subcategory": { "zh": "导航区块", "en": "Navigation Block" },
-      "designSource": "adapted",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "分段导航、弱化信息文本与设备图标状态组合区块", "en": "Block pairing segmented navigation, muted metadata and device icon indicators." },
-      "references": {
-        "foundations": ["icons", "colors", "motion"],
-        "materials": ["surface"],
-        "components": ["segmented"]
+      "id": "components.basic.color",
+      "semanticId": "ui.component.color",
+      "anchorId": "component-color",
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
       },
-      "implementationRefs": ["apps/showcase/src/components/DeviceNavigationShowcase.vue"],
-      "legacyAliases": ["examples/elements", "patterns/elements"]
+      "catalogEntryId": "color",
+      "name": {
+        "zh": "色彩",
+        "en": "Color"
+      },
+      "purpose": {
+        "zh": "展示当前主题对应的设计样式与令牌用法。",
+        "en": "Demonstrates the active theme styles and tokens."
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ]
     },
     {
-      "id": "layouts-blocks.business.device-status",
-      "anchorId": "component-device-status",
-      "name": { "zh": "设备在线状态区块", "en": "Device Status Block" },
-      "category": "layouts-blocks",
-      "subcategoryId": "business-block",
-      "subcategory": { "zh": "业务区块", "en": "Business Block" },
-      "designSource": "reconstructed",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "业务示例区块：以智能家居设备卡验证 V5 Glass 与纵向扫描光的组合表现", "en": "Business showcase block combining V5 Glass with vertical Scan Light on a device status card." },
-      "tags": ["application-example"],
-      "references": {
-        "foundations": ["icons", "colors"],
-        "materials": ["surface"],
-        "interactionMotion": ["scan"]
+      "id": "components.basic.icon",
+      "semanticId": "ui.component.icon",
+      "anchorId": "component-icon",
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
       },
-      "implementationRefs": ["apps/showcase/src/components/ScanShowcase.vue"],
-      "legacyAliases": ["examples/device-status"]
+      "catalogEntryId": "icon",
+      "name": {
+        "zh": "图标",
+        "en": "Icon"
+      },
+      "purpose": {
+        "zh": "展示当前主题对应的设计样式与令牌用法。",
+        "en": "Demonstrates the active theme styles and tokens."
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ]
     },
     {
-      "id": "layouts-blocks.business.payment-card",
-      "anchorId": "component-payment-card",
-      "name": { "zh": "信用卡材质组合区块", "en": "Payment Card Material Block" },
-      "category": "layouts-blocks",
-      "subcategoryId": "business-block",
-      "subcategory": { "zh": "业务区块", "en": "Business Block" },
-      "designSource": "reconstructed",
-      "implementationSource": "theme-specific",
-      "purpose": { "zh": "业务示例区块：在卡片载体上联合验证 V5 Glass、物理金属高光与横向扫描光", "en": "Business showcase block pairing V5 Glass, physical metallic highlight and horizontal scan light." },
-      "tags": ["application-example"],
-      "references": {
-        "foundations": ["typography", "radius"],
-        "materials": ["surface", "metallic"],
-        "interactionMotion": ["scan"]
+      "id": "components.basic.typography",
+      "semanticId": "ui.component.typography",
+      "anchorId": "component-typography",
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
       },
-      "implementationRefs": ["apps/showcase/src/components/VisaCardShowcase.vue"],
-      "legacyAliases": ["examples/payment-card"]
+      "catalogEntryId": "typography",
+      "name": {
+        "zh": "排版",
+        "en": "Typography"
+      },
+      "purpose": {
+        "zh": "展示当前主题对应的设计样式与令牌用法。",
+        "en": "Demonstrates the active theme styles and tokens."
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ]
     }
   ],
   "coverage": [
     {
       "category": "foundations",
       "status": "PRESENT",
-      "rationale": "Covers 11 of 12 initial foundation subcategories (color, typography, icon, spacing, sizing, radius, border, shadow, opacity, spatial-responsive, motion-params)."
+      "rationale": "7 active foundation subcategories (color absorbs --fg-accent-gradient & --fg-canvas-glow; shadow, opacity, and spatial-responsive trimmed per taxonomy policy; elevation z-index scale not shipped separately)."
     },
     {
       "category": "materials",
       "status": "PRESENT",
-      "rationale": "Covers 3 static material subcategories: glass (V5 Glass), flat (Quiet Solid & Inset) and metallic (Metallic Highlight)."
+      "rationale": "2 core static surface recipes: Quiet Solid (flat) and V5 Blur-Free Glass (glass)."
     },
     {
       "category": "interaction-motion",
       "status": "PRESENT",
-      "rationale": "Covers physics-motion (Magnetic Pull) and lighting-effects (Scan Light, Laser Glow, Pointer Glow) via shared capabilities."
+      "rationale": "5 capabilities across micro-interaction (Goo Indicator), physics-motion (Magnetic Pull) and lighting-effects (Laser Scan, Surface Shine, Cursor Spotlight)."
     },
     {
       "category": "components",
       "status": "PRESENT",
-      "rationale": "78 live Element Plus 2.14.7 component previews + 2 theme components mapped across 12 of 14 official component subcategories (data-visualization & editor not present)."
-    },
-    {
-      "category": "layouts-blocks",
-      "status": "PRESENT",
-      "rationale": "5 blocks mapped to spatial-layout, form-block, navigation-block and business-block."
+      "rationale": "84 fine-grained components (78 adapted Element Plus/Native + 6 theme/original components including Telemetry Gauge and Command Bar) across 13 official subcategories."
     },
     {
       "category": "page-templates",
-      "status": "NOT_PRESENT",
-      "rationale": "No full page template is currently shipped in Flat Glass; empty categories are intentionally omitted rather than fabricated."
+      "status": "PRESENT",
+      "rationale": "1 complete multi-view Admin Console template (Crypto Admin Console) recovered from Git history f9acee9 under page-templates/admin."
     }
   ],
   "relationships": [
+    {
+      "id": "rel-flat-quiet-nested-glass",
+      "fromAssetId": "materials.flat.quiet-surface",
+      "toAssetId": "materials.glass.v5-surface",
+      "type": "NESTED_IN",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Nested content inside an A-tier V5 Glass object downgrades to B-tier Quiet Solid (.fg-surface) to avoid double-glass noise."
+    },
     {
       "id": "rel-scan-laser-conflict",
       "fromAssetId": "interaction-motion.lighting.scan-light",
       "toAssetId": "interaction-motion.lighting.laser-glow",
       "type": "MAY_CONFLICT_WITH",
       "applicability": "RISK",
-      "conditions": ["Applied simultaneously on the same DOM element"],
-      "note": "Both .fg-scan and .fg-laser claim the ::after pseudo-element; stacking them on the same surface causes one animation to override the other."
+      "conditions": [
+        "Applied simultaneously on the same DOM element"
+      ],
+      "note": "Both Laser Scan and Surface Shine claim ::after and are mutually exclusive on one node."
     },
     {
-      "id": "rel-device-status-uses-scan",
-      "fromAssetId": "layouts-blocks.business.device-status",
+      "id": "rel-scan-glow-conflict",
+      "fromAssetId": "interaction-motion.lighting.scan-light",
+      "toAssetId": "interaction-motion.lighting.pointer-glow",
+      "type": "MAY_CONFLICT_WITH",
+      "applicability": "RISK",
+      "conditions": [
+        "Applied simultaneously on the same DOM element"
+      ],
+      "note": "Both Laser Scan and Cursor Spotlight use ::after on the host element."
+    },
+    {
+      "id": "rel-laser-glow-conflict",
+      "fromAssetId": "interaction-motion.lighting.laser-glow",
+      "toAssetId": "interaction-motion.lighting.pointer-glow",
+      "type": "MAY_CONFLICT_WITH",
+      "applicability": "RISK",
+      "conditions": [
+        "Applied simultaneously on the same DOM element"
+      ],
+      "note": "Both Surface Shine and Cursor Spotlight use ::after on the host element."
+    },
+    {
+      "id": "rel-goo-uses-glass",
+      "fromAssetId": "interaction-motion.micro.goo-indicator",
+      "toAssetId": "materials.glass.v5-surface",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Goo Indicator pairs an inset SVG liquid blob behind a sliding .fg-glass pill surface."
+    },
+    {
+      "id": "rel-switcher-uses-magnetic",
+      "fromAssetId": "components.system.theme-switcher",
+      "toAssetId": "interaction-motion.physics.magnetic",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Theme Palette Switcher attaches Flat Glass restrained 4px magnetic pull to its option pills."
+    },
+    {
+      "id": "rel-credit-card-uses-glass",
+      "fromAssetId": "components.business.credit-card",
+      "toAssetId": "materials.glass.v5-surface",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "VISA Credit Card uses A-tier V5 Glass as its physical card body."
+    },
+    {
+      "id": "rel-credit-card-uses-scan",
+      "fromAssetId": "components.business.credit-card",
       "toAssetId": "interaction-motion.lighting.scan-light",
       "type": "USES",
       "applicability": "OBSERVED_COMPATIBLE",
-      "note": "Device status block applies vertical Scan Light over a V5 Glass card."
+      "note": "VISA Credit Card applies the horizontal Laser Scan via applyThemeScanLight({ direction: 'horizontal' })."
     },
     {
-      "id": "rel-payment-card-combines-metallic-scan",
-      "fromAssetId": "layouts-blocks.business.payment-card",
-      "toAssetId": "materials.metallic.highlight",
+      "id": "rel-admin-template-uses-table",
+      "fromAssetId": "page-templates.admin.crypto-console",
+      "toAssetId": "components.data-display.table",
       "type": "COMPOSED_OF",
       "applicability": "OBSERVED_COMPATIBLE",
-      "note": "Payment card combines V5 Glass surface, physical metallic chip highlight and horizontal Scan Light."
+      "note": "Positions, Orders and Risk Limit views render structured ElTable panels."
+    },
+    {
+      "id": "rel-admin-template-uses-glass",
+      "fromAssetId": "page-templates.admin.crypto-console",
+      "toAssetId": "materials.glass.v5-surface",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "KPI cards, chart container, promo card and table panels use V5 Glass (.fg-card)."
+    },
+    {
+      "id": "rel-variant-vselect",
+      "fromAssetId": "components.selection.virtualized-select",
+      "toAssetId": "components.selection.select",
+      "type": "VARIANT_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Virtualized Select (<el-select-v2>) is an independent high-volume variant of Select."
+    },
+    {
+      "id": "rel-variant-treeselect",
+      "fromAssetId": "components.selection.tree-select",
+      "toAssetId": "components.selection.select",
+      "type": "VARIANT_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Tree Select (<el-tree-select>) is a hierarchical option-tree variant of Select."
+    },
+    {
+      "id": "rel-variant-vtable",
+      "fromAssetId": "components.data-display.virtualized-table",
+      "toAssetId": "components.data-display.table",
+      "type": "VARIANT_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Virtualized Table (<el-table-v2>) is an independent virtualized-viewport variant of Table."
+    },
+    {
+      "id": "rel-variant-vtree",
+      "fromAssetId": "components.data-display.virtualized-tree",
+      "toAssetId": "components.data-display.tree",
+      "type": "VARIANT_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Virtualized Tree (<el-tree-v2>) is an independent virtualized-node variant of Tree."
+    },
+    {
+      "id": "rel-variant-color-panel",
+      "fromAssetId": "components.selection.color-picker-panel",
+      "toAssetId": "components.selection.color-picker",
+      "type": "VARIANT_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Color Picker Panel (<el-color-picker-panel>) is an inline standalone panel variant of Color Picker."
+    },
+    {
+      "id": "rel-variant-date-panel",
+      "fromAssetId": "components.form.date-picker-panel",
+      "toAssetId": "components.form.date-picker",
+      "type": "VARIANT_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Date Picker Panel (<el-date-picker-panel>) is an inline standalone panel variant of Date Picker."
+    },
+    {
+      "id": "rel-variant-datetime",
+      "fromAssetId": "components.form.datetime-picker",
+      "toAssetId": "components.form.date-picker",
+      "type": "VARIANT_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "DateTime Picker (<el-date-picker type=datetime>) extends Date Picker with time selection."
+    },
+    {
+      "id": "rel-variant-time-select",
+      "fromAssetId": "components.form.time-select",
+      "toAssetId": "components.form.time-picker",
+      "type": "VARIANT_OF",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Time Select (<el-time-select>) is a discrete fixed-step variant of Time Picker."
+    },
+    {
+      "id": "rel-gauge-uses-glass",
+      "fromAssetId": "components.data-visualization.telemetry-gauge",
+      "toAssetId": "materials.glass.v5-surface",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Telemetry Gauge uses a fixed native V5 Glass carrier."
+    },
+    {
+      "id": "rel-gauge-uses-glow",
+      "fromAssetId": "components.data-visualization.telemetry-gauge",
+      "toAssetId": "interaction-motion.lighting.pointer-glow",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Optional subtle smoked pointer glow on outer gauge card."
+    },
+    {
+      "id": "rel-cmdbar-uses-glass",
+      "fromAssetId": "components.system.command-bar",
+      "toAssetId": "materials.glass.v5-surface",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Outer shell uses V5 Glass while nested list downgrades to Quiet Flat."
+    },
+    {
+      "id": "rel-cmdbar-uses-magnetic",
+      "fromAssetId": "components.system.command-bar",
+      "toAssetId": "interaction-motion.physics.magnetic",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Leaf Run button attaches restrained 4px magnetic pull with zero parent nesting."
     }
-  ]
+  ],
+  "taxonomyVersion": "2.3"
 }

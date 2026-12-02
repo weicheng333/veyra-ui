@@ -1,0 +1,49 @@
+/* Public component styles: used outside Showcase as well. Preserve EP variant variables. */
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tag {
+  border: 1px solid var(--el-tag-border-color);
+  background-color: var(--el-tag-bg-color);
+  color: var(--el-tag-text-color);
+  border-radius: 4px;
+  box-shadow: none;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tag.is-round { border-radius: 999px; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tag .el-tag__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag {
+  border-radius: 4px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-divider { border-color: var(--fg-divider); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-divider__text { color: var(--fg-text-primary); background-color: var(--fg-surface-base); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-breadcrumb { line-height: 1.5; }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-breadcrumb__separator { color: var(--el-text-color-placeholder); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag { transition: none; }
+}
+
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag--primary { --veyra-check-color: var(--el-color-primary); }
+
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag--success { --veyra-check-color: var(--el-color-success); }
+
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag--info { --veyra-check-color: var(--el-color-info); }
+
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag--warning { --veyra-check-color: var(--el-color-warning); }
+
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag--danger { --veyra-check-color: var(--el-color-danger); }
+
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag[class] { background-color: var(--fg-surface-base); color: var(--fg-text-secondary); }
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag.is-checked[class] {
+  background-color: color-mix(in srgb, var(--veyra-check-color) 15%, var(--fg-surface-base));
+  color: color-mix(in srgb, var(--veyra-check-color) 62%, var(--fg-text-primary));
+}
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag[class]:not(.is-disabled):hover {
+  background-color: color-mix(in srgb, var(--veyra-check-color) 22%, var(--fg-surface-base));
+}
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag.is-disabled[class],
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-check-tag.is-disabled[class]:hover {
+  background-color: var(--fg-surface-base); color: var(--el-disabled-text-color); cursor: not-allowed;
+}

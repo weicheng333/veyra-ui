@@ -1,0 +1,2904 @@
+{
+  "appearanceCapabilities": {
+    "themeId": "soft-relief",
+    "elementPlusVersion": "2.14.7",
+    "sourceFingerprint": "63b0500d3f6c4edccb1b51a7f1bdd22b8804461643345aad5c83948d676a890a",
+    "components": {
+      "color": {
+        "componentName": "Color",
+        "baseComponent": "Foundations / colors",
+        "anatomy": "Semantic surface and accent swatches",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "typography": {
+        "componentName": "Typography",
+        "baseComponent": "Foundations / typography",
+        "anatomy": "Heading and supporting text",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "icon": {
+        "componentName": "Icon",
+        "baseComponent": "Foundations / icons",
+        "anatomy": "Icon glyph and size wrapper",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "text": {
+        "componentName": "Text",
+        "baseComponent": "Element Plus Text",
+        "anatomy": "Inline content with optional single-line truncation",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "border": {
+        "componentName": "Border",
+        "baseComponent": "Foundations / borders",
+        "anatomy": "Surface, border and inset spacing",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "layout": {
+        "componentName": "Layout",
+        "baseComponent": "Element Plus Layout",
+        "anatomy": "Row holding a column with adjustable span offset",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "layout-container": {
+        "componentName": "Layout Container",
+        "baseComponent": "Element Plus Layout Container",
+        "anatomy": "Header, main content and footer regions",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "space": {
+        "componentName": "Space",
+        "baseComponent": "Element Plus Space",
+        "anatomy": "Items in a horizontal or vertical flow",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "scrollbar": {
+        "componentName": "Scrollbar",
+        "baseComponent": "Element Plus Scrollbar",
+        "anatomy": "Scrollable viewport, rail and thumb",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "splitter": {
+        "componentName": "Splitter",
+        "baseComponent": "Element Plus Splitter",
+        "anatomy": "Panels and draggable separator",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "divider": {
+        "componentName": "Divider",
+        "baseComponent": "Element Plus Divider",
+        "anatomy": "Separator with a label slot and content alignment",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "button": {
+        "componentName": "Button",
+        "baseComponent": "Element Plus Button",
+        "anatomy": "Label, surface and optional loading indicator",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive control surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "link": {
+        "componentName": "Link",
+        "baseComponent": "Element Plus Link",
+        "anatomy": "Link label and destination",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "auto-complete": {
+        "componentName": "Autocomplete",
+        "baseComponent": "Element Plus Autocomplete",
+        "anatomy": "Input, suggestions popper and option",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "cascader": {
+        "componentName": "Cascader",
+        "baseComponent": "Element Plus Cascader",
+        "anatomy": "Trigger, levels of options and selection",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "checkbox": {
+        "componentName": "Checkbox",
+        "baseComponent": "Element Plus Checkbox",
+        "anatomy": "Indicator and label",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive indicator"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "color-picker-panel": {
+        "componentName": "Color Picker Panel",
+        "baseComponent": "Element Plus Color Picker Panel",
+        "anatomy": "Color selector and channel input",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "inline picker panel"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "color-picker": {
+        "componentName": "Color Picker",
+        "baseComponent": "Element Plus Color Picker",
+        "anatomy": "Trigger swatch and color panel",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "date-picker-panel": {
+        "componentName": "Date Picker Panel",
+        "baseComponent": "Element Plus Date Picker Panel",
+        "anatomy": "Month controls, weekdays and day grid",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "inline picker panel"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "date-picker": {
+        "componentName": "Date Picker",
+        "baseComponent": "Element Plus Date Picker",
+        "anatomy": "Trigger, calendar popper and day",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "calendar popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "datetime-picker": {
+        "componentName": "DateTime Picker",
+        "baseComponent": "Element Plus DateTime Picker",
+        "anatomy": "Date grid, time field and confirmation",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "calendar popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "form": {
+        "componentName": "Form",
+        "baseComponent": "Element Plus Form",
+        "anatomy": "Form item, label and input",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive control surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "input": {
+        "componentName": "Input",
+        "baseComponent": "Element Plus Input",
+        "anatomy": "Input wrapper, editable control and label",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive control surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "input-number": {
+        "componentName": "Input Number",
+        "baseComponent": "Element Plus Input Number",
+        "anatomy": "Numeric field and increment controls",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive control surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "input-tag": {
+        "componentName": "Input Tag",
+        "baseComponent": "Element Plus Input Tag",
+        "anatomy": "Tag list, text field and remove action",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive control surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "input-otp": {
+        "componentName": "Input OTP",
+        "baseComponent": "Element Plus Input OTP",
+        "anatomy": "Ordered code cells",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive control surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "mention": {
+        "componentName": "Mention",
+        "baseComponent": "Element Plus Mention",
+        "anatomy": "Text field, suggestion list and options",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "radio": {
+        "componentName": "Radio",
+        "baseComponent": "Element Plus Radio",
+        "anatomy": "Mutually exclusive indicators and labels",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive indicator"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "rate": {
+        "componentName": "Rate",
+        "baseComponent": "Element Plus Rate",
+        "anatomy": "Rating marks and selected value",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive indicator"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "select": {
+        "componentName": "Select",
+        "baseComponent": "Element Plus Select",
+        "anatomy": "Inset trigger, option list and selection",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "virtualized-select": {
+        "componentName": "Virtualized Select",
+        "baseComponent": "Element Plus Virtualized Select",
+        "anatomy": "Trigger and virtualized option viewport",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "slider": {
+        "componentName": "Slider",
+        "baseComponent": "Element Plus Slider",
+        "anatomy": "Track, thumb and value tooltip",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive indicator"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "switch": {
+        "componentName": "Switch",
+        "baseComponent": "Element Plus Switch",
+        "anatomy": "Track, thumb and state label",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive indicator"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "time-picker": {
+        "componentName": "Time Picker",
+        "baseComponent": "Element Plus Time Picker",
+        "anatomy": "Trigger, time scroller and confirmation",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "time-select": {
+        "componentName": "Time Select",
+        "baseComponent": "Element Plus Time Select",
+        "anatomy": "Trigger and discrete time options",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "transfer": {
+        "componentName": "Transfer",
+        "baseComponent": "Element Plus Transfer",
+        "anatomy": "Available and selected lists with move actions",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive control surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "tree-select": {
+        "componentName": "TreeSelect",
+        "baseComponent": "Element Plus TreeSelect",
+        "anatomy": "Trigger and hierarchical options",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "trigger",
+              "options popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前主题规定短暂选择浮层使用不透明 Solid，日期和选项需要清晰的状态区分。",
+            "The policy uses opaque Solid for transient pickers, where options and days need clear states."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "upload": {
+        "componentName": "Upload",
+        "baseComponent": "Element Plus Upload",
+        "anatomy": "File-selection action and local file list",
+        "classification": "single",
+        "defaultAppearance": "embossed-recessed",
+        "appearances": [
+          {
+            "id": "embossed-recessed",
+            "scopes": [
+              "interactive control surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "Glass 对常规控件缺乏层级价值，并会干扰边界和选中态识别。",
+            "Glass adds no useful hierarchy to routine controls and competes with boundaries and selection cues."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "avatar": {
+        "componentName": "Avatar",
+        "baseComponent": "Element Plus Avatar",
+        "anatomy": "Avatar surface and initials",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "badge": {
+        "componentName": "Badge",
+        "baseComponent": "Element Plus Badge",
+        "anatomy": "Host content and count bubble",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "calendar": {
+        "componentName": "Calendar",
+        "baseComponent": "Element Plus Calendar",
+        "anatomy": "Month toolbar and date grid",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "card": {
+        "componentName": "Card",
+        "baseComponent": "ElCard",
+        "anatomy": "Header, body and independent glass surface",
+        "classification": "multi",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "independent card surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          },
+          {
+            "id": "flat",
+            "scopes": [
+              "independent card surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "carousel": {
+        "componentName": "Carousel",
+        "baseComponent": "Element Plus Carousel",
+        "anatomy": "Viewport, content slides and controls",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "navigation controls"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "完整玻璃会改变使用方提供的媒体层级，局部控件或占位已使用 Solid。",
+            "Full glass would compete with user-supplied media; Solid covers controls or placeholders."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "collapse": {
+        "componentName": "Collapse",
+        "baseComponent": "Element Plus Collapse",
+        "anatomy": "Expandable headers and details areas",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "descriptions": {
+        "componentName": "Descriptions",
+        "baseComponent": "Element Plus Descriptions",
+        "anatomy": "Labeled rows and values",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "empty": {
+        "componentName": "Empty",
+        "baseComponent": "Element Plus Empty",
+        "anatomy": "Empty-state indicator and description",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "image": {
+        "componentName": "Image",
+        "baseComponent": "Element Plus Image",
+        "anatomy": "Image container and media",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "loading and error placeholders"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "完整玻璃会改变使用方提供的媒体层级，局部控件或占位已使用 Solid。",
+            "Full glass would compete with user-supplied media; Solid covers controls or placeholders."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "infinite-scroll": {
+        "componentName": "Infinite Scroll",
+        "baseComponent": "Element Plus Infinite Scroll",
+        "anatomy": "Scrollable region, visible items and end-reached handler",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "progress": {
+        "componentName": "Progress",
+        "baseComponent": "Element Plus Progress",
+        "anatomy": "Track, filled indicator and value",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "result": {
+        "componentName": "Result",
+        "baseComponent": "Element Plus Result",
+        "anatomy": "Status icon, title and supporting text",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "skeleton": {
+        "componentName": "Skeleton",
+        "baseComponent": "Element Plus Skeleton",
+        "anatomy": "Text and leading placeholder shapes",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "table": {
+        "componentName": "Table",
+        "baseComponent": "Element Plus Table",
+        "anatomy": "Header, sortable column and data rows",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "virtualized-table": {
+        "componentName": "Virtualized Table",
+        "baseComponent": "Element Plus Virtualized Table",
+        "anatomy": "Column headers and bounded scrolling rows",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "tag": {
+        "componentName": "Tag",
+        "baseComponent": "Element Plus Tag",
+        "anatomy": "Status label and background",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "timeline": {
+        "componentName": "Timeline",
+        "baseComponent": "Element Plus Timeline",
+        "anatomy": "Milestone markers, line and content",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "tree": {
+        "componentName": "Tree",
+        "baseComponent": "Element Plus Tree",
+        "anatomy": "Expandable nodes, children and current row",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "virtualized-tree": {
+        "componentName": "Virtualized Tree",
+        "baseComponent": "Element Plus Virtualized Tree",
+        "anatomy": "Bounded viewport and virtualized nodes",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "statistic": {
+        "componentName": "Statistic",
+        "baseComponent": "Element Plus Statistic",
+        "anatomy": "Label and number",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "affix": {
+        "componentName": "Affix",
+        "baseComponent": "Element Plus Affix",
+        "anatomy": "Scroll boundary and sticky content",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "anchor": {
+        "componentName": "Anchor",
+        "baseComponent": "Element Plus Anchor",
+        "anatomy": "Navigation list and target anchor",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "backtop": {
+        "componentName": "Backtop",
+        "baseComponent": "Element Plus Backtop",
+        "anatomy": "Scroll target and visible return control",
+        "classification": "single",
+        "defaultAppearance": "glass",
+        "appearances": [
+          {
+            "id": "glass",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "breadcrumb": {
+        "componentName": "Breadcrumb",
+        "baseComponent": "Element Plus Breadcrumb",
+        "anatomy": "Location links and separators",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "dropdown": {
+        "componentName": "Dropdown",
+        "baseComponent": "Element Plus Dropdown",
+        "anatomy": "Trigger, menu and menu item",
+        "classification": "single",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "menu popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "短反馈浮层使用 Solid 保持稳定可读的边界。",
+            "Short feedback overlays use Solid for a stable readable boundary."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "menu": {
+        "componentName": "Menu",
+        "baseComponent": "Element Plus Menu",
+        "anatomy": "Navigation list and active item",
+        "classification": "single",
+        "defaultAppearance": "glass",
+        "appearances": [
+          {
+            "id": "glass",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "page-header": {
+        "componentName": "Page Header",
+        "baseComponent": "Element Plus Page Header",
+        "anatomy": "Back action and title",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "steps": {
+        "componentName": "Steps",
+        "baseComponent": "Element Plus Steps",
+        "anatomy": "Step indicators and progress line",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "tabs": {
+        "componentName": "Tabs",
+        "baseComponent": "Element Plus Tabs",
+        "anatomy": "Tab triggers and active panel",
+        "classification": "single",
+        "defaultAppearance": "glass",
+        "appearances": [
+          {
+            "id": "glass",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "pagination": {
+        "componentName": "Pagination",
+        "baseComponent": "Element Plus Pagination",
+        "anatomy": "Previous and next actions with page numbers",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "segmented": {
+        "componentName": "Segmented",
+        "baseComponent": "Element Plus Segmented",
+        "anatomy": "Option labels and selected segment",
+        "classification": "single",
+        "defaultAppearance": "embossed-raised",
+        "appearances": [
+          {
+            "id": "embossed-raised",
+            "scopes": [
+              "content or navigation surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "重复内容表面使用 Glass 会提高视觉噪音并弱化信息层级。",
+            "Repeated glass surfaces would add visual noise and weaken information hierarchy."
+          ],
+          "flat": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "alert": {
+        "componentName": "Alert",
+        "baseComponent": "Element Plus Alert",
+        "anatomy": "Semantic icon, title and optional close action",
+        "classification": "single",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "alert surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "短反馈浮层使用 Solid 保持稳定可读的边界。",
+            "Short feedback overlays use Solid for a stable readable boundary."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "dialog": {
+        "componentName": "Dialog",
+        "baseComponent": "Element Plus Dialog",
+        "anatomy": "Trigger, overlay, dialog heading and body",
+        "classification": "partial",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "dialog panel"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ],
+        "partialMaterialRegions": [
+          "dialog panel"
+        ]
+      },
+      "drawer": {
+        "componentName": "Drawer",
+        "baseComponent": "Element Plus Drawer",
+        "anatomy": "Trigger, side surface, form and actions",
+        "classification": "partial",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "drawer panel"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ],
+        "partialMaterialRegions": [
+          "drawer panel"
+        ]
+      },
+      "loading": {
+        "componentName": "Loading",
+        "baseComponent": "Element Plus Loading",
+        "anatomy": "Content region, mask and spinner",
+        "classification": "single",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "loading mask"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "短反馈浮层使用 Solid 保持稳定可读的边界。",
+            "Short feedback overlays use Solid for a stable readable boundary."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "message": {
+        "componentName": "Message",
+        "baseComponent": "Element Plus Message",
+        "anatomy": "Semantic icon, status text and dismissal",
+        "classification": "single",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "message surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "短反馈浮层使用 Solid 保持稳定可读的边界。",
+            "Short feedback overlays use Solid for a stable readable boundary."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "message-box": {
+        "componentName": "Message Box",
+        "baseComponent": "Element Plus Message Box",
+        "anatomy": "Title, message and cancel or confirm action",
+        "classification": "partial",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "message box panel"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ],
+        "partialMaterialRegions": [
+          "message box panel"
+        ]
+      },
+      "notification": {
+        "componentName": "Notification",
+        "baseComponent": "Element Plus Notification",
+        "anatomy": "Title, description and close action",
+        "classification": "single",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "notification surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "短反馈浮层使用 Solid 保持稳定可读的边界。",
+            "Short feedback overlays use Solid for a stable readable boundary."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "popconfirm": {
+        "componentName": "Popconfirm",
+        "baseComponent": "Element Plus Popconfirm",
+        "anatomy": "Trigger, popper and decision actions",
+        "classification": "single",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "confirmation popper"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "短反馈浮层使用 Solid 保持稳定可读的边界。",
+            "Short feedback overlays use Solid for a stable readable boundary."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "popover": {
+        "componentName": "Popover",
+        "baseComponent": "Element Plus Popover",
+        "anatomy": "Trigger, short title and content",
+        "classification": "single",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "popover surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "短反馈浮层使用 Solid 保持稳定可读的边界。",
+            "Short feedback overlays use Solid for a stable readable boundary."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "tooltip": {
+        "componentName": "Tooltip",
+        "baseComponent": "Element Plus Tooltip",
+        "anatomy": "Trigger, tooltip text and placement arrow",
+        "classification": "single",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "tooltip surface"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "短反馈浮层使用 Solid 保持稳定可读的边界。",
+            "Short feedback overlays use Solid for a stable readable boundary."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ]
+      },
+      "tour": {
+        "componentName": "Tour",
+        "baseComponent": "Element Plus Tour",
+        "anatomy": "Trigger and step card",
+        "classification": "partial",
+        "defaultAppearance": "flat",
+        "appearances": [
+          {
+            "id": "flat",
+            "scopes": [
+              "tour step panel"
+            ],
+            "styleMaterials": [],
+            "evidence": [],
+            "implementationStatus": "pending",
+            "validationStatus": "pending"
+          }
+        ],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "embossed-recessed": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ],
+          "glass": [
+            "当前区域策略及适配范围未提供此配方。",
+            "The region policy and adapter scope do not provide this recipe."
+          ]
+        },
+        "decisionReason": [
+          "适用区域由当前主题策略推导，配方和浏览器结果待核对。",
+          "The theme policy supplies the candidate; recipe and browser validation are pending."
+        ],
+        "partialMaterialRegions": [
+          "tour step panel"
+        ]
+      },
+      "config-provider": {
+        "componentName": "Config Provider",
+        "baseComponent": "Element Plus Config Provider",
+        "anatomy": "Inherited configuration with a compact action",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      },
+      "watermark": {
+        "componentName": "Watermark",
+        "baseComponent": "Element Plus Watermark",
+        "anatomy": "Repeated text layer and content region",
+        "classification": "not-applicable",
+        "defaultAppearance": null,
+        "appearances": [],
+        "unsupportedAppearances": {
+          "embossed-raised": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "embossed-recessed": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "glass": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ],
+          "flat": [
+            "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+            "The host owns the surface. This text, layout or behavior has no independent material surface."
+          ]
+        },
+        "decisionReason": [
+          "功能、文本或布局由上层承载。组件没有需独立分配材质的表面。",
+          "The host owns the surface. This text, layout or behavior has no independent material surface."
+        ]
+      }
+    }
+  }
+}

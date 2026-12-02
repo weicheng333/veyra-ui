@@ -1,0 +1,20 @@
+/* Shared Capability CSS: interaction-motion.lighting.lumen-rim */
+[data-veyra-lumen-rim] {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.veyra-lumen-rim-canvas {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyra-lumen-rim-canvas {
+    opacity: 0;
+  }
+}

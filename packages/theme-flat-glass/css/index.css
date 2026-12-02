@@ -193,12 +193,12 @@
    that subtree, letting two palettes coexist on one page. Keep this exact order. */
 /* `:root` provides the default composition for anything that reads the variable
    without being a material element (e.g. the Element Plus adapter), and
-   `[data-palette]` re-declares it inside a palette scope so those consumers
+   `.veyra-flat-glass` re-declares it inside a palette scope so those consumers
    follow the scoped palette too. */
 :root,
-[data-palette],
+html[data-veyra-theme="flat-glass"],
+.veyra-flat-glass ,
 .fg-glass,
-.fg-button,
 .fg-card,
 .fg-list-item,
 .fg-panel {
@@ -230,7 +230,6 @@
 }
 
 .fg-glass::before,
-.fg-button::before,
 .fg-card::before,
 .fg-list-item::before,
 .fg-panel::before {
@@ -254,16 +253,6 @@
 .fg-glass--panel { --fg-instance-radius: var(--fg-radius-panel); }
 .fg-glass--pill { --fg-instance-radius: var(--fg-radius-pill); }
 
-.fg-button--v5 {
-  min-height: 72px;
-  padding: 0 17px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 12px;
-  font: inherit;
-  cursor: pointer;
-}
 .fg-list-item--v1 { display: flex; align-items: center; gap: var(--uds-space-3); padding: var(--uds-space-4); }
 .fg-card--v1 { padding: var(--uds-space-4); }
 .fg-panel--v1 { padding: var(--uds-space-6); }
@@ -296,12 +285,6 @@
   --fg-control-gap: var(--uds-control-gap-comfortable);
   --fg-control-font-size: 14px;
 }
-.fg-button--v5 {
-  min-height: var(--fg-control-height, var(--uds-control-height-comfortable));
-  padding: 0 var(--fg-control-padding-x, var(--uds-control-padding-x-comfortable));
-  gap: var(--fg-control-gap, var(--uds-control-gap-comfortable));
-  font-size: var(--fg-control-font-size, 14px);
-}
 .fg-list-item--v1 {
   min-height: var(--fg-control-height, var(--uds-control-height-compact));
   padding: var(--uds-space-4) var(--fg-control-padding-x, var(--uds-space-4));
@@ -313,7 +296,11 @@
 /* Single-class convenience recipes: one class per component, material included.
    The material classes above stay available for fully custom compositions. */
 .fg-button {
-  --fg-instance-radius: var(--fg-radius-pill);
+  box-sizing: border-box;
+  border: 1px solid var(--fg-border-strong);
+  border-radius: var(--fg-radius-compact);
+  background: var(--fg-surface-base);
+  color: var(--fg-text-primary);
   display: inline-flex;
   align-items: center;
   justify-content: flex-start;
@@ -374,94 +361,9 @@
   color: var(--fg-device-icon-color, #c5c5ca);
 }
 
-/* Optional hover laser sheen. Add `.fg-laser` to ANY material element
-   (`.fg-glass` / `.fg-button` / `.fg-card` / `.fg-list-item` / `.fg-panel`)
-   to opt in; a narrow white band sweeps across it once on hover. */
-.fg-laser::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 45%;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.10),
-    rgba(255, 255, 255, 0.68),
-    rgba(255, 255, 255, 0.10),
-    transparent
-  );
-  transform: translateX(-180%) skewX(-18deg);
-  opacity: 0;
-}
-.fg-laser:hover::after,
-.fg-laser:focus-visible::after {
-  animation: fg-laser-sweep 0.55s ease-out;
-}
-@keyframes fg-laser-sweep {
-  0% { opacity: 0; transform: translateX(-180%) skewX(-18deg); }
-  18% { opacity: 0.95; }
-  82% { opacity: 0.95; }
-  100% { opacity: 0; transform: translateX(380%) skewX(-18deg); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fg-laser:hover::after,
-  .fg-laser:focus-visible::after { animation: none; }
-}
-
-/* Optional laser scan: a thin amber line that sweeps down the surface on a loop
-   (same language as the landing-page card scan). Add `.fg-scan` to any material
-   element; it auto-plays, so it is NOT the hover-only white `.fg-laser` sheen.
-   `.fg-laser` and `.fg-scan` both use ::after and are mutually exclusive. */
-.fg-scan::after {
-  content: "";
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  top: 0;
-  height: 1px;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(90deg, transparent, var(--fg-scan-line, rgba(233, 167, 124, 0.7)), transparent);
-  box-shadow: 0 0 6px var(--fg-scan-glow, rgba(233, 167, 124, 0.5));
-  opacity: 0;
-  animation: fg-scan-sweep 3.4s ease-in-out infinite;
-}
-@keyframes fg-scan-sweep {
-  0% { top: 0; opacity: 0; }
-  12% { opacity: 0.9; }
-  72% { opacity: 0.55; }
-  88% { top: 100%; opacity: 0; }
-  100% { top: 100%; opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fg-scan::after { animation: none; opacity: 0; }
-}
-
-/* Horizontal variant: a vertical line sweeps left -> right across the surface. */
-.fg-scan--horizontal::after {
-  top: 6%;
-  bottom: 6%;
-  left: 0;
-  right: auto;
-  width: 1px;
-  height: auto;
-  background: linear-gradient(180deg, transparent, var(--fg-scan-line, rgba(233, 167, 124, 0.7)), transparent);
-  animation: fg-scan-horizontal 3.4s ease-in-out infinite;
-}
-@keyframes fg-scan-horizontal {
-  0% { left: 0; opacity: 0; }
-  12% { opacity: 0.9; }
-  72% { opacity: 0.55; }
-  88% { left: 100%; opacity: 0; }
-  100% { left: 100%; opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fg-scan--horizontal::after { animation: none; opacity: 0; }
-}
+/* Note: Laser Scan and Surface Shine effects are provided via @veyra-ui/effects
+   (and @veyra-ui/theme-flat-glass/capabilities) rather than legacy theme CSS classes.
+   Palette tokens --fg-scan-line and --fg-scan-glow remain defined above for theme presets. */
 
 /* ── Flat Surface ────────────────────────────────────────────────
    The quiet, page-level surface layer of the Flat Glass family. It keeps the
@@ -547,19 +449,6 @@
   border-color: rgba(224, 106, 106, 0.65);
   box-shadow: inset 0 0 0 1px rgba(224, 106, 106, 0.35), var(--fg-shadow-v5);
 }
-.fg-state-empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: var(--uds-space-2);
-  min-height: 112px;
-  padding: var(--uds-space-5);
-  color: var(--fg-text-muted, #85858e);
-  text-align: center;
-}
-.fg-state-empty strong { color: var(--fg-text-primary, #e7e7e9); font-size: 14px; }
-.fg-state-empty small { font-size: 12px; }
 .fg-state-error-text { color: #f0a0a0; font-size: 12px; }
 .fg-skeleton-line {
   display: block;
@@ -1102,7 +991,6 @@ html.fg-canvas { background-image: none; }
    buttons alone. All four stay inside the existing material tiers:
 
    - .fg-input         C-inset — a groove, because an input receives content
-   - .fg-tag           C-flat  — a label, no elevation, no shadow
    - .fg-divider       none    — a line, the quietest separator available
    - .fg-button--quiet D3      — an action sitting ON a material (card, panel,
                                  toolbar) without adding a second raised layer.
@@ -1137,25 +1025,6 @@ html.fg-canvas { background-image: none; }
 }
 .fg-input:disabled { opacity: 0.45; cursor: not-allowed; }
 
-.fg-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--fg-space-1, 4px);
-  height: 22px;
-  padding: 0 var(--fg-space-2, 8px);
-  border: 1px solid var(--fg-divider);
-  border-radius: var(--fg-radius-pill);
-  background: var(--fg-fill-light);
-  color: var(--fg-text-secondary);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-.fg-tag--accent {
-  border-color: transparent;
-  background: var(--fg-accent-soft);
-  color: var(--fg-accent-light-5);
-}
 
 .fg-divider {
   height: 1px;
@@ -1206,7 +1075,6 @@ html.fg-canvas { background-image: none; }
 }
 @media (max-width: 560px) {
   .fg-list-item--v1 { flex-wrap: wrap; }
-  .fg-button--v5 { max-width: 100%; }
   .fg-sidebar { width: 100%; }
   .fg-segmented { max-width: 100%; overflow-x: auto; }
 }
@@ -1214,83 +1082,15 @@ html.fg-canvas { background-image: none; }
   .fg-skeleton-line { animation: none; }
 }
 
-/* Data display: quiet surfaces and semantic accent. */
-.fg-collapse {
-  color: var(--fg-text-primary);
-  border-block: 1px solid var(--fg-divider);
-}
-.fg-collapse details + details { border-top: 1px solid var(--fg-divider); }
-.fg-collapse summary { cursor: pointer; padding: 12px; }
-.fg-collapse summary:hover { background: var(--fg-surface-tint-start); }
-.fg-collapse details > div { padding: 0 12px 12px; color: var(--fg-text-regular); }
 
-.fg-descriptions { margin: 0; }
-.fg-descriptions > div { display: flex; flex-wrap: wrap; gap: 8px 16px; padding: 10px 12px; }
-.fg-descriptions > div + div { border-top: 1px solid var(--fg-divider); }
-.fg-descriptions dt { color: var(--fg-text-secondary); }
-.fg-descriptions dd { margin: 0; color: var(--fg-text-primary); }
 
-.fg-progress {
-  width: 100%;
-  height: 8px;
-  border: 0;
-  border-radius: var(--fg-radius-pill);
-  background: var(--fg-surface-base);
-  color: var(--fg-accent-primary);
-  accent-color: var(--fg-accent-primary);
-  appearance: none;
-}
-.fg-progress::-webkit-progress-bar { background: var(--fg-surface-base); border-radius: inherit; }
-.fg-progress::-webkit-progress-value { background: var(--fg-accent-primary); border-radius: inherit; }
-.fg-progress::-moz-progress-bar { background: var(--fg-accent-primary); border-radius: inherit; }
 
-.fg-timeline { list-style: none; margin: 0; padding-inline-start: 7px; }
-.fg-timeline > li {
-  position: relative;
-  border-inline-start: 1px solid var(--fg-border-strong);
-  padding: 0 0 14px 16px;
-  color: var(--fg-text-regular);
-}
-.fg-timeline > li:last-child { border-color: transparent; padding-bottom: 0; }
-.fg-timeline > li::before {
-  content: '';
-  position: absolute;
-  inset-block-start: 5px;
-  inset-inline-start: -5px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: var(--fg-accent-primary);
-}
 
-.fg-badge {
-  display: inline-grid;
-  place-items: center;
-  box-sizing: border-box;
-  border-radius: var(--fg-radius-pill);
-}
-.fg-badge {
-  min-width: 1.5em;
-  padding-inline: 0.35em;
-  background: var(--fg-accent-soft);
-  color: var(--fg-text-primary);
-  font-size: 0.75em;
-  font-weight: 600;
-}
 
-/* Flat button variants retain the native button sizing and interaction API. */
-.fg-button:is(.fg-button--flat, .fg-button--primary) {
-  --fg-instance-radius: var(--fg-radius-compact);
-  min-height: var(--fg-control-height, var(--uds-control-height-compact));
-  background: var(--fg-surface-tint-start);
-  border-color: var(--fg-border-strong);
-  box-shadow: none;
-  color: var(--fg-text-primary);
-}
-.fg-button:is(.fg-button--flat, .fg-button--primary)::before { display: none; }
-.fg-button.fg-button--flat:hover:not(:disabled, [aria-disabled="true"]) {
+.fg-button:hover:not(:disabled, [aria-disabled="true"]) {
   background: var(--fg-fill-light);
   filter: none;
+  box-shadow: none;
 }
 @supports (background: color-mix(in srgb, black, white)) {
   .fg-button.fg-button--primary {
@@ -1303,7 +1103,7 @@ html.fg-canvas { background-image: none; }
     filter: none;
   }
 }
-.fg-button:is(.fg-button--flat, .fg-button--primary):focus-visible {
+.fg-button:focus-visible {
   outline: none;
   box-shadow: var(--fg-focus-glow), 0 0 0 1px var(--fg-focus-light);
 }

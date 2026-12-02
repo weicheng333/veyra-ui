@@ -26,7 +26,7 @@
     "signatureFeatures": [
       "Seven-layer V5 glass with a bright top-left and bottom-right and a dark top-right and bottom-left",
       "Subtle lower-right surface glow and no backdrop blur",
-      "Optional Scan Light, Metallic Highlight and Laser Glow from Style Materials"
+      "Optional Scan Light, Metallic Highlight and Laser Glow from Visual Materials and Interaction & Motion"
     ],
     "surfaceAppearances": {
       "solid": "Solid",
@@ -45,12 +45,11 @@
       "foundations": [
         "colors",
         "typography",
+        "icon",
         "spacing",
+        "sizing",
         "radius",
-        "borders",
-        "effects",
-        "grid",
-        "motion"
+        "borders"
       ],
       "styleMaterials": [
         "surface",

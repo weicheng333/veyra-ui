@@ -1,0 +1,20 @@
+/* Shared Capability CSS: interaction-motion.behavior.edge-snap-drag */
+[data-veyra-drag-snap] {
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform: translate3d(var(--veyra-drag-x, 0px), var(--veyra-drag-y, 0px), 0);
+  transition: var(--veyra-drag-transition, none);
+  will-change: transform;
+}
+
+[data-veyra-drag-snap="dragging"] {
+  cursor: grabbing;
+  z-index: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-drag-snap] {
+    transition: none;
+  }
+}

@@ -1,0 +1,28 @@
+/* Rubber Segment; legacy goo-indicator selectors remain for consumers. */
+[data-veyra-goo-host] { position: relative; isolation: isolate; }
+[data-veyra-goo-host] > :not([data-veyra-goo]) { position: relative; z-index: 1; }
+
+[data-veyra-goo] {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.veyra-goo__outline {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  filter:
+    drop-shadow(0 0 0.65px var(--veyra-goo-border, rgb(255 255 255 / 35%)))
+    drop-shadow(0 2px 3px rgb(0 0 0 / 25%));
+}
+.veyra-goo__outline .veyra-goo__surface {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background-color: color-mix(in srgb, var(--veyra-goo-color, #f89155) 46%, transparent);
+  box-shadow: inset 0 0 0 100vmax color-mix(in srgb, var(--veyra-goo-color, #f89155) 25%, transparent);
+}
+.veyra-goo__outline .veyra-goo__surface::before { content: none; }

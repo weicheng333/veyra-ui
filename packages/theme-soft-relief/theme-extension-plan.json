@@ -1,0 +1,151 @@
+{
+  "$schema": "../core/schemas/theme-extension.schema.json",
+  "schemaVersion": "2.0.0",
+  "themeId": "soft-relief",
+  "designLanguageAnalysis": {
+    "colorLanguage": "Dual peer palettes: warm stone-porcelain light mode (#e3e0db canvas, #3a3531 ink, warm amber 255 158 18 rim glow) and deep obsidian-indigo dark mode (#0c0d11 canvas, #eef0f7 ink, cool indigo 108 120 255 rim glow).",
+    "typographyLanguage": "Fredoka rounded brand display paired with Inter Tight / PingFang SC UI typography and system monospace; tight headline tracking (-0.01em) and crisp tabular numbers for telemetry/prices.",
+    "visualMaterialLanguage": "Four-role tactile material system: Soft/Raised Embossed (.mg-soft-raised) for interactive triggers and cards, Recessed Well (.mg-recessed) for inputs and switch tracks, Frosted Glass (.mg-frosted, 18px blur) for sticky chrome, and Solid Panel (.mg-panel) for dense dialogs and menus.",
+    "lightingAndSpatialHierarchy": "Physical contour rim lighting anchored to surface edges with top specular white lip in light mode and crisp translucent edge highlights in dark mode.",
+    "interactionBehavior": "Tactile pressed-in relief feedback (0.985 scale), pointer-following contour rim highlights, and clean focus-visible glow outlines.",
+    "motionLaws": "Second-order damped spring (stiffness 320, damping 26) and tactile cubic-bezier(0.3, 0.7, 0.3, 1) transitions; all motion degrades cleanly under prefers-reduced-motion.",
+    "componentDesignLanguage": "Framework-agnostic native CSS reconstruction paired with @veyra-ui/effects shared physics and lighting engines; preserves full semantic bodies across basic, system, and business controls.",
+    "layoutAndPageStyle": "1440px max container with generous outer margins and clear elevation separation between raised cards and recessed input wells.",
+    "scenariosAndConstraints": {
+      "suitableScenarios": [
+        "AI skill & asset marketplaces with light/dark tactile ergonomics",
+        "Design-forward developer portals and interactive command palettes",
+        "Dual-mode SaaS dashboards requiring high readability in both light and dark themes"
+      ],
+      "hardConstraints": [
+        "Never stack nested backdrop-filter Frosted Glass containers; use Solid Panel (.mg-panel) for nested dialogs and menus",
+        "Never merge caret-following edge highlight with pointer-following edge highlight (distinct trigger sources)",
+        "Keep light and dark palettes as peer data-palette scopes with full CSS variable resets",
+        "Preserve >= 4.5:1 text contrast across both warm light and obsidian dark palettes"
+      ]
+    }
+  },
+  "capabilityAdaptationMatrix": [
+    {
+      "componentId": "button",
+      "baseLibrary": "native-css",
+      "supportedAppearances": [
+        "embossed-raised",
+        "flat"
+      ],
+      "supportedCapabilities": [
+        "interaction-motion.lighting.lumen-rim",
+        "interaction-motion.micro.press-ripple"
+      ],
+      "excludedCapabilities": [
+        "interaction-motion.lighting.scan-light"
+      ],
+      "rationale": "Sculpted Margin buttons combine physical contour lumen-rim with subtle tactile compression."
+    },
+    {
+      "componentId": "theme-switcher",
+      "baseLibrary": "native-css",
+      "supportedAppearances": [
+        "embossed-recessed",
+        "embossed-raised"
+      ],
+      "supportedCapabilities": [
+        "interaction-motion.physics.spring"
+      ],
+      "excludedCapabilities": [
+        "interaction-motion.lighting.pointer-glow"
+      ],
+      "rationale": "Theme Switcher pairs recessed track with spring-driven raised thumb."
+    }
+  ],
+  "derivedCandidates": [
+    {
+      "assetId": "components.basic.button",
+      "name": "按钮 (Button)",
+      "category": "components",
+      "subcategory": "基础",
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "reusedPrimitives": [
+        "button",
+        "mg-soft-raised"
+      ],
+      "sharedCapabilities": [
+        "interaction-motion.lighting.lumen-rim",
+        "interaction-motion.micro.press-ripple"
+      ],
+      "materials": [
+        "embossed-raised",
+        "flat"
+      ],
+      "api": {
+        "props": [
+          "variant",
+          "disabled"
+        ],
+        "events": [
+          "click"
+        ],
+        "slots": [
+          "default"
+        ]
+      },
+      "justification": "Stage 1 reconstructed Margin button with default/primary luminous rim and @veyra-ui/effects bindings.",
+      "status": "implemented"
+    },
+    {
+      "assetId": "components.system.theme-switcher",
+      "name": "主题切换器 (Theme Switcher)",
+      "category": "components",
+      "subcategory": "系统功能",
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "reusedPrimitives": [
+        "mg-switch",
+        "mg-recessed",
+        "mg-soft-raised"
+      ],
+      "sharedCapabilities": [
+        "interaction-motion.physics.spring"
+      ],
+      "materials": [
+        "embossed-recessed",
+        "embossed-raised"
+      ],
+      "api": {
+        "props": [
+          "palette"
+        ],
+        "events": [
+          "update:palette"
+        ],
+        "slots": []
+      },
+      "justification": "Stage 1 live light/dark porcelain-to-obsidian switcher; Stage 2 will add dot-morph & knob-stretch.",
+      "status": "implemented"
+    }
+  ],
+  "compositionRules": [
+    {
+      "id": "mg-no-nested-frosted",
+      "scope": "nesting",
+      "severity": "warning",
+      "condition": "A Frosted Glass (.mg-frosted) shell nests another backdrop-filter Frosted Glass container.",
+      "guidance": "Use Solid Panel (.mg-panel) for menus, dialogs, and dense nested content."
+    },
+    {
+      "id": "mg-no-recessed-button",
+      "scope": "nesting",
+      "severity": "warning",
+      "condition": "A primary action button uses Recessed Well (.mg-recessed) instead of Soft/Raised Embossed (.mg-soft-raised).",
+      "guidance": "Reserve recessed wells for inputs, segmented tracks, and switch housings."
+    },
+    {
+      "id": "mg-reduced-motion-safe",
+      "scope": "accessibility",
+      "severity": "error",
+      "condition": "Motion disablement hides focus-visible or palette switch state.",
+      "guidance": "Preserve 2px physical rim focus-visible outline and instant aria-pressed state under prefers-reduced-motion."
+    }
+  ]
+}

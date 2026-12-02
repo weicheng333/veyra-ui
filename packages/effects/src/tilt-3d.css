@@ -1,0 +1,40 @@
+/* Shared Capability CSS: interaction-motion.spatial.tilt-3d */
+[data-veyra-tilt3d] {
+  position: relative;
+  transform-style: preserve-3d;
+  transform:
+    perspective(var(--veyra-tilt-perspective, 900px))
+    rotateX(var(--veyra-tilt-rx, 0deg))
+    rotateY(var(--veyra-tilt-ry, 0deg))
+    scale3d(var(--veyra-tilt-scale, 1), var(--veyra-tilt-scale, 1), 1);
+  will-change: transform;
+}
+
+[data-veyra-tilt3d]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  opacity: var(--veyra-tilt-glare-opacity, 0);
+  background: radial-gradient(
+    circle at var(--veyra-tilt-glare-x, 50%) var(--veyra-tilt-glare-y, 50%),
+    rgba(255, 255, 255, 0.52) 0%,
+    transparent 64%
+  );
+  transition: opacity 180ms ease-out;
+}
+
+[data-veyra-tilt3d] [data-veyra-depth] {
+  transform: translateZ(var(--veyra-tilt-depth, 24px));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-veyra-tilt3d] {
+    transform: none !important;
+  }
+  [data-veyra-tilt3d]::after {
+    opacity: 0 !important;
+  }
+}

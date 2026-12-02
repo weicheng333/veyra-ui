@@ -2,22 +2,44 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://veyra.dev/schemas/taxonomy.schema.json",
   "title": "Veyra UI Authoritative Taxonomy Dictionary",
-  "description": "Single source of truth for the 6 top-level categories and 63 initial subcategories aligned verbatim with ui-theme-classification.",
+  "description": "Five theme sections; Components has ten ordered groups.",
   "type": "object",
-  "required": ["schemaVersion", "authority", "topLevelCount", "initialSubcategoryCount", "categories"],
+  "required": [
+    "schemaVersion",
+    "authority",
+    "topLevelCount",
+    "initialSubcategoryCount",
+    "categories",
+    "componentCatalogVersion"
+  ],
   "properties": {
-    "$schema": { "type": "string" },
-    "schemaVersion": { "const": "1.0.0" },
-    "authority": { "const": "ui-theme-classification" },
-    "topLevelCount": { "const": 6 },
-    "initialSubcategoryCount": { "const": 63 },
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "authority": {
+      "const": "veyra-ui"
+    },
+    "topLevelCount": {
+      "const": 5
+    },
+    "initialSubcategoryCount": {
+      "const": 47
+    },
     "categories": {
       "type": "array",
-      "minItems": 6,
-      "maxItems": 6,
+      "minItems": 5,
+      "maxItems": 5,
       "items": {
         "type": "object",
-        "required": ["id", "name", "responsibility", "subcategories"],
+        "required": [
+          "id",
+          "name",
+          "responsibility",
+          "subcategories"
+        ],
         "properties": {
           "id": {
             "enum": [
@@ -25,29 +47,86 @@
               "materials",
               "interaction-motion",
               "components",
-              "layouts-blocks",
               "page-templates"
             ]
           },
-          "name": { "$ref": "#/$defs/bilingual" },
-          "responsibility": { "$ref": "#/$defs/bilingual" },
+          "name": {
+            "$ref": "#/$defs/bilingual"
+          },
+          "responsibility": {
+            "$ref": "#/$defs/bilingual"
+          },
           "subcategories": {
             "type": "array",
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["id", "name", "origin"],
+              "required": [
+                "id",
+                "name",
+                "origin"
+              ],
               "properties": {
-                "id": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
-                "name": { "$ref": "#/$defs/bilingual" },
-                "description": { "$ref": "#/$defs/bilingual" },
-                "origin": { "enum": ["initial", "extended"] },
-                "extensionRationale": { "type": "string", "minLength": 1 }
+                "id": {
+                  "type": "string",
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                },
+                "name": {
+                  "$ref": "#/$defs/bilingual"
+                },
+                "description": {
+                  "$ref": "#/$defs/bilingual"
+                },
+                "origin": {
+                  "enum": [
+                    "initial",
+                    "extended"
+                  ]
+                },
+                "extensionRationale": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "entries": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "name"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "$ref": "#/$defs/bilingual"
+                      },
+                      "docsPath": {
+                        "type": "string"
+                      },
+                      "themePreview": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
               },
               "allOf": [
                 {
-                  "if": { "properties": { "origin": { "const": "extended" } } },
-                  "then": { "required": ["extensionRationale"] }
+                  "if": {
+                    "properties": {
+                      "origin": {
+                        "const": "extended"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "extensionRationale"
+                    ]
+                  }
                 }
               ],
               "additionalProperties": false
@@ -56,16 +135,29 @@
         },
         "additionalProperties": false
       }
+    },
+    "componentCatalogVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
     }
   },
   "additionalProperties": false,
   "$defs": {
     "bilingual": {
       "type": "object",
-      "required": ["zh", "en"],
+      "required": [
+        "zh",
+        "en"
+      ],
       "properties": {
-        "zh": { "type": "string", "minLength": 1 },
-        "en": { "type": "string", "minLength": 1 }
+        "zh": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "additionalProperties": false
     }

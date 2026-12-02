@@ -1,0 +1,2822 @@
+{
+  "$schema": "../core/schemas/theme-manifest.schema.json",
+  "schemaVersion": "2.0.0",
+  "taxonomyAuthority": "veyra-ui",
+  "taxonomyVersion": "2.3",
+  "themeId": "soft-relief",
+  "themeName": {
+    "zh": "柔感浮雕（Soft Relief）",
+    "en": "Soft Relief"
+  },
+  "categories": [
+    "foundations",
+    "materials",
+    "interaction-motion",
+    "components",
+    "page-templates"
+  ],
+  "assets": [
+    {
+      "id": "foundations.color",
+      "anchorId": "foundations-color-palette",
+      "name": {
+        "zh": "色彩体系",
+        "en": "Color Palette"
+      },
+      "category": "foundations",
+      "subcategoryId": "color",
+      "subcategory": {
+        "zh": "色彩",
+        "en": "Color"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "浅色瓷感画布、深色半透明表面、琥珀/靛蓝物理轮廓光色及 WCAG AA 对比度语义映射",
+        "en": "Porcelain light canvas, dark translucent surfaces, amber/indigo rim light colors, and WCAG AA semantic contrast."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/palettes/light.css",
+        "packages/theme-soft-relief/css/palettes/dark.css"
+      ]
+    },
+    {
+      "id": "foundations.typography",
+      "anchorId": "foundations-typography",
+      "name": {
+        "zh": "字体与排版尺度",
+        "en": "Typography Scale"
+      },
+      "category": "foundations",
+      "subcategoryId": "typography",
+      "subcategory": {
+        "zh": "字体",
+        "en": "Typography"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "Fredoka 圆润品牌字体与 Inter Tight UI 字体栈，结合 8 级字阶呈现清晰信息层次",
+        "en": "Fredoka rounded brand face and Inter Tight UI font stack paired with an 8-role type hierarchy."
+      },
+      "implementationRefs": [
+        "packages/core/css/index.css",
+        "packages/theme-soft-relief/css/source/base.css",
+        "packages/theme-soft-relief/css/source/lumen.css"
+      ]
+    },
+    {
+      "id": "foundations.icons",
+      "anchorId": "foundations-icons",
+      "name": {
+        "zh": "图标语义与尺寸",
+        "en": "Iconography"
+      },
+      "category": "foundations",
+      "subcategoryId": "icon",
+      "subcategory": {
+        "zh": "图标",
+        "en": "Iconography"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "统一复用 Element Plus 线性图标，按操作与状态语义划分 16px / 20px / 24px 尺寸并继承文字颜色",
+        "en": "Unified Element Plus icons grouped by action and status semantics at 16px, 20px, and 24px inheriting currentColor."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/base.css"
+      ]
+    },
+    {
+      "id": "foundations.spacing",
+      "anchorId": "foundations-spacing",
+      "name": {
+        "zh": "间距标尺",
+        "en": "Spacing Scale"
+      },
+      "category": "foundations",
+      "subcategoryId": "spacing",
+      "subcategory": {
+        "zh": "间距",
+        "en": "Spacing"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "基于 4px 倍率基准的 8 档间距标尺（4px–48px），规范控件内距、组件间隙与容器节奏",
+        "en": "Eight-step spacing rhythm from 4px to 48px governing control padding, gaps, and surface breathing room."
+      },
+      "implementationRefs": [
+        "packages/core/css/index.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ]
+    },
+    {
+      "id": "foundations.sizing",
+      "anchorId": "foundations-sizing",
+      "name": {
+        "zh": "控件与字段尺寸",
+        "en": "Control & Field Sizing"
+      },
+      "category": "foundations",
+      "subcategoryId": "sizing",
+      "subcategory": {
+        "zh": "尺寸",
+        "en": "Sizing"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "紧凑、标准、宽松三档交互高度基准，对齐原生微浮雕控件（.filter / .icon-button / .button）与 Element Plus 适配器",
+        "en": "Compact, standard, and comfortable density tiers comparing native Soft Relief controls and Element Plus sizing."
+      },
+      "implementationRefs": [
+        "packages/core/css/index.css",
+        "packages/theme-soft-relief/css/source/base.css",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "foundations.border",
+      "anchorId": "foundations-border",
+      "name": {
+        "zh": "边框与焦点轮廓",
+        "en": "Borders & Focus Outline"
+      },
+      "category": "foundations",
+      "subcategoryId": "border",
+      "subcategory": {
+        "zh": "边框",
+        "en": "Borders"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "1px 细分隔线（--line）、控件强边界（--strong-line）与 2px 高亮键盘焦点环（--lk-edge）",
+        "en": "1px hairline dividers (--line), control borders (--strong-line), and 2px focus rim (--lk-edge)."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ]
+    },
+    {
+      "id": "materials.soft-raised",
+      "anchorId": "materials-soft-raised",
+      "name": {
+        "zh": "瓷感／半透明凸起表面",
+        "en": "Soft / Raised Embossed Surface"
+      },
+      "category": "materials",
+      "subcategoryId": "embossed",
+      "subcategory": {
+        "zh": "浮雕",
+        "en": "Embossed"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "共享控件凸起表面：深色半透明、浅色瓷感，soft/raised 为同一表面状态变体",
+        "en": "Source-faithful Soft Relief Soft / Raised Embossed Surface."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ]
+    },
+    {
+      "id": "materials.recessed",
+      "anchorId": "materials-recessed",
+      "name": {
+        "zh": "内凹凹槽表面",
+        "en": "Recessed Well Surface"
+      },
+      "category": "materials",
+      "subcategoryId": "embossed",
+      "subcategory": {
+        "zh": "浮雕",
+        "en": "Embossed"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "跨输入框及内容容器使用的内凹表面（--lk-well）",
+        "en": "Source-faithful Soft Relief Recessed Well Surface."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ]
+    },
+    {
+      "id": "materials.frosted",
+      "anchorId": "materials-frosted",
+      "name": {
+        "zh": "磨砂玻璃表面",
+        "en": "Frosted Glass Surface"
+      },
+      "category": "materials",
+      "subcategoryId": "glass",
+      "subcategory": {
+        "zh": "玻璃",
+        "en": "Glass"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "半透明背景及 backdrop-filter 形成真正磨砂玻璃表面",
+        "en": "Source-faithful Soft Relief Frosted Glass Surface."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ]
+    },
+    {
+      "id": "materials.panel",
+      "anchorId": "materials-panel",
+      "name": {
+        "zh": "实色面板表面",
+        "en": "Solid Panel Surface"
+      },
+      "category": "materials",
+      "subcategoryId": "flat",
+      "subcategory": {
+        "zh": "平面",
+        "en": "Flat / Solid"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "深浅色面板基底的独立表面角色",
+        "en": "Source-faithful Soft Relief Solid Panel Surface."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ]
+    },
+    {
+      "id": "interaction-motion.physics.spring",
+      "anchorId": "interaction-motion-spring",
+      "name": {
+        "zh": "二阶阻尼弹簧",
+        "en": "Second-Order Damped Spring"
+      },
+      "category": "interaction-motion",
+      "subcategoryId": "physics-motion",
+      "subcategory": {
+        "zh": "物理动效",
+        "en": "Physics Motion"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.physics.spring",
+      "purpose": {
+        "zh": "可独立描述且被多个驱动复用的二阶阻尼弹簧求解",
+        "en": "Source-faithful Soft Relief Second-Order Damped Spring."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/dist/capabilities.mjs",
+        "packages/theme-soft-relief/src/lumen-engine.mjs"
+      ]
+    },
+    {
+      "id": "interaction-motion.behavior.pointer-track",
+      "anchorId": "interaction-motion-pointer-tracking",
+      "name": {
+        "zh": "指针局部坐标跟踪",
+        "en": "Pointer Coordinate Tracking"
+      },
+      "category": "interaction-motion",
+      "subcategoryId": "interaction-behavior",
+      "subcategory": {
+        "zh": "指针与拖拽手势",
+        "en": "Pointer & Drag Gestures"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.behavior.pointer-track",
+      "purpose": {
+        "zh": "跨多个驱动复用的指针/焦点状态监听及局部坐标映射",
+        "en": "Source-faithful Soft Relief Pointer Coordinate Tracking."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/dist/capabilities.mjs",
+        "packages/theme-soft-relief/src/lumen-engine.mjs"
+      ]
+    },
+    {
+      "id": "interaction-motion.lighting.lumen-rim",
+      "anchorId": "interaction-motion-lumen-rim",
+      "name": {
+        "zh": "交互轮廓流光",
+        "en": "Physical Contour Lumen Rim"
+      },
+      "category": "interaction-motion",
+      "subcategoryId": "lighting-effects",
+      "subcategory": {
+        "zh": "光影特效",
+        "en": "Lighting Effects"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.lighting.lumen-rim",
+      "purpose": {
+        "zh": "基于圆角矩形周长曲线与 4 层离屏高斯光晕的交互轮廓流光，随指针丝滑绕过圆角并带内腔漫射洗光与点击闪光脉冲",
+        "en": "Canvas 4-layer offscreen Gaussian halo and rounded-perimeter physical contour rim flow."
+      },
+      "implementationRefs": [
+        "packages/effects/src/lumen-rim.mjs",
+        "packages/theme-soft-relief/dist/capabilities.mjs"
+      ]
+    },
+    {
+      "id": "interaction-motion.micro.press-ripple",
+      "anchorId": "interaction-motion-press-feedback",
+      "name": {
+        "zh": "按压缩放反馈",
+        "en": "Tactile Press & Rebound Feedback"
+      },
+      "category": "interaction-motion",
+      "subcategoryId": "micro-interaction",
+      "subcategory": {
+        "zh": "微交互动效",
+        "en": "Micro-interaction"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "capabilityId": "interaction-motion.micro.press-ripple",
+      "purpose": {
+        "zh": "控件按压时位移缩放提供短时反馈",
+        "en": "Source-faithful Soft Relief Tactile Press & Rebound Feedback."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/dist/capabilities.mjs",
+        "packages/theme-soft-relief/src/lumen-engine.mjs"
+      ]
+    },
+    {
+      "id": "interaction-motion.basic.marquee",
+      "anchorId": "motion-marquee",
+      "name": {
+        "zh": "双向连续跑马灯",
+        "en": "Bidirectional Continuous Marquee"
+      },
+      "category": "interaction-motion",
+      "subcategoryId": "basic-motion",
+      "subcategory": {
+        "zh": "基础动效",
+        "en": "Basic Motion"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "purpose": {
+        "zh": "复制轨道内容并按时间匀速循环平移；两行反向",
+        "en": "Source-faithful Soft Relief Bidirectional Continuous Marquee."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/dist/capabilities.mjs",
+        "packages/effects/src/marquee.mjs"
+      ],
+      "capabilityId": "interaction-motion.basic.marquee"
+    },
+    {
+      "id": "interaction-motion.behavior.shelf-scroll",
+      "anchorId": "motion-shelf-scroll",
+      "name": {
+        "zh": "横向吸附步进滚动",
+        "en": "Horizontal Snap-Step Scroll"
+      },
+      "category": "interaction-motion",
+      "subcategoryId": "interaction-behavior",
+      "subcategory": {
+        "zh": "指针与拖拽手势",
+        "en": "Pointer & Drag Gestures"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "shared",
+      "purpose": {
+        "zh": "横向轨道支持原生吸附及按钮步进",
+        "en": "Source-faithful Soft Relief Horizontal Snap-Step Scroll."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/dist/capabilities.mjs",
+        "packages/effects/src/shelf-scroll.mjs"
+      ],
+      "capabilityId": "interaction-motion.behavior.shelf-scroll"
+    },
+    {
+      "id": "components.button",
+      "semanticId": "ui.component.button",
+      "anchorId": "components-button",
+      "name": {
+        "zh": "按钮",
+        "en": "Button"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "通用操作按钮和图标按钮",
+        "en": "Source-faithful Soft Relief Button."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "button"
+    },
+    {
+      "id": "components.link",
+      "semanticId": "ui.component.link",
+      "anchorId": "components-link",
+      "name": {
+        "zh": "链接",
+        "en": "Link"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "链接及跳转操作",
+        "en": "Source-faithful Soft Relief Link."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "link"
+    },
+    {
+      "id": "components.input-search",
+      "semanticId": "ui.component.input",
+      "anchorId": "components-input-search",
+      "name": {
+        "zh": "输入框",
+        "en": "Input"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "输入关键词过滤目录，支持插入光标追光",
+        "en": "Source-faithful Soft Relief Input."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "input"
+    },
+    {
+      "id": "components.segmented",
+      "semanticId": "ui.component.segmented",
+      "anchorId": "components-segmented",
+      "name": {
+        "zh": "分段控制器",
+        "en": "Segmented"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "从离散分组、排序或套餐周期中选择",
+        "en": "Soft Relief segmented selection, using Element Plus radio semantics with the original tactile styling and glow."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css",
+        "packages/theme-soft-relief/adapters/element-plus/index.css",
+        "apps/showcase/src/components/examples/soft-relief/BillingSegmented.vue"
+      ],
+      "catalogEntryId": "segmented"
+    },
+    {
+      "id": "components.pagination",
+      "semanticId": "ui.component.pagination",
+      "anchorId": "components-pagination",
+      "name": {
+        "zh": "分页",
+        "en": "Pagination"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "页码窗口、省略号、前后翻页及首尾禁用",
+        "en": "Source-faithful Soft Relief Pagination."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "pagination"
+    },
+    {
+      "id": "components.accordion",
+      "semanticId": "ui.component.collapse",
+      "anchorId": "components-accordion",
+      "name": {
+        "zh": "折叠面板",
+        "en": "Collapse"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "原生 details/summary 折叠内容",
+        "en": "Source-faithful Soft Relief Collapse."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "collapse"
+    },
+    {
+      "id": "components.menu",
+      "semanticId": "ui.component.dropdown",
+      "anchorId": "components-menu",
+      "name": {
+        "zh": "下拉菜单",
+        "en": "Dropdown"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "AI 视频入口菜单，支持展开收起与键盘/外部点击",
+        "en": "Source-faithful Soft Relief Dropdown."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "dropdown"
+    },
+    {
+      "id": "components.breadcrumb",
+      "semanticId": "ui.component.breadcrumb",
+      "anchorId": "components-breadcrumb",
+      "name": {
+        "zh": "面包屑",
+        "en": "Breadcrumb"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "详情页面位置与返回路径",
+        "en": "Source-faithful Soft Relief Breadcrumb."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "breadcrumb"
+    },
+    {
+      "id": "components.tabs",
+      "semanticId": "ui.component.tabs",
+      "anchorId": "components-tabs",
+      "name": {
+        "zh": "标签页",
+        "en": "Tabs"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "登录注册及账号中心视图切换",
+        "en": "Source-faithful Soft Relief Tabs."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "tabs"
+    },
+    {
+      "id": "components.empty",
+      "semanticId": "ui.component.empty",
+      "anchorId": "components-empty",
+      "name": {
+        "zh": "空状态",
+        "en": "Empty"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "无匹配结果时提示并提供重置",
+        "en": "Source-faithful Soft Relief Empty."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "empty"
+    },
+    {
+      "id": "components.toast",
+      "semanticId": "ui.component.message",
+      "anchorId": "components-toast",
+      "name": {
+        "zh": "消息提示",
+        "en": "Message"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "全局短时操作反馈",
+        "en": "Source-faithful Soft Relief Message."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "message"
+    },
+    {
+      "id": "components.dialog",
+      "semanticId": "ui.component.dialog",
+      "anchorId": "components-dialog",
+      "name": {
+        "zh": "对话框",
+        "en": "Dialog"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "通用原生 dialog 壳体及打开关闭焦点管理",
+        "en": "Source-faithful Soft Relief Dialog."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "dialog"
+    },
+    {
+      "id": "components.theme-switch",
+      "semanticId": "ui.component.appearance-mode",
+      "anchorId": "components-theme-switch",
+      "name": {
+        "zh": "外观模式切换器",
+        "en": "Appearance Mode"
+      },
+      "category": "components",
+      "subcategoryId": "theme-essentials",
+      "subcategory": {
+        "zh": "主题必备组件",
+        "en": "Theme Essentials"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "切换深浅色主题的完整功能单元",
+        "en": "Source-faithful Soft Relief Theme Switcher."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "appearance-mode"
+    },
+    {
+      "id": "components.language-switch",
+      "semanticId": "ui.component.language-switcher",
+      "anchorId": "components-language-switch",
+      "name": {
+        "zh": "语言切换器",
+        "en": "Language Switcher"
+      },
+      "category": "components",
+      "subcategoryId": "theme-essentials",
+      "subcategory": {
+        "zh": "主题必备组件",
+        "en": "Theme Essentials"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "中英文 UI 切换",
+        "en": "Source-faithful Soft Relief Language Switcher."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "language-switcher"
+    },
+    {
+      "id": "components.command-palette",
+      "semanticId": "ui.component.command-palette",
+      "anchorId": "components-command-palette",
+      "name": {
+        "zh": "命令搜索面板",
+        "en": "Command Palette"
+      },
+      "category": "components",
+      "subcategoryId": "interaction-patterns",
+      "subcategory": {
+        "zh": "常用交互模式",
+        "en": "Interaction Patterns"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "全局搜索、键盘导航、选择目录条目",
+        "en": "Source-faithful Soft Relief Command Palette."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "command-palette"
+    },
+    {
+      "id": "components.portal-card",
+      "semanticId": "ui.component.portal-card",
+      "anchorId": "components-portal-card",
+      "name": {
+        "zh": "资源展示卡片",
+        "en": "Portal Resource Card"
+      },
+      "category": "components",
+      "subcategoryId": "signature-components",
+      "subcategory": {
+        "zh": "标志性组件",
+        "en": "Signature Components"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "具有技能/视频目录业务语义的资源卡片，含标题、类别、价格及收藏/点赞",
+        "en": "Source-faithful Soft Relief Portal Resource Card."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "other-signature-designs"
+    },
+    {
+      "id": "components.capability-card",
+      "semanticId": "ui.component.capability-card",
+      "anchorId": "components-capability-card",
+      "name": {
+        "zh": "点阵能力卡",
+        "en": "Dot-Matrix Capability Card"
+      },
+      "category": "components",
+      "subcategoryId": "signature-components",
+      "subcategory": {
+        "zh": "标志性组件",
+        "en": "Signature Components"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "学科/模型入口及计数展示",
+        "en": "Source-faithful Soft Relief Dot-Matrix Capability Card."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "other-signature-designs"
+    },
+    {
+      "id": "components.catalog-filter",
+      "semanticId": "ui.component.catalog-filter",
+      "anchorId": "components-catalog-filter",
+      "name": {
+        "zh": "资源筛选器",
+        "en": "Catalog Filter"
+      },
+      "category": "components",
+      "subcategoryId": "interaction-patterns",
+      "subcategory": {
+        "zh": "常用交互模式",
+        "en": "Interaction Patterns"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "多维目录筛选、排序、搜索与收藏联动的独立业务操作",
+        "en": "Source-faithful Soft Relief Catalog Filter."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "directory"
+    },
+    {
+      "id": "components.step-indicator",
+      "semanticId": "ui.component.step-indicator",
+      "anchorId": "components-step-indicator",
+      "name": {
+        "zh": "步骤条",
+        "en": "Steps"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "会员或下载操作步骤进度表达",
+        "en": "Source-faithful Soft Relief Step Indicator."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "steps"
+    },
+    {
+      "id": "components.badge",
+      "semanticId": "ui.component.badge",
+      "anchorId": "components-badge",
+      "name": {
+        "zh": "徽章",
+        "en": "Badge"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "独立可识别的数量徽标与价格/免费标签的通用信息表达",
+        "en": "Source-faithful Soft Relief Badge."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/lumen.css",
+        "packages/theme-soft-relief/css/source/base.css"
+      ],
+      "catalogEntryId": "badge"
+    },
+    {
+      "id": "components.selection.select",
+      "semanticId": "ui.component.select",
+      "anchorId": "components-select",
+      "name": {
+        "zh": "选择器",
+        "en": "Select"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "Element Plus 下拉选择器 Margin 皮肤适配（内凹槽位触发器 + 实色面板浮层，双模式自动响应）。",
+        "en": "Margin Element Plus Select adapter combining recessed well trigger with solid panel dropdown across light/dark modes."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ],
+      "catalogEntryId": "select"
+    },
+    {
+      "id": "components.data-display.table",
+      "semanticId": "ui.component.table",
+      "anchorId": "components-table",
+      "name": {
+        "zh": "表格",
+        "en": "Table"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "Element Plus 数据表格 Margin 皮肤适配（实色面板基底 + 细线分割 + 悬停微光行高亮，专为中后台密集数据优化）。",
+        "en": "Margin Element Plus Table adapter on solid panel base with crisp dividers and subtle glow row hover for admin consoles."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ],
+      "catalogEntryId": "table"
+    },
+    {
+      "id": "page-templates.ecommerce.ai-portal",
+      "anchorId": "template-ai-portal",
+      "name": {
+        "zh": "AI 资源目录与会员闭环门户",
+        "en": "AI Resource Portal & Membership Flow"
+      },
+      "category": "page-templates",
+      "subcategoryId": "ecommerce",
+      "subcategory": {
+        "zh": "电子商务",
+        "en": "E-commerce"
+      },
+      "designSource": "reconstructed",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "完整整合磨砂顶栏、发光圆点筛选侧栏、内凹搜索、瓷感卡片网格与会员/支付/登录业务弹窗的 L4 实景样板间（不打入主题 NPM 包，支持全屏体验与源码区块复制）。",
+        "en": "Complete L4 scene combining frosted header, glowing filter sidebar, recessed search, porcelain card grid, and membership/payment/auth modals (excluded from NPM package; inspectable via Blocks source view)."
+      },
+      "references": {
+        "materials": [
+          "materials.soft-raised",
+          "materials.recessed",
+          "materials.frosted",
+          "materials.panel"
+        ],
+        "components": [
+          "components.catalog-filter",
+          "components.input-search",
+          "components.portal-card",
+          "components.dialog",
+          "components.theme-switch"
+        ]
+      },
+      "implementationRefs": [
+        "apps/showcase/src/scenes/margin-portal/MarginPortalScene.vue",
+        "apps/showcase/src/scenes/margin-portal/portal.css",
+        "apps/showcase/src/scenes/margin-portal/layout.css"
+      ]
+    },
+    {
+      "id": "components.basic.border",
+      "semanticId": "ui.component.border",
+      "anchorId": "component-border",
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "catalogEntryId": "border",
+      "name": {
+        "zh": "边框",
+        "en": "Border"
+      },
+      "purpose": {
+        "zh": "展示当前主题对应的设计样式与令牌用法。",
+        "en": "Demonstrates the active theme styles and tokens."
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ]
+    },
+    {
+      "id": "components.basic.color",
+      "semanticId": "ui.component.color",
+      "anchorId": "component-color",
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "catalogEntryId": "color",
+      "name": {
+        "zh": "色彩",
+        "en": "Color"
+      },
+      "purpose": {
+        "zh": "展示当前主题对应的设计样式与令牌用法。",
+        "en": "Demonstrates the active theme styles and tokens."
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ]
+    },
+    {
+      "id": "components.basic.icon",
+      "semanticId": "ui.component.icon",
+      "anchorId": "component-icon",
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "catalogEntryId": "icon",
+      "name": {
+        "zh": "图标",
+        "en": "Icon"
+      },
+      "purpose": {
+        "zh": "展示当前主题对应的设计样式与令牌用法。",
+        "en": "Demonstrates the active theme styles and tokens."
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ]
+    },
+    {
+      "id": "components.basic.typography",
+      "semanticId": "ui.component.typography",
+      "anchorId": "component-typography",
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "catalogEntryId": "typography",
+      "name": {
+        "zh": "排版",
+        "en": "Typography"
+      },
+      "purpose": {
+        "zh": "展示当前主题对应的设计样式与令牌用法。",
+        "en": "Demonstrates the active theme styles and tokens."
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/ThemePrimitiveExample.vue"
+      ]
+    },
+    {
+      "id": "components.basic.text",
+      "anchorId": "component-text",
+      "name": {
+        "zh": "文本",
+        "en": "Text"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "purpose": {
+        "zh": "文本截断组件（Element Plus 适配）：Inline content with optional single-line truncation",
+        "en": "Text truncation (Inline content with optional single-line truncation)"
+      },
+      "semanticId": "ui.component.text",
+      "catalogEntryId": "text",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.layout.layout",
+      "anchorId": "component-layout",
+      "name": {
+        "zh": "布局",
+        "en": "Layout"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "purpose": {
+        "zh": "栅格列与偏移组件（Element Plus 适配）：Row holding a column with adjustable span offset",
+        "en": "Grid column offsets (Row holding a column with adjustable span offset)"
+      },
+      "semanticId": "ui.component.layout",
+      "catalogEntryId": "layout",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.layout.layout-container",
+      "anchorId": "component-layout-container",
+      "name": {
+        "zh": "布局容器",
+        "en": "Container"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "purpose": {
+        "zh": "结构布局容器组件（Element Plus 适配）：Header, main content and footer regions",
+        "en": "Layout container regions (Header, main content and footer regions)"
+      },
+      "semanticId": "ui.component.layout-container",
+      "catalogEntryId": "layout-container",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.layout.space",
+      "anchorId": "component-space",
+      "name": {
+        "zh": "间距",
+        "en": "Space"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "purpose": {
+        "zh": "Space 排列方向组件（Element Plus 适配）：Items in a horizontal or vertical flow",
+        "en": "Space direction (Items in a horizontal or vertical flow)"
+      },
+      "semanticId": "ui.component.space",
+      "catalogEntryId": "space",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.layout.scrollbar",
+      "anchorId": "component-scrollbar",
+      "name": {
+        "zh": "滚动条",
+        "en": "Scrollbar"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "purpose": {
+        "zh": "滚动条组件（Element Plus 适配）：Scrollable viewport, rail and thumb",
+        "en": "Scrollbar (Scrollable viewport, rail and thumb)"
+      },
+      "semanticId": "ui.component.scrollbar",
+      "catalogEntryId": "scrollbar",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.layout.splitter",
+      "anchorId": "component-splitter",
+      "name": {
+        "zh": "分隔面板",
+        "en": "Splitter"
+      },
+      "category": "components",
+      "subcategoryId": "basic",
+      "subcategory": {
+        "zh": "基础组件",
+        "en": "Basic"
+      },
+      "purpose": {
+        "zh": "分隔布局组件（Element Plus 适配）：Panels and draggable separator",
+        "en": "Splitter (Panels and draggable separator)"
+      },
+      "semanticId": "ui.component.splitter",
+      "catalogEntryId": "splitter",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.layout.divider",
+      "anchorId": "component-divider",
+      "name": {
+        "zh": "分割线",
+        "en": "Divider"
+      },
+      "category": "components",
+      "subcategoryId": "others",
+      "subcategory": {
+        "zh": "其他",
+        "en": "Others"
+      },
+      "purpose": {
+        "zh": "带内容的分割线组件（Element Plus 适配）：Separator with a label slot and content alignment",
+        "en": "Divider with label (Separator with a label slot and content alignment)"
+      },
+      "semanticId": "ui.component.divider",
+      "catalogEntryId": "divider",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.input.auto-complete",
+      "anchorId": "component-auto-complete",
+      "name": {
+        "zh": "自动补全",
+        "en": "Autocomplete"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "自动补全组件（Element Plus 适配）：Input, suggestions popper and option",
+        "en": "Autocomplete (Input, suggestions popper and option)"
+      },
+      "semanticId": "ui.component.auto-complete",
+      "catalogEntryId": "auto-complete",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.cascader",
+      "anchorId": "component-cascader",
+      "name": {
+        "zh": "级联选择器",
+        "en": "Cascader"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "级联选择组件（Element Plus 适配）：Trigger, levels of options and selection",
+        "en": "Cascader (Trigger, levels of options and selection)"
+      },
+      "semanticId": "ui.component.cascader",
+      "catalogEntryId": "cascader",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.checkbox",
+      "anchorId": "component-checkbox",
+      "name": {
+        "zh": "多选框",
+        "en": "Checkbox"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "复选框组件（Element Plus 适配）：Indicator and label",
+        "en": "Checkbox (Indicator and label)"
+      },
+      "semanticId": "ui.component.checkbox",
+      "catalogEntryId": "checkbox",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.color-picker-panel",
+      "anchorId": "component-color-picker-panel",
+      "name": {
+        "zh": "颜色选择器面板",
+        "en": "Color Picker Panel"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "颜色选择面板组件（Element Plus 适配）：Color selector and channel input",
+        "en": "Color Picker Panel (Color selector and channel input)"
+      },
+      "semanticId": "ui.component.color-picker-panel",
+      "catalogEntryId": "color-picker-panel",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.color-picker",
+      "anchorId": "component-color-picker",
+      "name": {
+        "zh": "颜色选择器",
+        "en": "Color Picker"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "颜色选择组件（Element Plus 适配）：Trigger swatch and color panel",
+        "en": "Color Picker (Trigger swatch and color panel)"
+      },
+      "semanticId": "ui.component.color-picker",
+      "catalogEntryId": "color-picker",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.form.date-picker-panel",
+      "anchorId": "component-date-picker-panel",
+      "name": {
+        "zh": "日期选择器面板",
+        "en": "Date Picker Panel"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "日期选择面板组件（Element Plus 适配）：Month controls, weekdays and day grid",
+        "en": "Date Picker Panel (Month controls, weekdays and day grid)"
+      },
+      "semanticId": "ui.component.date-picker-panel",
+      "catalogEntryId": "date-picker-panel",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.form.date-picker",
+      "anchorId": "component-date-picker",
+      "name": {
+        "zh": "日期选择器",
+        "en": "Date Picker"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "日期选择组件（Element Plus 适配）：Trigger, calendar popper and day",
+        "en": "Date Picker (Trigger, calendar popper and day)"
+      },
+      "semanticId": "ui.component.date-picker",
+      "catalogEntryId": "date-picker",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.form.datetime-picker",
+      "anchorId": "component-datetime-picker",
+      "name": {
+        "zh": "日期时间选择器",
+        "en": "DateTime Picker"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "日期时间选择组件（Element Plus 适配）：Date grid, time field and confirmation",
+        "en": "DateTime Picker (Date grid, time field and confirmation)"
+      },
+      "semanticId": "ui.component.datetime-picker",
+      "catalogEntryId": "datetime-picker",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.form.form",
+      "anchorId": "component-form",
+      "name": {
+        "zh": "表单",
+        "en": "Form"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "表单组件（Element Plus 适配）：Form item, label and input",
+        "en": "Form (Form item, label and input)"
+      },
+      "semanticId": "ui.component.form",
+      "catalogEntryId": "form",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.input.input-number",
+      "anchorId": "component-input-number",
+      "name": {
+        "zh": "数字输入框",
+        "en": "Input Number"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "数字输入框组件（Element Plus 适配）：Numeric field and increment controls",
+        "en": "Input Number (Numeric field and increment controls)"
+      },
+      "semanticId": "ui.component.input-number",
+      "catalogEntryId": "input-number",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.input.input-tag",
+      "anchorId": "component-input-tag",
+      "name": {
+        "zh": "标签输入框",
+        "en": "Input Tag"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "标签输入组件（Element Plus 适配）：Tag list, text field and remove action",
+        "en": "Input Tag (Tag list, text field and remove action)"
+      },
+      "semanticId": "ui.component.input-tag",
+      "catalogEntryId": "input-tag",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.input.input-otp",
+      "anchorId": "component-input-otp",
+      "name": {
+        "zh": "验证码输入",
+        "en": "Input OTP"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "验证码输入组件（Element Plus 适配）：Ordered code cells",
+        "en": "Input OTP (Ordered code cells)"
+      },
+      "semanticId": "ui.component.input-otp",
+      "catalogEntryId": "input-otp",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.input.mention",
+      "anchorId": "component-mention",
+      "name": {
+        "zh": "提及",
+        "en": "Mention"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "提及组件（Element Plus 适配）：Text field, suggestion list and options",
+        "en": "Mention (Text field, suggestion list and options)"
+      },
+      "semanticId": "ui.component.mention",
+      "catalogEntryId": "mention",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.radio",
+      "anchorId": "component-radio",
+      "name": {
+        "zh": "单选框",
+        "en": "Radio"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "单选框组件（Element Plus 适配）：Mutually exclusive indicators and labels",
+        "en": "Radio (Mutually exclusive indicators and labels)"
+      },
+      "semanticId": "ui.component.radio",
+      "catalogEntryId": "radio",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.input.rate",
+      "anchorId": "component-rate",
+      "name": {
+        "zh": "评分",
+        "en": "Rate"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "评分组件（Element Plus 适配）：Rating marks and selected value",
+        "en": "Rate (Rating marks and selected value)"
+      },
+      "semanticId": "ui.component.rate",
+      "catalogEntryId": "rate",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.virtualized-select",
+      "anchorId": "component-virtualized-select",
+      "name": {
+        "zh": "虚拟化选择器",
+        "en": "Virtualized Select"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "虚拟化选择组件（Element Plus 适配）：Trigger and virtualized option viewport",
+        "en": "Virtualized Select (Trigger and virtualized option viewport)"
+      },
+      "semanticId": "ui.component.virtualized-select",
+      "catalogEntryId": "virtualized-select",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.input.slider",
+      "anchorId": "component-slider",
+      "name": {
+        "zh": "滑块",
+        "en": "Slider"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "滑块组件（Element Plus 适配）：Track, thumb and value tooltip",
+        "en": "Slider (Track, thumb and value tooltip)"
+      },
+      "semanticId": "ui.component.slider",
+      "catalogEntryId": "slider",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.switch",
+      "anchorId": "component-switch",
+      "name": {
+        "zh": "开关",
+        "en": "Switch"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "开关组件（Element Plus 适配）：Track, thumb and state label",
+        "en": "Switch (Track, thumb and state label)"
+      },
+      "semanticId": "ui.component.switch",
+      "catalogEntryId": "switch",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.form.time-picker",
+      "anchorId": "component-time-picker",
+      "name": {
+        "zh": "时间选择器",
+        "en": "Time Picker"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "时间选择组件（Element Plus 适配）：Trigger, time scroller and confirmation",
+        "en": "Time Picker (Trigger, time scroller and confirmation)"
+      },
+      "semanticId": "ui.component.time-picker",
+      "catalogEntryId": "time-picker",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.form.time-select",
+      "anchorId": "component-time-select",
+      "name": {
+        "zh": "时间选项",
+        "en": "Time Select"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "时间选项组件（Element Plus 适配）：Trigger and discrete time options",
+        "en": "Time Select (Trigger and discrete time options)"
+      },
+      "semanticId": "ui.component.time-select",
+      "catalogEntryId": "time-select",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.transfer",
+      "anchorId": "component-transfer",
+      "name": {
+        "zh": "穿梭框",
+        "en": "Transfer"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "穿梭框组件（Element Plus 适配）：Available and selected lists with move actions",
+        "en": "Transfer (Available and selected lists with move actions)"
+      },
+      "semanticId": "ui.component.transfer",
+      "catalogEntryId": "transfer",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.selection.tree-select",
+      "anchorId": "component-tree-select",
+      "name": {
+        "zh": "树形选择",
+        "en": "TreeSelect"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "树形选择组件（Element Plus 适配）：Trigger and hierarchical options",
+        "en": "Tree Select (Trigger and hierarchical options)"
+      },
+      "semanticId": "ui.component.tree-select",
+      "catalogEntryId": "tree-select",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.form.upload",
+      "anchorId": "component-upload",
+      "name": {
+        "zh": "上传器",
+        "en": "Upload"
+      },
+      "category": "components",
+      "subcategoryId": "form",
+      "subcategory": {
+        "zh": "表单组件",
+        "en": "Form"
+      },
+      "purpose": {
+        "zh": "上传组件（Element Plus 适配）：File-selection action and local file list",
+        "en": "Upload (File-selection action and local file list)"
+      },
+      "semanticId": "ui.component.upload",
+      "catalogEntryId": "upload",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.avatar",
+      "anchorId": "component-avatar",
+      "name": {
+        "zh": "头像",
+        "en": "Avatar"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "头像组件（Element Plus 适配）：Avatar surface and initials",
+        "en": "Avatar (Avatar surface and initials)"
+      },
+      "semanticId": "ui.component.avatar",
+      "catalogEntryId": "avatar",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.calendar",
+      "anchorId": "component-calendar",
+      "name": {
+        "zh": "日历",
+        "en": "Calendar"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "日历组件（Element Plus 适配）：Month toolbar and date grid",
+        "en": "Calendar (Month toolbar and date grid)"
+      },
+      "semanticId": "ui.component.calendar",
+      "catalogEntryId": "calendar",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.card",
+      "anchorId": "component-card",
+      "name": {
+        "zh": "卡片",
+        "en": "Card"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "卡片组件（Element Plus 适配）：Header, body and opaque surface",
+        "en": "Card (Header, body and opaque surface)"
+      },
+      "semanticId": "ui.component.card",
+      "catalogEntryId": "card",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.media.carousel",
+      "anchorId": "component-carousel",
+      "name": {
+        "zh": "走马灯",
+        "en": "Carousel"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "轮播组件（Element Plus 适配）：Viewport, content slides and controls",
+        "en": "Carousel (Viewport, content slides and controls)"
+      },
+      "semanticId": "ui.component.carousel",
+      "catalogEntryId": "carousel",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.descriptions",
+      "anchorId": "component-descriptions",
+      "name": {
+        "zh": "描述列表",
+        "en": "Descriptions"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "描述列表组件（Element Plus 适配）：Labeled rows and values",
+        "en": "Descriptions (Labeled rows and values)"
+      },
+      "semanticId": "ui.component.descriptions",
+      "catalogEntryId": "descriptions",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.media.image",
+      "anchorId": "component-image",
+      "name": {
+        "zh": "图片",
+        "en": "Image"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "图片组件（Element Plus 适配）：Image container and media",
+        "en": "Image (Image container and media)"
+      },
+      "semanticId": "ui.component.image",
+      "catalogEntryId": "image",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.infinite-scroll",
+      "anchorId": "component-infinite-scroll",
+      "name": {
+        "zh": "无限滚动",
+        "en": "Infinite Scroll"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "无限滚动组件（Element Plus 适配）：Scrollable region, visible items and end-reached handler",
+        "en": "Infinite Scroll (Scrollable region, visible items and end-reached handler)"
+      },
+      "semanticId": "ui.component.infinite-scroll",
+      "catalogEntryId": "infinite-scroll",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.feedback.progress",
+      "anchorId": "component-progress",
+      "name": {
+        "zh": "进度条",
+        "en": "Progress"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "进度条组件（Element Plus 适配）：Track, filled indicator and value",
+        "en": "Progress (Track, filled indicator and value)"
+      },
+      "semanticId": "ui.component.progress",
+      "catalogEntryId": "progress",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.feedback.result",
+      "anchorId": "component-result",
+      "name": {
+        "zh": "结果",
+        "en": "Result"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "结果页组件（Element Plus 适配）：Status icon, title and supporting text",
+        "en": "Result (Status icon, title and supporting text)"
+      },
+      "semanticId": "ui.component.result",
+      "catalogEntryId": "result",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.feedback.skeleton",
+      "anchorId": "component-skeleton",
+      "name": {
+        "zh": "骨架屏",
+        "en": "Skeleton"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "骨架屏组件（Element Plus 适配）：Text and leading placeholder shapes",
+        "en": "Skeleton (Text and leading placeholder shapes)"
+      },
+      "semanticId": "ui.component.skeleton",
+      "catalogEntryId": "skeleton",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.virtualized-table",
+      "anchorId": "component-virtualized-table",
+      "name": {
+        "zh": "虚拟化表格",
+        "en": "Virtualized Table"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "虚拟化表格组件（Element Plus 适配）：Column headers and bounded scrolling rows",
+        "en": "Virtualized Table (Column headers and bounded scrolling rows)"
+      },
+      "semanticId": "ui.component.virtualized-table",
+      "catalogEntryId": "virtualized-table",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.tag",
+      "anchorId": "component-tag",
+      "name": {
+        "zh": "标签",
+        "en": "Tag"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "标签组件（Element Plus 适配）：Status label and background",
+        "en": "Tag (Status label and background)"
+      },
+      "semanticId": "ui.component.tag",
+      "catalogEntryId": "tag",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.timeline",
+      "anchorId": "component-timeline",
+      "name": {
+        "zh": "时间线",
+        "en": "Timeline"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "时间线组件（Element Plus 适配）：Milestone markers, line and content",
+        "en": "Timeline (Milestone markers, line and content)"
+      },
+      "semanticId": "ui.component.timeline",
+      "catalogEntryId": "timeline",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.tree",
+      "anchorId": "component-tree",
+      "name": {
+        "zh": "树形控件",
+        "en": "Tree"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "树形控件组件（Element Plus 适配）：Expandable nodes, children and current row",
+        "en": "Tree (Expandable nodes, children and current row)"
+      },
+      "semanticId": "ui.component.tree",
+      "catalogEntryId": "tree",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.virtualized-tree",
+      "anchorId": "component-virtualized-tree",
+      "name": {
+        "zh": "虚拟化树形控件",
+        "en": "Virtualized Tree"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "虚拟化树组件（Element Plus 适配）：Bounded viewport and virtualized nodes",
+        "en": "Virtualized Tree (Bounded viewport and virtualized nodes)"
+      },
+      "semanticId": "ui.component.virtualized-tree",
+      "catalogEntryId": "virtualized-tree",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.data-display.statistic",
+      "anchorId": "component-statistic",
+      "name": {
+        "zh": "统计组件",
+        "en": "Statistic"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "数值展示组件（Element Plus 适配）：Label and number",
+        "en": "Statistic (Label and number)"
+      },
+      "semanticId": "ui.component.statistic",
+      "catalogEntryId": "statistic",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.layout.affix",
+      "anchorId": "component-affix",
+      "name": {
+        "zh": "固钉",
+        "en": "Affix"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "purpose": {
+        "zh": "固钉组件（Element Plus 适配）：Scroll boundary and sticky content",
+        "en": "Affix (Scroll boundary and sticky content)"
+      },
+      "semanticId": "ui.component.affix",
+      "catalogEntryId": "affix",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.navigation.anchor",
+      "anchorId": "component-anchor",
+      "name": {
+        "zh": "锚点",
+        "en": "Anchor"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "purpose": {
+        "zh": "锚点组件（Element Plus 适配）：Navigation list and target anchor",
+        "en": "Anchor (Navigation list and target anchor)"
+      },
+      "semanticId": "ui.component.anchor",
+      "catalogEntryId": "anchor",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.navigation.backtop",
+      "anchorId": "component-backtop",
+      "name": {
+        "zh": "回到顶部",
+        "en": "Backtop"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "purpose": {
+        "zh": "回到顶部组件（Element Plus 适配）：Scroll target and visible return control",
+        "en": "Backtop (Scroll target and visible return control)"
+      },
+      "semanticId": "ui.component.backtop",
+      "catalogEntryId": "backtop",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.navigation.menu",
+      "anchorId": "component-menu",
+      "name": {
+        "zh": "菜单",
+        "en": "Menu"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "purpose": {
+        "zh": "菜单组件（Element Plus 适配）：Navigation list and active item",
+        "en": "Menu (Navigation list and active item)"
+      },
+      "semanticId": "ui.component.menu",
+      "catalogEntryId": "menu",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.navigation.page-header",
+      "anchorId": "component-page-header",
+      "name": {
+        "zh": "页头",
+        "en": "Page Header"
+      },
+      "category": "components",
+      "subcategoryId": "navigation",
+      "subcategory": {
+        "zh": "导航",
+        "en": "Navigation"
+      },
+      "purpose": {
+        "zh": "页头组件（Element Plus 适配）：Back action and title",
+        "en": "Page Header (Back action and title)"
+      },
+      "semanticId": "ui.component.page-header",
+      "catalogEntryId": "page-header",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.feedback.alert",
+      "anchorId": "component-alert",
+      "name": {
+        "zh": "提示",
+        "en": "Alert"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "purpose": {
+        "zh": "警告提示组件（Element Plus 适配）：Semantic icon, title and optional close action",
+        "en": "Alert (Semantic icon, title and optional close action)"
+      },
+      "semanticId": "ui.component.alert",
+      "catalogEntryId": "alert",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.overlay.drawer",
+      "anchorId": "component-drawer",
+      "name": {
+        "zh": "抽屉",
+        "en": "Drawer"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "purpose": {
+        "zh": "抽屉组件（Element Plus 适配）：Trigger, side surface, form and actions",
+        "en": "Drawer (Trigger, side surface, form and actions)"
+      },
+      "semanticId": "ui.component.drawer",
+      "catalogEntryId": "drawer",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.feedback.loading",
+      "anchorId": "component-loading",
+      "name": {
+        "zh": "加载",
+        "en": "Loading"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "purpose": {
+        "zh": "加载组件（Element Plus 适配）：Content region, mask and spinner",
+        "en": "Loading (Content region, mask and spinner)"
+      },
+      "semanticId": "ui.component.loading",
+      "catalogEntryId": "loading",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.feedback.message-box",
+      "anchorId": "component-message-box",
+      "name": {
+        "zh": "消息弹出框",
+        "en": "Message Box"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "purpose": {
+        "zh": "消息弹框组件（Element Plus 适配）：Title, message and cancel or confirm action",
+        "en": "Message Box (Title, message and cancel or confirm action)"
+      },
+      "semanticId": "ui.component.message-box",
+      "catalogEntryId": "message-box",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.feedback.notification",
+      "anchorId": "component-notification",
+      "name": {
+        "zh": "通知",
+        "en": "Notification"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "purpose": {
+        "zh": "通知组件（Element Plus 适配）：Title, description and close action",
+        "en": "Notification (Title, description and close action)"
+      },
+      "semanticId": "ui.component.notification",
+      "catalogEntryId": "notification",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.overlay.popconfirm",
+      "anchorId": "component-popconfirm",
+      "name": {
+        "zh": "气泡确认框",
+        "en": "Popconfirm"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "purpose": {
+        "zh": "气泡确认组件（Element Plus 适配）：Trigger, popper and decision actions",
+        "en": "Popconfirm (Trigger, popper and decision actions)"
+      },
+      "semanticId": "ui.component.popconfirm",
+      "catalogEntryId": "popconfirm",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.overlay.popover",
+      "anchorId": "component-popover",
+      "name": {
+        "zh": "弹出框",
+        "en": "Popover"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "purpose": {
+        "zh": "气泡卡片组件（Element Plus 适配）：Trigger, short title and content",
+        "en": "Popover (Trigger, short title and content)"
+      },
+      "semanticId": "ui.component.popover",
+      "catalogEntryId": "popover",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.overlay.tooltip",
+      "anchorId": "component-tooltip",
+      "name": {
+        "zh": "文字提示",
+        "en": "Tooltip"
+      },
+      "category": "components",
+      "subcategoryId": "feedback",
+      "subcategory": {
+        "zh": "反馈组件",
+        "en": "Feedback"
+      },
+      "purpose": {
+        "zh": "文字提示组件（Element Plus 适配）：Trigger, tooltip text and placement arrow",
+        "en": "Tooltip (Trigger, tooltip text and placement arrow)"
+      },
+      "semanticId": "ui.component.tooltip",
+      "catalogEntryId": "tooltip",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.overlay.tour",
+      "anchorId": "component-tour",
+      "name": {
+        "zh": "漫游式引导",
+        "en": "Tour"
+      },
+      "category": "components",
+      "subcategoryId": "data",
+      "subcategory": {
+        "zh": "数据展示",
+        "en": "Data"
+      },
+      "purpose": {
+        "zh": "漫游引导组件（Element Plus 适配）：Trigger and step card",
+        "en": "Tour (Trigger and step card)"
+      },
+      "semanticId": "ui.component.tour",
+      "catalogEntryId": "tour",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.system.config-provider",
+      "anchorId": "component-config-provider",
+      "name": {
+        "zh": "全局配置",
+        "en": "Config Provider"
+      },
+      "category": "components",
+      "subcategoryId": "configuration",
+      "subcategory": {
+        "zh": "配置组件",
+        "en": "Configuration"
+      },
+      "purpose": {
+        "zh": "全局配置组件（Element Plus 适配）：Inherited configuration with a compact action",
+        "en": "Config Provider (Inherited configuration with a compact action)"
+      },
+      "semanticId": "ui.component.config-provider",
+      "catalogEntryId": "config-provider",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "components.system.watermark",
+      "anchorId": "component-watermark",
+      "name": {
+        "zh": "水印",
+        "en": "Watermark"
+      },
+      "category": "components",
+      "subcategoryId": "others",
+      "subcategory": {
+        "zh": "其他",
+        "en": "Others"
+      },
+      "purpose": {
+        "zh": "水印组件（Element Plus 适配）：Repeated text layer and content region",
+        "en": "Watermark (Repeated text layer and content region)"
+      },
+      "semanticId": "ui.component.watermark",
+      "catalogEntryId": "watermark",
+      "designSource": "adapted",
+      "implementationSource": "theme-specific",
+      "implementationRefs": [
+        "apps/showcase/src/components/SoftReliefCatalogExample.vue",
+        "packages/theme-soft-relief/adapters/element-plus/index.css"
+      ]
+    },
+    {
+      "id": "foundations.radius",
+      "anchorId": "foundation-radius",
+      "subcategoryId": "radius",
+      "name": {
+        "zh": "圆角角色",
+        "en": "Border Radius"
+      },
+      "category": "foundations",
+      "subcategory": {
+        "zh": "圆角",
+        "en": "Radius"
+      },
+      "designSource": "derived",
+      "implementationSource": "theme-specific",
+      "purpose": {
+        "zh": "五档圆角几何角色（Compact 10px / Standard 13px / Search 16px / Card 22px / Panel 24px）与圆形轮廓（50%）",
+        "en": "Five corner radius roles (10px, 13px, 16px, 22px, 24px) plus circular 50% controls."
+      },
+      "implementationRefs": [
+        "packages/theme-soft-relief/css/source/base.css",
+        "packages/theme-soft-relief/adapters/element-plus/index.css",
+        "apps/showcase/src/components/SoftReliefFoundations.vue"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "category": "foundations",
+      "status": "PRESENT",
+      "rationale": "Seven active foundations (color, typography, icon, spacing, sizing, radius, border) matching Flat Glass parity."
+    },
+    {
+      "category": "materials",
+      "status": "PRESENT",
+      "rationale": "All 4 static visual materials (soft-raised, recessed, frosted, panel) faithfully migrated."
+    },
+    {
+      "category": "interaction-motion",
+      "status": "PRESENT",
+      "rationale": "6 cross-theme reusable motions registered strictly via @veyra-ui/effects (lumen-rim, spring, press-ripple, pointer-track, marquee, shelf-scroll)."
+    },
+    {
+      "category": "components",
+      "status": "PRESENT",
+      "rationale": "All 82 standard component entries have Soft Relief examples; existing theme patterns remain."
+    },
+    {
+      "category": "page-templates",
+      "status": "PRESENT",
+      "rationale": "Registers Margin AI Resource Portal L4 scene template under E-commerce with full-screen preview and copyable Blocks source (excluded from theme NPM package)."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "rel.mg.button-soft-raised",
+      "fromAssetId": "components.button",
+      "toAssetId": "materials.soft-raised",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Buttons use original .lk-raised / .mg-soft-raised surface."
+    },
+    {
+      "id": "rel.mg.button-edge",
+      "fromAssetId": "components.button",
+      "toAssetId": "interaction-motion.lighting.lumen-rim",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Buttons receive physical contour lumen-rim glow."
+    },
+    {
+      "id": "rel.mg.search-recessed",
+      "fromAssetId": "components.input-search",
+      "toAssetId": "materials.recessed",
+      "type": "USES",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Search input sits inside .lk-well recessed surface."
+    },
+    {
+      "id": "rel.mg.panel-in-frosted",
+      "fromAssetId": "materials.panel",
+      "toAssetId": "materials.frosted",
+      "type": "NESTED_IN",
+      "applicability": "OBSERVED_COMPATIBLE",
+      "note": "Menus and dialogs use opaque .lk-panel rather than nested frosted glass."
+    }
+  ]
+}

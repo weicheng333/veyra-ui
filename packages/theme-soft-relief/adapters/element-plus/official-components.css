@@ -1,0 +1,76 @@
+/* Public component styles: used outside Showcase as well. Preserve EP variant variables. */
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag {
+  border: 1px solid var(--el-tag-border-color);
+  background-color: var(--el-tag-bg-color);
+  color: var(--el-tag-text-color);
+  border-radius: 8px;
+  box-shadow: inset 0 1px 0 color-mix(in srgb, currentColor 8%, transparent);
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag.is-round { border-radius: 999px; }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag .el-tag__close:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag {
+  border-radius: 8px;
+  transition: color 160ms ease, background-color 160ms ease;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-divider { border-color: var(--line); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-divider__text { color: var(--fg); background-color: var(--lk-panel); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-breadcrumb { line-height: 1.5; }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-breadcrumb__separator { color: var(--el-text-color-placeholder); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-link:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  :is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag { transition: none; }
+}
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag--primary { --sr-tag-color: var(--el-color-primary); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag--success { --sr-tag-color: var(--el-color-success); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag--info { --sr-tag-color: var(--el-color-info); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag--warning { --sr-tag-color: var(--el-color-warning); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag--danger { --sr-tag-color: var(--el-color-danger); }
+
+/* Derive variants from the selected Soft Relief palette, never html.dark's ladders. */
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag {
+  --el-tag-text-color: color-mix(in srgb, var(--sr-tag-color, var(--accent)) 62%, var(--fg));
+  --el-tag-bg-color: color-mix(in srgb, var(--sr-tag-color, var(--accent)) 12%, var(--lk-panel));
+  --el-tag-border-color: color-mix(in srgb, var(--sr-tag-color, var(--accent)) 28%, var(--line));
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag--plain { --el-tag-bg-color: transparent; }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tag--dark {
+  --el-tag-bg-color: color-mix(in srgb, var(--sr-tag-color, var(--accent)) 62%, var(--fg));
+  --el-tag-text-color: var(--bg);
+  --el-tag-border-color: var(--el-tag-bg-color);
+}
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-link { color: var(--el-link-text-color); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-link:not(.is-disabled):hover { color: var(--el-link-hover-text-color); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-link.is-disabled { color: var(--el-link-disabled-text-color); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag--primary { --veyra-check-color: var(--el-color-primary); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag--success { --veyra-check-color: var(--el-color-success); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag--info { --veyra-check-color: var(--el-color-info); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag--warning { --veyra-check-color: var(--el-color-warning); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag--danger { --veyra-check-color: var(--el-color-danger); }
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag[class] { background-color: var(--lk-panel); color: var(--muted); }
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag.is-checked[class] {
+  background-color: color-mix(in srgb, var(--veyra-check-color) 15%, var(--lk-panel));
+  color: color-mix(in srgb, var(--veyra-check-color) 62%, var(--fg));
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag[class]:not(.is-disabled):hover {
+  background-color: color-mix(in srgb, var(--veyra-check-color) 22%, var(--lk-panel));
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag.is-disabled[class],
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-check-tag.is-disabled[class]:hover {
+  background-color: var(--lk-panel); color: var(--el-disabled-text-color); cursor: not-allowed;
+}
