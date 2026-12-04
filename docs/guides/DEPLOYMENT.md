@@ -187,6 +187,8 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 
 > 2026-11-11 prod 首次通过流水线发布（#2）：手动跑 `veyra-prod` 时报同一个 `ERR_PNPM_OUTDATED_LOCKFILE`，根因不是配置而是**分支**——lockfile 修复只在 `develop`，而 prod 构建 `main`，`main` 还停在 `be22d97`。`main` 是 `develop` 的严格祖先（无分叉、无合并冲突），因此开 MR `develop → main`（#1）并用 **Fast-forward-only** 合并，`mergeRequestMerged` 自动触发 `veyra-prod` #2，1 分 44 秒成功：日志出现 `Lockfile is up to date, resolution step is skipped`，ECS `prod/current` → `releases/9852df58…`、属主 `deploy-prod`，`/`、主 JS、`/themes/flat-glass`、`/explore` 均 200。**直推 `main` 会被保护分支拒绝**（`PermissionDenied: You are not allowed to push this branch`），只能走 MR。
 
+> 2026-12-04 发布链路恢复：`veyra-staging` #41 与 `veyra-prod` #12 先后卡在 `dnf install rsync openssh-clients`，分别 9 分钟与 2.5 分钟零输出，只能手工取消——容器内 `dnf` 拿不到外网时会无限挂起。修复分两处：`ci-publish.sh` 检测不到 rsync 时改用 `tar -czf - | ssh … tar -xzf -`（附 `chmod -R u=rwX,go=rX`），两份 YAML 的装包改为 `timeout 60 dnf … || true`。之后 staging 自动发布 `722083e` 成功，合并 MR #12 触发的 `veyra-prod` #13 在约 70 秒内完成，`prod/current` → `releases/722083e…`，五路页面 200，属主 `deploy-prod`。**发布链路不再依赖容器装包能力。**
+
 `DEPLOY_SHA` 不配时自动取 `CI_COMMIT_SHA`。
 
 ## 7. 排障表
@@ -206,6 +208,8 @@ ECS 安全组 TCP 22 需放行构建集群公网出口。北京公共集群页�
 | YAML 校验「未填写[customNodeVersion]字段」 | `SetupNode` 用了 `versionType: custom` 却写 `nodeVersion`，编辑器会连带标红整个 `with` 块 | 改用 `customNodeVersion`；`nodeVersion` 只在 `predefined` 模式下使用 |
 | CI 报 `ERR_PNPM_OUTDATED_LOCKFILE` | ① 改了 `package.json` 依赖（含 `peerDependencies`）但没重生成 lockfile；② **`develop` 已修好、跑 `main` 的 prod 仍报同一错误** → 说明修复没进 `main` | ① `CI=true pnpm install --lockfile-only --ignore-scripts --no-frozen-lockfile`，提交并推送 `pnpm-lock.yaml`；② 不要重复改 lockfile，改为对比 `git log codeup/main..codeup/develop`，用 MR 把 `develop` 合进 `main` |
 | `git push main` 被拒 `PermissionDenied` | `main` 是保护分支（允许推送「无」） | 走 MR：`develop → main`，Fast-forward-only 合并；合并事件本身会触发 `veyra-prod` |
+| 流水线卡在「发布到预发/生产」，日志停在 `dnf install …` 且长时间无输出 | 云效 alinux3 容器拿不到外网时 `dnf` 会无限挂起（staging #41 卡 9 分钟、prod #12 卡 2.5 分钟，均只能手工取消） | 装包命令必须 `timeout 60 … \|\| true`；`ci-publish.sh` 检测不到 rsync 时自动改用 `tar \| ssh` 通道，权限用 `chmod -R u=rwX,go=rX` 对齐 rsync 的 `--chmod` |
+| 流水线发布成功但 `releases/<sha>` 属主是 root | 手工用 `deploy-local.sh`（root）发过 | `chown -R <deploy-xxx>:<deploy-xxx>` 修正，否则 `deploy.sh` 的 prune 删不掉旧版本 |
 | 磁盘满 | 历史版本堆积 | `KEEP_RELEASES=5` 自动清理；`du -sh /var/www/veyra/*/releases/*` 抽查 |
 
 ## 8. 已知未完成项
