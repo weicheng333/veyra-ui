@@ -3,7 +3,9 @@ import { computed, defineAsyncComponent, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Grid, MagicStick } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-soft-relief'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
+import '../styles/element-plus'
+import '@veyra-ui/theme-soft-relief/components'
 
 const EffectsLibrary = defineAsyncComponent(() => import('../components/capabilities/EffectsLibrary.vue'))
 const CapabilityWorkbench = defineAsyncComponent(() => import('../components/capabilities/CapabilityWorkbench.vue'))

@@ -33,6 +33,10 @@
       "@veyra-ui/theme-soft-relief": [
         "../../packages/theme-soft-relief/src/index.ts"
       ],
+      "@veyra-ui/theme-soft-relief/button": ["../../packages/theme-soft-relief/src/button.ts"],
+      "@veyra-ui/theme-soft-relief/icon": ["../../packages/theme-soft-relief/src/icon.ts"],
+      "@veyra-ui/theme-soft-relief/nav-tabs": ["../../packages/theme-soft-relief/src/nav-tabs.ts"],
+      "@veyra-ui/theme-soft-relief/config-provider": ["../../packages/theme-soft-relief/src/config-provider.ts"],
       "@veyra-ui/theme-soft-relief/engine": [
         "../../packages/theme-soft-relief/src/lumen-engine.d.mts"
       ],

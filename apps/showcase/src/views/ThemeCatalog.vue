@@ -3,7 +3,10 @@ import { defineAsyncComponent, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { MagicStick } from '@element-plus/icons-vue'
-import { VButton, VIcon } from '@veyra-ui/theme-soft-relief'
+import { VButton } from '@veyra-ui/theme-soft-relief/button'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
+import 'element-plus/theme-chalk/el-button.css'
+import 'element-plus/theme-chalk/el-icon.css'
 
 const { t, locale } = useI18n()
 const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)

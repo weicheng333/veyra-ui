@@ -1,14 +1,17 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
+import { onMounted, onBeforeUnmount, useTemplateRef, watch } from 'vue'
 import type { ParticleFieldHandle } from '@veyra-ui/effects/particle-field'
 const props = defineProps<{ light: boolean }>()
-const host = ref<HTMLElement>()
+const host = useTemplateRef<HTMLDivElement>('host')
 let effect: ParticleFieldHandle | undefined
 let disposed = false
-onMounted(async () => {
-  // Independent chunk: do not hold up the hero text and primary navigation.
-  const { attachParticleField } = await import('@veyra-ui/effects/particle-field')
-  if (disposed || !host.value) return
+let frame = 0
+let idle: number | undefined
+
+async function startParticles() {
+  const module = await import('@veyra-ui/effects/particle-field').catch(() => null)
+  if (!module || disposed || !host.value) return
+  const { attachParticleField } = module
   effect = attachParticleField(host.value, {
     // Vue Bits Code panel / Classic: retain the official visual parameters.
     particleCount: 200, particleSpread: 10, speed: 0.1,
@@ -23,9 +26,27 @@ onMounted(async () => {
     opacity: 1, clickBurst: true, intro: true,
     lightMode: props.light,
   })
+}
+
+onMounted(() => {
+  // Allow a paint between mounting the hero and requesting its decorative canvas.
+  frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idle = window.requestIdleCallback(() => void startParticles(), { timeout: 800 })
+      } else {
+        void startParticles()
+      }
+    })
+  })
 })
 watch(() => props.light, lightMode => effect?.updateConfig({ lightMode }))
-onBeforeUnmount(() => { disposed = true; effect?.() })
+onBeforeUnmount(() => {
+  disposed = true
+  cancelAnimationFrame(frame)
+  if (idle !== undefined) window.cancelIdleCallback(idle)
+  effect?.()
+})
 </script>
 <template><div ref="host" class="landing-particles" aria-hidden="true" data-lk-off /></template>
 <style scoped>

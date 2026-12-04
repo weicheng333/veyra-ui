@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import '../styles/element-plus'
+import '@veyra-ui/theme-soft-relief/components'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { VButton, VDrawer, VIcon } from '@veyra-ui/theme-soft-relief'

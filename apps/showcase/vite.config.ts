@@ -21,6 +21,10 @@ export default defineConfig({
       { find: '@veyra-ui/theme-flat-glass/tokens', replacement: pkg('theme-flat-glass/tokens/theme.tokens.json') },
       { find: '@veyra-ui/theme-flat-glass/coverage', replacement: pkg('theme-flat-glass/components/coverage.json') },
       { find: /^@veyra-ui\/theme-soft-relief$/, replacement: pkg('theme-soft-relief/src/index.ts') },
+      { find: /^@veyra-ui\/theme-soft-relief\/button$/, replacement: pkg('theme-soft-relief/src/button.ts') },
+      { find: /^@veyra-ui\/theme-soft-relief\/icon$/, replacement: pkg('theme-soft-relief/src/icon.ts') },
+      { find: /^@veyra-ui\/theme-soft-relief\/nav-tabs$/, replacement: pkg('theme-soft-relief/src/nav-tabs.ts') },
+      { find: /^@veyra-ui\/theme-soft-relief\/config-provider$/, replacement: pkg('theme-soft-relief/src/config-provider.ts') },
       { find: '@veyra-ui/theme-soft-relief/css', replacement: pkg('theme-soft-relief/css/index.css') },
       { find: '@veyra-ui/theme-soft-relief/components', replacement: pkg('theme-soft-relief/adapters/element-plus/index.css') },
       { find: '@veyra-ui/theme-soft-relief/engine', replacement: pkg('theme-soft-relief/src/lumen-engine.mjs') },
@@ -45,9 +49,6 @@ export default defineConfig({
           }
           if (id.includes('/@element-plus/icons-vue/')) {
             return 'vendor-ep-icons'
-          }
-          if (id.includes('/node_modules/element-plus/')) {
-            return 'vendor-ep'
           }
         },
       },
