@@ -1,6 +1,6 @@
 {
-  "validatorVersion": "0.1.0+build.096f7ae22e7e7e6710439ca9a14669310140c27f30c71a370dc7aadddacf5b4d",
-  "sha256": "096f7ae22e7e7e6710439ca9a14669310140c27f30c71a370dc7aadddacf5b4d",
+  "validatorVersion": "0.1.0+build.32d856c1bc5f403bed3e01db3a7eaa9c0c4b78922e620127dfd87e00e9e0697c",
+  "sha256": "32d856c1bc5f403bed3e01db3a7eaa9c0c4b78922e620127dfd87e00e9e0697c",
   "themeVersion": "flat-glass@0.6.0",
   "activeRuleVersion": "proposal-2",
   "ruleVersions": [
@@ -12,5 +12,5 @@
     "ajv-formats": "3.0.1",
     "esbuild": "0.25.12"
   },
-  "artifactSha256": "310156a592ab5b89db976c466437a29085c9e62c2bd4dec9ef3d13462fc6a006"
+  "artifactSha256": "b30cf72884407b97b9f54e6fb6e62eb6f06caa948d7a996a0e7499343bb0ffd5"
 }

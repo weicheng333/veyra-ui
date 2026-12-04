@@ -15,6 +15,7 @@
       "@veyra-ui/theme-flat-glass/input": ["../../packages/theme-flat-glass/src/input.ts"],
       "@veyra-ui/theme-flat-glass/icon": ["../../packages/theme-flat-glass/src/icon.ts"],
       "@veyra-ui/theme-flat-glass/button": ["../../packages/theme-flat-glass/src/button.ts"],
+      "@veyra-ui/theme-flat-glass/switch": ["../../packages/theme-flat-glass/src/switch.ts"],
       "@veyra-ui/theme-flat-glass/tooltip": ["../../packages/theme-flat-glass/src/tooltip.ts"],
       "@veyra-ui/theme-flat-glass": [
         "../../packages/theme-flat-glass/src/index.ts"

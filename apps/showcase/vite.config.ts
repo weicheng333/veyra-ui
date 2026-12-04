@@ -2,12 +2,13 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import VueDevTools from 'vite-plugin-vue-devtools'
+import { themeSectionPreload } from './build/theme-section-preload.mjs'
 
 const launchEditor = process.env.LAUNCH_EDITOR ?? 'zed'
 const pkg = (rel: string) => fileURLToPath(new URL(`../../packages/${rel}`, import.meta.url))
 
 export default defineConfig({
-  plugins: [vue(), VueDevTools({ launchEditor })],
+  plugins: [vue(), VueDevTools({ launchEditor }), themeSectionPreload()],
   resolve: {
     alias: [
       { find: '@veyra-ui/core/vue', replacement: pkg('core/src/vue-wrap.mjs') },
@@ -15,6 +16,7 @@ export default defineConfig({
       { find: '@veyra-ui/core/taxonomy', replacement: pkg('core/taxonomy/ui-theme-taxonomy.json') },
       { find: /^@veyra-ui\/theme-flat-glass$/, replacement: pkg('theme-flat-glass/src/index.ts') },
       { find: /^@veyra-ui\/theme-flat-glass\/button$/, replacement: pkg('theme-flat-glass/src/button.ts') },
+      { find: /^@veyra-ui\/theme-flat-glass\/switch$/, replacement: pkg('theme-flat-glass/src/switch.ts') },
       { find: /^@veyra-ui\/theme-flat-glass\/tooltip$/, replacement: pkg('theme-flat-glass/src/tooltip.ts') },
       { find: /^@veyra-ui\/theme-flat-glass\/icon$/, replacement: pkg('theme-flat-glass/src/icon.ts') },
       { find: /^@veyra-ui\/theme-flat-glass\/input$/, replacement: pkg('theme-flat-glass/src/input.ts') },

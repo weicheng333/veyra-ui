@@ -59,6 +59,7 @@
       "@veyra-ui/theme-flat-glass/schema/theme",
       "@veyra-ui/theme-flat-glass/skill",
       "@veyra-ui/theme-flat-glass/style.css",
+      "@veyra-ui/theme-flat-glass/switch",
       "@veyra-ui/theme-flat-glass/tokens",
       "@veyra-ui/theme-flat-glass/tokens/palettes/polar-lavender.tokens.json",
       "@veyra-ui/theme-flat-glass/tokens/palettes/rose.tokens.json",

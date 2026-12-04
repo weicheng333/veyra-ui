@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { VSwitch } from '@veyra-ui/theme-flat-glass'
+import { VSwitch } from '@veyra-ui/theme-flat-glass/switch'
 import 'element-plus/es/components/switch/style/css'
 import theme from '@veyra-ui/theme-flat-glass/tokens'
 import ThemeTaxonomySection from './ThemeTaxonomySection.vue'

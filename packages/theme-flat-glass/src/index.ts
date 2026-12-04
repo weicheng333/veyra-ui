@@ -67,7 +67,7 @@ import { ElSpace } from 'element-plus/es/components/space/index.mjs'
 import { ElSplitter, ElSplitterPanel } from 'element-plus/es/components/splitter/index.mjs'
 import { ElStatistic } from 'element-plus/es/components/statistic/index.mjs'
 import { ElStep, ElSteps } from 'element-plus/es/components/steps/index.mjs'
-import { ElSwitch } from 'element-plus/es/components/switch/index.mjs'
+import { VSwitch } from './switch.js'
 import { ElTable, ElTableColumn } from 'element-plus/es/components/table/index.mjs'
 import { ElAutoResizer, ElTableV2 } from 'element-plus/es/components/table-v2/index.mjs'
 import { ElTabPane, ElTabs } from 'element-plus/es/components/tabs/index.mjs'
@@ -184,7 +184,7 @@ export const VStatistic: typeof ElStatistic = /*#__PURE__*/ themeComponent(ElSta
 export const VStep: typeof ElStep = /*#__PURE__*/ themeComponent(ElStep, 'VStep')
 export const VSteps: typeof ElSteps = /*#__PURE__*/ themeComponent(ElSteps, 'VSteps')
 export const VSubMenu: typeof ElSubMenu = /*#__PURE__*/ themeComponent(ElSubMenu, 'VSubMenu')
-export const VSwitch: typeof ElSwitch = /*#__PURE__*/ themeComponent(ElSwitch, 'VSwitch')
+export { VSwitch }
 export const VTabPane: typeof ElTabPane = /*#__PURE__*/ themeComponent(ElTabPane, 'VTabPane')
 export const VTable: typeof ElTable = /*#__PURE__*/ themeComponent(ElTable, 'VTable')
 export const VTableColumn: typeof ElTableColumn = /*#__PURE__*/ themeComponent(ElTableColumn, 'VTableColumn')

@@ -21,6 +21,7 @@ test('directory subpaths reuse the theme root component instances', async () => 
   assert.equal((await load('theme-flat-glass/input')).VInput, flatGlass.VInput)
   assert.equal((await load('theme-flat-glass/icon')).VIcon, flatGlass.VIcon)
   assert.equal((await load('theme-flat-glass/button')).VButton, flatGlass.VButton)
+  assert.equal((await load('theme-flat-glass/switch')).VSwitch, flatGlass.VSwitch)
   assert.equal((await load('theme-flat-glass/tooltip')).VTooltip, flatGlass.VTooltip)
   assert.equal((await load('theme-soft-relief/input')).VInput, softRelief.VInput)
   const formControls = await load('theme-soft-relief/form-controls')

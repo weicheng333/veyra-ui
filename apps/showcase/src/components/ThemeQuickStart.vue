@@ -31,9 +31,9 @@
       <CodeBlock :title="t('quick.install')" :code="quickInstallCode" />
       <CodeBlock :title="t('quick.importOrder')" :code="quickImportCode" />
     </div>
-    <CodeBlock :title="useBlockTitle" :code="quickUseCode" />
+    <CodeBlock class="quick-code-later quick-code-later--usage" :title="useBlockTitle" :code="quickUseCode" />
     <p class="quick-note">{{ paletteNote }}</p>
-    <CodeBlock :title="paletteTitle" :code="quickPaletteCode" />
+    <CodeBlock class="quick-code-later" :title="paletteTitle" :code="quickPaletteCode" />
   </section>
 </template>
 
@@ -286,6 +286,16 @@ export function setTheme(value: ${values.map(value => `'${value}'`).join(' | ') 
 </script>
 
 <style scoped>
+@media screen {
+  /* Keep code, copy controls and search semantics in the DOM; skip offscreen paint. */
+  .quick-code-later {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 14rem;
+  }
+  .quick-code-later--usage {
+    contain-intrinsic-block-size: auto 35rem;
+  }
+}
 .quick-sr-tabs {
   margin-bottom: 14px;
 }
