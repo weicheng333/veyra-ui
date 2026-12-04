@@ -293,4 +293,6 @@ for (const entry of entries) {
 
 fs.copyFileSync(path.join(upstream, 'LICENSE'), path.join(root, 'UPSTREAM-LICENSE'))
 fs.writeFileSync(path.join(root, 'manifest.json'), JSON.stringify({ version: '2.14.7', groups, cases }, null, 2) + '\n')
+// The directory needs only group membership; keep the case manifest off its static loading path.
+fs.writeFileSync(path.join(root, 'groups.json'), JSON.stringify(groups, null, 2) + '\n')
 console.log(`Generated ${cases.length} official cases across ${groups.length} groups × 2 themes from Element Plus 2.14.7`)

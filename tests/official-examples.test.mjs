@@ -7,6 +7,11 @@ import path from 'node:path'
 const base = 'apps/showcase/src/components/official'
 const manifest = JSON.parse(fs.readFileSync(path.join(base, 'manifest.json'), 'utf8'))
 
+test('The directory-only example index matches the full manifest', () => {
+  const groups = JSON.parse(fs.readFileSync(path.join(base, 'groups.json'), 'utf8'))
+  assert.deepEqual(groups, manifest.groups)
+})
+
 test('Official cases cover all 78 component groups (593 demos) with pinned provenance and theme parity', () => {
   assert.equal(manifest.version, '2.14.7')
   assert.equal(manifest.groups.length, 78)

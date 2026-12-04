@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import officialExamplesManifest from './official/manifest.json'
+import officialExampleGroups from './official/groups.json'
 import { computed, defineAsyncComponent, inject, nextTick, provide, ref, useId, watch } from 'vue'
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 import { useI18n } from 'vue-i18n'
@@ -300,7 +300,7 @@ watch(selectedAnchorId, async next => {
             :empty-label="copy('没有匹配的物料', 'No matching assets')" @select="openAsset" />
         </nav>
         <div :key="selectedEntry.asset.id" class="tx-detail-stage" :data-detail-anchor="selectedEntry.asset.anchorId">
-          <template v-if="selectedEntry.asset.catalogEntryId && officialExamplesManifest.groups.includes(selectedEntry.asset.catalogEntryId)">
+          <template v-if="selectedEntry.asset.catalogEntryId && officialExampleGroups.includes(selectedEntry.asset.catalogEntryId)">
             <section v-if="$slots[`asset-${selectedEntry.asset.id}`]" class="tx-featured-section" :aria-label="copy('主题特色示例', 'Featured theme showcase')">
               <slot
                 :name="`asset-${selectedEntry.asset.id}`"
