@@ -1,3 +1,5 @@
+import { VButton, VButtonGroup } from './button.js'
+import { VIcon } from './icon.js'
 import { createCommandPalette } from './command-palette.js'
 export type { CommandPaletteItem } from './command-palette.js'
 import { ElAffix } from 'element-plus/es/components/affix/index.mjs'
@@ -8,7 +10,6 @@ import { ElAvatar, ElAvatarGroup } from 'element-plus/es/components/avatar/index
 import { ElBacktop } from 'element-plus/es/components/backtop/index.mjs'
 import { ElBadge } from 'element-plus/es/components/badge/index.mjs'
 import { ElBreadcrumb, ElBreadcrumbItem } from 'element-plus/es/components/breadcrumb/index.mjs'
-import { ElButton, ElButtonGroup } from 'element-plus/es/components/button/index.mjs'
 import { ElCalendar } from 'element-plus/es/components/calendar/index.mjs'
 import { ElCard } from 'element-plus/es/components/card/index.mjs'
 import { ElCarousel, ElCarouselItem } from 'element-plus/es/components/carousel/index.mjs'
@@ -21,7 +22,6 @@ import { ElCollapse, ElCollapseItem } from 'element-plus/es/components/collapse/
 import { ElCollapseTransition } from 'element-plus/es/components/collapse-transition/index.mjs'
 import { ElColorPicker } from 'element-plus/es/components/color-picker/index.mjs'
 import { ElColorPickerPanel } from 'element-plus/es/components/color-picker-panel/index.mjs'
-import { ElConfigProvider } from 'element-plus/es/components/config-provider/index.mjs'
 import { ElAside, ElContainer, ElFooter, ElHeader, ElMain } from 'element-plus/es/components/container/index.mjs'
 import { ElCountdown } from 'element-plus/es/components/countdown/index.mjs'
 import { ElDatePicker } from 'element-plus/es/components/date-picker/index.mjs'
@@ -33,7 +33,6 @@ import { ElDrawer } from 'element-plus/es/components/drawer/index.mjs'
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus/es/components/dropdown/index.mjs'
 import { ElEmpty } from 'element-plus/es/components/empty/index.mjs'
 import { ElForm, ElFormItem } from 'element-plus/es/components/form/index.mjs'
-import { ElIcon } from 'element-plus/es/components/icon/index.mjs'
 import { ElImage } from 'element-plus/es/components/image/index.mjs'
 import { ElImageViewer } from 'element-plus/es/components/image-viewer/index.mjs'
 import { ElInfiniteScroll } from 'element-plus/es/components/infinite-scroll/index.mjs'
@@ -86,13 +85,17 @@ import { ElTreeSelect } from 'element-plus/es/components/tree-select/index.mjs'
 import { ElTreeV2 } from 'element-plus/es/components/tree-v2/index.mjs'
 import { ElUpload } from 'element-plus/es/components/upload/index.mjs'
 import { ElWatermark } from 'element-plus/es/components/watermark/index.mjs'
-import { createNavTabs, createThemePlugin, themeComponent } from '@veyra-ui/core/vue'
+import { createThemePlugin, themeComponent } from '@veyra-ui/core/vue'
 import {
-  enhanceSoftReliefButton,
   enhanceSoftReliefCard,
   enhanceSoftReliefInput,
   enhanceSoftReliefSegmented,
 } from './enhancers.js'
+
+import { VNavTabs as SoftReliefNavTabs } from './nav-tabs.js'
+import { VConfigProvider } from './config-provider.js'
+export { VButton, VButtonGroup, VIcon, VConfigProvider }
+export const VNavTabs = SoftReliefNavTabs
 
 export interface SoftReliefInputExtraProps {
   /**
@@ -120,8 +123,6 @@ export const VBacktop: typeof ElBacktop = /*#__PURE__*/ themeComponent(ElBacktop
 export const VBadge: typeof ElBadge = /*#__PURE__*/ themeComponent(ElBadge, 'VBadge')
 export const VBreadcrumb: typeof ElBreadcrumb = /*#__PURE__*/ themeComponent(ElBreadcrumb, 'VBreadcrumb')
 export const VBreadcrumbItem: typeof ElBreadcrumbItem = /*#__PURE__*/ themeComponent(ElBreadcrumbItem, 'VBreadcrumbItem')
-export const VButton: typeof ElButton = /*#__PURE__*/ themeComponent(ElButton, 'VButton', enhanceSoftReliefButton)
-export const VButtonGroup: typeof ElButtonGroup = /*#__PURE__*/ themeComponent(ElButtonGroup, 'VButtonGroup')
 export const VCalendar: typeof ElCalendar = /*#__PURE__*/ themeComponent(ElCalendar, 'VCalendar')
 export const VCard: typeof ElCard = /*#__PURE__*/ themeComponent(ElCard, 'VCard', enhanceSoftReliefCard)
 export const VCarousel: typeof ElCarousel = /*#__PURE__*/ themeComponent(ElCarousel, 'VCarousel')
@@ -138,7 +139,6 @@ export const VCollapseItem: typeof ElCollapseItem = /*#__PURE__*/ themeComponent
 export const VCollapseTransition: typeof ElCollapseTransition = /*#__PURE__*/ themeComponent(ElCollapseTransition, 'VCollapseTransition')
 export const VColorPicker: typeof ElColorPicker = /*#__PURE__*/ themeComponent(ElColorPicker, 'VColorPicker')
 export const VColorPickerPanel: typeof ElColorPickerPanel = /*#__PURE__*/ themeComponent(ElColorPickerPanel, 'VColorPickerPanel')
-export const VConfigProvider: typeof ElConfigProvider = /*#__PURE__*/ themeComponent(ElConfigProvider, 'VConfigProvider')
 export const VContainer: typeof ElContainer = /*#__PURE__*/ themeComponent(ElContainer, 'VContainer')
 export const VCountdown: typeof ElCountdown = /*#__PURE__*/ themeComponent(ElCountdown, 'VCountdown')
 export const VDatePicker: typeof ElDatePicker = /*#__PURE__*/ themeComponent(ElDatePicker, 'VDatePicker')
@@ -156,7 +156,6 @@ export const VFooter: typeof ElFooter = /*#__PURE__*/ themeComponent(ElFooter, '
 export const VForm: typeof ElForm = /*#__PURE__*/ themeComponent(ElForm, 'VForm')
 export const VFormItem: typeof ElFormItem = /*#__PURE__*/ themeComponent(ElFormItem, 'VFormItem')
 export const VHeader: typeof ElHeader = /*#__PURE__*/ themeComponent(ElHeader, 'VHeader')
-export const VIcon: typeof ElIcon = /*#__PURE__*/ themeComponent(ElIcon, 'VIcon')
 export const VImage: typeof ElImage = /*#__PURE__*/ themeComponent(ElImage, 'VImage')
 export const VImageViewer: typeof ElImageViewer = /*#__PURE__*/ themeComponent(ElImageViewer, 'VImageViewer')
 export const VInput: SoftReliefInputComponent = /*#__PURE__*/ themeComponent(
@@ -241,7 +240,6 @@ export {
 export { attachSoftReliefCaretField } from './lumen-caret.js'
 
 export type { NavTabItem } from '@veyra-ui/core/vue'
-export const VNavTabs = /*#__PURE__*/ createNavTabs('soft-relief')
 export const VCommandPalette = /*#__PURE__*/ createCommandPalette(VInput, VIcon)
 
 const plugin = /*#__PURE__*/ createThemePlugin(

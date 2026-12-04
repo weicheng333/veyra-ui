@@ -1,0 +1,172 @@
+/*
+ * Shared Element Plus theme variables and Soft Relief button styles.
+ *
+ * Scoped under `html[data-veyra-theme="soft-relief"]` / `:is(.veyra-soft-relief, .mg-scope)`
+ * (and `.mg-popper` for teleported body poppers) so it coexists cleanly alongside other Veyra
+ * themes and automatically adapts to Light Porcelain (`--p: 1`, warm amber glow) and Dark Raised
+ * (`[data-theme="dark"]`, `--p: 0`, indigo glow).
+ */
+
+html[data-veyra-theme="soft-relief"],
+:is(.veyra-soft-relief, .mg-scope),
+:is(.veyra-soft-relief, .mg-scope)[data-theme="dark"],
+.mg-popper {
+  --el-color-primary: rgb(var(--glow, 255 158 18));
+  --el-color-primary-light-3: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 74%, var(--lk-panel, #ece9e5));
+  --el-color-primary-light-5: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 52%, var(--lk-panel, #ece9e5));
+  --el-color-primary-light-7: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 32%, var(--lk-panel, #ece9e5));
+  --el-color-primary-light-8: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 20%, var(--lk-panel, #ece9e5));
+  --el-color-primary-light-9: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 14%, var(--lk-panel, #ece9e5));
+  --el-color-primary-dark-2: color-mix(in srgb, rgb(var(--glow, 255 158 18)) 82%, var(--fg, #3a3531));
+  /* Semantic ladders derived from Soft Relief surface so html.dark never leaks pitch-black tints. */
+  --el-color-success: #46b249;
+  --el-color-success-light-3: color-mix(in srgb, #46b249 72%, var(--lk-panel, #ece9e5));
+  --el-color-success-light-5: color-mix(in srgb, #46b249 50%, var(--lk-panel, #ece9e5));
+  --el-color-success-light-7: color-mix(in srgb, #46b249 30%, var(--lk-panel, #ece9e5));
+  --el-color-success-light-8: color-mix(in srgb, #46b249 20%, var(--lk-panel, #ece9e5));
+  --el-color-success-light-9: color-mix(in srgb, #46b249 13%, var(--lk-panel, #ece9e5));
+  --el-color-success-dark-2: color-mix(in srgb, #46b249 82%, var(--fg, #3a3531));
+  --el-color-warning: #d98218;
+  --el-color-warning-light-3: color-mix(in srgb, #d98218 72%, var(--lk-panel, #ece9e5));
+  --el-color-warning-light-5: color-mix(in srgb, #d98218 50%, var(--lk-panel, #ece9e5));
+  --el-color-warning-light-7: color-mix(in srgb, #d98218 30%, var(--lk-panel, #ece9e5));
+  --el-color-warning-light-8: color-mix(in srgb, #d98218 20%, var(--lk-panel, #ece9e5));
+  --el-color-warning-light-9: color-mix(in srgb, #d98218 13%, var(--lk-panel, #ece9e5));
+  --el-color-warning-dark-2: color-mix(in srgb, #d98218 82%, var(--fg, #3a3531));
+  --el-color-danger: #d94b4b;
+  --el-color-danger-light-3: color-mix(in srgb, #d94b4b 72%, var(--lk-panel, #ece9e5));
+  --el-color-danger-light-5: color-mix(in srgb, #d94b4b 50%, var(--lk-panel, #ece9e5));
+  --el-color-danger-light-7: color-mix(in srgb, #d94b4b 30%, var(--lk-panel, #ece9e5));
+  --el-color-danger-light-8: color-mix(in srgb, #d94b4b 20%, var(--lk-panel, #ece9e5));
+  --el-color-danger-light-9: color-mix(in srgb, #d94b4b 13%, var(--lk-panel, #ece9e5));
+  --el-color-danger-dark-2: color-mix(in srgb, #d94b4b 82%, var(--fg, #3a3531));
+  --el-color-error: #d94b4b;
+  --el-color-error-light-3: color-mix(in srgb, #d94b4b 72%, var(--lk-panel, #ece9e5));
+  --el-color-error-light-5: color-mix(in srgb, #d94b4b 50%, var(--lk-panel, #ece9e5));
+  --el-color-error-light-7: color-mix(in srgb, #d94b4b 30%, var(--lk-panel, #ece9e5));
+  --el-color-error-light-8: color-mix(in srgb, #d94b4b 20%, var(--lk-panel, #ece9e5));
+  --el-color-error-light-9: color-mix(in srgb, #d94b4b 13%, var(--lk-panel, #ece9e5));
+  --el-color-error-dark-2: color-mix(in srgb, #d94b4b 82%, var(--fg, #3a3531));
+  --el-color-info: var(--muted, #675e56);
+  --el-color-info-light-3: color-mix(in srgb, var(--muted, #675e56) 70%, var(--lk-panel, #ece9e5));
+  --el-color-info-light-5: color-mix(in srgb, var(--muted, #675e56) 48%, var(--lk-panel, #ece9e5));
+  --el-color-info-light-7: color-mix(in srgb, var(--muted, #675e56) 30%, var(--lk-panel, #ece9e5));
+  --el-color-info-light-8: color-mix(in srgb, var(--muted, #675e56) 20%, var(--lk-panel, #ece9e5));
+  --el-color-info-light-9: color-mix(in srgb, var(--muted, #675e56) 13%, var(--lk-panel, #ece9e5));
+  --el-color-info-dark-2: color-mix(in srgb, var(--muted, #675e56) 82%, var(--fg, #3a3531));
+  /* Override :root-evaluated Element Plus defaults so radio/checkbox buttons & disabled states follow theme tokens. */
+  --el-radio-button-checked-bg-color: var(--accent, #9a5a00);
+  --el-radio-button-checked-text-color: var(--surface, #f7f4f0);
+  --el-radio-button-checked-border-color: var(--accent, #9a5a00);
+  --el-radio-button-disabled-checked-fill: color-mix(in srgb, var(--accent, #9a5a00) 24%, var(--soft, #d8d4ce));
+  --el-disabled-bg-color: var(--soft, #d8d4ce);
+  --el-disabled-text-color: var(--muted, #675e56);
+  --el-disabled-border-color: var(--line, rgba(70, 58, 45, 0.15));
+  --el-bg-color: var(--lk-panel, #ece9e5);
+  --el-bg-color-page: var(--bg, #e3e0db);
+  --el-bg-color-overlay: var(--lk-panel, #ece9e5);
+  --el-text-color-primary: var(--fg, #3a3531);
+  --el-text-color-regular: var(--fg, #3a3531);
+  --el-text-color-secondary: var(--muted, #675e56);
+  --el-text-color-placeholder: var(--muted, #675e56);
+  --el-border-color: var(--line, rgba(70, 58, 45, 0.15));
+  --el-border-color-light: var(--line, rgba(70, 58, 45, 0.15));
+  --el-border-color-lighter: color-mix(in srgb, var(--fg, #3a3531) 7%, transparent);
+  --el-fill-color: var(--soft, #d8d4ce);
+  --el-fill-color-light: color-mix(in srgb, var(--fg, #3a3531) 5%, transparent);
+  --el-fill-color-lighter: color-mix(in srgb, var(--fg, #3a3531) 3%, transparent);
+  --el-fill-color-blank: transparent;
+  --el-border-radius-base: 13px;
+  --el-border-radius-small: 10px;
+  --el-border-radius-round: 999px;
+  --el-font-family: var(--sans);
+}
+
+/* ---- Buttons (.v-button / .el-button) → Sculpted Soft/Raised Embossed + Primary Lumen Glow ---- */
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link) {
+  --el-button-text-color: var(--fg);
+  --el-button-hover-text-color: var(--fg);
+  --el-button-active-text-color: var(--fg);
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+  border: 0;
+  border-radius: 13px;
+  min-height: 38px;
+  padding-inline: 18px;
+  font-weight: 600;
+  background: var(--lk-soft);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / calc(0.1 * var(--q))),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.13 * var(--q) + 0.95 * var(--p))),
+    0 5px 12px rgb(0 0 0 / calc(0.42 * var(--q))),
+    0 5px 10px rgb(70 58 45 / calc(0.18 * var(--p))),
+    0 1px 2px rgb(70 58 45 / calc(0.14 * var(--p)));
+  transition: transform 180ms cubic-bezier(0.3, 0.7, 0.3, 1), background 160ms ease-out;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.el-button--small:not(.is-text, .is-link) {
+  min-height: 32px;
+  padding-inline: 12px;
+  font-size: 12.5px;
+  border-radius: 10px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.el-button--large:not(.is-text, .is-link) {
+  min-height: 44px;
+  padding-inline: 22px;
+  font-size: 15px;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.is-circle:not(.is-text, .is-link) {
+  width: 38px;
+  min-width: 38px;
+  padding-inline: 0;
+  border-radius: 50%;
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.is-plain:not(.is-text, .is-link) {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--strong-line);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link, .is-disabled, .is-loading, :disabled):hover {
+  background: var(--lk-raised);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button):not(.is-text, .is-link, .is-disabled, .is-loading, :disabled):active {
+  transform: translateY(1px) scale(0.985);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button).el-button--primary:not(.is-text, .is-link, .is-plain, .is-disabled, .is-loading, :disabled) {
+  color: var(--fg);
+  background:
+    radial-gradient(90% 130% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(0.11 + 0.06 * var(--p))), rgb(var(--glow) / 0) 70%),
+    var(--lk-raised);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--glow) / 0.28),
+    inset 0 1.5px 0 rgb(255 255 255 / calc(0.16 * var(--q) + 0.95 * var(--p))),
+    0 3px 9px rgb(var(--glow) / 0.10),
+    0 5px 12px rgb(0 0 0 / calc(0.42 * var(--q)));
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button, .el-message-box__btns .el-button).el-button--primary:not(.is-text, .is-link, .is-plain, .is-disabled, .is-loading, :disabled):hover {
+  background:
+    radial-gradient(110% 150% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(0.18 + 0.08 * var(--p))), rgb(var(--glow) / 0) 72%),
+    var(--lk-raised);
+}
+
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button:is(.is-disabled, :disabled):not(.is-loading) {
+  color: var(--muted);
+  background: var(--lk-panel);
+  box-shadow: inset 0 0 0 1px var(--line);
+  transform: none;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button.is-loading:not(.is-disabled) { cursor: progress; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-button:not(.is-text, .is-link) { transition: none; }
+}

@@ -31,6 +31,24 @@
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
     },
+    "./button": {
+      "types": "./dist/components/button.d.ts",
+      "default": "./dist/components/button.js"
+    },
+    "./icon": {
+      "types": "./dist/components/icon.d.ts",
+      "default": "./dist/components/icon.js"
+    },
+    "./nav-tabs": {
+      "types": "./dist/components/nav-tabs.d.ts",
+      "default": "./dist/components/nav-tabs.js"
+    },
+    "./config-provider": {
+      "types": "./dist/components/config-provider.d.ts",
+      "default": "./dist/components/config-provider.js"
+    },
+    "./button.css": "./adapters/element-plus/button.css",
+    "./nav-tabs.css": "./adapters/element-plus/nav-tabs.css",
     "./style.css": "./style.css",
     "./css": "./css/index.css",
     "./css/light": "./css/palettes/light.css",
