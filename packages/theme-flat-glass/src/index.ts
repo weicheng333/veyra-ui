@@ -6,7 +6,7 @@ import { ElAvatar, ElAvatarGroup } from 'element-plus/es/components/avatar/index
 import { ElBacktop } from 'element-plus/es/components/backtop/index.mjs'
 import { ElBadge } from 'element-plus/es/components/badge/index.mjs'
 import { ElBreadcrumb, ElBreadcrumbItem } from 'element-plus/es/components/breadcrumb/index.mjs'
-import { ElButton, ElButtonGroup } from 'element-plus/es/components/button/index.mjs'
+import { VButton, VButtonGroup } from './button.js'
 import { ElCalendar } from 'element-plus/es/components/calendar/index.mjs'
 import { ElCard } from 'element-plus/es/components/card/index.mjs'
 import { ElCarousel, ElCarouselItem } from 'element-plus/es/components/carousel/index.mjs'
@@ -76,7 +76,7 @@ import { ElText } from 'element-plus/es/components/text/index.mjs'
 import { ElTimePicker } from 'element-plus/es/components/time-picker/index.mjs'
 import { ElTimeSelect } from 'element-plus/es/components/time-select/index.mjs'
 import { ElTimeline, ElTimelineItem } from 'element-plus/es/components/timeline/index.mjs'
-import { ElTooltip } from 'element-plus/es/components/tooltip/index.mjs'
+import { VTooltip } from './tooltip.js'
 import { ElTour, ElTourStep } from 'element-plus/es/components/tour/index.mjs'
 import { ElTransfer } from 'element-plus/es/components/transfer/index.mjs'
 import { ElTree } from 'element-plus/es/components/tree/index.mjs'
@@ -86,7 +86,6 @@ import { ElUpload } from 'element-plus/es/components/upload/index.mjs'
 import { ElWatermark } from 'element-plus/es/components/watermark/index.mjs'
 import { createNavTabs, createThemePlugin, themeComponent } from '@veyra-ui/core/vue'
 import {
-  enhanceFlatGlassButton,
   enhanceFlatGlassCard,
   enhanceFlatGlassSegmented,
 } from './enhancers.js'
@@ -106,8 +105,8 @@ export const VBacktop: typeof ElBacktop = /*#__PURE__*/ themeComponent(ElBacktop
 export const VBadge: typeof ElBadge = /*#__PURE__*/ themeComponent(ElBadge, 'VBadge')
 export const VBreadcrumb: typeof ElBreadcrumb = /*#__PURE__*/ themeComponent(ElBreadcrumb, 'VBreadcrumb')
 export const VBreadcrumbItem: typeof ElBreadcrumbItem = /*#__PURE__*/ themeComponent(ElBreadcrumbItem, 'VBreadcrumbItem')
-export const VButton: typeof ElButton = /*#__PURE__*/ themeComponent(ElButton, 'VButton', enhanceFlatGlassButton)
-export const VButtonGroup: typeof ElButtonGroup = /*#__PURE__*/ themeComponent(ElButtonGroup, 'VButtonGroup')
+export { VButton, VButtonGroup }
+
 export const VCalendar: typeof ElCalendar = /*#__PURE__*/ themeComponent(ElCalendar, 'VCalendar')
 export const VCard: typeof ElCard = /*#__PURE__*/ themeComponent(ElCard, 'VCard', enhanceFlatGlassCard)
 export const VCarousel: typeof ElCarousel = /*#__PURE__*/ themeComponent(ElCarousel, 'VCarousel')
@@ -197,7 +196,7 @@ export const VTimePicker: typeof ElTimePicker = /*#__PURE__*/ themeComponent(ElT
 export const VTimeSelect: typeof ElTimeSelect = /*#__PURE__*/ themeComponent(ElTimeSelect, 'VTimeSelect')
 export const VTimeline: typeof ElTimeline = /*#__PURE__*/ themeComponent(ElTimeline, 'VTimeline')
 export const VTimelineItem: typeof ElTimelineItem = /*#__PURE__*/ themeComponent(ElTimelineItem, 'VTimelineItem')
-export const VTooltip: typeof ElTooltip = /*#__PURE__*/ themeComponent(ElTooltip, 'VTooltip')
+export { VTooltip }
 export const VTour: typeof ElTour = /*#__PURE__*/ themeComponent(ElTour, 'VTour')
 export const VTourStep: typeof ElTourStep = /*#__PURE__*/ themeComponent(ElTourStep, 'VTourStep')
 export const VTransfer: typeof ElTransfer = /*#__PURE__*/ themeComponent(ElTransfer, 'VTransfer')

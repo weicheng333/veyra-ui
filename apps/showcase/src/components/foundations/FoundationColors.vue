@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
 import { Check, CopyDocument } from '@element-plus/icons-vue'
-import { VIcon, VMessage as flatGlassMessage } from '@veyra-ui/theme-flat-glass'
-import { VMessage as softReliefMessage } from '@veyra-ui/theme-soft-relief'
+import { VIcon as FlatIcon } from '@veyra-ui/theme-flat-glass/icon'
+import { VIcon as SoftIcon } from '@veyra-ui/theme-soft-relief/icon'
 import FoundationSection from './FoundationSection.vue'
 import MaterialShowcaseContainer from '../MaterialShowcaseContainer.vue'
 import FoundationTokens from './FoundationTokens.vue'
@@ -14,6 +14,7 @@ defineProps<{ asset?: ThemeManifestAsset }>()
 
 const { copy, values, themeId } = useFoundationShowcase()
 const isSoft = computed(() => themeId === 'soft-relief')
+const VIcon = computed(() => isSoft.value ? SoftIcon : FlatIcon)
 const activeGroups = computed(() => (isSoft.value ? softReliefColorGroups : fgColorGroups))
 const tokens = computed(() => activeGroups.value.flatMap(group => group.colors.map(([token]) => token)))
 const swatchId = useId()
@@ -143,8 +144,10 @@ async function copyColor(field: string, text: string) {
     copyFeedback.value = copy('已复制 ', 'Copied ') + text
   } catch {
     copyFeedback.value = copy('无法访问剪贴板，请手动选择文字。', 'Clipboard unavailable. Select the text to copy it.')
-    const message = isSoft.value ? softReliefMessage : flatGlassMessage
-    message.warning(copyFeedback.value)
+    const message = isSoft.value ? import('@veyra-ui/theme-soft-relief') : import('@veyra-ui/theme-flat-glass')
+    void Promise.all([message, import('element-plus/theme-chalk/el-message.css')])
+      .then(([theme]) => theme.VMessage.warning(copyFeedback.value))
+      .catch(() => { /* The live region already provides clipboard feedback. */ })
   }
 }
 </script>

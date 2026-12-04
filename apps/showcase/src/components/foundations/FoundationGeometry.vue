@@ -1,7 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
 import { Bell, Check, CircleClose, Delete, EditPen, Search, Setting } from '@element-plus/icons-vue'
-import { VInput } from '@veyra-ui/theme-flat-glass'
+import { VInput as FlatInput } from '@veyra-ui/theme-flat-glass/input'
+import { VInput as SoftInput } from '@veyra-ui/theme-soft-relief/input'
+import { VButton as FlatButton } from '@veyra-ui/theme-flat-glass/button'
+import { VButton as SoftButton } from '@veyra-ui/theme-soft-relief/button'
+import { VIcon as FlatIcon } from '@veyra-ui/theme-flat-glass/icon'
+import { VIcon as SoftIcon } from '@veyra-ui/theme-soft-relief/icon'
 import MaterialShowcaseContainer from '../MaterialShowcaseContainer.vue'
 import FoundationSection from './FoundationSection.vue'
 import FoundationTokens from './FoundationTokens.vue'
@@ -16,6 +21,9 @@ defineProps<{
 
 const { copy, values, themeId } = useFoundationShowcase()
 const isSoft = computed(() => themeId === 'soft-relief')
+const VButton = computed(() => isSoft.value ? SoftButton : FlatButton)
+const VInput = computed(() => isSoft.value ? SoftInput : FlatInput)
+const VIcon = computed(() => isSoft.value ? SoftIcon : FlatIcon)
 const iconGroups = [
   { id: 'actions', title: ['操作', 'Actions'], samples: [[Search, 'Search', 16, '搜索', 'Find'], [EditPen, 'EditPen', 20, '编辑', 'Edit'], [Delete, 'Delete', 20, '删除', 'Delete']] },
   { id: 'status', title: ['状态与系统', 'Status & system'], samples: [[Check, 'Check', 16, '确认', 'Confirm'], [CircleClose, 'CircleClose', 20, '错误', 'Error'], [Bell, 'Bell', 24, '通知', 'Notify'], [Setting, 'Setting', 20, '设置', 'Settings']] },

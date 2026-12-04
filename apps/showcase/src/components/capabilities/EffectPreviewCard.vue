@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { MagicStick, InfoFilled, Pointer, CopyDocument } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-soft-relief'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
 import {
   attachDragSort,
   attachEdgeSnapDrag,

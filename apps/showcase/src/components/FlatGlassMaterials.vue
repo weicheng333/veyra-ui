@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { VSwitch } from '@veyra-ui/theme-flat-glass'
+import 'element-plus/es/components/switch/style/css'
 import theme from '@veyra-ui/theme-flat-glass/tokens'
 import ThemeTaxonomySection from './ThemeTaxonomySection.vue'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'

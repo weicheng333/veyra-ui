@@ -2,7 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Close, CollectionTag, Search, Star } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-soft-relief'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
 import '@veyra-ui/theme-soft-relief/css'
 import '@veyra-ui/effects/lumen-rim.css'
 import './portal.css'

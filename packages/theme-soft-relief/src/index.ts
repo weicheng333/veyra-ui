@@ -20,7 +20,6 @@ import { ElCheckbox, ElCheckboxButton, ElCheckboxGroup } from 'element-plus/es/c
 import { ElCol } from 'element-plus/es/components/col/index.mjs'
 import { ElCollapse, ElCollapseItem } from 'element-plus/es/components/collapse/index.mjs'
 import { VCollapseTransition } from './collapse-transition.js'
-import { ElColorPicker } from 'element-plus/es/components/color-picker/index.mjs'
 import { ElColorPickerPanel } from 'element-plus/es/components/color-picker-panel/index.mjs'
 import { ElAside, ElContainer, ElFooter, ElHeader, ElMain } from 'element-plus/es/components/container/index.mjs'
 import { ElCountdown } from 'element-plus/es/components/countdown/index.mjs'
@@ -37,7 +36,6 @@ import { ElImage } from 'element-plus/es/components/image/index.mjs'
 import { ElImageViewer } from 'element-plus/es/components/image-viewer/index.mjs'
 import { ElInfiniteScroll } from 'element-plus/es/components/infinite-scroll/index.mjs'
 import { VInput } from './input.js'
-import { ElInputNumber } from 'element-plus/es/components/input-number/index.mjs'
 import { ElInputOtp } from 'element-plus/es/components/input-otp/index.mjs'
 import { ElInputTag } from 'element-plus/es/components/input-tag/index.mjs'
 import { ElLink } from 'element-plus/es/components/link/index.mjs'
@@ -59,16 +57,12 @@ import { ElRate } from 'element-plus/es/components/rate/index.mjs'
 import { ElResult } from 'element-plus/es/components/result/index.mjs'
 import { ElRow } from 'element-plus/es/components/row/index.mjs'
 import { ElScrollbar } from 'element-plus/es/components/scrollbar/index.mjs'
-import { ElSegmented } from 'element-plus/es/components/segmented/index.mjs'
-import { ElOption, ElOptionGroup, ElSelect } from 'element-plus/es/components/select/index.mjs'
 import { ElSelectV2 } from 'element-plus/es/components/select-v2/index.mjs'
 import { ElSkeleton, ElSkeletonItem } from 'element-plus/es/components/skeleton/index.mjs'
-import { ElSlider } from 'element-plus/es/components/slider/index.mjs'
 import { ElSpace } from 'element-plus/es/components/space/index.mjs'
 import { ElSplitter, ElSplitterPanel } from 'element-plus/es/components/splitter/index.mjs'
 import { ElStatistic } from 'element-plus/es/components/statistic/index.mjs'
 import { ElStep, ElSteps } from 'element-plus/es/components/steps/index.mjs'
-import { ElSwitch } from 'element-plus/es/components/switch/index.mjs'
 import { ElTable, ElTableColumn } from 'element-plus/es/components/table/index.mjs'
 import { ElAutoResizer, ElTableV2 } from 'element-plus/es/components/table-v2/index.mjs'
 import { ElTabPane, ElTabs } from 'element-plus/es/components/tabs/index.mjs'
@@ -88,7 +82,6 @@ import { ElWatermark } from 'element-plus/es/components/watermark/index.mjs'
 import { createThemePlugin, themeComponent } from '@veyra-ui/core/vue'
 import {
   enhanceSoftReliefCard,
-  enhanceSoftReliefSegmented,
 } from './enhancers.js'
 
 import { VNavTabs as SoftReliefNavTabs } from './nav-tabs.js'
@@ -97,6 +90,9 @@ export { VButton, VButtonGroup, VIcon, VConfigProvider, VInput, VCollapseTransit
 export const VNavTabs = SoftReliefNavTabs
 
 export type { SoftReliefInputExtraProps, SoftReliefInputComponent } from './input.js'
+
+import { VColorPicker, VInputNumber, VSegmented, VOption, VOptionGroup, VSelect, VSlider, VSwitch } from './form-controls.js'
+export { VColorPicker, VInputNumber, VSegmented, VOption, VOptionGroup, VSelect, VSlider, VSwitch }
 
 export const VAffix: typeof ElAffix = /*#__PURE__*/ themeComponent(ElAffix, 'VAffix')
 export const VAlert: typeof ElAlert = /*#__PURE__*/ themeComponent(ElAlert, 'VAlert')
@@ -124,7 +120,6 @@ export const VCheckboxGroup: typeof ElCheckboxGroup = /*#__PURE__*/ themeCompone
 export const VCol: typeof ElCol = /*#__PURE__*/ themeComponent(ElCol, 'VCol')
 export const VCollapse: typeof ElCollapse = /*#__PURE__*/ themeComponent(ElCollapse, 'VCollapse')
 export const VCollapseItem: typeof ElCollapseItem = /*#__PURE__*/ themeComponent(ElCollapseItem, 'VCollapseItem')
-export const VColorPicker: typeof ElColorPicker = /*#__PURE__*/ themeComponent(ElColorPicker, 'VColorPicker')
 export const VColorPickerPanel: typeof ElColorPickerPanel = /*#__PURE__*/ themeComponent(ElColorPickerPanel, 'VColorPickerPanel')
 export const VContainer: typeof ElContainer = /*#__PURE__*/ themeComponent(ElContainer, 'VContainer')
 export const VCountdown: typeof ElCountdown = /*#__PURE__*/ themeComponent(ElCountdown, 'VCountdown')
@@ -145,7 +140,6 @@ export const VFormItem: typeof ElFormItem = /*#__PURE__*/ themeComponent(ElFormI
 export const VHeader: typeof ElHeader = /*#__PURE__*/ themeComponent(ElHeader, 'VHeader')
 export const VImage: typeof ElImage = /*#__PURE__*/ themeComponent(ElImage, 'VImage')
 export const VImageViewer: typeof ElImageViewer = /*#__PURE__*/ themeComponent(ElImageViewer, 'VImageViewer')
-export const VInputNumber: typeof ElInputNumber = /*#__PURE__*/ themeComponent(ElInputNumber, 'VInputNumber')
 export const VInputOtp: typeof ElInputOtp = /*#__PURE__*/ themeComponent(ElInputOtp, 'VInputOtp')
 export const VInputTag: typeof ElInputTag = /*#__PURE__*/ themeComponent(ElInputTag, 'VInputTag')
 export const VLink: typeof ElLink = /*#__PURE__*/ themeComponent(ElLink, 'VLink')
@@ -154,8 +148,6 @@ export const VMention: typeof ElMention = /*#__PURE__*/ themeComponent(ElMention
 export const VMenu: typeof ElMenu = /*#__PURE__*/ themeComponent(ElMenu, 'VMenu')
 export const VMenuItem: typeof ElMenuItem = /*#__PURE__*/ themeComponent(ElMenuItem, 'VMenuItem')
 export const VMenuItemGroup: typeof ElMenuItemGroup = /*#__PURE__*/ themeComponent(ElMenuItemGroup, 'VMenuItemGroup')
-export const VOption: typeof ElOption = /*#__PURE__*/ themeComponent(ElOption, 'VOption')
-export const VOptionGroup: typeof ElOptionGroup = /*#__PURE__*/ themeComponent(ElOptionGroup, 'VOptionGroup')
 export const VOverlay: typeof ElOverlay = /*#__PURE__*/ themeComponent(ElOverlay, 'VOverlay')
 export const VPageHeader: typeof ElPageHeader = /*#__PURE__*/ themeComponent(ElPageHeader, 'VPageHeader')
 export const VPagination: typeof ElPagination = /*#__PURE__*/ themeComponent(ElPagination, 'VPagination')
@@ -173,12 +165,9 @@ export const VRate: typeof ElRate = /*#__PURE__*/ themeComponent(ElRate, 'VRate'
 export const VResult: typeof ElResult = /*#__PURE__*/ themeComponent(ElResult, 'VResult')
 export const VRow: typeof ElRow = /*#__PURE__*/ themeComponent(ElRow, 'VRow')
 export const VScrollbar: typeof ElScrollbar = /*#__PURE__*/ themeComponent(ElScrollbar, 'VScrollbar')
-export const VSegmented: typeof ElSegmented = /*#__PURE__*/ themeComponent(ElSegmented, 'VSegmented', enhanceSoftReliefSegmented)
-export const VSelect: typeof ElSelect = /*#__PURE__*/ themeComponent(ElSelect, 'VSelect')
 export const VSelectV2: typeof ElSelectV2 = /*#__PURE__*/ themeComponent(ElSelectV2, 'VSelectV2')
 export const VSkeleton: typeof ElSkeleton = /*#__PURE__*/ themeComponent(ElSkeleton, 'VSkeleton')
 export const VSkeletonItem: typeof ElSkeletonItem = /*#__PURE__*/ themeComponent(ElSkeletonItem, 'VSkeletonItem')
-export const VSlider: typeof ElSlider = /*#__PURE__*/ themeComponent(ElSlider, 'VSlider')
 export const VSpace: typeof ElSpace = /*#__PURE__*/ themeComponent(ElSpace, 'VSpace')
 export const VSplitter: typeof ElSplitter = /*#__PURE__*/ themeComponent(ElSplitter, 'VSplitter')
 export const VSplitterPanel: typeof ElSplitterPanel = /*#__PURE__*/ themeComponent(ElSplitterPanel, 'VSplitterPanel')
@@ -186,7 +175,6 @@ export const VStatistic: typeof ElStatistic = /*#__PURE__*/ themeComponent(ElSta
 export const VStep: typeof ElStep = /*#__PURE__*/ themeComponent(ElStep, 'VStep')
 export const VSteps: typeof ElSteps = /*#__PURE__*/ themeComponent(ElSteps, 'VSteps')
 export const VSubMenu: typeof ElSubMenu = /*#__PURE__*/ themeComponent(ElSubMenu, 'VSubMenu')
-export const VSwitch: typeof ElSwitch = /*#__PURE__*/ themeComponent(ElSwitch, 'VSwitch')
 export const VTabPane: typeof ElTabPane = /*#__PURE__*/ themeComponent(ElTabPane, 'VTabPane')
 export const VTable: typeof ElTable = /*#__PURE__*/ themeComponent(ElTable, 'VTable')
 export const VTableColumn: typeof ElTableColumn = /*#__PURE__*/ themeComponent(ElTableColumn, 'VTableColumn')

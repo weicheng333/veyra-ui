@@ -4,15 +4,15 @@ import { useI18n } from 'vue-i18n'
 import { ArrowDown, RefreshLeft } from '@element-plus/icons-vue'
 import {
   VColorPicker,
-  VIcon,
-  VInput,
   VInputNumber,
   VOption,
   VSegmented,
   VSelect,
   VSlider,
   VSwitch,
-} from '@veyra-ui/theme-soft-relief'
+} from '@veyra-ui/theme-soft-relief/form-controls'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
+import { VInput } from '@veyra-ui/theme-soft-relief/input'
 import EasingCurveEditor from './EasingCurveEditor.vue'
 import { useSiteTheme } from '../../composables/useSiteTheme'
 import {

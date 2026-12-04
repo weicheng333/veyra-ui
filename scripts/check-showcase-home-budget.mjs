@@ -5,12 +5,20 @@ import { gzipSync } from 'node:zlib'
 const dist = process.argv[2]
 if (!dist) throw new Error('Usage: node check-showcase-home-budget.mjs <vite-output-dir>')
 const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf8'))
+// This view has a named virtual entry after Vue's SFC transform.
+const flatGlassKit = Object.keys(manifest).find(key =>
+  manifest[key].isDynamicEntry && manifest[key].name === 'ThemeComponents')
+if (!flatGlassKit) throw new Error('Missing Flat Glass kit entry')
 // Static-graph regression budgets; runtime and field metrics are separate.
 const routes = [
   { route: '/', entries: ['src/views/LandingPage.vue'], limits: { jsGzipBytes: 160_000, cssGzipBytes: 32_000, requests: 24 } },
   { route: '/themes', entries: ['src/views/ThemeCatalog.vue', 'src/components/SiteShell.vue'], limits: { jsGzipBytes: 165_000, cssGzipBytes: 32_000, requests: 30 } },
   // Initial directory only; browser measurements cover lazy demo requests and fonts separately.
   { route: '/themes/soft-relief/components?section=components', entries: ['src/views/SoftReliefKit.vue'], limits: { jsGzipBytes: 260_000, cssGzipBytes: 48_000, requests: 33 } },
+  { route: '/themes/flat-glass/components?section=components', entries: [flatGlassKit], limits: { jsGzipBytes: 265_000, cssGzipBytes: 44_000, requests: 38 } },
+  { route: '/themes/flat-glass/templates/admin-console', entries: ['src/views/ThemeAdminTemplateView.vue'], limits: { jsGzipBytes: 145_000, cssGzipBytes: 33_000, requests: 24 } },
+  { route: '/interaction-motion?tab=library', entries: ['src/views/SharedInteractionMotionView.vue', 'src/components/SiteShell.vue', 'src/components/capabilities/EffectsLibrary.vue'], limits: { jsGzipBytes: 225_000, cssGzipBytes: 35_000, requests: 42 } },
+  { route: '/interaction-motion?tab=studio', entries: ['src/views/SharedInteractionMotionView.vue', 'src/components/SiteShell.vue', 'src/components/capabilities/CapabilityWorkbench.vue'], limits: { jsGzipBytes: 320_000, cssGzipBytes: 75_000, requests: 60 } },
 ]
 
 for (const { route, entries, limits } of routes) {

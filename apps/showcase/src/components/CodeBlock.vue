@@ -32,7 +32,10 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { Check, CopyDocument } from '@element-plus/icons-vue'
-import { VIcon, VTooltip } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-flat-glass/icon'
+import { VTooltip } from '@veyra-ui/theme-flat-glass/tooltip'
+import 'element-plus/theme-chalk/el-tooltip.css'
+import 'element-plus/theme-chalk/el-popper.css'
 import { useI18n } from 'vue-i18n'
 
 interface CodeTab {

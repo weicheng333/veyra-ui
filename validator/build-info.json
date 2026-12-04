@@ -1,6 +1,6 @@
 {
-  "validatorVersion": "0.1.0+build.7b3bdae0a6151ca4756f954508c4934b21c7d6c013011732c704102a65f1d017",
-  "sha256": "7b3bdae0a6151ca4756f954508c4934b21c7d6c013011732c704102a65f1d017",
+  "validatorVersion": "0.1.0+build.a5b505f5baae1ecd72a101362cd4a64d4b242a054b847dc39fc28f14ed84e672",
+  "sha256": "a5b505f5baae1ecd72a101362cd4a64d4b242a054b847dc39fc28f14ed84e672",
   "themeVersion": "flat-glass@0.6.0",
   "activeRuleVersion": "proposal-2",
   "ruleVersions": [

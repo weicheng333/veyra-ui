@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { VInputNumber } from '@veyra-ui/theme-soft-relief'
+import { VInputNumber } from '@veyra-ui/theme-soft-relief/form-controls'
 
 const props = defineProps<{
   modelValue: string

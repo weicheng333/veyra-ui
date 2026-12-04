@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ArrowUp } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-flat-glass/icon'
 import { useI18n } from 'vue-i18n'
 import type { MaterialPanel } from './material-panels'
 

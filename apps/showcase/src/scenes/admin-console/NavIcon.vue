@@ -18,7 +18,7 @@ import {
   TrendCharts,
   Wallet,
 } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-flat-glass/icon'
 import type { IconName } from './types'
 
 defineProps<{ name: IconName }>()

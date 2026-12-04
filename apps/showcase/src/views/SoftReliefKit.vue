@@ -72,6 +72,7 @@ const aiRulesLoaded = ref(false)
 function openAiRules() {
   aiRulesLoaded.value = true
   aiRulesOpen.value = true
+  void loadDetailAssets()
 }
 function toggleTheme() {
   themeMode.value = themeMode.value === 'light' ? 'dark' : 'light'
@@ -139,7 +140,7 @@ provideTaxonomySelection({
 
 // Full upstream styles must be present before rendering a demo or floating drawer.
 const detailAssets = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
-const needsDetailAssets = computed(() => section.value !== 'components' || !!selectedAnchorId.value)
+const needsDetailAssets = computed(() => !!selectedAnchorId.value)
 const motionSidebarBuilder = shallowRef<typeof buildSidebarGroupsForAdaptedCapabilities>()
 let detailAssetsRequest: Promise<unknown> | undefined
 
@@ -387,7 +388,8 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
             <span>{{ copy('快速开始', 'Quick Start') }}</span>
           </button>
         </nav>
-        <VButton size="small" class="mg-ai-rules-btn" @click="openAiRules">
+        <VButton size="small" class="mg-ai-rules-btn" :aria-busy="aiRulesOpen && detailAssets === 'loading'"
+          @click="openAiRules">
           <VIcon aria-hidden="true"><MagicStick /></VIcon>
           <span>{{ copy('AI 接入', 'AI Setup') }}</span>
         </VButton>
@@ -403,14 +405,9 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
         default-palette="light"
         :palettes="['light', 'dark']"
       />
-      <div v-if="(needsDetailAssets || aiRulesOpen) && detailAssets !== 'ready'" class="mg-detail-loading"
-        :aria-busy="detailAssets === 'loading'">
-        <span role="status">{{ detailAssets === 'error' ? copy('加载失败', 'Could not load') : copy('正在加载…', 'Loading…') }}</span>
-        <VButton v-if="detailAssets === 'error'" size="small" @click="loadDetailAssets">{{ copy('重试', 'Retry') }}</VButton>
-      </div>
-      <ThemeQuickStart v-if="section === 'quick-start' && detailAssets === 'ready'" theme-id="soft-relief" variant="soft-relief" />
+      <ThemeQuickStart v-if="section === 'quick-start'" theme-id="soft-relief" variant="soft-relief" />
       <ThemeDetailSidebar
-        v-else-if="section !== 'quick-start'"
+        v-else
         v-model:search="search"
         v-model:subcategory="subcategory"
         variant="soft-relief"
@@ -418,7 +415,12 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
         :section="section"
         :style="{ '--kit-sticky-top': kitHeaderHeight + 'px' }"
       >
-        <div v-if="!needsDetailAssets || detailAssets === 'ready'" class="mg-content">
+        <div v-if="needsDetailAssets && detailAssets !== 'ready'" class="mg-detail-loading"
+          :aria-busy="detailAssets === 'loading'">
+          <span role="status">{{ detailAssets === 'error' ? copy('加载失败', 'Could not load') : copy('正在加载…', 'Loading…') }}</span>
+          <VButton v-if="detailAssets === 'error'" size="small" @click="loadDetailAssets">{{ copy('重试', 'Retry') }}</VButton>
+        </div>
+        <div v-else class="mg-content">
           <!-- 1. Foundations -->
           <SoftReliefFoundations
             v-if="section === 'foundations'" :manifest="manifest" :search="search" :mode="themeMode"
@@ -1031,7 +1033,8 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
 }
 
 /* The caret-light canvas extends 44px past the well. */
-.mg-search-stage--lumen { padding: 44px; }
+.mg-search-stage:not(.mg-search-stage--lumen) { grid-template-rows: minmax(var(--uds-field-height, 40px), auto); }
+.mg-search-stage--lumen { padding: 44px; grid-template-rows: minmax(78px, auto); }
 @media (max-width: 480px) {
   .mg-search-stage--lumen { padding: 36px 14px; }
 }

@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
 import { Connection, Collection, Document, SetUp } from '@element-plus/icons-vue'
-import { VIcon, VTooltip } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-flat-glass/icon'
+import { VTooltip } from '@veyra-ui/theme-flat-glass/tooltip'
+import 'element-plus/theme-chalk/el-tooltip.css'
+import 'element-plus/theme-chalk/el-popper.css'
 import type { MaterialPanel } from './material-panels'
 
 const props = defineProps<{ panels: MaterialPanel[]; active: MaterialPanel | null; prefix: string; specLabel?: string; componentDetails?: boolean }>()

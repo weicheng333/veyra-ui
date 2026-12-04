@@ -45,6 +45,7 @@
 
 <script setup lang="ts">
 import { VTable, VTableColumn } from '@veyra-ui/theme-flat-glass'
+import 'element-plus/es/components/table/style/css'
 import type { TableColumn, TableRow, Tone } from '../types'
 
 defineProps<{

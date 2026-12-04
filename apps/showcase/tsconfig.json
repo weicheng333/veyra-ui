@@ -14,6 +14,8 @@
       ],
       "@veyra-ui/theme-flat-glass/input": ["../../packages/theme-flat-glass/src/input.ts"],
       "@veyra-ui/theme-flat-glass/icon": ["../../packages/theme-flat-glass/src/icon.ts"],
+      "@veyra-ui/theme-flat-glass/button": ["../../packages/theme-flat-glass/src/button.ts"],
+      "@veyra-ui/theme-flat-glass/tooltip": ["../../packages/theme-flat-glass/src/tooltip.ts"],
       "@veyra-ui/theme-flat-glass": [
         "../../packages/theme-flat-glass/src/index.ts"
       ],
@@ -34,6 +36,7 @@
       ],
       "@veyra-ui/theme-soft-relief/input": ["../../packages/theme-soft-relief/src/input.ts"],
       "@veyra-ui/theme-soft-relief/collapse-transition": ["../../packages/theme-soft-relief/src/collapse-transition.ts"],
+      "@veyra-ui/theme-soft-relief/form-controls": ["../../packages/theme-soft-relief/src/form-controls.ts"],
       "@veyra-ui/theme-soft-relief": [
         "../../packages/theme-soft-relief/src/index.ts"
       ],

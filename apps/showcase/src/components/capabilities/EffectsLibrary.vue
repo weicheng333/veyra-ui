@@ -2,7 +2,7 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Search } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-soft-relief'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
 import EffectPreviewCard from './EffectPreviewCard.vue'
 import { INTERACTION_SUBCATEGORIES } from '../../data/themeTaxonomy'
 import {

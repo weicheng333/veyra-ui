@@ -1,14 +1,15 @@
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { TopRight } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-soft-relief'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
 import ThemeTaxonomySection from './ThemeTaxonomySection.vue'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'
 import AssetMetaBadges from './AssetMetaBadges.vue'
 import AssetRelationshipsList from './AssetRelationshipsList.vue'
 import CodeBlock from './CodeBlock.vue'
-import MarginPortalScene from '../scenes/margin-portal/MarginPortalScene.vue'
+const MarginPortalScene = defineAsyncComponent(() => import('../scenes/margin-portal/MarginPortalScene.vue'))
 import portalCssSource from '../scenes/margin-portal/portal.css?raw'
 import layoutCssSource from '../scenes/margin-portal/layout.css?raw'
 import type { ThemeManifest } from '../data/themeTaxonomy'

@@ -1,10 +1,12 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { VButton } from '@veyra-ui/theme-soft-relief/button'
+import { VButton as SoftButton } from '@veyra-ui/theme-soft-relief/button'
+import { VButton as FlatButton } from '@veyra-ui/theme-flat-glass/button'
 import CodeBlock from './CodeBlock.vue'
 
-const props = defineProps<{ load: () => Promise<string> }>()
+const props = defineProps<{ load: () => Promise<string>; variant?: 'flat-glass' | 'soft-relief' }>()
+const VButton = computed(() => props.variant === 'flat-glass' ? FlatButton : SoftButton)
 const { locale } = useI18n()
 const code = ref<string>()
 const failed = ref(false)

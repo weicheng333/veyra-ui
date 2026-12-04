@@ -83,11 +83,11 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import NavIcon from './NavIcon.vue'
 import OverviewView from './views/OverviewView.vue'
-import TablePanel from './views/TablePanel.vue'
+const TablePanel = defineAsyncComponent(() => import('./views/TablePanel.vue'))
 import { copy, holdings, limits, navGroups, orders } from './data.crypto'
 import { pick, type TableColumn, type TableRow, type ViewId } from './types'
 

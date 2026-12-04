@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { nextTick, ref, useId } from 'vue'
 import { ArrowUp, Document } from '@element-plus/icons-vue'
-import { VIcon, VTooltip } from '@veyra-ui/theme-flat-glass'
+import { VIcon } from '@veyra-ui/theme-flat-glass/icon'
+import { VTooltip } from '@veyra-ui/theme-flat-glass/tooltip'
+import 'element-plus/theme-chalk/el-tooltip.css'
+import 'element-plus/theme-chalk/el-popper.css'
 import { useI18n } from 'vue-i18n'
 
 defineProps<{ title?: string; unframed?: boolean }>()

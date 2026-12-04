@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
 import WorkbenchDirectory from '../WorkbenchDirectory.vue'
+// The Studio's control set is broad; load one shared stylesheet rather than many small requests.
+import '../../styles/studio-controls.css'
+import '@veyra-ui/theme-soft-relief/components'
 import { useI18n } from 'vue-i18n'
 import {
   CopyDocument,
@@ -10,7 +13,10 @@ import {
   Fold,
   Search,
 } from '@element-plus/icons-vue'
-import { VButton, VIcon, VInput, VOption, VSelect } from '@veyra-ui/theme-soft-relief'
+import { VButton } from '@veyra-ui/theme-soft-relief/button'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
+import { VInput } from '@veyra-ui/theme-soft-relief/input'
+import { VOption, VSelect } from '@veyra-ui/theme-soft-relief/form-controls'
 import CapabilityPreviewStage, { type StageStyleId } from './CapabilityPreviewStage.vue'
 import ParameterSchemaForm from './ParameterSchemaForm.vue'
 import CodeBlock from '../CodeBlock.vue'

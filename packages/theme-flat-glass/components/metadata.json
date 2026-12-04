@@ -16,6 +16,7 @@
     "packageName": "@veyra-ui/theme-flat-glass",
     "exports": [
       "@veyra-ui/theme-flat-glass",
+      "@veyra-ui/theme-flat-glass/button",
       "@veyra-ui/theme-flat-glass/capabilities",
       "@veyra-ui/theme-flat-glass/capabilities/css",
       "@veyra-ui/theme-flat-glass/capabilities/manifest",
@@ -62,6 +63,7 @@
       "@veyra-ui/theme-flat-glass/tokens/palettes/polar-lavender.tokens.json",
       "@veyra-ui/theme-flat-glass/tokens/palettes/rose.tokens.json",
       "@veyra-ui/theme-flat-glass/tokens/palettes/smoked.tokens.json",
+      "@veyra-ui/theme-flat-glass/tooltip",
       "@veyra-ui/theme-flat-glass/validator",
       "@veyra-ui/theme-flat-glass/validator/release"
     ]

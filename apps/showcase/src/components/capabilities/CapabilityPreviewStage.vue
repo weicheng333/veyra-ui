@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import '../../styles/flat-glass'
+import '../../styles/flat-glass-theme'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { MagicStick, RefreshRight, VideoPause, VideoPlay, Pointer, Rank } from '@element-plus/icons-vue'
-import { VIcon } from '@veyra-ui/theme-soft-relief'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
 import {
   attachDragSort,
   attachEdgeSnapDrag,

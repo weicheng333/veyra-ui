@@ -54,7 +54,7 @@
 
 
       <ThemeAiRulesDrawer
-        v-if="aiRulesLoaded"
+        v-if="aiRulesLoaded && demoStyles === 'ready'"
         v-model="aiRulesOpen"
         theme-id="flat-glass"
         theme-name-zh="极简深色玻璃"
@@ -62,6 +62,10 @@
         default-palette="smoked"
         :palettes="['smoked', 'rose', 'polar-lavender']"
       />
+      <div v-if="aiRulesOpen && section === 'quick-start' && demoStyles !== 'ready'" class="kit-demo-loading" :aria-busy="demoStyles === 'loading'">
+        <span role="status">{{ demoStyles === 'error' ? kitCopy('加载失败', 'Could not load') : kitCopy('正在加载…', 'Loading…') }}</span>
+        <VButton v-if="demoStyles === 'error'" size="small" @click="reloadDemo">{{ kitCopy('重新加载', 'Reload') }}</VButton>
+      </div>
       <ThemeQuickStart v-if="section === 'quick-start'" theme-id="flat-glass" variant="flat-glass" />
       <ThemeDetailSidebar
         v-else
@@ -72,7 +76,11 @@
         :section="section"
         :style="{ '--kit-sticky-top': toolbarHeight + 'px' }"
       >
-        <div class="kit-content">
+        <div v-if="needsDemoStyles && demoStyles !== 'ready'" class="kit-demo-loading" :aria-busy="demoStyles === 'loading'">
+          <span role="status">{{ demoStyles === 'error' ? kitCopy('示例加载失败', 'Could not load the demo') : kitCopy('正在加载…', 'Loading…') }}</span>
+          <VButton v-if="demoStyles === 'error'" size="small" @click="reloadDemo">{{ kitCopy('重新加载', 'Reload') }}</VButton>
+        </div>
+        <div v-if="(!selectedAnchorId && section !== 'interaction-motion') || demoStyles === 'ready'" class="kit-content">
           <FlatGlassFoundations v-if="section === 'foundations'" :manifest="manifest" :palette="palette" :search="search" />
           <FlatGlassMaterials v-else-if="section === 'materials'" :manifest="manifest" :search="search" />
           <FlatGlassInteractionMotion v-else-if="section === 'interaction-motion'" :manifest="manifest" :palette="palette" :search="search" />
@@ -91,7 +99,7 @@
               <MaterialShowcaseContainer :id="asset.anchorId" :detail-asset="asset" :data-asset-id="asset.id">
                 <ShowcaseExample class="showcase-example--inset" :title="kitCopy('页面导航', 'Page navigation')">
                   <NavTabsExample :english="locale !== 'zh-CN'" />
-                  <template #source><CodeBlock :code="navTabsSource" /></template>
+                  <template #source><DeferredSource variant="flat-glass" :load="navTabsSource" /></template>
                 </ShowcaseExample>
               </MaterialShowcaseContainer>
             </template>
@@ -104,7 +112,7 @@
               <MaterialShowcaseContainer :id="asset.anchorId" :data-asset-id="asset.id" :detail-asset="asset">
                 <ShowcaseExample :title="kitCopy('命令搜索面板', 'Command Palette')">
                   <div class="pilot-demo"><CommandPaletteExample :english="locale !== 'zh-CN'" @palette-change="setPalette" /></div>
-                  <template #source><CodeBlock :code="commandPaletteSource" /></template>
+                  <template #source><DeferredSource variant="flat-glass" :load="commandPaletteSource" /></template>
                 </ShowcaseExample>
               </MaterialShowcaseContainer>
             </template>
@@ -167,7 +175,7 @@
                   :code="componentCode('drawer')"
                 >
                   <div class="sample-stage stage-center">
-                    <v-button @click="drawerVisible = true">{{ t('detail.openInspector') }}</v-button>
+                    <v-button @click="openSampleDrawer">{{ t('detail.openInspector') }}</v-button>
                   </div>
                 </GallerySample>
 
@@ -194,7 +202,7 @@
       </ThemeDetailSidebar>
     </main>
 
-    <v-drawer v-model="drawerVisible" :title="t('detail.nodeInspector')" size="min(380px, 100vw)" direction="rtl">
+    <v-drawer v-if="drawerLoaded" v-model="drawerVisible" :title="t('detail.nodeInspector')" size="min(380px, 100vw)" direction="rtl">
       <div class="drawer-demo-content">
         <div class="drawer-node-icon" aria-hidden="true"><VIcon><House /></VIcon></div>
         <h3>{{ t('detail.homeHub') }}</h3>
@@ -219,12 +227,19 @@
 </template>
 
 <script setup lang="ts">
-import '../styles/flat-glass'
-import '../styles/flat-glass-demo-polish.css'
-import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import 'element-plus/theme-chalk/base.css'
+import 'element-plus/theme-chalk/dark/css-vars.css'
+import 'element-plus/theme-chalk/el-button.css'
+import 'element-plus/theme-chalk/el-input.css'
+import 'element-plus/theme-chalk/el-icon.css'
+import 'element-plus/theme-chalk/el-collapse-transition.css'
+import '../styles/flat-glass-theme'
+import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { attachThemeGooIndicator } from '@veyra-ui/theme-flat-glass/capabilities'
-import { VButton, VDivider, VDrawer, VIcon, VInput, VOption, VSelect } from '@veyra-ui/theme-flat-glass'
+import { VButton } from '@veyra-ui/theme-flat-glass/button'
+import { VIcon } from '@veyra-ui/theme-flat-glass/icon'
+import { VInput } from '@veyra-ui/theme-flat-glass/input'
 import { ArrowLeft, House, MagicStick } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { setLocale } from '../i18n'
@@ -233,9 +248,14 @@ import ThemeDetailSidebar from '../components/ThemeDetailSidebar.vue'
 import ThemeTaxonomySection from '../components/ThemeTaxonomySection.vue'
 import VeyraConfigProvider from '../components/VeyraConfigProvider.vue'
 import { elementPlusCatalog, elementPlusCatalogIds } from '../data/elementPlusCatalog'
-import NavTabsExample from '../components/examples/flat-glass/NavTabsExample.vue'
-import navTabsSource from '../components/examples/flat-glass/NavTabsExample.vue?raw'
-import commandPaletteSource from '../components/examples/flat-glass/CommandPaletteExample.vue?raw'
+const NavTabsExample = defineAsyncComponent(() => import('../components/examples/flat-glass/NavTabsExample.vue'))
+const DeferredSource = defineAsyncComponent(() => import('../components/DeferredSource.vue'))
+const navTabsSource = () => import('../components/examples/flat-glass/NavTabsExample.vue?raw').then(module => module.default)
+const commandPaletteSource = () => import('../components/examples/flat-glass/CommandPaletteExample.vue?raw').then(module => module.default)
+const VDrawer = defineAsyncComponent(() => import('@veyra-ui/theme-flat-glass').then(module => module.VDrawer))
+const VDivider = defineAsyncComponent(() => import('@veyra-ui/theme-flat-glass').then(module => module.VDivider))
+const VSelect = defineAsyncComponent(() => import('@veyra-ui/theme-flat-glass').then(module => module.VSelect))
+const VOption = defineAsyncComponent(() => import('@veyra-ui/theme-flat-glass').then(module => module.VOption))
 
 const ShowcaseExample = defineAsyncComponent(() => import('../components/ShowcaseExample.vue'))
 const MaterialShowcaseContainer = defineAsyncComponent(() => import('../components/MaterialShowcaseContainer.vue'))
@@ -260,8 +280,8 @@ const FlatGlassPageTemplates = defineAsyncComponent(() => import('../components/
 const FlatGlassThemeComponents = defineAsyncComponent(() => import('../components/FlatGlassThemeComponents.vue'))
 import catalog from '../data/flatGlassShowcase.json'
 import flatGlassManifest from '@veyra-ui/theme-flat-glass/manifest'
-import { THEME_ALL_PRESETS as FLAT_GLASS_ALL_PRESETS } from '@veyra-ui/theme-flat-glass/capabilities'
-import { buildSidebarGroupsForAdaptedCapabilities } from '../data/sharedCapabilities'
+import flatGlassCapManifest from '@veyra-ui/theme-flat-glass/capabilities/manifest'
+import type { buildSidebarGroupsForAdaptedCapabilities } from '../data/sharedCapabilities'
 import {
   activeSectionsForManifest, withComponentCatalog,
   buildSidebarGroupsForCategory,
@@ -288,7 +308,7 @@ const search = ref('')
 const kitCopy = (cn: string, en: string) => (locale.value === 'zh-CN' ? cn : en)
 const manifest = withComponentCatalog(flatGlassManifest as ThemeManifest)
 
-const adaptedMotionCount = Object.keys(FLAT_GLASS_ALL_PRESETS).length
+const adaptedMotionCount = Object.keys(flatGlassCapManifest.allPresets).length
 const sections = activeSectionsForManifest(manifest).map(entry => ({
   id: entry.id,
   cn: entry.zh,
@@ -319,6 +339,11 @@ function sectionQuery(targetSection: string) {
 
 const selectedDevice = ref('living')
 const drawerVisible = ref(false)
+const drawerLoaded = ref(false)
+function openSampleDrawer() {
+  drawerLoaded.value = true
+  drawerVisible.value = true
+}
 const nodeName = ref(t('detail.homeHub'))
 const nodeType = ref('container')
 
@@ -414,11 +439,35 @@ provideTaxonomySelection({
   clearSelection,
 })
 
+const motionSidebarBuilder = shallowRef<typeof buildSidebarGroupsForAdaptedCapabilities>()
+watch(section, async value => {
+  if (value !== 'interaction-motion' || motionSidebarBuilder.value) return
+  const module = await import('../data/sharedCapabilities').catch(() => undefined)
+  motionSidebarBuilder.value = module?.buildSidebarGroupsForAdaptedCapabilities
+}, { immediate: true })
+
+const needsDemoStyles = computed(() => !!selectedAnchorId.value || aiRulesOpen.value || section.value === 'interaction-motion')
+const demoStyles = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
+watch(needsDemoStyles, async needed => {
+  if (!needed || demoStyles.value === 'ready' || demoStyles.value === 'loading') return
+  demoStyles.value = 'loading'
+  try {
+    await Promise.all([import('../styles/element-plus'), import('../styles/flat-glass-demo-polish.css')])
+    demoStyles.value = 'ready'
+  } catch {
+    demoStyles.value = 'error'
+  }
+}, { immediate: true })
+
+function reloadDemo() {
+  window.location.reload()
+}
+
 const sidebarGroups = computed(() =>
   section.value === 'quick-start'
     ? []
     : section.value === 'interaction-motion'
-      ? buildSidebarGroupsForAdaptedCapabilities(FLAT_GLASS_ALL_PRESETS, locale.value)
+      ? motionSidebarBuilder.value?.(flatGlassCapManifest.allPresets, locale.value) ?? []
       : buildSidebarGroupsForCategory(manifest, section.value, locale.value),
 )
 
@@ -457,6 +506,7 @@ watch(locale, () => {
 </script>
 
 <style scoped>
+.kit-demo-loading { min-block-size: 96px; display: flex; align-items: center; gap: 12px; }
 .kit-content-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block-end: 24px; }
 .kit-content-toolbar > nav { order: 0; min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; scrollbar-width: none; }
 .kit-content-toolbar > :last-child { order: 1; margin-inline-start: auto; flex-shrink: 0; }

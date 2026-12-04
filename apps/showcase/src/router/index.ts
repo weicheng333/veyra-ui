@@ -1,4 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router'
+import type { Component } from 'vue'
+
+// Only public shell routes download the shell. Start it alongside the matched view.
+function withSiteShell(load: () => Promise<{ default: Component }>) {
+  return async () => {
+    const [view] = await Promise.all([load(), import('../components/SiteShell.vue')])
+    return view.default
+  }
+}
 
 export const router = createRouter({
   history: createWebHistory(),
@@ -12,14 +21,7 @@ export const router = createRouter({
     {
       path: '/themes',
       name: 'themes',
-      component: async () => {
-        // App still lazy-loads the same shell; start its request alongside the catalog.
-        const [catalog] = await Promise.all([
-          import('../views/ThemeCatalog.vue'),
-          import('../components/SiteShell.vue'),
-        ])
-        return catalog.default
-      },
+      component: withSiteShell(() => import('../views/ThemeCatalog.vue')),
     },
     { path: '/themes/flat-glass', redirect: to => ({ name: 'theme-components', query: to.query, hash: to.hash }) },
     {
@@ -54,7 +56,7 @@ export const router = createRouter({
     {
       path: '/interaction-motion',
       name: 'interaction-motion',
-      component: () => import('../views/SharedInteractionMotionView.vue'),
+      component: withSiteShell(() => import('../views/SharedInteractionMotionView.vue')),
     },
     {
       path: '/capabilities',
@@ -63,7 +65,7 @@ export const router = createRouter({
     {
       path: '/guides/integration',
       name: 'integration',
-      component: () => import('../views/IntegrationGuide.vue'),
+      component: withSiteShell(() => import('../views/IntegrationGuide.vue')),
     },
     { path: '/guides/platforms', redirect: '/guides/integration' },
     { path: '/guides/component-adapters', redirect: '/guides/integration' },

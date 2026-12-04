@@ -57,6 +57,10 @@
       "types": "./dist/components/collapse-transition.d.ts",
       "default": "./dist/components/collapse-transition.js"
     },
+    "./form-controls": {
+      "types": "./dist/components/form-controls.d.ts",
+      "default": "./dist/components/form-controls.js"
+    },
     "./style.css": "./style.css",
     "./css": "./css/index.css",
     "./css/light": "./css/palettes/light.css",

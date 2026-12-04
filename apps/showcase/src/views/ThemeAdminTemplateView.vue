@@ -27,7 +27,8 @@
 </template>
 
 <script setup lang="ts">
-import '../styles/flat-glass'
+import 'element-plus/theme-chalk/el-icon.css'
+import '../styles/flat-glass-theme'
 import { ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import TemplateReturnControl from '../components/TemplateReturnControl.vue'
