@@ -1,0 +1,9 @@
+/* The Soft Relief kit supplies base, button, input, icon, and theme CSS.
+   The official mixed input example adds a Select; the caret example adds a Switch. */
+@import "element-plus/theme-chalk/el-scrollbar.css";
+@import "element-plus/theme-chalk/el-popper.css";
+@import "element-plus/theme-chalk/el-tag.css";
+@import "element-plus/theme-chalk/el-option.css";
+@import "element-plus/theme-chalk/el-option-group.css";
+@import "element-plus/theme-chalk/el-select.css";
+@import "element-plus/theme-chalk/el-switch.css";

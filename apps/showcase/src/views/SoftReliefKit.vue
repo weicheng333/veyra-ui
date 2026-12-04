@@ -72,7 +72,7 @@ const aiRulesLoaded = ref(false)
 function openAiRules() {
   aiRulesLoaded.value = true
   aiRulesOpen.value = true
-  void loadDetailAssets()
+  void loadDetailAssets('full')
 }
 function toggleTheme() {
   themeMode.value = themeMode.value === 'light' ? 'dark' : 'light'
@@ -139,30 +139,34 @@ provideTaxonomySelection({
 })
 
 // Full upstream styles must be present before rendering a demo or floating drawer.
-const detailAssets = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
-const needsDetailAssets = computed(() => !!selectedAnchorId.value)
+const fullDetailAssets = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
+const inputDetailAssets = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
+const detailAssetKind = computed(() => {
+  if (!selectedAnchorId.value) return
+  return section.value === 'components' && selectedAnchorId.value === 'components-input-search' ? 'input' : 'full'
+})
+const detailAssets = computed(() =>
+  detailAssetKind.value === 'input' && fullDetailAssets.value !== 'ready' ? inputDetailAssets.value : fullDetailAssets.value,
+)
 const motionSidebarBuilder = shallowRef<typeof buildSidebarGroupsForAdaptedCapabilities>()
-let detailAssetsRequest: Promise<unknown> | undefined
 
-async function loadDetailAssets() {
-  if (detailAssets.value === 'ready' || detailAssets.value === 'loading') return
-  detailAssets.value = 'loading'
+async function loadDetailAssets(kind = detailAssetKind.value) {
+  if (!kind || fullDetailAssets.value === 'ready') return
+  const status = kind === 'input' ? inputDetailAssets : fullDetailAssets
+  if (status.value === 'ready' || status.value === 'loading') return
+  status.value = 'loading'
   try {
-    detailAssetsRequest ??= Promise.all([
-      import('../styles/element-plus'),
+    await Promise.all([
+      kind === 'input' ? import('../styles/soft-relief-input-details.css') : import('../styles/element-plus'),
       import('../styles/soft-relief-demo-polish.css'),
     ])
-    await detailAssetsRequest
-    detailAssets.value = 'ready'
+    status.value = 'ready'
   } catch {
-    detailAssetsRequest = undefined
-    detailAssets.value = 'error'
+    status.value = 'error'
   }
 }
 
-watch([needsDetailAssets, aiRulesOpen], ([needs, drawer]) => {
-  if (needs || drawer) void loadDetailAssets()
-}, { immediate: true })
+watch(detailAssetKind, kind => void loadDetailAssets(kind), { immediate: true })
 
 watch(section, async value => {
   if (value !== 'interaction-motion' || motionSidebarBuilder.value) return
@@ -388,7 +392,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
             <span>{{ copy('快速开始', 'Quick Start') }}</span>
           </button>
         </nav>
-        <VButton size="small" class="mg-ai-rules-btn" :aria-busy="aiRulesOpen && detailAssets === 'loading'"
+        <VButton size="small" class="mg-ai-rules-btn" :aria-busy="aiRulesOpen && fullDetailAssets === 'loading'"
           @click="openAiRules">
           <VIcon aria-hidden="true"><MagicStick /></VIcon>
           <span>{{ copy('AI 接入', 'AI Setup') }}</span>
@@ -397,7 +401,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
 
 
       <ThemeAiRulesDrawer
-        v-if="aiRulesLoaded && detailAssets === 'ready'"
+        v-if="aiRulesLoaded && fullDetailAssets === 'ready'"
         v-model="aiRulesOpen"
         theme-id="soft-relief"
         theme-name-zh="柔感浮雕"
@@ -405,6 +409,10 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
         default-palette="light"
         :palettes="['light', 'dark']"
       />
+      <div v-if="aiRulesOpen && fullDetailAssets === 'error'" role="status">
+        {{ copy('接入指南加载失败', 'Could not load the AI guide') }}
+        <VButton size="small" @click="loadDetailAssets('full')">{{ copy('重试', 'Retry') }}</VButton>
+      </div>
       <ThemeQuickStart v-if="section === 'quick-start'" theme-id="soft-relief" variant="soft-relief" />
       <ThemeDetailSidebar
         v-else
@@ -415,10 +423,10 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
         :section="section"
         :style="{ '--kit-sticky-top': kitHeaderHeight + 'px' }"
       >
-        <div v-if="needsDetailAssets && detailAssets !== 'ready'" class="mg-detail-loading"
+        <div v-if="detailAssetKind && detailAssets !== 'ready'" class="mg-detail-loading"
           :aria-busy="detailAssets === 'loading'">
           <span role="status">{{ detailAssets === 'error' ? copy('加载失败', 'Could not load') : copy('正在加载…', 'Loading…') }}</span>
-          <VButton v-if="detailAssets === 'error'" size="small" @click="loadDetailAssets">{{ copy('重试', 'Retry') }}</VButton>
+          <VButton v-if="detailAssets === 'error'" size="small" @click="loadDetailAssets()">{{ copy('重试', 'Retry') }}</VButton>
         </div>
         <div v-else class="mg-content">
           <!-- 1. Foundations -->

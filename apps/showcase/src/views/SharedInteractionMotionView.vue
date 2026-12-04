@@ -1,18 +1,16 @@
 <script setup lang="ts">
-import { computed, defineAsyncComponent, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, ref, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { Grid, MagicStick } from '@element-plus/icons-vue'
 import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
 import 'element-plus/theme-chalk/el-icon.css'
 
-const EffectsLibrary = defineAsyncComponent(() => import('../components/capabilities/EffectsLibrary.vue'))
-const CapabilityWorkbench = defineAsyncComponent(() => import('../components/capabilities/CapabilityWorkbench.vue'))
-import {
-  SHARED_CAPABILITIES,
-  getCapabilityById,
-  type SharedCapabilityRecord,
-} from '../data/sharedCapabilities'
+const loadLibrary = () => import('../components/capabilities/EffectsLibrary.vue')
+const loadWorkbench = () => import('../components/capabilities/CapabilityWorkbench.vue')
+const EffectsLibrary = defineAsyncComponent(loadLibrary)
+const CapabilityWorkbench = defineAsyncComponent(loadWorkbench)
+type Registry = typeof import('../data/sharedCapabilities')
 
 type StudioModule = 'library' | 'studio'
 
@@ -21,27 +19,39 @@ const route = useRoute()
 const router = useRouter()
 const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
 
-function resolveInitialModule(): StudioModule {
-  if (route.query.tab === 'library' || route.query.tab === 'studio') {
-    return route.query.tab
+const registry = shallowRef<Registry>()
+const registryFailed = shallowRef(false)
+const requestedCapability = typeof route.query.capability === 'string' ? route.query.capability : ''
+const explicitTab = route.query.tab === 'library' || route.query.tab === 'studio'
+const defaultCapability = 'interaction-motion.lighting.lumen-rim'
+const activeModule = ref<StudioModule>(explicitTab ? route.query.tab as StudioModule : requestedCapability ? 'studio' : 'library')
+const selectedSubcategory = ref<string>('all')
+const activeCapabilityId = ref(requestedCapability || defaultCapability)
+
+const activeCapability = computed(() =>
+  registry.value?.getCapabilityById(activeCapabilityId.value)
+    ?? registry.value?.getCapabilityById(defaultCapability)
+    ?? registry.value?.SHARED_CAPABILITIES[0],
+)
+
+async function loadRegistry() {
+  registryFailed.value = false
+  try {
+    registry.value = await import('../data/sharedCapabilities')
+    if (!explicitTab && requestedCapability && !registry.value.getCapabilityById(requestedCapability)
+      && route.query.capability === requestedCapability && !route.query.tab) {
+      activeModule.value = 'library'
+    }
+  } catch {
+    registryFailed.value = true
   }
-  if (typeof route.query.capability === 'string' && getCapabilityById(route.query.capability)) {
-    return 'studio'
-  }
-  return 'library'
 }
 
-const activeModule = ref<StudioModule>(resolveInitialModule())
-const selectedSubcategory = ref<string>('all')
-const activeCapabilityId = ref<string>(
-  typeof route.query.capability === 'string' && getCapabilityById(route.query.capability)
-    ? route.query.capability
-    : 'interaction-motion.lighting.lumen-rim',
-)
-
-const activeCapability = computed<SharedCapabilityRecord>(
-  () => getCapabilityById(activeCapabilityId.value) ?? SHARED_CAPABILITIES[0]!,
-)
+// The tab heading can render while the selected workspace and data are fetched.
+void loadRegistry()
+watch(activeModule, mode => {
+  void (mode === 'studio' ? loadWorkbench() : loadLibrary()).catch(() => {})
+}, { immediate: true })
 
 const requestedStyle = computed(() => {
   const { theme, variant } = route.query
@@ -67,7 +77,7 @@ function switchModule(next: StudioModule) {
 }
 
 function openCapabilityInStudio(id: string) {
-  if (!getCapabilityById(id)) return
+  if (!registry.value?.getCapabilityById(id)) return
   activeCapabilityId.value = id
   activeModule.value = 'studio'
   router.replace({
@@ -82,7 +92,7 @@ function openCapabilityInStudio(id: string) {
 watch(
   () => [route.query.tab, route.query.capability] as const,
   ([nextTab, nextCap]) => {
-    if (typeof nextCap === 'string' && getCapabilityById(nextCap)) {
+    if (typeof nextCap === 'string' && (registry.value?.getCapabilityById(nextCap) || !registry.value)) {
       activeCapabilityId.value = nextCap
     }
     if (nextTab === 'library' || nextTab === 'studio') {
@@ -111,7 +121,7 @@ watch(
         >
           <VIcon aria-hidden="true"><Grid /></VIcon>
           <span>{{ copy('能力资源库', 'Effects Library') }}</span>
-          <small>{{ SHARED_CAPABILITIES.length }}</small>
+          <small>{{ registry?.SHARED_CAPABILITIES.length ?? '' }}</small>
         </button>
         <button
           type="button"
@@ -134,15 +144,22 @@ watch(
     />
 
     <CapabilityWorkbench
-      v-else
+      v-else-if="activeCapability"
       :capability="activeCapability"
       :initial-style="requestedStyle"
       @select-capability="openCapabilityInStudio"
     />
+    <div v-else class="studio-loading" :aria-busy="!registryFailed">
+      <span role="status">{{ registryFailed ? copy('工作台数据加载失败', 'Could not load the workspace data') : copy('正在加载工作台…', 'Loading the workspace…') }}</span>
+      <button v-if="registryFailed" type="button" class="button" @click="loadRegistry">{{ copy('重试', 'Retry') }}</button>
+    </div>
   </div>
 </template>
 
 <style scoped>
+.studio-loading { min-block-size: 96px; color: var(--site-muted); }
+.studio-module-seg small { min-inline-size: 2ch; text-align: center; }
+
 .motion-studio-page {
   padding: 36px 0 64px;
 }
