@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import {execFileSync} from 'node:child_process'
+import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {test} from 'node:test'
 import {loadValidatorRelease} from '../prototypes/reference-engine/src/specs/validator.mjs'
@@ -7,6 +8,11 @@ import {setup,proposal,ref} from '../prototypes/reference-engine/tests/phase5/fi
 
 const theme=new URL('../packages/theme-flat-glass/',import.meta.url)
 const path=name=>fileURLToPath(new URL(name,theme))
+// Read the released versions instead of pinning them: a version bump must not
+// turn this contract test red.
+const themeVersion=JSON.parse(readFileSync(fileURLToPath(new URL('../../validator/theme-profile.json',theme)),'utf8')).themeVersion
+const themeVersionNumber=themeVersion.slice(themeVersion.indexOf('@')+1)
+const packageVersion=JSON.parse(readFileSync(path('package.json'),'utf8')).version
 async function bundle() {
   execFileSync(process.execPath,['scripts/build-validator-release.mjs'])
   return loadValidatorRelease(path('validator/release.json'),path('dist/composition-validator.mjs'))
@@ -17,8 +23,8 @@ async function seed(t,validator) {
   const checked=data.run('blueprint_validate',{blueprintRef:ref(draft)})
   const approved=await data.engine.manage('blueprint_approve',{blueprintRef:ref(checked)},{},data.scope)
   return { ...data, input:{
-    blueprintRef:ref(approved),themeVersion:'flat-glass@0.5.0',ruleVersion:'proposal-2',adapterVersion:'native-css@0.5.0',
-    nodes:[{id:'player',role:'card',material:'glass',state:'default',themeVersion:'flat-glass@0.5.0',mountContext:'inline',adapter:'native-css',component:{id:'card',revision:1}}],
+    blueprintRef:ref(approved),themeVersion,ruleVersion:'proposal-2',adapterVersion:`native-css@${packageVersion}`,
+    nodes:[{id:'player',role:'card',material:'glass',state:'default',themeVersion,mountContext:'inline',adapter:'native-css',component:{id:'card',revision:1}}],
     mappingGaps:[],implementationNotes:['Music prototype layout'],
   }}
 }
@@ -65,8 +71,8 @@ test('the real stdio entry completes MCP negotiation and serves package metadata
   const messages=[
     {jsonrpc:'2.0',id:1,method:'initialize',params:{protocolVersion:'2025-06-18',capabilities:{},clientInfo:{name:'contract-test',version:'1'}}},
     {jsonrpc:'2.0',method:'notifications/initialized'},
-    {jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'theme_get',arguments:{theme:'flat-glass',version:'0.5.0'}}},
-    {jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'rules_get',arguments:{theme:'flat-glass',version:'0.5.0',scope:'proposal-1'}}},
+    {jsonrpc:'2.0',id:2,method:'tools/call',params:{name:'theme_get',arguments:{theme:'flat-glass',version:themeVersionNumber}}},
+    {jsonrpc:'2.0',id:3,method:'tools/call',params:{name:'rules_get',arguments:{theme:'flat-glass',version:themeVersionNumber,scope:'proposal-1'}}},
   ].map(item=>JSON.stringify(item)).join('\n')+'\n'
   const processResult=spawnSync(process.execPath,['prototypes/reference-engine/interfaces/mcp/server.mjs',db,scope.workspaceId,scope.projectId],{
     input:messages,encoding:'utf8',env:{...process.env,VEYRUI_MCP_HOST_ID:'stdio-test',

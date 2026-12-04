@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/core",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Veyra UI core design foundations: style-independent tokens shared by Veyra themes.",
   "license": "MIT",
   "files": [
