@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { VIcon } from '@veyra-ui/theme-flat-glass'
+import { VIcon as FlatGlassIcon } from '@veyra-ui/theme-flat-glass/icon'
+import { VIcon as SoftReliefIcon } from '@veyra-ui/theme-soft-relief/icon'
 import {
   Bell,
   Calendar,
@@ -32,6 +33,7 @@ const slug = computed(() =>
 )
 
 const isSoft = computed(() => props.surfaceVariant === 'soft-relief')
+const VIcon = computed(() => isSoft.value ? SoftReliefIcon : FlatGlassIcon)
 
 const previewKind = computed(() => {
   const { category, subcategoryId } = props.asset

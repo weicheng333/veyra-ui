@@ -49,6 +49,14 @@
     },
     "./button.css": "./adapters/element-plus/button.css",
     "./nav-tabs.css": "./adapters/element-plus/nav-tabs.css",
+    "./input": {
+      "types": "./dist/components/input.d.ts",
+      "default": "./dist/components/input.js"
+    },
+    "./collapse-transition": {
+      "types": "./dist/components/collapse-transition.d.ts",
+      "default": "./dist/components/collapse-transition.js"
+    },
     "./style.css": "./style.css",
     "./css": "./css/index.css",
     "./css/light": "./css/palettes/light.css",

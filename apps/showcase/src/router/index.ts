@@ -12,7 +12,14 @@ export const router = createRouter({
     {
       path: '/themes',
       name: 'themes',
-      component: () => import('../views/ThemeCatalog.vue'),
+      component: async () => {
+        // App still lazy-loads the same shell; start its request alongside the catalog.
+        const [catalog] = await Promise.all([
+          import('../views/ThemeCatalog.vue'),
+          import('../components/SiteShell.vue'),
+        ])
+        return catalog.default
+      },
     },
     { path: '/themes/flat-glass', redirect: to => ({ name: 'theme-components', query: to.query, hash: to.hash }) },
     {

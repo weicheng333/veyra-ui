@@ -31,11 +31,11 @@ import { ElDrawer } from 'element-plus/es/components/drawer/index.mjs'
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus/es/components/dropdown/index.mjs'
 import { ElEmpty } from 'element-plus/es/components/empty/index.mjs'
 import { ElForm, ElFormItem } from 'element-plus/es/components/form/index.mjs'
-import { ElIcon } from 'element-plus/es/components/icon/index.mjs'
+import { VIcon } from './icon.js'
 import { ElImage } from 'element-plus/es/components/image/index.mjs'
 import { ElImageViewer } from 'element-plus/es/components/image-viewer/index.mjs'
 import { ElInfiniteScroll } from 'element-plus/es/components/infinite-scroll/index.mjs'
-import { ElInput } from 'element-plus/es/components/input/index.mjs'
+import { VInput } from './input.js'
 import { ElInputNumber } from 'element-plus/es/components/input-number/index.mjs'
 import { ElInputOtp } from 'element-plus/es/components/input-otp/index.mjs'
 import { ElInputTag } from 'element-plus/es/components/input-tag/index.mjs'
@@ -91,6 +91,8 @@ import {
   enhanceFlatGlassSegmented,
 } from './enhancers.js'
 
+export { VIcon, VInput }
+
 export const VAffix: typeof ElAffix = /*#__PURE__*/ themeComponent(ElAffix, 'VAffix')
 export const VAlert: typeof ElAlert = /*#__PURE__*/ themeComponent(ElAlert, 'VAlert')
 export const VAnchor: typeof ElAnchor = /*#__PURE__*/ themeComponent(ElAnchor, 'VAnchor')
@@ -140,10 +142,8 @@ export const VFooter: typeof ElFooter = /*#__PURE__*/ themeComponent(ElFooter, '
 export const VForm: typeof ElForm = /*#__PURE__*/ themeComponent(ElForm, 'VForm')
 export const VFormItem: typeof ElFormItem = /*#__PURE__*/ themeComponent(ElFormItem, 'VFormItem')
 export const VHeader: typeof ElHeader = /*#__PURE__*/ themeComponent(ElHeader, 'VHeader')
-export const VIcon: typeof ElIcon = /*#__PURE__*/ themeComponent(ElIcon, 'VIcon')
 export const VImage: typeof ElImage = /*#__PURE__*/ themeComponent(ElImage, 'VImage')
 export const VImageViewer: typeof ElImageViewer = /*#__PURE__*/ themeComponent(ElImageViewer, 'VImageViewer')
-export const VInput: typeof ElInput = /*#__PURE__*/ themeComponent(ElInput, 'VInput')
 export const VInputNumber: typeof ElInputNumber = /*#__PURE__*/ themeComponent(ElInputNumber, 'VInputNumber')
 export const VInputOtp: typeof ElInputOtp = /*#__PURE__*/ themeComponent(ElInputOtp, 'VInputOtp')
 export const VInputTag: typeof ElInputTag = /*#__PURE__*/ themeComponent(ElInputTag, 'VInputTag')

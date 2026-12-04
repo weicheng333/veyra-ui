@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
+import { pathToFileURL } from 'node:url'
 import * as ep from '../packages/theme-flat-glass/node_modules/element-plus/es/index.mjs'
 import * as flatGlass from '../packages/theme-flat-glass/dist/components/index.js'
 import * as softRelief from '../packages/theme-soft-relief/dist/components/index.js'
@@ -13,6 +14,18 @@ const themes = [
   ['flat-glass', flatGlass],
   ['soft-relief', softRelief],
 ]
+
+test('directory subpaths reuse the theme root component instances', async () => {
+  const resolveShowcase = createRequire(new URL('../apps/showcase/package.json', import.meta.url)).resolve
+  const load = (entry) => import(pathToFileURL(resolveShowcase('@veyra-ui/' + entry)).href)
+  assert.equal((await load('theme-flat-glass/input')).VInput, flatGlass.VInput)
+  assert.equal((await load('theme-flat-glass/icon')).VIcon, flatGlass.VIcon)
+  assert.equal((await load('theme-soft-relief/input')).VInput, softRelief.VInput)
+  assert.equal(
+    (await load('theme-soft-relief/collapse-transition')).VCollapseTransition,
+    softRelief.VCollapseTransition,
+  )
+})
 
 function renderWithIdProvider(vnodeFactory) {
   const app = createSSRApp({ render: vnodeFactory })

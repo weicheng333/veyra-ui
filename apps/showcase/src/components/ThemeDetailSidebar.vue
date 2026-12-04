@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed, provide, ref, useId, watch } from 'vue'
 import { Search } from '@element-plus/icons-vue'
-import { VInput as FlatGlassInput } from '@veyra-ui/theme-flat-glass'
-import { VInput as SoftReliefInput } from '@veyra-ui/theme-soft-relief'
+import { VInput as FlatGlassInput } from '@veyra-ui/theme-flat-glass/input'
+import { VInput as SoftReliefInput } from '@veyra-ui/theme-soft-relief/input'
 import { useI18n } from 'vue-i18n'
 import '../styles/theme-directory.css'
 import { TAXONOMY_TOOLBAR_TARGET, usesTaxonomyWorkbench, useTaxonomySelection } from '../composables/useTaxonomySelection'

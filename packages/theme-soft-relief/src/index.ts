@@ -19,7 +19,7 @@ import { ElCheckTag } from 'element-plus/es/components/check-tag/index.mjs'
 import { ElCheckbox, ElCheckboxButton, ElCheckboxGroup } from 'element-plus/es/components/checkbox/index.mjs'
 import { ElCol } from 'element-plus/es/components/col/index.mjs'
 import { ElCollapse, ElCollapseItem } from 'element-plus/es/components/collapse/index.mjs'
-import { ElCollapseTransition } from 'element-plus/es/components/collapse-transition/index.mjs'
+import { VCollapseTransition } from './collapse-transition.js'
 import { ElColorPicker } from 'element-plus/es/components/color-picker/index.mjs'
 import { ElColorPickerPanel } from 'element-plus/es/components/color-picker-panel/index.mjs'
 import { ElAside, ElContainer, ElFooter, ElHeader, ElMain } from 'element-plus/es/components/container/index.mjs'
@@ -36,7 +36,7 @@ import { ElForm, ElFormItem } from 'element-plus/es/components/form/index.mjs'
 import { ElImage } from 'element-plus/es/components/image/index.mjs'
 import { ElImageViewer } from 'element-plus/es/components/image-viewer/index.mjs'
 import { ElInfiniteScroll } from 'element-plus/es/components/infinite-scroll/index.mjs'
-import { ElInput } from 'element-plus/es/components/input/index.mjs'
+import { VInput } from './input.js'
 import { ElInputNumber } from 'element-plus/es/components/input-number/index.mjs'
 import { ElInputOtp } from 'element-plus/es/components/input-otp/index.mjs'
 import { ElInputTag } from 'element-plus/es/components/input-tag/index.mjs'
@@ -88,27 +88,15 @@ import { ElWatermark } from 'element-plus/es/components/watermark/index.mjs'
 import { createThemePlugin, themeComponent } from '@veyra-ui/core/vue'
 import {
   enhanceSoftReliefCard,
-  enhanceSoftReliefInput,
   enhanceSoftReliefSegmented,
 } from './enhancers.js'
 
 import { VNavTabs as SoftReliefNavTabs } from './nav-tabs.js'
 import { VConfigProvider } from './config-provider.js'
-export { VButton, VButtonGroup, VIcon, VConfigProvider }
+export { VButton, VButtonGroup, VIcon, VConfigProvider, VInput, VCollapseTransition }
 export const VNavTabs = SoftReliefNavTabs
 
-export interface SoftReliefInputExtraProps {
-  /**
-   * Controls Soft Relief's caret-tracking focus glow halo on VInput.
-   * Defaults to `true`. Setting `false` disables only the caret-tracking
-   * glow canvas while preserving input behavior and standard focus feedback.
-   */
-  caretGlow?: boolean
-}
-
-export type SoftReliefInputComponent = typeof ElInput & {
-  new (): { $props: SoftReliefInputExtraProps }
-}
+export type { SoftReliefInputExtraProps, SoftReliefInputComponent } from './input.js'
 
 export const VAffix: typeof ElAffix = /*#__PURE__*/ themeComponent(ElAffix, 'VAffix')
 export const VAlert: typeof ElAlert = /*#__PURE__*/ themeComponent(ElAlert, 'VAlert')
@@ -136,7 +124,6 @@ export const VCheckboxGroup: typeof ElCheckboxGroup = /*#__PURE__*/ themeCompone
 export const VCol: typeof ElCol = /*#__PURE__*/ themeComponent(ElCol, 'VCol')
 export const VCollapse: typeof ElCollapse = /*#__PURE__*/ themeComponent(ElCollapse, 'VCollapse')
 export const VCollapseItem: typeof ElCollapseItem = /*#__PURE__*/ themeComponent(ElCollapseItem, 'VCollapseItem')
-export const VCollapseTransition: typeof ElCollapseTransition = /*#__PURE__*/ themeComponent(ElCollapseTransition, 'VCollapseTransition')
 export const VColorPicker: typeof ElColorPicker = /*#__PURE__*/ themeComponent(ElColorPicker, 'VColorPicker')
 export const VColorPickerPanel: typeof ElColorPickerPanel = /*#__PURE__*/ themeComponent(ElColorPickerPanel, 'VColorPickerPanel')
 export const VContainer: typeof ElContainer = /*#__PURE__*/ themeComponent(ElContainer, 'VContainer')
@@ -158,11 +145,6 @@ export const VFormItem: typeof ElFormItem = /*#__PURE__*/ themeComponent(ElFormI
 export const VHeader: typeof ElHeader = /*#__PURE__*/ themeComponent(ElHeader, 'VHeader')
 export const VImage: typeof ElImage = /*#__PURE__*/ themeComponent(ElImage, 'VImage')
 export const VImageViewer: typeof ElImageViewer = /*#__PURE__*/ themeComponent(ElImageViewer, 'VImageViewer')
-export const VInput: SoftReliefInputComponent = /*#__PURE__*/ themeComponent(
-  ElInput,
-  'VInput',
-  enhanceSoftReliefInput,
-) as SoftReliefInputComponent
 export const VInputNumber: typeof ElInputNumber = /*#__PURE__*/ themeComponent(ElInputNumber, 'VInputNumber')
 export const VInputOtp: typeof ElInputOtp = /*#__PURE__*/ themeComponent(ElInputOtp, 'VInputOtp')
 export const VInputTag: typeof ElInputTag = /*#__PURE__*/ themeComponent(ElInputTag, 'VInputTag')

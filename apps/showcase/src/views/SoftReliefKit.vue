@@ -1,27 +1,34 @@
 <script setup lang="ts">
-import '../styles/element-plus'
-import '../styles/soft-relief-demo-polish.css'
-import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, defineAsyncComponent, nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ArrowLeft, CollectionTag, MagicStick, Search, Star } from '@element-plus/icons-vue'
-import { VButton, VIcon, VOption, VSelect } from '@veyra-ui/theme-soft-relief'
+import { VButton } from '@veyra-ui/theme-soft-relief/button'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
+import 'element-plus/theme-chalk/base.css'
+import 'element-plus/theme-chalk/dark/css-vars.css'
+import 'element-plus/theme-chalk/el-button.css'
+import 'element-plus/theme-chalk/el-icon.css'
+import 'element-plus/theme-chalk/el-input.css'
+import 'element-plus/theme-chalk/el-collapse-transition.css'
 import { setLocale } from '../i18n'
 import '@veyra-ui/theme-soft-relief/css'
 import '@veyra-ui/theme-soft-relief/components'
 import '@veyra-ui/theme-soft-relief/capabilities/css'
 import { mountSoftReliefLumen } from '@veyra-ui/theme-soft-relief/engine'
-import { THEME_ALL_PRESETS } from '@veyra-ui/theme-soft-relief/capabilities'
 import softReliefManifestJson from '@veyra-ui/theme-soft-relief/manifest'
 import softReliefCapManifest from '@veyra-ui/theme-soft-relief/capabilities/manifest'
 import ThemeDetailSidebar from '../components/ThemeDetailSidebar.vue'
 import ThemeTaxonomySection from '../components/ThemeTaxonomySection.vue'
 import VeyraConfigProvider from '../components/VeyraConfigProvider.vue'
-import submitSearchSource from '../components/examples/soft-relief/SubmitSearch.vue?raw'
-import lumenSearchSource from '../components/examples/soft-relief/LumenSearch.vue?raw'
-import NavTabsExample from '../components/examples/soft-relief/NavTabsExample.vue'
-import navTabsSource from '../components/examples/soft-relief/NavTabsExample.vue?raw'
-import commandPaletteSource from '../components/examples/soft-relief/CommandPaletteExample.vue?raw'
+
+const DeferredSource = defineAsyncComponent(() => import('../components/DeferredSource.vue'))
+const NavTabsExample = defineAsyncComponent(() => import('../components/examples/soft-relief/NavTabsExample.vue'))
+const SelectExample = defineAsyncComponent(() => import('../components/examples/soft-relief/SelectExample.vue'))
+const submitSearchSource = () => import('../components/examples/soft-relief/SubmitSearch.vue?raw').then(module => module.default)
+const lumenSearchSource = () => import('../components/examples/soft-relief/LumenSearch.vue?raw').then(module => module.default)
+const navTabsSource = () => import('../components/examples/soft-relief/NavTabsExample.vue?raw').then(module => module.default)
+const commandPaletteSource = () => import('../components/examples/soft-relief/CommandPaletteExample.vue?raw').then(module => module.default)
 
 const MaterialShowcaseContainer = defineAsyncComponent(() => import('../components/MaterialShowcaseContainer.vue'))
 const AssetMetaBadges = defineAsyncComponent(() => import('../components/AssetMetaBadges.vue'))
@@ -39,7 +46,7 @@ const CommandPaletteExample = defineAsyncComponent(() => import('../components/e
 const LumenSearch = defineAsyncComponent(() => import('../components/examples/soft-relief/LumenSearch.vue'))
 const ThemeInteractionMotionSection = defineAsyncComponent(() => import('../components/capabilities/ThemeInteractionMotionSection.vue'))
 import { provideTaxonomySelection } from '../composables/useTaxonomySelection'
-import { buildSidebarGroupsForAdaptedCapabilities } from '../data/sharedCapabilities'
+import type { buildSidebarGroupsForAdaptedCapabilities } from '../data/sharedCapabilities'
 import {
   activeSectionsForManifest, withComponentCatalog,
   buildSidebarGroupsForCategory,
@@ -82,7 +89,8 @@ const saved = ref(false)
 const langDemo = ref<'ZH' | 'EN'>('ZH')
 const epRole = ref('admin')
 
-const adaptedMotionCount = Object.keys(THEME_ALL_PRESETS).length
+const themePresets = softReliefCapManifest.allPresets
+const adaptedMotionCount = Object.keys(themePresets).length
 const sections = activeSectionsForManifest(manifest).map(entry => ({
   id: entry.id,
   zh: entry.zh,
@@ -129,11 +137,47 @@ provideTaxonomySelection({
   clearSelection,
 })
 
+// Full upstream styles must be present before rendering a demo or floating drawer.
+const detailAssets = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
+const needsDetailAssets = computed(() => section.value !== 'components' || !!selectedAnchorId.value)
+const motionSidebarBuilder = shallowRef<typeof buildSidebarGroupsForAdaptedCapabilities>()
+let detailAssetsRequest: Promise<unknown> | undefined
+
+async function loadDetailAssets() {
+  if (detailAssets.value === 'ready' || detailAssets.value === 'loading') return
+  detailAssets.value = 'loading'
+  try {
+    detailAssetsRequest ??= Promise.all([
+      import('../styles/element-plus'),
+      import('../styles/soft-relief-demo-polish.css'),
+    ])
+    await detailAssetsRequest
+    detailAssets.value = 'ready'
+  } catch {
+    detailAssetsRequest = undefined
+    detailAssets.value = 'error'
+  }
+}
+
+watch([needsDetailAssets, aiRulesOpen], ([needs, drawer]) => {
+  if (needs || drawer) void loadDetailAssets()
+}, { immediate: true })
+
+watch(section, async value => {
+  if (value !== 'interaction-motion' || motionSidebarBuilder.value) return
+  try {
+    const motionData = await import('../data/sharedCapabilities')
+    motionSidebarBuilder.value = motionData.buildSidebarGroupsForAdaptedCapabilities
+  } catch {
+    // The main motion panel has its own loader; an optional directory should not block it.
+  }
+}, { immediate: true })
+
 const sidebarGroups = computed(() =>
   section.value === 'quick-start'
     ? []
     : section.value === 'interaction-motion'
-      ? buildSidebarGroupsForAdaptedCapabilities(THEME_ALL_PRESETS, locale.value)
+      ? motionSidebarBuilder.value?.(themePresets, locale.value) ?? []
       : buildSidebarGroupsForCategory(manifest, section.value, locale.value),
 )
 
@@ -351,7 +395,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
 
 
       <ThemeAiRulesDrawer
-        v-if="aiRulesLoaded"
+        v-if="aiRulesLoaded && detailAssets === 'ready'"
         v-model="aiRulesOpen"
         theme-id="soft-relief"
         theme-name-zh="柔感浮雕"
@@ -359,9 +403,14 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
         default-palette="light"
         :palettes="['light', 'dark']"
       />
-      <ThemeQuickStart v-if="section === 'quick-start'" theme-id="soft-relief" variant="soft-relief" />
+      <div v-if="(needsDetailAssets || aiRulesOpen) && detailAssets !== 'ready'" class="mg-detail-loading"
+        :aria-busy="detailAssets === 'loading'">
+        <span role="status">{{ detailAssets === 'error' ? copy('加载失败', 'Could not load') : copy('正在加载…', 'Loading…') }}</span>
+        <VButton v-if="detailAssets === 'error'" size="small" @click="loadDetailAssets">{{ copy('重试', 'Retry') }}</VButton>
+      </div>
+      <ThemeQuickStart v-if="section === 'quick-start' && detailAssets === 'ready'" theme-id="soft-relief" variant="soft-relief" />
       <ThemeDetailSidebar
-        v-else
+        v-else-if="section !== 'quick-start'"
         v-model:search="search"
         v-model:subcategory="subcategory"
         variant="soft-relief"
@@ -369,7 +418,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
         :section="section"
         :style="{ '--kit-sticky-top': kitHeaderHeight + 'px' }"
       >
-        <div class="mg-content">
+        <div v-if="!needsDetailAssets || detailAssets === 'ready'" class="mg-content">
           <!-- 1. Foundations -->
           <SoftReliefFoundations
             v-if="section === 'foundations'" :manifest="manifest" :search="search" :mode="themeMode"
@@ -475,7 +524,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
             surface-variant="soft-relief"
             :search="search"
             :direct-capability-ids="softReliefCapManifest.directCapabilities"
-            :all-presets="THEME_ALL_PRESETS"
+            :all-presets="themePresets"
             :primary-color-override="themeMode === 'dark' ? '#6c78ff' : '#ff9e12'"
             :secondary-color-override="themeMode === 'dark' ? '#c5ccff' : '#ffe2ad'"
             lead-zh="面向柔感浮雕（Soft Relief）定制适配的全部 21 项共享交互动效卡片资源库：悬停卡片即可在当前浅色/深色模式下实时体验动效，点击进入工作台深度调参。"
@@ -497,22 +546,14 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
                 <MaterialShowcaseContainer :id="asset.anchorId" :detail-asset="asset" :data-asset-id="asset.id">
                   <ShowcaseExample class="showcase-example--inset" :title="copy('页面导航', 'Page navigation')">
                     <NavTabsExample :english="locale !== 'zh-CN'" />
-                    <template #source><CodeBlock :code="navTabsSource" /></template>
+                    <template #source><DeferredSource :load="navTabsSource" /></template>
                   </ShowcaseExample>
                 </MaterialShowcaseContainer>
               </template>
 
               <template #asset-components.selection.select="{ asset, relations }">
                 <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id" :detail-asset="asset" :demo-title="copy('主题特色示例 · 下拉选择与按钮', 'Featured · Select & actions')">
-                  <div class="mg-row">
-                    <VSelect v-model="epRole" style="width: 240px" :placeholder="copy('选择角色权限', 'Select role')">
-                      <VOption :label="copy('系统管理员 (Admin)', 'Administrator')" value="admin" />
-                      <VOption :label="copy('设计系统维护者 (Editor)', 'Design Maintainer')" value="editor" />
-                      <VOption :label="copy('只读访客 (Viewer)', 'Read-only Viewer')" value="viewer" />
-                    </VSelect>
-                    <VButton type="primary">{{ copy('Element Plus 主按钮', 'EP Primary') }}</VButton>
-                    <VButton>{{ copy('Element Plus 常规按钮', 'EP Default') }}</VButton>
-                  </div>
+                  <SelectExample v-model="epRole" />
                   <template #spec><AssetRelationshipsList :relations="relations" /></template>
                   <template #code>
                     <CodeBlock :code="mgSelectCode" />
@@ -527,11 +568,11 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
 
                     <ShowcaseExample :title="copy('复合型输入框', 'Compound input')">
                       <div class="mg-search-stage"><SubmitSearch embedded :label="copy('搜索', 'Search')" :placeholder="copy('搜索关键词…', 'Search keywords…')" /></div>
-                      <template #source><CodeBlock :code="submitSearchSource" /></template>
+                      <template #source><DeferredSource :load="submitSearchSource" /></template>
                     </ShowcaseExample>
                     <ShowcaseExample :title="copy('焦点追光', 'Caret tracking')">
                       <div class="mg-search-stage mg-search-stage--lumen"><LumenSearch embedded :english="locale !== 'zh-CN'" :label="copy('搜索', 'Search')" :placeholder="copy('搜索关键词…', 'Search keywords…')" /></div>
-                      <template #source><CodeBlock :code="lumenSearchSource" /></template>
+                      <template #source><DeferredSource :load="lumenSearchSource" /></template>
                     </ShowcaseExample>
                   </section>
                   <template #api>
@@ -647,7 +688,7 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
                   <CommandPaletteExample :english="locale !== 'zh-CN'" @theme-change="themeMode = $event" />
                   <template #spec><AssetRelationshipsList :relations="relations" /></template>
                   <template #code>
-                    <CodeBlock :code="commandPaletteSource" />
+                    <DeferredSource :load="commandPaletteSource" />
                   </template>
                 </MaterialShowcaseContainer>
               </template>
@@ -761,6 +802,8 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
 </template>
 
 <style scoped>
+.mg-detail-loading { min-block-size: 96px; display: flex; align-items: center; gap: 12px; }
+
 .kit-content-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-block-end: 24px; }
 .kit-content-toolbar > nav { order: 0; min-inline-size: 0; max-inline-size: 100%; overflow-x: auto; scrollbar-width: none; }
 .kit-content-toolbar > :last-child { order: 1; margin-inline-start: auto; flex-shrink: 0; }

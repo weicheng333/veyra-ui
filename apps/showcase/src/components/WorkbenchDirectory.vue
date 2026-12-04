@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, useId, watch } from 'vue'
-import { VCollapseTransition, VIcon } from '@veyra-ui/theme-soft-relief'
+import { VCollapseTransition } from '@veyra-ui/theme-soft-relief/collapse-transition'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
 import { ArrowRight } from '@element-plus/icons-vue'
 
 const props = defineProps<{

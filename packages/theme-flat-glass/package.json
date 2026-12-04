@@ -34,6 +34,14 @@
       "types": "./dist/components/index.d.ts",
       "default": "./dist/components/index.js"
     },
+    "./input": {
+      "types": "./dist/components/input.d.ts",
+      "default": "./dist/components/input.js"
+    },
+    "./icon": {
+      "types": "./dist/components/icon.d.ts",
+      "default": "./dist/components/icon.js"
+    },
     "./style.css": "./style.css",
     "./css": "./css/index.css",
     "./css/palettes/*.css": "./css/palettes/*.css",

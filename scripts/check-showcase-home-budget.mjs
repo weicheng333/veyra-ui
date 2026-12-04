@@ -9,6 +9,8 @@ const manifest = JSON.parse(readFileSync(join(dist, '.vite/manifest.json'), 'utf
 const routes = [
   { route: '/', entries: ['src/views/LandingPage.vue'], limits: { jsGzipBytes: 160_000, cssGzipBytes: 32_000, requests: 24 } },
   { route: '/themes', entries: ['src/views/ThemeCatalog.vue', 'src/components/SiteShell.vue'], limits: { jsGzipBytes: 165_000, cssGzipBytes: 32_000, requests: 30 } },
+  // Initial directory only; browser measurements cover lazy demo requests and fonts separately.
+  { route: '/themes/soft-relief/components?section=components', entries: ['src/views/SoftReliefKit.vue'], limits: { jsGzipBytes: 260_000, cssGzipBytes: 48_000, requests: 33 } },
 ]
 
 for (const { route, entries, limits } of routes) {

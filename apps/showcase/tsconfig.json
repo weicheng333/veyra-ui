@@ -12,6 +12,8 @@
       "@veyra-ui/core/taxonomy": [
         "../../packages/core/taxonomy/ui-theme-taxonomy.json"
       ],
+      "@veyra-ui/theme-flat-glass/input": ["../../packages/theme-flat-glass/src/input.ts"],
+      "@veyra-ui/theme-flat-glass/icon": ["../../packages/theme-flat-glass/src/icon.ts"],
       "@veyra-ui/theme-flat-glass": [
         "../../packages/theme-flat-glass/src/index.ts"
       ],
@@ -30,6 +32,8 @@
       "@veyra-ui/theme-flat-glass/coverage": [
         "../../packages/theme-flat-glass/components/coverage.json"
       ],
+      "@veyra-ui/theme-soft-relief/input": ["../../packages/theme-soft-relief/src/input.ts"],
+      "@veyra-ui/theme-soft-relief/collapse-transition": ["../../packages/theme-soft-relief/src/collapse-transition.ts"],
       "@veyra-ui/theme-soft-relief": [
         "../../packages/theme-soft-relief/src/index.ts"
       ],
