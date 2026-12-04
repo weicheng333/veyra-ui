@@ -83,6 +83,11 @@ stages:
             with:
               run: |
                 set -euo pipefail
-                # 容器固定为 alinux3，装 rsync/ssh 用 dnf，yum 兜底
-                dnf install -y -q rsync openssh-clients || yum install -y -q rsync openssh-clients
+                # rsync 只是加速项：容器内 dnf 拿不到外网时会长时间挂起，因此限时 60s 且失败不阻断；
+                # ci-publish.sh 检测不到 rsync 会自动退回 tar + ssh 通道。
+                if ! command -v rsync >/dev/null 2>&1; then
+                  timeout 60 dnf install -y -q rsync openssh-clients \
+                    || timeout 60 yum install -y -q rsync openssh-clients \
+                    || echo "rsync 安装失败，改用 tar 通道"
+                fi
                 bash scripts/ci-publish.sh

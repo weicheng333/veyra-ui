@@ -66,12 +66,23 @@ ssh "${SSH_OPTS[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
   "mkdir -p '$REMOTE_ROOT/releases/.incoming-$DEPLOY_SHA'"
 
 echo "==> 同步产物 $DIST_DIR → $DEPLOY_ENV/.incoming-$DEPLOY_SHA"
-# -rlptz：不用 -a，避免非 root 用户执行 chown 失败
-# 不用 --mkpath：老版本 rsync（如 macOS 自带的 2.6.9）不支持，目录已由上面 ssh mkdir 创建
-rsync -rlptz --delete \
-  --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
-  -e "ssh ${SSH_OPTS[*]}" \
-  "$DIST_DIR/" "$TARGET/"
+if command -v rsync >/dev/null 2>&1; then
+  # -rlptz：不用 -a，避免非 root 用户执行 chown 失败
+  # 不用 --mkpath：老版本 rsync（如 macOS 自带的 2.6.9）不支持，目录已由上面 ssh mkdir 创建
+  rsync -rlptz --delete \
+    --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r \
+    -e "ssh ${SSH_OPTS[*]}" \
+    "$DIST_DIR/" "$TARGET/"
+else
+  # 兜底通道：云效构建镜像装不上 rsync（dnf 无外网会长时间挂起）时，
+  # 用基础镜像一定自带的 tar + ssh 完成同样的落地效果，权限与 rsync 分支保持一致。
+  echo "    rsync 不可用，改用 tar 管道"
+  tar -czf - -C "$DIST_DIR" . | ssh "${SSH_OPTS[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
+    "rm -rf '$REMOTE_ROOT/releases/.incoming-$DEPLOY_SHA' \
+     && mkdir -p '$REMOTE_ROOT/releases/.incoming-$DEPLOY_SHA' \
+     && tar -xzf - -C '$REMOTE_ROOT/releases/.incoming-$DEPLOY_SHA' \
+     && chmod -R u=rwX,go=rX '$REMOTE_ROOT/releases/.incoming-$DEPLOY_SHA'"
+fi
 
 echo "==> 调用服务器发布器"
 ssh "${SSH_OPTS[@]}" "$DEPLOY_USER@$DEPLOY_HOST" \
