@@ -199,3 +199,4 @@ export function createThemePlugin(components, directives = {}) {
 }
 
 export { createNavTabs } from './nav-tabs.mjs'
+export { createCatalogFilter } from './catalog-filter.mjs'

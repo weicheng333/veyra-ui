@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref, watch } from 'vue'
-import WorkbenchDirectory from '../WorkbenchDirectory.vue'
+import { VCatalogFilter } from '@veyra-ui/theme-soft-relief/catalog-filter'
+import '@veyra-ui/theme-soft-relief/catalog-filter.css'
 // The Studio's control set is broad; load one shared stylesheet rather than many small requests.
 import '../../styles/studio-controls.css'
 import '@veyra-ui/theme-soft-relief/components'
@@ -425,9 +426,17 @@ watch(
             :prefix-icon="Search"
             :placeholder="copy('搜索动效能力…', 'Search effects…')"
           />
-          <WorkbenchDirectory :groups="groupedDirectory" :active-id="capability.id" :searching="!!dirSearch.trim()"
-            :empty-label="copy('没有匹配的能力', 'No matching effects')" capability-directory
-            @select="emit('selectCapability', $event)" />
+          <VCatalogFilter
+            mode="accordion"
+            :accordion="false"
+            :groups="groupedDirectory"
+            :model-value="capability.id"
+            :searching="!!dirSearch.trim()"
+            :aria-label="copy(`能力目录 (${SHARED_CAPABILITIES.length})`, `Effects Directory (${SHARED_CAPABILITIES.length})`)"
+            :empty-label="copy('没有匹配的能力', 'No matching effects')"
+            item-data-attr="data-cap-select"
+            @select="emit('selectCapability', $event)"
+          />
         </section>
       </aside>
 

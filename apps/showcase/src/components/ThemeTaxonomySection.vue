@@ -6,7 +6,8 @@ import { useI18n } from 'vue-i18n'
 import { ArrowLeft, ArrowRight, Grid, Monitor } from '@element-plus/icons-vue'
 import { VIcon as FlatGlassIcon } from '@veyra-ui/theme-flat-glass/icon'
 import { VIcon as SoftReliefIcon } from '@veyra-ui/theme-soft-relief/icon'
-import WorkbenchDirectory from './WorkbenchDirectory.vue'
+import { VCatalogFilter as FlatGlassCatalogFilter } from '@veyra-ui/theme-flat-glass/catalog-filter'
+import { VCatalogFilter as SoftReliefCatalogFilter } from '@veyra-ui/theme-soft-relief/catalog-filter'
 import AssetCardPreview from './AssetCardPreview.vue'
 
 const OfficialExamples = defineAsyncComponent(() => import('./official/OfficialExamples.vue'))
@@ -174,6 +175,7 @@ const nextEntry = computed(() =>
 
 const isSoft = computed(() => props.surfaceVariant === 'soft-relief')
 const VIcon = computed(() => isSoft.value ? SoftReliefIcon : FlatGlassIcon)
+const VCatalogFilter = computed(() => isSoft.value ? SoftReliefCatalogFilter : FlatGlassCatalogFilter)
 
 function relationsFor(assetId: string) {
   return relationshipsForAsset(props.manifest, assetId)
@@ -296,8 +298,17 @@ watch(selectedAnchorId, async next => {
           <h3 class="tx-rail-title">
             {{ directoryLabel }} <span>{{ groups.reduce((sum, group) => sum + group.assets.length, 0) }}</span>
           </h3>
-          <WorkbenchDirectory accordion :groups="directoryGroups" :active-id="selectedEntry.asset.anchorId" :searching="!!search.trim()"
-            :empty-label="copy('没有匹配的物料', 'No matching assets')" @select="openAsset" />
+          <component
+            :is="VCatalogFilter"
+            mode="accordion"
+            accordion
+            :groups="directoryGroups"
+            :model-value="selectedEntry.asset.anchorId"
+            :searching="!!search.trim()"
+            :aria-label="directoryLabel"
+            :empty-label="copy('没有匹配的物料', 'No matching assets')"
+            @select="openAsset"
+          />
         </nav>
         <div :key="selectedEntry.asset.id" class="tx-detail-stage" :data-detail-anchor="selectedEntry.asset.anchorId">
           <template v-if="selectedEntry.asset.catalogEntryId && officialExampleGroups.includes(selectedEntry.asset.catalogEntryId)">
@@ -776,5 +787,49 @@ watch(selectedAnchorId, async next => {
   border-radius: 16px;
   background: var(--tx-pill-bg);
   color: var(--tx-muted);
+}
+
+@media (min-width: 961px) {
+  .taxonomy-section {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .taxonomy-section-head,
+  .tx-detail-bar {
+    flex: none;
+  }
+  .tx-component-index,
+  .tx-card-grid {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    align-content: start;
+    padding-bottom: 48px;
+    padding-inline-end: 6px;
+  }
+  .tx-workbench {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    align-items: stretch;
+  }
+  .tx-detail-rail {
+    position: static;
+    top: auto;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .tx-detail-stage {
+    height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 48px;
+    padding-inline-end: 6px;
+  }
 }
 </style>

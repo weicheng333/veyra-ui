@@ -18,7 +18,9 @@ import { ElCascaderPanel } from 'element-plus/es/components/cascader-panel/index
 import { ElCheckTag } from 'element-plus/es/components/check-tag/index.mjs'
 import { ElCheckbox, ElCheckboxButton, ElCheckboxGroup } from 'element-plus/es/components/checkbox/index.mjs'
 import { ElCol } from 'element-plus/es/components/col/index.mjs'
-import { ElCollapse, ElCollapseItem } from 'element-plus/es/components/collapse/index.mjs'
+import { VCollapse, VCollapseItem } from './collapse.js'
+import { VCatalogFilter as SoftReliefCatalogFilter } from './catalog-filter.js'
+export type { CatalogFilterItem, CatalogFilterGroup } from './catalog-filter.js'
 import { VCollapseTransition } from './collapse-transition.js'
 import { ElColorPickerPanel } from 'element-plus/es/components/color-picker-panel/index.mjs'
 import { ElAside, ElContainer, ElFooter, ElHeader, ElMain } from 'element-plus/es/components/container/index.mjs'
@@ -86,8 +88,9 @@ import {
 
 import { VNavTabs as SoftReliefNavTabs } from './nav-tabs.js'
 import { VConfigProvider } from './config-provider.js'
-export { VButton, VButtonGroup, VIcon, VConfigProvider, VInput, VCollapseTransition }
+export { VButton, VButtonGroup, VIcon, VConfigProvider, VInput, VCollapse, VCollapseItem, VCollapseTransition }
 export const VNavTabs = SoftReliefNavTabs
+export const VCatalogFilter = SoftReliefCatalogFilter
 
 export type { SoftReliefInputExtraProps, SoftReliefInputComponent } from './input.js'
 
@@ -118,8 +121,6 @@ export const VCheckbox: typeof ElCheckbox = /*#__PURE__*/ themeComponent(ElCheck
 export const VCheckboxButton: typeof ElCheckboxButton = /*#__PURE__*/ themeComponent(ElCheckboxButton, 'VCheckboxButton')
 export const VCheckboxGroup: typeof ElCheckboxGroup = /*#__PURE__*/ themeComponent(ElCheckboxGroup, 'VCheckboxGroup')
 export const VCol: typeof ElCol = /*#__PURE__*/ themeComponent(ElCol, 'VCol')
-export const VCollapse: typeof ElCollapse = /*#__PURE__*/ themeComponent(ElCollapse, 'VCollapse')
-export const VCollapseItem: typeof ElCollapseItem = /*#__PURE__*/ themeComponent(ElCollapseItem, 'VCollapseItem')
 export const VColorPickerPanel: typeof ElColorPickerPanel = /*#__PURE__*/ themeComponent(ElColorPickerPanel, 'VColorPickerPanel')
 export const VContainer: typeof ElContainer = /*#__PURE__*/ themeComponent(ElContainer, 'VContainer')
 export const VCountdown: typeof ElCountdown = /*#__PURE__*/ themeComponent(ElCountdown, 'VCountdown')
@@ -214,6 +215,7 @@ export const VCommandPalette = /*#__PURE__*/ createCommandPalette(VInput, VIcon)
 
 const plugin = /*#__PURE__*/ createThemePlugin(
   {
+    VCatalogFilter,
     VCommandPalette,
     VNavTabs,
     VAffix,

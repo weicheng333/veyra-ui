@@ -846,12 +846,14 @@
       "designSource": "reconstructed",
       "implementationSource": "theme-specific",
       "purpose": {
-        "zh": "多维目录筛选、排序、搜索与收藏联动的独立业务操作",
-        "en": "Source-faithful Soft Relief Catalog Filter."
+        "zh": "封装为 VCatalogFilter 组件，支持平铺分类筛选（mode=\"flat\"）与基于 VCollapse 二次开发的手风琴分组目录（mode=\"accordion\"）",
+        "en": "Encapsulated as VCatalogFilter supporting both flat filter lists (mode=\"flat\") and VCollapse-backed accordion directories (mode=\"accordion\")."
       },
       "implementationRefs": [
-        "packages/theme-soft-relief/css/source/lumen.css",
-        "packages/theme-soft-relief/css/source/base.css"
+        "packages/core/src/catalog-filter.mjs",
+        "packages/theme-soft-relief/src/catalog-filter.ts",
+        "packages/theme-soft-relief/adapters/element-plus/catalog-filter.css",
+        "apps/showcase/src/components/examples/soft-relief/CatalogFilterExample.vue"
       ],
       "catalogEntryId": "directory"
     },

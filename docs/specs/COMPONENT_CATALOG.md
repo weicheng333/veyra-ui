@@ -130,12 +130,13 @@
 ## 常用交互模式 · Interaction Patterns
 
 **标签式导航（Nav Tabs）**：两主题均登记 `components.nav-tabs`；新主题必须实现 `VNavTabs`。
+**目录 / 资源筛选器（Catalog Filter）**：两主题包均导出 `VCatalogFilter`（支持 `mode="flat"` 平铺筛选与基于 `VCollapse` 二次封装的 `mode="accordion"` 手风琴目录）。
 
 | 目录条目 | Flat Glass | 柔感浮雕 |
 | --- | --- | --- |
-| 目录 · Directory | — | components.catalog-filter |
+| 目录 · Directory | `VCatalogFilter`（包导出） | components.catalog-filter（`VCatalogFilter`） |
 | 工具栏 · Toolbar | — | — |
-| 命令搜索面板 · Command Palette | components.system.command-bar | components.command-palette |
+| 命令搜索面板 · Command Palette | components.system.command-palette（`VCommandPalette`） | components.command-palette（`VCommandPalette`） |
 
 ## 标志性组件 · Signature Components
 

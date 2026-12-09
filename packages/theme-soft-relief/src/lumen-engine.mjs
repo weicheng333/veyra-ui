@@ -604,12 +604,12 @@ export function mountSoftReliefLumen(root, options = {}) {
   const FIELD = '.hero-search, .input-search'
   const RIM_PROFILES = [
     ['.button-primary, .hero-submit, .lk-lit, .v-button.el-button--primary:not(.is-text, .is-link, .is-plain, .is-disabled, .is-loading, :disabled)', { haloScale: 0.5, restGlow: 0.55, span: 0.17, wash: 1 }],
-    ['.portal-filters .filter.active, .mg-sidebar-item.is-active', { haloScale: 0.34, restGlow: 0, span: 0.2, wash: 1 }],
+    ['.portal-filters .filter.active, .mg-sidebar-item.is-active, .v-catalog-filter--soft-relief .v-catalog-filter__item.is-active', { haloScale: 0.34, restGlow: 0, span: 0.2, wash: 1 }],
     ['.billing-toggle button.active, .mg-lumen-segmented .el-segmented__item.is-selected:not(.is-disabled)', { haloScale: 0.34, restGlow: 0, returnToRest: false, span: 0.2, wash: 1 }],
     ['.billing-toggle button, .mg-lumen-segmented .el-segmented__item:not(.is-disabled)', { haloScale: 0.4, restGlow: 0, returnToRest: false, span: 0.17, wash: 1 }],
     ['.page-number[aria-current=page]', { haloScale: 0.34, restGlow: 0.55, span: 0.2, wash: 1 }],
     ['.portal-card, .capability, .portal-entry, .lk-card', { haloScale: 0.7, restGlow: 0, span: 0.08, wash: 0.45 }],
-    ['.button, .shelf-filter, #auth-entry, .filter, .page-number, .lk-raised, .mg-sidebar-item, .v-button:not(.is-text, .is-link, .is-disabled, .is-loading, :disabled)', { haloScale: 0.4, restGlow: 0, span: 0.17, wash: 1 }],
+    ['.button, .shelf-filter, #auth-entry, .filter, .page-number, .lk-raised, .mg-sidebar-item, .v-catalog-filter--soft-relief .v-catalog-filter__item, .v-button:not(.is-text, .is-link, .is-disabled, .is-loading, :disabled)', { haloScale: 0.4, restGlow: 0, span: 0.17, wash: 1 }],
   ]
   const ALL = enableInteractiveRim
     ? RIM_PROFILES.map(k => k[0]).join(', ') + ', ' + FIELD

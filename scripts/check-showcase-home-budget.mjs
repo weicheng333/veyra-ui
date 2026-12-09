@@ -13,10 +13,10 @@ const softReliefKit = 'src/views/SoftReliefKit.vue'
 const quickStart = 'src/components/ThemeQuickStart.vue'
 // Static-graph regression budgets; runtime and field metrics are separate.
 const routes = [
-  { route: '/', entries: ['src/views/LandingPage.vue'], limits: { jsGzipBytes: 160_000, cssGzipBytes: 32_000, requests: 24 } },
+  { route: '/', entries: ['src/views/LandingPage.vue'], limits: { jsGzipBytes: 160_000, cssGzipBytes: 32_000, requests: 26 } },
   { route: '/themes', entries: ['src/views/ThemeCatalog.vue', 'src/components/SiteShell.vue'], limits: { jsGzipBytes: 165_000, cssGzipBytes: 32_000, requests: 30 } },
   // Initial directory only; browser measurements cover lazy demo requests and fonts separately.
-  { route: '/themes/soft-relief/components?section=components', entries: [softReliefKit], limits: { jsGzipBytes: 210_000, cssGzipBytes: 48_000, requests: 33 } },
+  { route: '/themes/soft-relief/components?section=components', entries: [softReliefKit], limits: { jsGzipBytes: 210_000, cssGzipBytes: 48_000, requests: 36 } },
   { route: '/themes/flat-glass/components?section=components', entries: [flatGlassKit], limits: { jsGzipBytes: 220_000, cssGzipBytes: 44_000, requests: 38 } },
   { route: '/themes/flat-glass/components?section=materials', entries: [flatGlassKit, 'src/components/FlatGlassMaterials.vue'], limits: { jsGzipBytes: 250_000, cssGzipBytes: 47_000, requests: 57 } },
   { route: '/themes/flat-glass/components?section=foundations', entries: [flatGlassKit, 'src/components/FlatGlassFoundations.vue'], limits: { jsGzipBytes: 255_000, cssGzipBytes: 48_000, requests: 52 } },

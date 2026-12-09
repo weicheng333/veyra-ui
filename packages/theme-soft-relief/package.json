@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/theme-soft-relief",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Veyra UI Soft Relief theme Vue 3 / Element Plus components with built-in Lumen motion, warm tactile surfaces, and dual-mode tokens.",
   "license": "MIT",
   "sideEffects": [
@@ -43,12 +43,17 @@
       "types": "./dist/components/nav-tabs.d.ts",
       "default": "./dist/components/nav-tabs.js"
     },
+    "./catalog-filter": {
+      "types": "./dist/components/catalog-filter.d.ts",
+      "default": "./dist/components/catalog-filter.js"
+    },
     "./config-provider": {
       "types": "./dist/components/config-provider.d.ts",
       "default": "./dist/components/config-provider.js"
     },
     "./button.css": "./adapters/element-plus/button.css",
     "./nav-tabs.css": "./adapters/element-plus/nav-tabs.css",
+    "./catalog-filter.css": "./adapters/element-plus/catalog-filter.css",
     "./input": {
       "types": "./dist/components/input.d.ts",
       "default": "./dist/components/input.js"

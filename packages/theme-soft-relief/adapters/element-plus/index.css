@@ -1,4 +1,5 @@
 @import './nav-tabs.css';
+@import './catalog-filter.css';
 @import './command-palette.css';
 @import './segmented-overflow.css';
 @import "../../dist/capabilities.css";

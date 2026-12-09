@@ -3,8 +3,9 @@ import { computed, provide, ref, useId, watch } from 'vue'
 import { Search } from '@element-plus/icons-vue'
 import { VInput as FlatGlassInput } from '@veyra-ui/theme-flat-glass/input'
 import { VInput as SoftReliefInput } from '@veyra-ui/theme-soft-relief/input'
+import { VCatalogFilter as FlatGlassCatalogFilter } from '@veyra-ui/theme-flat-glass/catalog-filter'
+import { VCatalogFilter as SoftReliefCatalogFilter } from '@veyra-ui/theme-soft-relief/catalog-filter'
 import { useI18n } from 'vue-i18n'
-import '../styles/theme-directory.css'
 import { TAXONOMY_TOOLBAR_TARGET, usesTaxonomyWorkbench, useTaxonomySelection } from '../composables/useTaxonomySelection'
 
 const props = defineProps<{
@@ -69,19 +70,18 @@ function choose(id: string) {
         <span class="sr-only">{{ copy(' · 分类筛选', ' · Category filter') }}</span>
       </button>
     </header>
-    <aside :id="filterId" class="theme-catalog-directory" :class="{ 'portal-filters': variant === 'soft-relief', 'is-filter-open': filterOpen }"
+    <aside :id="filterId" class="theme-catalog-directory" :class="{ 'is-filter-open': filterOpen }"
       :aria-label="copy('分类目录', 'Categories')">
-      <div class="portal-filter-group">
-        <h2>{{ copy('分类目录', 'Categories') }}</h2>
-        <div class="category-filters theme-category-list">
-          <button v-for="option in options" :key="option.id" type="button" class="filter theme-directory-row"
-            :class="{ active: subcategory === option.id }"
-            :aria-pressed="subcategory === option.id" :data-subcat-id="option.id"
-            @click="choose(option.id)">
-            {{ option.label }}<span>{{ option.count }}</span>
-          </button>
-        </div>
-      </div>
+      <component
+        :is="variant === 'soft-relief' ? SoftReliefCatalogFilter : FlatGlassCatalogFilter"
+        mode="flat"
+        :model-value="subcategory"
+        :items="options"
+        :title="copy('分类目录', 'Categories')"
+        :aria-label="copy('分类目录', 'Categories')"
+        item-data-attr="data-subcat-id"
+        @select="choose"
+      />
     </aside>
     <div class="theme-catalog-content">
       <slot />
@@ -151,6 +151,33 @@ function choose(id: string) {
 }
 .theme-catalog-layout:has([data-taxonomy-workbench]) > .theme-catalog-directory { display: none; }
 .theme-catalog-layout:has([data-taxonomy-workbench]) > .theme-catalog-content { grid-column: 1; }
+@media (min-width: 961px) {
+  .theme-catalog-layout {
+    flex: 1;
+    min-height: 0;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: stretch;
+    overflow: hidden;
+  }
+  .has-workbench-toolbar > .theme-catalog-toolbar {
+    position: static;
+    top: auto;
+  }
+  .theme-catalog-directory {
+    position: static;
+    top: auto;
+    min-height: 0;
+    max-height: 100%;
+    overflow-y: auto;
+    padding-bottom: 24px;
+  }
+  .theme-catalog-content {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+}
 @media (min-width: 961px) and (max-width: 1000px) {
   .has-detail-selection > .theme-catalog-toolbar { grid-template-columns: 180px minmax(0, 1fr); }
 }

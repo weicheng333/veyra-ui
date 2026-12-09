@@ -57,7 +57,8 @@ When initializing a consumer project (or when `.agents/skills/veyra-ui-consumer/
 Follow these non-negotiable rules on every page and component you build:
 
 1. **Single Theme Package Only**:
-   - Import all UI controls (`VButton`, `VInput`, `VSelect`, `VOption`, `VSegmented`, `VSlider`, `VSwitch`, `VDialog`, `VDrawer`, `VTable`, `VTableColumn`, `VForm`, `VFormItem`, `VConfigProvider`, `VIcon`, etc.) exclusively from `@veyra-ui/theme-<id>`.
+   - Import all UI controls (`VButton`, `VInput`, `VSelect`, `VOption`, `VSegmented`, `VSlider`, `VSwitch`, `VDialog`, `VDrawer`, `VTable`, `VTableColumn`, `VForm`, `VFormItem`, `VCollapse`, `VCollapseItem`, `VCatalogFilter`, `VCommandPalette`, `VNavTabs`, `VConfigProvider`, `VIcon`, etc.) exclusively from `@veyra-ui/theme-<id>`.
+   - Prefer existing composite pattern components (`VCatalogFilter` for flat/accordion directories, `VCommandPalette` for ⌘K search, `VNavTabs` for page-level navigation) rather than hand-coding native HTML buttons/sidebars.
    - Import icons from `@veyra-ui/theme-<id>/icons` and render them inside `<VIcon>`.
    - **Never** import components directly from `element-plus`, **never** write raw `<el-*>` tags in templates, and **never** mix two `@veyra-ui/theme-*` packages.
 2. **Layout CSS Only — Never Reskin Theme Components**:

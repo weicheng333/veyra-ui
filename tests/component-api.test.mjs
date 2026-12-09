@@ -459,3 +459,49 @@ test('VNavTabs renders native page links and registers under the same public nam
     assert.doesNotMatch(html, /role="tab(?:list)?"/)
   }
 })
+
+test('VCatalogFilter renders flat filter and VCollapse-backed accordion modes in both themes', async () => {
+  for (const [theme, kit] of themes) {
+    const flatApp = createSSRApp({
+      render: () => h(kit.VCatalogFilter, {
+        mode: 'flat',
+        modelValue: 'ui',
+        title: 'Category',
+        ariaLabel: 'Filter sidebar',
+        itemDataAttr: 'data-subcat-id',
+        items: [
+          { id: 'all', label: 'All', count: 12 },
+          { id: 'ui', label: 'UI', count: 5 },
+        ],
+      }),
+    })
+    flatApp.use(kit.default)
+    assert.equal(flatApp.component('VCatalogFilter'), kit.VCatalogFilter, `${theme}: plugin registration`)
+    const flatHtml = await renderToString(flatApp)
+    assert.match(flatHtml, new RegExp(`v-catalog-filter--${theme}`))
+    assert.match(flatHtml, /is-flat/)
+    assert.match(flatHtml, /data-subcat-id="ui"/)
+    assert.match(flatHtml, /aria-pressed="true"/)
+    assert.match(flatHtml, /<span class="v-catalog-filter__count">5<\/span>/)
+
+    const accordionApp = createSSRApp({
+      render: () => h(kit.VCatalogFilter, {
+        mode: 'accordion',
+        accordion: true,
+        modelValue: 'button',
+        ariaLabel: 'Component directory',
+        groups: [
+          { id: 'basic', label: 'Basic', items: [{ id: 'button', label: 'Button' }] },
+          { id: 'form', label: 'Form', items: [{ id: 'input', label: 'Input' }] },
+        ],
+      }),
+    })
+    accordionApp.use(kit.default)
+    const accordionHtml = await renderToString(accordionApp)
+    assert.match(accordionHtml, new RegExp(`v-catalog-filter--${theme}`))
+    assert.match(accordionHtml, /is-accordion/)
+    assert.match(accordionHtml, /v-collapse/)
+    assert.match(accordionHtml, /aria-current="true"/)
+    assert.match(accordionHtml, />Button<\/span>/)
+  }
+})

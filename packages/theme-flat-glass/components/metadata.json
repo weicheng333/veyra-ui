@@ -1,6 +1,6 @@
 {
   "theme": {
-    "themeVersion": "flat-glass@0.6.0",
+    "themeVersion": "flat-glass@0.7.0",
     "palettes": [
       "polar-lavender",
       "rose",
@@ -20,6 +20,8 @@
       "@veyra-ui/theme-flat-glass/capabilities",
       "@veyra-ui/theme-flat-glass/capabilities/css",
       "@veyra-ui/theme-flat-glass/capabilities/manifest",
+      "@veyra-ui/theme-flat-glass/catalog-filter",
+      "@veyra-ui/theme-flat-glass/catalog-filter.css",
       "@veyra-ui/theme-flat-glass/components",
       "@veyra-ui/theme-flat-glass/components/button",
       "@veyra-ui/theme-flat-glass/components/card",
@@ -72,7 +74,7 @@
   "packages": {
     "native-css": {
       "packageName": "@veyra-ui/theme-flat-glass",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "cssPath": "@veyra-ui/theme-flat-glass/css",
       "peers": [
         {
@@ -84,7 +86,7 @@
     },
     "element-plus": {
       "packageName": "@veyra-ui/theme-flat-glass",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "cssPath": "@veyra-ui/theme-flat-glass/css",
       "adapterPath": "@veyra-ui/theme-flat-glass/components",
       "peers": [
@@ -159,7 +161,7 @@
         "id": "button",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/button",
         "roles": [
           "action"
@@ -195,7 +197,7 @@
         "id": "card",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/card",
         "roles": [
           "object",
@@ -233,7 +235,7 @@
         "id": "checkbox",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/checkbox",
         "roles": [
           "input"
@@ -265,7 +267,7 @@
         "id": "credit-card",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/credit-card",
         "roles": [
           "object"
@@ -303,7 +305,7 @@
         "id": "dialog",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/dialog",
         "roles": [
           "overlay"
@@ -338,7 +340,7 @@
         "id": "drawer",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/drawer",
         "roles": [
           "overlay"
@@ -372,7 +374,7 @@
         "id": "feedback",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/feedback",
         "roles": [
           "feedback"
@@ -407,7 +409,7 @@
         "id": "input",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/input",
         "roles": [
           "input"
@@ -445,7 +447,7 @@
         "id": "layout",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/layout",
         "roles": [
           "layout"
@@ -476,7 +478,7 @@
         "id": "list-item",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/list-item",
         "roles": [
           "supporting"
@@ -509,7 +511,7 @@
         "id": "navigation",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/navigation",
         "roles": [
           "navigation"
@@ -542,7 +544,7 @@
         "id": "page-shell",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/page-shell",
         "roles": [
           "canvas",
@@ -578,7 +580,7 @@
         "id": "radio",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/radio",
         "roles": [
           "input"
@@ -610,7 +612,7 @@
         "id": "segmented",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/segmented",
         "roles": [
           "navigation"
@@ -646,7 +648,7 @@
         "id": "select",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/select",
         "roles": [
           "input",
@@ -684,7 +686,7 @@
         "id": "sidebar-nav",
         "revision": 1,
         "status": "published",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/sidebar-nav",
         "roles": [
           "navigation"
@@ -718,7 +720,7 @@
         "id": "switch",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/switch",
         "roles": [
           "input"
@@ -752,7 +754,7 @@
         "id": "table",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/table",
         "roles": [
           "data"
@@ -789,7 +791,7 @@
         "id": "textarea",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/textarea",
         "roles": [
           "input"
@@ -822,7 +824,7 @@
         "id": "tree",
         "revision": 1,
         "status": "draft",
-        "themeVersion": "flat-glass@0.6.0",
+        "themeVersion": "flat-glass@0.7.0",
         "specPath": "@veyra-ui/theme-flat-glass/components/tree",
         "roles": [
           "data",

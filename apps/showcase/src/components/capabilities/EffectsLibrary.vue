@@ -3,6 +3,8 @@ import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Search } from '@element-plus/icons-vue'
 import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
+import { VCatalogFilter } from '@veyra-ui/theme-soft-relief/catalog-filter'
+import '@veyra-ui/theme-soft-relief/catalog-filter.css'
 import EffectPreviewCard from './EffectPreviewCard.vue'
 import { INTERACTION_SUBCATEGORIES } from '../../data/themeTaxonomy'
 import {
@@ -61,6 +63,15 @@ const subcategoryCounts = computed(() => {
   return counts
 })
 
+const filterItems = computed(() => [
+  { id: 'all', label: copy('全部共享能力', 'All Effects'), count: SHARED_CAPABILITIES.length },
+  ...INTERACTION_SUBCATEGORIES.map(sub => ({
+    id: sub.id,
+    label: sub.name[lang.value],
+    count: subcategoryCounts.value.get(sub.id) ?? 0,
+  })),
+])
+
 const filteredCapabilities = computed(() => {
   const term = search.value.trim().toLowerCase()
   return SHARED_CAPABILITIES.filter(cap => {
@@ -87,36 +98,17 @@ const filteredCapabilities = computed(() => {
 
 <template>
   <div class="ef-library" data-studio-module="library">
-    <!-- Authentic Margin .portal-filters Glowing Category Sidebar -->
-    <aside class="portal-filters ef-sidebar" :aria-label="copy(`${INTERACTION_SUBCATEGORIES.length} 个交互与动效分类目录`, `${INTERACTION_SUBCATEGORIES.length} Interaction & Motion subcategories`)">
-      <div class="portal-filter-group">
-        <h3>{{ copy(`分类目录 (${INTERACTION_SUBCATEGORIES.length})`, `Categories (${INTERACTION_SUBCATEGORIES.length})`) }}</h3>
-        <div class="category-filters">
-          <button
-            type="button"
-            class="filter"
-            :class="{ active: selectedSubcategory === 'all' }"
-            data-subcat-id="all"
-            @click="emit('update:selectedSubcategory', 'all')"
-          >
-            {{ copy('全部共享能力', 'All Effects') }}
-            <span>{{ SHARED_CAPABILITIES.length }}</span>
-          </button>
-          <button
-            v-for="sub in INTERACTION_SUBCATEGORIES"
-            :key="sub.id"
-            type="button"
-            class="filter"
-            :class="{ active: selectedSubcategory === sub.id }"
-            :data-subcat-id="sub.id"
-            @click="emit('update:selectedSubcategory', sub.id)"
-          >
-            {{ sub.name[lang] }}
-            <span>{{ subcategoryCounts.get(sub.id) ?? 0 }}</span>
-          </button>
-        </div>
-      </div>
-    </aside>
+    <!-- Soft Relief VCatalogFilter Category Sidebar -->
+    <VCatalogFilter
+      class="ef-sidebar"
+      mode="flat"
+      :model-value="selectedSubcategory"
+      :items="filterItems"
+      :title="copy(`分类目录 (${INTERACTION_SUBCATEGORIES.length})`, `Categories (${INTERACTION_SUBCATEGORIES.length})`)"
+      :aria-label="copy(`${INTERACTION_SUBCATEGORIES.length} 个交互与动效分类目录`, `${INTERACTION_SUBCATEGORIES.length} Interaction & Motion subcategories`)"
+      item-data-attr="data-subcat-id"
+      @select="emit('update:selectedSubcategory', $event)"
+    />
 
     <section class="ef-catalog">
       <header class="ef-toolbar">

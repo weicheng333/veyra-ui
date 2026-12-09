@@ -15,7 +15,9 @@ import { ElCascaderPanel } from 'element-plus/es/components/cascader-panel/index
 import { ElCheckTag } from 'element-plus/es/components/check-tag/index.mjs'
 import { ElCheckbox, ElCheckboxButton, ElCheckboxGroup } from 'element-plus/es/components/checkbox/index.mjs'
 import { ElCol } from 'element-plus/es/components/col/index.mjs'
-import { ElCollapse, ElCollapseItem } from 'element-plus/es/components/collapse/index.mjs'
+import { VCollapse, VCollapseItem } from './collapse.js'
+import { VCatalogFilter as FlatGlassCatalogFilter } from './catalog-filter.js'
+export type { CatalogFilterItem, CatalogFilterGroup } from './catalog-filter.js'
 import { ElCollapseTransition } from 'element-plus/es/components/collapse-transition/index.mjs'
 import { ElColorPicker } from 'element-plus/es/components/color-picker/index.mjs'
 import { ElColorPickerPanel } from 'element-plus/es/components/color-picker-panel/index.mjs'
@@ -90,7 +92,7 @@ import {
   enhanceFlatGlassSegmented,
 } from './enhancers.js'
 
-export { VIcon, VInput }
+export { VIcon, VInput, VCollapse, VCollapseItem }
 
 export const VAffix: typeof ElAffix = /*#__PURE__*/ themeComponent(ElAffix, 'VAffix')
 export const VAlert: typeof ElAlert = /*#__PURE__*/ themeComponent(ElAlert, 'VAlert')
@@ -118,8 +120,6 @@ export const VCheckbox: typeof ElCheckbox = /*#__PURE__*/ themeComponent(ElCheck
 export const VCheckboxButton: typeof ElCheckboxButton = /*#__PURE__*/ themeComponent(ElCheckboxButton, 'VCheckboxButton')
 export const VCheckboxGroup: typeof ElCheckboxGroup = /*#__PURE__*/ themeComponent(ElCheckboxGroup, 'VCheckboxGroup')
 export const VCol: typeof ElCol = /*#__PURE__*/ themeComponent(ElCol, 'VCol')
-export const VCollapse: typeof ElCollapse = /*#__PURE__*/ themeComponent(ElCollapse, 'VCollapse')
-export const VCollapseItem: typeof ElCollapseItem = /*#__PURE__*/ themeComponent(ElCollapseItem, 'VCollapseItem')
 export const VCollapseTransition: typeof ElCollapseTransition = /*#__PURE__*/ themeComponent(ElCollapseTransition, 'VCollapseTransition')
 export const VColorPicker: typeof ElColorPicker = /*#__PURE__*/ themeComponent(ElColorPicker, 'VColorPicker')
 export const VColorPickerPanel: typeof ElColorPickerPanel = /*#__PURE__*/ themeComponent(ElColorPickerPanel, 'VColorPickerPanel')
@@ -222,10 +222,12 @@ import { createCommandPalette } from './command-palette.js'
 
 export type { NavTabItem } from '@veyra-ui/core/vue'
 export const VNavTabs = /*#__PURE__*/ createNavTabs('flat-glass')
+export const VCatalogFilter = FlatGlassCatalogFilter
 export const VCommandPalette = /*#__PURE__*/ createCommandPalette(VInput, VIcon)
 
 const plugin = /*#__PURE__*/ createThemePlugin(
   {
+    VCatalogFilter,
     VCommandPalette,
     VNavTabs,
     VAffix,

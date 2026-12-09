@@ -1,0 +1,220 @@
+/* Flat Glass V5 VCatalogFilter (flat + VCollapse-backed accordion modes; zero backdrop-filter) */
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--fg-text-primary);
+  font-family: inherit;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass.is-flat {
+  display: grid;
+  gap: 20px;
+  padding: 4px 2px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass.is-accordion {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding-inline-end: 4px;
+  text-align: start;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__group {
+  min-width: 0;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__heading {
+  margin: 0 0 8px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  color: var(--fg-text-secondary);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__list {
+  display: grid;
+  gap: 6px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fg-text-secondary);
+  font-family: inherit;
+  font-size: var(--uds-type-small-size, 14px);
+  line-height: var(--uds-type-small-leading, 1.4);
+  text-align: start;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__item:hover:not(:disabled) {
+  color: var(--fg-text-primary);
+  border-color: var(--fg-divider);
+  background: var(--fg-surface-deep);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__item:focus-visible {
+  outline: 2px solid var(--fg-focus-light);
+  outline-offset: -2px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__item:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__item.is-active {
+  color: var(--fg-text-primary);
+  font-weight: 600;
+  border-color: var(--fg-divider);
+  background: var(--fg-surface-deep);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__item.is-active::before {
+  content: "";
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg-accent-primary);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__count {
+  flex: none;
+  font-size: 12px;
+  color: var(--fg-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accordion mode built on VCollapse + VCollapseItem */
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse {
+  border: 0;
+  --el-collapse-border-color: transparent;
+  --el-collapse-header-bg-color: transparent;
+  --el-collapse-content-bg-color: transparent;
+  --el-collapse-header-text-color: var(--fg-text-primary);
+  --el-collapse-header-height: 38px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item {
+  margin-block-end: 2px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item .el-collapse-item__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 38px;
+  height: auto;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--fg-text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item .el-collapse-item__header:hover {
+  background: color-mix(in srgb, var(--fg-text-primary) 6%, transparent);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item .el-collapse-item__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item .el-collapse-item__arrow {
+  display: none;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item.has-current-item:not(.is-active) .el-collapse-item__header {
+  color: var(--fg-accent-primary);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__chevron {
+  flex: none;
+  font-size: 12px;
+  transition: transform 180ms ease;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item.is-active .v-catalog-filter__chevron {
+  transform: rotate(90deg);
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__group-label {
+  flex: 1;
+  min-width: 0;
+  text-align: start;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__group-count {
+  flex: none;
+  color: var(--fg-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item .el-collapse-item__wrap {
+  border: 0;
+  background: transparent;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__collapse-item .el-collapse-item__content {
+  padding: 2px 0 8px 18px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__group-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass.is-accordion .v-catalog-filter__item {
+  min-height: 36px;
+  padding: 7px 12px;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__empty {
+  margin: 4px 0;
+  color: var(--fg-text-secondary);
+  font-size: 12.5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__chevron,
+  :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-catalog-filter--flat-glass .v-catalog-filter__item {
+    transition: none !important;
+  }
+}

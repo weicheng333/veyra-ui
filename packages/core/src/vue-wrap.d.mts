@@ -46,3 +46,51 @@ export function createNavTabs(theme: string): import('vue').DefineComponent<{
   /** RouterLink-compatible component: receives `to` and renders a link. */
   linkComponent?: Component
 }>
+
+export interface CatalogFilterItem {
+  readonly id: string
+  readonly label: string
+  readonly count?: number
+  readonly disabled?: boolean
+}
+
+export interface CatalogFilterGroup {
+  readonly id: string
+  readonly label: string
+  readonly items: readonly CatalogFilterItem[]
+}
+
+export interface CatalogFilterDependencies {
+  Collapse: Component
+  CollapseItem: Component
+  Icon: Component
+  ChevronIcon: Component
+}
+
+export function createCatalogFilter(
+  theme: string,
+  components: CatalogFilterDependencies,
+): import('vue').DefineComponent<
+  {
+    mode?: 'flat' | 'accordion'
+    modelValue?: string
+    items?: readonly CatalogFilterItem[]
+    groups?: readonly CatalogFilterGroup[]
+    title?: string
+    ariaLabel?: string
+    emptyLabel?: string
+    accordion?: boolean
+    searching?: boolean
+    itemDataAttr?: string
+  },
+  Record<string, never>,
+  unknown,
+  Record<string, never>,
+  Record<string, never>,
+  import('vue').ComponentOptionsMixin,
+  import('vue').ComponentOptionsMixin,
+  {
+    'update:modelValue': (id: string) => boolean
+    select: (id: string) => boolean
+  }
+>

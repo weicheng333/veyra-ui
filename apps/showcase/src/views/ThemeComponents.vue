@@ -232,6 +232,7 @@ import 'element-plus/theme-chalk/dark/css-vars.css'
 import 'element-plus/theme-chalk/el-button.css'
 import 'element-plus/theme-chalk/el-input.css'
 import 'element-plus/theme-chalk/el-icon.css'
+import 'element-plus/theme-chalk/el-collapse.css'
 import 'element-plus/theme-chalk/el-collapse-transition.css'
 import '../styles/flat-glass-theme'
 import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallowRef, watch } from 'vue'
@@ -612,6 +613,54 @@ watch(locale, () => {
 .kit-field-states :deep(.el-select__wrapper.is-large) { min-height: var(--uds-field-height-comfortable); }
 .kit-content { min-width: 0; }
 .kit-content :deep(.component-anchor), .kit-content :deep(.fnd-section) { scroll-margin-top: calc(var(--kit-sticky-top) + 12px); }
+@media (min-width: 961px) {
+  .fg-global-kit {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .fg-kit-topbar {
+    flex: none;
+  }
+  .fg-kit-main {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 18px 36px 0;
+  }
+  .kit-content-toolbar {
+    flex: none;
+    margin-block-end: 14px;
+  }
+  .fg-kit-main > :deep(:not(.kit-content-toolbar):not(.theme-catalog-layout)) {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 48px;
+  }
+  .kit-content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .kit-content > :deep(*) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .kit-content > :deep(:not(:has(> .taxonomy-section)):not(.taxonomy-section)) {
+    overflow-y: auto;
+    padding-bottom: 48px;
+  }
+}
 @media (max-width: 960px) {
 }
 @media (max-width: 560px) { .theme-components-page { --shell-topbar-h: 64px; } }

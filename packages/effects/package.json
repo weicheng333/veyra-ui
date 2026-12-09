@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/effects",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "type": "module",
   "description": "Framework-agnostic, tree-shakeable interaction, motion, physics, and lighting effects for Veyra UI or standalone web apps.",
   "license": "MIT",

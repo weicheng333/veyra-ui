@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/theme-flat-glass",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Veyra UI Dark Minimal Glass theme Vue 3 / Element Plus components, tokens, built-in motion, and CSS.",
   "license": "MIT",
   "sideEffects": [
@@ -54,6 +54,11 @@
       "types": "./dist/components/tooltip.d.ts",
       "default": "./dist/components/tooltip.js"
     },
+    "./catalog-filter": {
+      "types": "./dist/components/catalog-filter.d.ts",
+      "default": "./dist/components/catalog-filter.js"
+    },
+    "./catalog-filter.css": "./adapters/element-plus/catalog-filter.css",
     "./style.css": "./style.css",
     "./css": "./css/index.css",
     "./css/palettes/*.css": "./css/palettes/*.css",

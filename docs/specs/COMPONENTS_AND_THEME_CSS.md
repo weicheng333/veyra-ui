@@ -50,3 +50,16 @@ createApp(App).use(ElementPlusTheme).mount('#app')
 - `items` 接收 `{ id, label, href }[]`；`activeId` 由调用方根据当前路由更新；`label` 为导航地标名称。
 - 默认渲染普通链接；Vue Router 应用可传 `:link-component="RouterLink"`，通过 `to` 导航。当前页面使用 `aria-current="page"`，焦点样式独立保留。
 - 不使用页内 `VTabs` 或 `VSegmented` 替代。共享 Vue 渲染逻辑，主题分别维护选中指示条、颜色及焦点反馈。
+
+## 目录与资源筛选器 `VCatalogFilter`
+
+每个主题包从根入口及 `./catalog-filter` 子路径导出并注册 `VCatalogFilter`（对应「组件 → 常用交互模式 → 目录」，`catalogEntryId: directory`），通过 `mode` 参数统一承载两种目录交互形态：
+
+- **平铺筛选模式（`mode="flat"`，默认）**：
+  - 接收 `items?: CatalogFilterItem[]`（单组平铺，可配 `title`）或 `groups?: CatalogFilterGroup[]`（多分组静态标题列表），支持每项右侧数量展示 `count`、禁用态 `disabled` 与 `aria-pressed` 选中态。
+- **手风琴 / 可折叠目录模式（`mode="accordion"`）**：
+  - 严格复用本主题已封装的 `VCollapse` + `VCollapseItem` + `VIcon`（`@element-plus/icons-vue` 的 `ArrowRight`）进行二次组合开发，不手写独立展开状态机。
+  - `accordion`（默认 `true`）控制单组互斥展开；设为 `false` 时允许同时展开多组。
+  - `searching` 为 `true` 时自动展开所有命中分组并支持手动折叠；切换 `modelValue` 时自动展开所属分组并将当前激活项（`aria-current="true"`）滚入可视区域。
+- 双向绑定与事件：支持 `v-model`（`modelValue` / `update:modelValue`）与 `@select(id)`；可选 `itemDataAttr` 用于透传自定义数据属性（如 `data-subcat-id`、`data-cap-select`）。
+- 各主题独立维护 `adapters/element-plus/catalog-filter.css` 视觉样式（Soft Relief 继承瓷感/暗夜柔光与流光引擎激活态；Flat Glass 遵循 V5 视觉锁，禁用 `backdrop-filter`）。Showcase 主题详情页侧边分类目录、工作台折叠目录与 Motion Studio 目录均统一复用 `VCatalogFilter`。

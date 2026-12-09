@@ -10,6 +10,7 @@ import 'element-plus/theme-chalk/dark/css-vars.css'
 import 'element-plus/theme-chalk/el-button.css'
 import 'element-plus/theme-chalk/el-icon.css'
 import 'element-plus/theme-chalk/el-input.css'
+import 'element-plus/theme-chalk/el-collapse.css'
 import 'element-plus/theme-chalk/el-collapse-transition.css'
 import { setLocale } from '../i18n'
 import '@veyra-ui/theme-soft-relief/css'
@@ -24,10 +25,12 @@ import VeyraConfigProvider from '../components/VeyraConfigProvider.vue'
 
 const DeferredSource = defineAsyncComponent(() => import('../components/DeferredSource.vue'))
 const NavTabsExample = defineAsyncComponent(() => import('../components/examples/soft-relief/NavTabsExample.vue'))
+const CatalogFilterExample = defineAsyncComponent(() => import('../components/examples/soft-relief/CatalogFilterExample.vue'))
 const SelectExample = defineAsyncComponent(() => import('../components/examples/soft-relief/SelectExample.vue'))
 const submitSearchSource = () => import('../components/examples/soft-relief/SubmitSearch.vue?raw').then(module => module.default)
 const lumenSearchSource = () => import('../components/examples/soft-relief/LumenSearch.vue?raw').then(module => module.default)
 const navTabsSource = () => import('../components/examples/soft-relief/NavTabsExample.vue?raw').then(module => module.default)
+const catalogFilterSource = () => import('../components/examples/soft-relief/CatalogFilterExample.vue?raw').then(module => module.default)
 const commandPaletteSource = () => import('../components/examples/soft-relief/CommandPaletteExample.vue?raw').then(module => module.default)
 
 const MaterialShowcaseContainer = defineAsyncComponent(() => import('../components/MaterialShowcaseContainer.vue'))
@@ -83,8 +86,6 @@ let lumenHandle: ReturnType<typeof mountSoftReliefLumen> | null = null
 
 // Interactive demo states for authentic Margin components
 const activeTab = ref<'overview' | 'orders' | 'downloads'>('overview')
-const activeAccess = ref('paid')
-const activeFilter = ref('all')
 const liked = ref(true)
 const saved = ref(false)
 const langDemo = ref<'ZH' | 'EN'>('ZH')
@@ -320,17 +321,6 @@ import '@veyra-ui/effects/lumen-rim.css'
 import { attachLumenRim } from '@veyra-ui/effects/lumen-rim'
 
 const detach = attachLumenRim(cardEl, { glowColor: '#ff9e12', haloScale: 0.65, span: 0.1, wash: 0.45 })`
-
-const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.portal-filters) -->
-<aside class="portal-filters">
-  <div class="portal-filter-group">
-    <h3>Category</h3>
-    <div class="category-filters">
-      <button type="button" class="filter active">All categories<span>348</span></button>
-      <button type="button" class="filter">UI &amp; Product<span>100</span></button>
-    </div>
-  </div>
-</aside>`
 </script>
 
 <template>
@@ -753,50 +743,17 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
                 </MaterialShowcaseContainer>
               </template>
 
-              <!-- Catalog Filter Sidebar -->
+              <!-- Catalog Filter Sidebar (VCatalogFilter: flat + accordion modes) -->
               <template #asset-components.catalog-filter="{ asset, relations }">
                 <MaterialShowcaseContainer :id="asset.anchorId" class="component-anchor mg-item-card" :data-asset-id="asset.id">
                   <template #heading><div class="mg-item-head"><h4>{{ copy(asset.name.zh, asset.name.en) }}</h4><AssetMetaBadges :asset="asset" /></div></template>
-                  <div class="mg-glow-pad">
-                    <aside class="portal-filters mg-sidebar-demo" :aria-label="copy('目录筛选侧边栏', 'Catalog filter sidebar')">
-                      <div class="portal-filter-group">
-                        <h3>{{ copy('权限 / Access', 'Access') }}</h3>
-                        <div class="category-filters">
-                          <button
-                            v-for="item in [{ id: 'all', label: 'All skills', n: 397 }, { id: 'paid', label: 'Paid', n: 348 }, { id: 'free', label: 'Free', n: 49 }, { id: 'latest', label: 'Latest', n: 9 }]"
-                            :key="item.id"
-                            type="button"
-                            class="filter"
-                            :class="{ active: activeAccess === item.id }"
-                            @click="activeAccess = item.id"
-                          >
-                            {{ item.label }}<span>{{ item.n }}</span>
-                          </button>
-                        </div>
-                      </div>
-                      <div class="portal-filter-group">
-                        <h3>{{ copy('分类 / Category', 'Category') }}</h3>
-                        <div class="category-filters">
-                          <button
-                            v-for="cat in [{ id: 'all', label: 'All categories', n: 348 }, { id: 'ui', label: 'UI & Product', n: 100 }, { id: 'video', label: 'Video & Motion', n: 82 }, { id: 'data', label: 'Data & Charts', n: 78 }, { id: 'cards', label: 'Cards & Grids', n: 60 }, { id: 'type', label: 'Typography', n: 28 }]"
-                            :key="cat.id"
-                            type="button"
-                            class="filter"
-                            :class="{ active: activeFilter === cat.id }"
-                            @click="activeFilter = cat.id"
-                          >
-                            {{ cat.label }}<span>{{ cat.n }}</span>
-                          </button>
-                        </div>
-                      </div>
-                    </aside>
-                  </div>
+                  <ShowcaseExample :title="copy('平铺筛选与手风琴目录（VCatalogFilter）', 'Flat Filter & Accordion Directory (VCatalogFilter)')">
+                    <div class="mg-glow-pad">
+                      <CatalogFilterExample :english="locale !== 'zh-CN'" />
+                    </div>
+                    <template #source><DeferredSource variant="soft-relief" :load="catalogFilterSource" /></template>
+                  </ShowcaseExample>
                   <template #spec><AssetRelationshipsList :relations="relations" /></template>
-                  <template #code>
-                    <CodeBlock :tabs="[
-                      { label: copy('纯主题结构 (Pure Theme)', 'Pure Theme HTML'), code: mgSidebarThemeCode },
-                    ]" />
-                  </template>
                 </MaterialShowcaseContainer>
               </template>
               <template #asset="{ asset }">
@@ -1068,6 +1025,55 @@ const mgSidebarThemeCode = `<!-- Pure Soft Relief Grouped Filter Sidebar (.porta
   .mg-section-segmented {
     order: 3;
     width: 100%;
+  }
+}
+
+@media (min-width: 961px) {
+  .mg-global-kit {
+    display: flex;
+    flex-direction: column;
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .mg-kit-header {
+    flex: none;
+  }
+  .mg-kit-container {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 18px 48px 0;
+  }
+  .kit-content-toolbar {
+    flex: none;
+    margin-block-end: 14px;
+  }
+  .mg-kit-container > :deep(:not(.kit-content-toolbar):not(.theme-catalog-layout)) {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-bottom: 48px;
+  }
+  .mg-content {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mg-content > :deep(*) {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .mg-content > :deep(:not(:has(> .taxonomy-section)):not(.taxonomy-section)) {
+    overflow-y: auto;
+    padding-bottom: 48px;
   }
 }
 
