@@ -55,9 +55,14 @@
 
 ## 6. 前端开发与性能工程规范
 
-### 6.1 Vue 实现前置要求
+### 6.1 Vue 实现前置要求与 `coder` 智能体
 
-凡新增、修改或重构 Vue 前端代码，开工前必须读取并遵循项目级 [Vue Best Practices](.agents/skills/vue-best-practices/SKILL.md) 和 [Web Performance](.agents/skills/web-performance/SKILL.md)。Vue Best Practices 负责组件结构、状态和实现质量；Web Performance 负责应用的加载、资源、运行时性能与验证。先理解现有组件、主题与数据流，优先复用已有组件、Composables 和依赖；保持类型安全，控制响应式更新范围，避免重复计算。不为性能机械套用懒加载、缓存或虚拟化。
+本仓库已配置前端开发子智能体 [coder](.agents/agents/coder.md)。无论是主智能体还是 `coder` 子智能体，凡编写前端代码、设计组件或开展性能优化，必须按需读取并遵循以下两个全局 Skill（仓库 `.agents/skills/` 保留同源镜像作为后备）：
+
+- `vue-best-practices`：`/Users/liuweicheng/.gemini/config/skills/vue-best-practices/SKILL.md`（镜像：[Vue Best Practices](.agents/skills/vue-best-practices/SKILL.md)）
+- `web-performance`：`/Users/liuweicheng/.gemini/config/skills/web-performance/SKILL.md`（可能被上下文折叠，需按路径显式读取；镜像：[Web Performance](.agents/skills/web-performance/SKILL.md)）
+
+Vue Best Practices 负责组件结构、状态和实现质量；Web Performance 负责应用的加载、资源、运行时性能与验证。先理解现有组件、主题与数据流，优先复用已有组件、Composables 和依赖；保持类型安全，控制响应式更新范围，避免重复计算。不为性能机械套用懒加载、缓存或虚拟化。
 
 ### 6.2 性能贯穿设计、实现与验证
 

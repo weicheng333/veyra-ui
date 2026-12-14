@@ -16,10 +16,15 @@
    - 业务页面 `<style scoped>` 仅处理排版、网格、间距与响应式；颜色、文字层级、边框与圆角统一引用主题 Token，禁止硬编码割裂色值或 `!important` 覆盖组件内部样式。
    - 若使用 `@veyra-ui/theme-flat-glass`，严禁给玻璃表面添加 `backdrop-filter`。
 
-4. **动效复用与生命周期清理**：
+4. **缺失业务模块的同源风格延展**：
+   - 遇到组件库未直接覆盖的业务模块（如饼状图、折线图、柱状图等可视化图表，或复杂分析型数据表格、看板等），外框与筛选/分页/操作控件必须复用本主题 `V*` 组件；
+   - 内部配色、坐标轴、网格线、Tooltip 与表面层次必须动态读取本主题 CSS Token，并监听 `data-theme` 切换同步更新，保持与主题完全一致的视觉气质、圆角、数值等宽对齐（`tabular-nums`）与材质禁忌。
+
+5. **动效复用与生命周期清理**：
    - 优先使用 `V*` 组件内置动效，禁止在业务层重复叠加同类流光或磁吸效果。
    - 如需扩展共享动效，统一调用 `<THEME_PACKAGE>/capabilities` 或 `@veyra-ui/effects/<subpath>`，并在 `onBeforeUnmount` 中释放句柄，严禁复制引擎源码。
 
-5. **交付前必须自检**：
+6. **交付前必须自检**：
+   - 每次编写前端代码或设计界面前先读取 `node_modules/<THEME_PACKAGE>/skill/SKILL.md`（或已同步的同源 Skill）并严格执行；
    - 运行 `node scripts/check-veyra-usage.mjs` 通过 0 违规；
-   - 切换本项目支持的全部 `data-theme` 模式，验证页面与 Teleport 浮层（下拉框、弹窗、抽屉）无串色、无控制台报错。
+   - 切换本项目支持的全部 `data-theme` 模式，验证页面、Teleport 浮层及延展图表/表格模块无串色、无控制台报错。
