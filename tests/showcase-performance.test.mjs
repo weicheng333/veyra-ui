@@ -2,10 +2,14 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const read = path => fs.readFileSync(path, 'utf8')
-test('official cases defer component resolution until near the viewport', () => {
+test('official cases defer component resolution until near the viewport and split loaders by theme', () => {
   const runner = read('apps/showcase/src/components/official/OfficialExamples.vue')
-  assert.doesNotMatch(runner, /Promise\.all|batchLoading|eager:\s*true/)
-  assert.match(runner, /defineAsyncComponent\(loaders\[key\]\)/)
+  assert.doesNotMatch(runner, /Promise\.all|batchLoading|eager:\s*true|manifest\.json/)
+  assert.match(runner, /defineAsyncComponent\(/)
+  assert.match(runner, /import\('\.\/loaders-soft-relief'\)/)
+  assert.match(runner, /import\('\.\/loaders-flat-glass'\)/)
+  assert.match(runner, /import\('\.\/sources-soft-relief'\)/)
+  assert.match(runner, /import\('\.\/sources-flat-glass'\)/)
   assert.match(runner, /<DeferredPreview>/)
   const deferred = read('apps/showcase/src/components/official/DeferredPreview.vue')
   assert.match(deferred, /IntersectionObserver/)

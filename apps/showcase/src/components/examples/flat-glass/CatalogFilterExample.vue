@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import { VCatalogFilter, type CatalogFilterGroup } from '@veyra-ui/theme-flat-glass'
-import '@veyra-ui/theme-flat-glass/style.css'
+// App entry (src/main.ts): import '@veyra-ui/theme-flat-glass/style.css'
 
 const props = defineProps<{ english?: boolean }>()
 

@@ -54,7 +54,7 @@
 
 
       <ThemeAiRulesDrawer
-        v-if="aiRulesLoaded && demoStyles === 'ready'"
+        v-if="aiRulesLoaded"
         v-model="aiRulesOpen"
         theme-id="flat-glass"
         theme-name-zh="极简深色玻璃"
@@ -62,10 +62,6 @@
         default-palette="smoked"
         :palettes="['smoked', 'rose', 'polar-lavender']"
       />
-      <div v-if="aiRulesOpen && section === 'quick-start' && demoStyles !== 'ready'" class="kit-demo-loading" :aria-busy="demoStyles === 'loading'">
-        <span role="status">{{ demoStyles === 'error' ? kitCopy('加载失败', 'Could not load') : kitCopy('正在加载…', 'Loading…') }}</span>
-        <VButton v-if="demoStyles === 'error'" size="small" @click="reloadDemo">{{ kitCopy('重新加载', 'Reload') }}</VButton>
-      </div>
       <ThemeQuickStart v-if="section === 'quick-start'" theme-id="flat-glass" variant="flat-glass" />
       <ThemeDetailSidebar
         v-else
@@ -81,16 +77,16 @@
           <VButton v-if="demoStyles === 'error'" size="small" @click="reloadDemo">{{ kitCopy('重新加载', 'Reload') }}</VButton>
         </div>
         <div v-if="(!selectedAnchorId && section !== 'interaction-motion') || demoStyles === 'ready'" class="kit-content">
-          <FlatGlassFoundations v-if="section === 'foundations'" :manifest="manifest" :palette="palette" :search="search" />
-          <FlatGlassMaterials v-else-if="section === 'materials'" :manifest="manifest" :search="search" />
-          <FlatGlassInteractionMotion v-else-if="section === 'interaction-motion'" :manifest="manifest" :palette="palette" :search="search" />
-          <FlatGlassPageTemplates v-else-if="section === 'page-templates'" :manifest="manifest" :search="search" :palette="palette" />
+          <FlatGlassFoundations v-if="section === 'foundations'" :manifest="manifest" :palette="palette" :search="debouncedSearch" />
+          <FlatGlassMaterials v-else-if="section === 'materials'" :manifest="manifest" :search="debouncedSearch" />
+          <FlatGlassInteractionMotion v-else-if="section === 'interaction-motion'" :manifest="manifest" :palette="palette" :search="debouncedSearch" />
+          <FlatGlassPageTemplates v-else-if="section === 'page-templates'" :manifest="manifest" :search="debouncedSearch" :palette="palette" />
 
           <div v-else id="components">
             <ThemeTaxonomySection
               :manifest="manifest"
             category="components"
-            :search="search"
+            :search="debouncedSearch"
             :search-aliases="searchAliases"
             lead-zh="组件按 Element Plus 官方七组与 VEYRUI 自定义三组组织。"
             lead-en="Components are organized into seven Element Plus groups and three VEYRUI groups."
@@ -239,12 +235,13 @@ import { computed, defineAsyncComponent, onBeforeUnmount, onMounted, ref, shallo
 import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { attachThemeGooIndicator } from '@veyra-ui/theme-flat-glass/capabilities'
 import { VButton } from '@veyra-ui/theme-flat-glass/button'
+import { VCatalogFilter } from '@veyra-ui/theme-flat-glass/catalog-filter'
 import { VIcon } from '@veyra-ui/theme-flat-glass/icon'
 import { VInput } from '@veyra-ui/theme-flat-glass/input'
 import { ArrowLeft, House, MagicStick } from '@element-plus/icons-vue'
 import { useI18n } from 'vue-i18n'
 import { setLocale } from '../i18n'
-import { provideTaxonomySelection } from '../composables/useTaxonomySelection'
+import { provideTaxonomySelection, provideThemeKitComponents } from '../composables/useTaxonomySelection'
 import ThemeDetailSidebar from '../components/ThemeDetailSidebar.vue'
 import ThemeTaxonomySection from '../components/ThemeTaxonomySection.vue'
 import VeyraConfigProvider from '../components/VeyraConfigProvider.vue'
@@ -306,6 +303,23 @@ useThemeCanvas()
 const route = useRoute()
 const router = useRouter()
 const search = ref('')
+const debouncedSearch = ref('')
+let searchTimer: number | undefined
+watch(search, (value) => {
+  window.clearTimeout(searchTimer)
+  if (!value.trim()) {
+    debouncedSearch.value = ''
+    return
+  }
+  searchTimer = window.setTimeout(() => {
+    debouncedSearch.value = value
+  }, 120)
+})
+provideThemeKitComponents({
+  Input: VInput,
+  Icon: VIcon,
+  CatalogFilter: VCatalogFilter,
+})
 const kitCopy = (cn: string, en: string) => (locale.value === 'zh-CN' ? cn : en)
 const manifest = withComponentCatalog(flatGlassManifest as ThemeManifest)
 
@@ -447,7 +461,7 @@ watch(section, async value => {
   motionSidebarBuilder.value = module?.buildSidebarGroupsForAdaptedCapabilities
 }, { immediate: true })
 
-const needsDemoStyles = computed(() => !!selectedAnchorId.value || aiRulesOpen.value || section.value === 'interaction-motion')
+const needsDemoStyles = computed(() => !!selectedAnchorId.value || section.value === 'interaction-motion')
 const demoStyles = ref<'idle' | 'loading' | 'ready' | 'error'>('idle')
 watch(needsDemoStyles, async needed => {
   if (!needed || demoStyles.value === 'ready' || demoStyles.value === 'loading') return
@@ -492,12 +506,15 @@ onMounted(() => {
   syncMobileSectionIndicator()
 })
 onBeforeUnmount(() => {
+  window.clearTimeout(searchTimer)
   resize?.disconnect()
   mobileNavMql?.removeEventListener('change', syncMobileSectionIndicator)
   detachSectionIndicator?.()
 })
 watch(section, () => {
+  window.clearTimeout(searchTimer)
   search.value = ''
+  debouncedSearch.value = ''
   subcategory.value = 'all'
 })
 

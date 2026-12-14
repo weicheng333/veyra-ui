@@ -7,9 +7,16 @@ import path from 'node:path'
 const base = 'apps/showcase/src/components/official'
 const manifest = JSON.parse(fs.readFileSync(path.join(base, 'manifest.json'), 'utf8'))
 
-test('The directory-only example index matches the full manifest', () => {
+test('The directory-only example index and compact runtime index match the full manifest', () => {
   const groups = JSON.parse(fs.readFileSync(path.join(base, 'groups.json'), 'utf8'))
   assert.deepEqual(groups, manifest.groups)
+  const runtimeIndex = JSON.parse(fs.readFileSync(path.join(base, 'cases-index.json'), 'utf8'))
+  assert.equal(runtimeIndex.version, manifest.version)
+  const rebuilt = {}
+  for (const item of manifest.cases) {
+    (rebuilt[item.component] ??= []).push([item.example, item.title[0], item.title[1]])
+  }
+  assert.deepEqual(runtimeIndex.byComponent, rebuilt)
 })
 
 test('Official cases cover all 78 component groups (593 demos) with pinned provenance and theme parity', () => {
@@ -43,6 +50,9 @@ test('Official example manifest restores Button/Input/Segmented and strictly exc
   assert.ok(!manifest.groups.includes('appearance-mode'), 'Appearance Mode must remain excluded')
 
   const runner = fs.readFileSync(path.join(base, 'OfficialExamples.vue'), 'utf8')
-  assert.match(runner, /query:\s*'\?raw'/)
+  const softSources = fs.readFileSync(path.join(base, 'sources-soft-relief.ts'), 'utf8')
+  const flatSources = fs.readFileSync(path.join(base, 'sources-flat-glass.ts'), 'utf8')
+  assert.match(softSources, /query:\s*'\?raw'/)
+  assert.match(flatSources, /query:\s*'\?raw'/)
   assert.match(runner, /sourceCode:\s*sources\.value\[key\]/)
 })

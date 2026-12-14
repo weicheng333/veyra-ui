@@ -4,7 +4,7 @@ import { useI18n } from 'vue-i18n'
 import MaterialShowcaseContainer from '../MaterialShowcaseContainer.vue'
 import ShowcaseExample from '../ShowcaseExample.vue'
 import CodeBlock from '../CodeBlock.vue'
-import manifest from './manifest.json'
+import casesIndex from './cases-index.json'
 import DeferredPreview from './DeferredPreview.vue'
 import { ensureVeyraDirectives } from '../../composables/useVeyraDirectives'
 import type { ThemeManifestAsset } from '../../data/themeTaxonomy'
@@ -21,38 +21,80 @@ const { locale } = useI18n()
 const isZh = computed(() => locale.value.startsWith('zh'))
 const copy = (zh: string, en: string) => (isZh.value ? zh : en)
 
-const loaders = import.meta.glob('./generated/**/*.vue', { import: 'default' }) as Record<string, () => Promise<Component>>
+type ViewLoaderMap = Record<string, () => Promise<Component>>
+type SourceLoaderMap = Record<string, () => Promise<string>>
+
+const themeLoadersCache = new Map<string, Promise<ViewLoaderMap>>()
+const themeSourcesCache = new Map<string, Promise<SourceLoaderMap>>()
+
+function loadThemeLoaders(theme: string): Promise<ViewLoaderMap> {
+  let cached = themeLoadersCache.get(theme)
+  if (!cached) {
+    cached = (theme === 'soft-relief'
+      ? import('./loaders-soft-relief')
+      : import('./loaders-flat-glass')
+    ).then(mod => mod.loaders)
+    themeLoadersCache.set(theme, cached)
+  }
+  return cached
+}
+
+function loadThemeSourceLoaders(theme: string): Promise<SourceLoaderMap> {
+  let cached = themeSourcesCache.get(theme)
+  if (!cached) {
+    cached = (theme === 'soft-relief'
+      ? import('./sources-soft-relief')
+      : import('./sources-flat-glass')
+    ).then(mod => mod.sourceLoaders)
+    themeSourcesCache.set(theme, cached)
+  }
+  return cached
+}
+
 const views = new Map<string, Component>()
-function viewFor(key: string) {
-  if (!views.has(key) && loaders[key]) views.set(key, defineAsyncComponent(loaders[key]))
+function viewFor(theme: string, key: string) {
+  if (!views.has(key)) {
+    views.set(key, defineAsyncComponent(async () => {
+      const loaders = await loadThemeLoaders(theme)
+      const loader = loaders[key]
+      if (!loader) throw new Error(`Missing official example: ${key}`)
+      return loader()
+    }))
+  }
   return views.get(key)
 }
 const sources = ref<Record<string, string>>({})
 const pendingSources = new Set<string>()
-const sourceLoaders = import.meta.glob('./generated/**/*.vue', { query: '?raw', import: 'default' }) as Record<string, () => Promise<string>>
 
-const componentCases = computed(() =>
-  manifest.cases.filter(item => item.component === props.asset.catalogEntryId),
-)
+const byComponent = casesIndex.byComponent as Record<string, readonly (readonly string[])[]>
+const componentCases = computed(() => {
+  const id = props.asset.catalogEntryId
+  return id ? (byComponent[id] ?? []) : []
+})
 
 async function ensureSource(example: string) {
   const key = `./generated/${props.theme}/${example}.vue`
-  if (sources.value[key] !== undefined || pendingSources.has(key) || !sourceLoaders[key]) return
+  if (sources.value[key] !== undefined || pendingSources.has(key)) return
   pendingSources.add(key)
   try {
-    const code = await sourceLoaders[key]()
+    const sourceLoaders = await loadThemeSourceLoaders(props.theme)
+    const loader = sourceLoaders[key]
+    if (!loader) return
+    const code = await loader()
     sources.value = { ...sources.value, [key]: code }
   } finally {
     pendingSources.delete(key)
   }
 }
 
-const cases = computed(() => componentCases.value.map(item => {
-  const key = `./generated/${props.theme}/${item.example}.vue`
+const cases = computed(() => componentCases.value.map(([example = '', zh = '', en = '']) => {
+  const key = `./generated/${props.theme}/${example}.vue`
   return {
-    ...item,
-    anchor: 'official-' + item.example.replace('/', '-'),
-    view: viewFor(key),
+    component: props.asset.catalogEntryId ?? '',
+    example,
+    title: [zh, en] as const,
+    anchor: 'official-' + example.replace('/', '-'),
+    view: viewFor(props.theme, key),
     sourceCode: sources.value[key] ?? '',
   }
 }))
@@ -71,7 +113,7 @@ function scrollToCase(anchor: string) {
   >
     <template v-if="hasFeatured" #heading>
       <div class="official-section-head">
-        <h4>{{ copy(`Element Plus ${manifest.version} 官方完整案例`, `Element Plus ${manifest.version} Official Examples`) }}</h4>
+        <h4>{{ copy(`Element Plus ${casesIndex.version} 官方完整案例`, `Element Plus ${casesIndex.version} Official Examples`) }}</h4>
         <span class="official-count-pill">{{ copy(`${cases.length} 个场景`, `${cases.length} examples`) }}</span>
       </div>
     </template>

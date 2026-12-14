@@ -1,12 +1,13 @@
 <script setup lang="ts">
 import { computed, provide, ref, useId, watch } from 'vue'
 import { Search } from '@element-plus/icons-vue'
-import { VInput as FlatGlassInput } from '@veyra-ui/theme-flat-glass/input'
-import { VInput as SoftReliefInput } from '@veyra-ui/theme-soft-relief/input'
-import { VCatalogFilter as FlatGlassCatalogFilter } from '@veyra-ui/theme-flat-glass/catalog-filter'
-import { VCatalogFilter as SoftReliefCatalogFilter } from '@veyra-ui/theme-soft-relief/catalog-filter'
 import { useI18n } from 'vue-i18n'
-import { TAXONOMY_TOOLBAR_TARGET, usesTaxonomyWorkbench, useTaxonomySelection } from '../composables/useTaxonomySelection'
+import {
+  TAXONOMY_TOOLBAR_TARGET,
+  usesTaxonomyWorkbench,
+  useTaxonomySelection,
+  useThemeKitComponents,
+} from '../composables/useTaxonomySelection'
 
 const props = defineProps<{
   variant: 'flat-glass' | 'soft-relief'
@@ -33,6 +34,7 @@ watch(toolbar, (element, _, onCleanup) => {
 })
 
 const { selectedAnchorId, clearSelection } = useTaxonomySelection()
+const kitComponents = useThemeKitComponents()
 const { locale } = useI18n()
 const copy = (zh: string, en: string) => locale.value === 'zh-CN' ? zh : en
 const searchPlaceholder = computed(() => {
@@ -61,7 +63,7 @@ function choose(id: string) {
     :style="{ '--taxonomy-toolbar-height': useWorkbench ? toolbarHeight + 'px' : '0px' }">
     <header ref="toolbar" class="theme-catalog-toolbar">
       <div v-if="useWorkbench" ref="toolbarTarget" class="taxonomy-toolbar-switch" />
-      <component :is="variant === 'soft-relief' ? SoftReliefInput : FlatGlassInput" v-model="search" type="search" clearable
+      <component :is="kitComponents?.Input" v-if="kitComponents" v-model="search" type="search" clearable
         class="theme-catalog-search" :aria-label="copy('搜索物料', 'Search assets')"
         :placeholder="searchPlaceholder" :prefix-icon="Search" />
       <button v-if="useWorkbench && !selectedAnchorId" ref="filterTrigger" type="button" class="theme-filter-trigger"
@@ -73,7 +75,8 @@ function choose(id: string) {
     <aside :id="filterId" class="theme-catalog-directory" :class="{ 'is-filter-open': filterOpen }"
       :aria-label="copy('分类目录', 'Categories')">
       <component
-        :is="variant === 'soft-relief' ? SoftReliefCatalogFilter : FlatGlassCatalogFilter"
+        :is="kitComponents?.CatalogFilter"
+        v-if="kitComponents"
         mode="flat"
         :model-value="subcategory"
         :items="options"

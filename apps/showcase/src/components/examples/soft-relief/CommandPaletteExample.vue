@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import '@veyra-ui/theme-soft-relief/style.css'
+// App entry (src/main.ts): import '@veyra-ui/theme-soft-relief/style.css'
 import { computed, ref } from 'vue'
 import { Document, Grid, MagicStick, Setting, Sunny, Moon } from '@veyra-ui/theme-soft-relief/icons'
 import { VCommandPalette, type CommandPaletteItem } from '@veyra-ui/theme-soft-relief'

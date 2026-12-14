@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { computed, defineAsyncComponent, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { VButton, VDrawer } from '@veyra-ui/theme-soft-relief'
+import { VButton } from '@veyra-ui/theme-soft-relief/button'
+import { VDrawer } from '@veyra-ui/theme-soft-relief/drawer'
 import CodeBlock from './CodeBlock.vue'
 import ShowcaseExample from './ShowcaseExample.vue'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'

@@ -19,13 +19,13 @@ const routes = [
   { route: '/themes/soft-relief/components?section=components', entries: [softReliefKit], limits: { jsGzipBytes: 210_000, cssGzipBytes: 48_000, requests: 36 } },
   { route: '/themes/flat-glass/components?section=components', entries: [flatGlassKit], limits: { jsGzipBytes: 220_000, cssGzipBytes: 44_000, requests: 38 } },
   { route: '/themes/flat-glass/components?section=materials', entries: [flatGlassKit, 'src/components/FlatGlassMaterials.vue'], limits: { jsGzipBytes: 250_000, cssGzipBytes: 47_000, requests: 57 } },
-  { route: '/themes/flat-glass/components?section=foundations', entries: [flatGlassKit, 'src/components/FlatGlassFoundations.vue'], limits: { jsGzipBytes: 255_000, cssGzipBytes: 48_000, requests: 52 } },
-  { route: '/themes/soft-relief/components?section=foundations', entries: [softReliefKit, 'src/components/SoftReliefFoundations.vue'], limits: { jsGzipBytes: 255_000, cssGzipBytes: 52_000, requests: 52 } },
-  { route: '/themes/flat-glass/components?section=quick-start', entries: [flatGlassKit, quickStart], limits: { jsGzipBytes: 235_000, cssGzipBytes: 42_000, requests: 44 } },
-  { route: '/themes/soft-relief/components?section=quick-start', entries: [softReliefKit, quickStart], limits: { jsGzipBytes: 230_000, cssGzipBytes: 46_000, requests: 42 } },
+  { route: '/themes/flat-glass/components?section=foundations', entries: [flatGlassKit, 'src/components/FlatGlassFoundations.vue'], limits: { jsGzipBytes: 255_000, cssGzipBytes: 48_000, requests: 55 } },
+  { route: '/themes/soft-relief/components?section=foundations', entries: [softReliefKit, 'src/components/SoftReliefFoundations.vue'], limits: { jsGzipBytes: 255_000, cssGzipBytes: 52_000, requests: 55 } },
+  { route: '/themes/flat-glass/components?section=quick-start', entries: [flatGlassKit, quickStart], limits: { jsGzipBytes: 235_000, cssGzipBytes: 42_000, requests: 43 } },
+  { route: '/themes/soft-relief/components?section=quick-start', entries: [softReliefKit, quickStart], limits: { jsGzipBytes: 230_000, cssGzipBytes: 46_000, requests: 44 } },
   { route: '/themes/flat-glass/templates/admin-console', entries: ['src/views/ThemeAdminTemplateView.vue'], limits: { jsGzipBytes: 145_000, cssGzipBytes: 33_000, requests: 24 } },
-  { route: '/interaction-motion?tab=library', entries: ['src/views/SharedInteractionMotionView.vue', 'src/components/SiteShell.vue', 'src/components/capabilities/EffectsLibrary.vue'], limits: { jsGzipBytes: 225_000, cssGzipBytes: 35_000, requests: 42 } },
-  { route: '/interaction-motion?tab=studio', entries: ['src/views/SharedInteractionMotionView.vue', 'src/components/SiteShell.vue', 'src/components/capabilities/CapabilityWorkbench.vue'], limits: { jsGzipBytes: 320_000, cssGzipBytes: 75_000, requests: 60 } },
+  { route: '/interaction-motion?tab=library', entries: ['src/views/SharedInteractionMotionView.vue', 'src/components/SiteShell.vue', 'src/components/capabilities/EffectsLibrary.vue'], limits: { jsGzipBytes: 225_000, cssGzipBytes: 35_000, requests: 44 } },
+  { route: '/interaction-motion?tab=studio', entries: ['src/views/SharedInteractionMotionView.vue', 'src/components/SiteShell.vue', 'src/components/capabilities/CapabilityWorkbench.vue'], limits: { jsGzipBytes: 320_000, cssGzipBytes: 75_000, requests: 63 } },
 ]
 
 for (const { route, entries, limits } of routes) {

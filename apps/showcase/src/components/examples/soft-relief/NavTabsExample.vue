@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, defineComponent, h, ref } from 'vue'
 import { VNavTabs, type NavTabItem } from '@veyra-ui/theme-soft-relief'
-import '@veyra-ui/theme-soft-relief/style.css'
+// App entry (src/main.ts): import '@veyra-ui/theme-soft-relief/style.css'
 
 const props = defineProps<{ english?: boolean }>()
 const items = computed<readonly NavTabItem[]>(() => [

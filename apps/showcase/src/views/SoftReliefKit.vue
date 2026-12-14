@@ -4,7 +4,9 @@ import { RouterLink, useRoute, useRouter } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ArrowLeft, CollectionTag, MagicStick, Search, Star } from '@element-plus/icons-vue'
 import { VButton } from '@veyra-ui/theme-soft-relief/button'
+import { VCatalogFilter } from '@veyra-ui/theme-soft-relief/catalog-filter'
 import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
+import { VInput } from '@veyra-ui/theme-soft-relief/input'
 import 'element-plus/theme-chalk/base.css'
 import 'element-plus/theme-chalk/dark/css-vars.css'
 import 'element-plus/theme-chalk/el-button.css'
@@ -48,7 +50,7 @@ const SubmitSearch = defineAsyncComponent(() => import('../components/examples/s
 const CommandPaletteExample = defineAsyncComponent(() => import('../components/examples/soft-relief/CommandPaletteExample.vue'))
 const LumenSearch = defineAsyncComponent(() => import('../components/examples/soft-relief/LumenSearch.vue'))
 const ThemeInteractionMotionSection = defineAsyncComponent(() => import('../components/capabilities/ThemeInteractionMotionSection.vue'))
-import { provideTaxonomySelection } from '../composables/useTaxonomySelection'
+import { provideTaxonomySelection, provideThemeKitComponents } from '../composables/useTaxonomySelection'
 import type { buildSidebarGroupsForAdaptedCapabilities } from '../data/sharedCapabilities'
 import {
   activeSectionsForManifest, withComponentCatalog,
@@ -75,7 +77,6 @@ const aiRulesLoaded = ref(false)
 function openAiRules() {
   aiRulesLoaded.value = true
   aiRulesOpen.value = true
-  void loadDetailAssets('full')
 }
 function toggleTheme() {
   themeMode.value = themeMode.value === 'light' ? 'dark' : 'light'
@@ -114,6 +115,18 @@ function toggleGlobalLocale() {
 }
 
 const search = ref('')
+const debouncedSearch = ref('')
+let searchTimer: number | undefined
+watch(search, (value) => {
+  window.clearTimeout(searchTimer)
+  if (!value.trim()) {
+    debouncedSearch.value = ''
+    return
+  }
+  searchTimer = window.setTimeout(() => {
+    debouncedSearch.value = value
+  }, 120)
+})
 const subcategory = ref('all')
 const selectedAnchorId = computed(() => {
   if (section.value === 'quick-start' || section.value === 'interaction-motion') return ''
@@ -131,6 +144,12 @@ function selectAsset(anchorId: string) {
 function clearSelection() {
   selectAsset('')
 }
+
+provideThemeKitComponents({
+  Input: VInput,
+  Icon: VIcon,
+  CatalogFilter: VCatalogFilter,
+})
 
 provideTaxonomySelection({
   selectedAnchorId,
@@ -207,17 +226,29 @@ onMounted(() => {
   }
 })
 
-watch([section, search, subcategory, selectedAnchorId], async () => {
+let lumenRefreshFrame = 0
+function scheduleLumenRefresh() {
+  cancelAnimationFrame(lumenRefreshFrame)
+  lumenRefreshFrame = requestAnimationFrame(() => {
+    lumenHandle?.refresh()
+  })
+}
+
+watch([section, debouncedSearch, subcategory, selectedAnchorId], async () => {
   await nextTick()
-  lumenHandle?.refresh()
+  scheduleLumenRefresh()
 })
 
 watch(section, () => {
+  window.clearTimeout(searchTimer)
   search.value = ''
+  debouncedSearch.value = ''
   subcategory.value = 'all'
 })
 
 onBeforeUnmount(() => {
+  window.clearTimeout(searchTimer)
+  cancelAnimationFrame(lumenRefreshFrame)
   const root = document.documentElement
   if (root.dataset.veyraTheme === 'soft-relief') {
     delete root.dataset.veyraTheme
@@ -382,8 +413,7 @@ const detach = attachLumenRim(cardEl, { glowColor: '#ff9e12', haloScale: 0.65, s
             <span>{{ copy('快速开始', 'Quick Start') }}</span>
           </button>
         </nav>
-        <VButton size="small" class="mg-ai-rules-btn" :aria-busy="aiRulesOpen && fullDetailAssets === 'loading'"
-          @click="openAiRules">
+        <VButton size="small" class="mg-ai-rules-btn" @click="openAiRules">
           <VIcon aria-hidden="true"><MagicStick /></VIcon>
           <span>{{ copy('AI 接入', 'AI Setup') }}</span>
         </VButton>
@@ -391,7 +421,7 @@ const detach = attachLumenRim(cardEl, { glowColor: '#ff9e12', haloScale: 0.65, s
 
 
       <ThemeAiRulesDrawer
-        v-if="aiRulesLoaded && fullDetailAssets === 'ready'"
+        v-if="aiRulesLoaded"
         v-model="aiRulesOpen"
         theme-id="soft-relief"
         theme-name-zh="柔感浮雕"
@@ -399,10 +429,6 @@ const detach = attachLumenRim(cardEl, { glowColor: '#ff9e12', haloScale: 0.65, s
         default-palette="light"
         :palettes="['light', 'dark']"
       />
-      <div v-if="aiRulesOpen && fullDetailAssets === 'error'" role="status">
-        {{ copy('接入指南加载失败', 'Could not load the AI guide') }}
-        <VButton size="small" @click="loadDetailAssets('full')">{{ copy('重试', 'Retry') }}</VButton>
-      </div>
       <ThemeQuickStart v-if="section === 'quick-start'" theme-id="soft-relief" variant="soft-relief" />
       <ThemeDetailSidebar
         v-else
@@ -421,14 +447,14 @@ const detach = attachLumenRim(cardEl, { glowColor: '#ff9e12', haloScale: 0.65, s
         <div v-else class="mg-content">
           <!-- 1. Foundations -->
           <SoftReliefFoundations
-            v-if="section === 'foundations'" :manifest="manifest" :search="search" :mode="themeMode"
+            v-if="section === 'foundations'" :manifest="manifest" :search="debouncedSearch" :mode="themeMode"
           />
 
           <!-- 5. Page Templates (L4 Scene + Blocks Source Inspector) -->
           <SoftReliefPageTemplates
             v-else-if="section === 'page-templates'"
             :manifest="manifest"
-            :search="search"
+            :search="debouncedSearch"
           />
 
           <!-- 2. Pure Static Visual Materials (data-lk-off: ZERO interactive streaming glow!) -->
@@ -436,7 +462,7 @@ const detach = attachLumenRim(cardEl, { glowColor: '#ff9e12', haloScale: 0.65, s
             <ThemeTaxonomySection
               :manifest="manifest"
               category="materials"
-              :search="search"
+              :search="debouncedSearch"
               surface-variant="soft-relief"
               lead-zh="纯粹的静态表面光学层次配方（无任何动态流光或悬停位移）：切换右上角点阵开关可观察浅色瓷感与深色半透明凸起的静态受光与阴影结构。"
               lead-en="Pure static surface optical recipes (zero hover motion or streaming rim light): toggle Light/Dark to inspect static specular lips and depth shadows."
@@ -522,7 +548,7 @@ const detach = attachLumenRim(cardEl, { glowColor: '#ff9e12', haloScale: 0.65, s
             theme-id="soft-relief"
             :theme-variant="themeMode"
             surface-variant="soft-relief"
-            :search="search"
+            :search="debouncedSearch"
             :direct-capability-ids="softReliefCapManifest.directCapabilities"
             :all-presets="themePresets"
             :primary-color-override="themeMode === 'dark' ? '#6c78ff' : '#ff9e12'"
@@ -536,7 +562,7 @@ const detach = attachLumenRim(cardEl, { glowColor: '#ff9e12', haloScale: 0.65, s
             <ThemeTaxonomySection
               :manifest="manifest"
               category="components"
-              :search="search"
+              :search="debouncedSearch"
               surface-variant="soft-relief"
               lead-zh="完整标准组件目录与柔感浮雕原创示例；浅色和深色使用同一组件封装。"
               lead-en="Complete standard component examples and original Soft Relief compositions in both modes."

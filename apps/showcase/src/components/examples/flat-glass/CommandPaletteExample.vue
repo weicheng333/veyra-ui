@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import '@veyra-ui/theme-flat-glass/style.css'
+// App entry (src/main.ts): import '@veyra-ui/theme-flat-glass/style.css'
 import { computed, ref } from 'vue'
 import { Document, Grid, MagicStick, Setting, Switch } from '@veyra-ui/theme-flat-glass/icons'
 import { VCommandPalette, type CommandPaletteItem } from '@veyra-ui/theme-flat-glass'

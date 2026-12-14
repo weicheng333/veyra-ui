@@ -3,7 +3,7 @@ import {
   VInfiniteScroll,
   VLoadingDirective,
   VPopoverDirective,
-} from '@veyra-ui/theme-flat-glass'
+} from '@veyra-ui/theme-flat-glass/directives'
 
 const registeredApps = new WeakSet<object>()
 

@@ -1,8 +1,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { ElIcon } from 'element-plus/es/components/icon/index.mjs'
-import { VIcon as FlatGlassIcon } from '@veyra-ui/theme-flat-glass'
-import { VIcon as SoftReliefIcon } from '@veyra-ui/theme-soft-relief'
+import { VIcon as FlatGlassIcon } from '@veyra-ui/theme-flat-glass/icon'
+import { VIcon as SoftReliefIcon } from '@veyra-ui/theme-soft-relief/icon'
 import { Check, Search, Setting } from '@element-plus/icons-vue'
 import CodeBlock from './CodeBlock.vue'
 import MaterialShowcaseContainer from './MaterialShowcaseContainer.vue'

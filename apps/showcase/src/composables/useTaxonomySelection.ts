@@ -1,4 +1,20 @@
-import { inject, provide, type InjectionKey, type Ref, ref } from 'vue'
+import { inject, provide, type Component, type InjectionKey, type Ref, ref } from 'vue'
+
+export interface ThemeKitComponents {
+  Input: Component
+  Icon: Component
+  CatalogFilter: Component
+}
+
+export const THEME_KIT_COMPONENTS: InjectionKey<ThemeKitComponents> = Symbol('theme-kit-components')
+
+export function provideThemeKitComponents(components: ThemeKitComponents): void {
+  provide(THEME_KIT_COMPONENTS, components)
+}
+
+export function useThemeKitComponents(): ThemeKitComponents | null {
+  return inject(THEME_KIT_COMPONENTS, null)
+}
 
 export interface TaxonomySelectionContext {
   selectedAnchorId: Ref<string>

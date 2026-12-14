@@ -4,10 +4,6 @@ import { computed, defineAsyncComponent, inject, nextTick, provide, ref, useId, 
 import { RouterLink, type RouteLocationRaw } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 import { ArrowLeft, ArrowRight, Grid, Monitor } from '@element-plus/icons-vue'
-import { VIcon as FlatGlassIcon } from '@veyra-ui/theme-flat-glass/icon'
-import { VIcon as SoftReliefIcon } from '@veyra-ui/theme-soft-relief/icon'
-import { VCatalogFilter as FlatGlassCatalogFilter } from '@veyra-ui/theme-flat-glass/catalog-filter'
-import { VCatalogFilter as SoftReliefCatalogFilter } from '@veyra-ui/theme-soft-relief/catalog-filter'
 import AssetCardPreview from './AssetCardPreview.vue'
 
 const OfficialExamples = defineAsyncComponent(() => import('./official/OfficialExamples.vue'))
@@ -20,7 +16,13 @@ import {
   type TaxonomyCategoryId,
   type ThemeManifest,
 } from '../data/themeTaxonomy'
-import { INLINE_COMPONENT_DETAILS, TAXONOMY_TOOLBAR_TARGET, usesTaxonomyWorkbench, useTaxonomySelection } from '../composables/useTaxonomySelection'
+import {
+  INLINE_COMPONENT_DETAILS,
+  TAXONOMY_TOOLBAR_TARGET,
+  usesTaxonomyWorkbench,
+  useTaxonomySelection,
+  useThemeKitComponents,
+} from '../composables/useTaxonomySelection'
 
 const props = withDefaults(defineProps<{
   manifest: ThemeManifest
@@ -70,32 +72,6 @@ watch(() => Boolean(props.search.trim()), searching => {
   if (selectedAnchorId.value) compactDirectoryOpen.value = searching
 })
 const detailRail = ref<HTMLElement | null>(null)
-const railAvailableHeight = ref<number>()
-watch(detailRail, (rail, _, onCleanup) => {
-  if (!rail) return
-  let frame = 0
-  const measure = () => {
-    const available = window.innerHeight - Math.max(0, rail.getBoundingClientRect().top) - 16
-    railAvailableHeight.value = Math.max(96, Math.floor(available))
-  }
-  const schedule = () => {
-    cancelAnimationFrame(frame)
-    frame = requestAnimationFrame(measure)
-  }
-  const observer = new ResizeObserver(schedule)
-  const toolbar = toolbarTarget?.value?.parentElement
-  if (toolbar) observer.observe(toolbar)
-  if (rail.parentElement) observer.observe(rail.parentElement)
-  window.addEventListener('scroll', schedule, { passive: true })
-  window.addEventListener('resize', schedule, { passive: true })
-  measure()
-  onCleanup(() => {
-    cancelAnimationFrame(frame)
-    observer.disconnect()
-    window.removeEventListener('scroll', schedule)
-    window.removeEventListener('resize', schedule)
-  })
-}, { flush: 'post' })
 
 const primitiveEntries = new Set(COMPONENT_SUBCATEGORIES.flatMap(group =>
   (group.entries ?? []).filter(entry => entry.themePreview).map(entry => entry.id),
@@ -118,9 +94,13 @@ const orderedEntries = computed(() =>
   ),
 )
 
-const visibleCatalogGroups = computed(() => groups.value.filter(group =>
-  group.assets.length && (subcategory.value === 'all' || group.subcategory.id === subcategory.value),
-))
+const visibleCatalogGroups = computed(() =>
+  selectedEntry.value
+    ? []
+    : groups.value.filter(group =>
+        group.assets.length && (subcategory.value === 'all' || group.subcategory.id === subcategory.value),
+      ),
+)
 
 const allCategoryEntries = computed(() =>
   groupAssetsBySubcategory(props.manifest, props.category).flatMap(group =>
@@ -155,11 +135,15 @@ const suggestedAsset = computed(() =>
   allCategoryEntries.value.find(({ asset }) => asset.anchorId === lastAsset.value)
     ?? orderedEntries.value[0] ?? allCategoryEntries.value[0],
 )
-const directoryGroups = computed(() => groups.value.map(({ subcategory, assets }) => ({
-  id: subcategory.id,
-  label: subcategory.name[lang.value],
-  items: assets.map(asset => ({ id: asset.anchorId, label: asset.name[lang.value] })),
-})))
+const directoryGroups = computed(() =>
+  !selectedEntry.value
+    ? []
+    : groups.value.map(({ subcategory, assets }) => ({
+        id: subcategory.id,
+        label: subcategory.name[lang.value],
+        items: assets.map(asset => ({ id: asset.anchorId, label: asset.name[lang.value] })),
+      })),
+)
 watch(selectedEntry, entry => {
   if (entry && useWorkbench.value) lastAsset.value = entry.asset.anchorId
 }, { immediate: true })
@@ -174,8 +158,9 @@ const nextEntry = computed(() =>
 )
 
 const isSoft = computed(() => props.surfaceVariant === 'soft-relief')
-const VIcon = computed(() => isSoft.value ? SoftReliefIcon : FlatGlassIcon)
-const VCatalogFilter = computed(() => isSoft.value ? SoftReliefCatalogFilter : FlatGlassCatalogFilter)
+const kitComponents = useThemeKitComponents()
+const VIcon = computed(() => kitComponents?.Icon ?? 'span')
+const VCatalogFilter = computed(() => kitComponents?.CatalogFilter)
 
 function relationsFor(assetId: string) {
   return relationshipsForAsset(props.manifest, assetId)
@@ -293,7 +278,6 @@ watch(selectedAnchorId, async next => {
           <VIcon class="tx-directory-chevron" aria-hidden="true"><ArrowRight /></VIcon>
         </button>
         <nav v-if="useWorkbench" :id="detailRailId" ref="detailRail" class="tx-detail-rail" :class="{ 'tx-detail-rail--open': compactDirectoryOpen }"
-          :style="{ '--visible-rail-height': railAvailableHeight === undefined ? undefined : railAvailableHeight + 'px' }"
           :aria-label="directoryLabel">
           <h3 class="tx-rail-title">
             {{ directoryLabel }} <span>{{ groups.reduce((sum, group) => sum + group.assets.length, 0) }}</span>

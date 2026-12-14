@@ -2,7 +2,11 @@
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Check, CopyDocument } from '@element-plus/icons-vue'
-import { VButton, VDrawer, VIcon } from '@veyra-ui/theme-soft-relief'
+import 'element-plus/theme-chalk/el-overlay.css'
+import 'element-plus/theme-chalk/el-drawer.css'
+import { VButton } from '@veyra-ui/theme-soft-relief/button'
+import { VDrawer } from '@veyra-ui/theme-soft-relief/drawer'
+import { VIcon } from '@veyra-ui/theme-soft-relief/icon'
 
 const props = defineProps<{
   modelValue: boolean
@@ -27,13 +31,38 @@ const visible = computed({
 })
 
 const packageName = computed(() => `@veyra-ui/theme-${props.themeId}`)
-const skillPath = computed(() => `node_modules/${packageName.value}/skill/SKILL.md`)
+const skillRelPath = 'skill/SKILL.md'
+const skillPath = computed(() => `node_modules/${packageName.value}/${skillRelPath}`)
 const installCmd = computed(() => `pnpm add ${packageName.value}`)
+
+const skillCapabilities = computed(() => [
+  {
+    title: copy('完整视觉与材质设计语言', 'Complete Visual & Material Language'),
+    desc: copy(
+      `涵盖 ${props.themeNameZh} 的配色模式（${props.palettes.join(' / ')}）、Token 体系、表面材质层次、圆角/排版节奏与主题视觉禁忌。`,
+      `Covers ${props.themeNameEn} palettes (${props.palettes.join(' / ')}), tokens, surface materials, typography/radii rhythm, and theme visual locks.`,
+    ),
+  },
+  {
+    title: copy('已有组件优先调用与零冲突接入', 'Component-First & Zero-Drift Setup'),
+    desc: copy(
+      '随包锁定兼容版 Element Plus 与图标（./icons），指导 AI 优先复用 V* 基础与复合模式组件，避免手搓控件或版本冲突。',
+      'Ships version-locked Element Plus & icons (./icons), guiding AI to prioritize existing V* components without version drift.',
+    ),
+  },
+  {
+    title: copy('缺失业务模块的同源风格延展', 'Same-Origin Extension for Uncovered Modules'),
+    desc: copy(
+      '遇到组件库未覆盖的饼状图、折线图、复杂数据表格等业务模块时，按当前主题 Token 与材质规范自动延展，确保整站视觉统一。',
+      'Extends uncovered modules (pie/line charts, complex data tables, custom views) using live theme tokens and material rules.',
+    ),
+  },
+])
 
 const promptText = computed(() =>
   copy(
-    `请阅读当前项目中的 ${skillPath.value}，将该 Skill 持久化安装到本项目 .agents/skills/veyra-ui-consumer/，并按规范完成 ${props.themeNameZh}（${packageName.value}）初始化：检查 package.json（确保未单独安装冲突的 element-plus），在 src/main.ts 引入 ${packageName.value}/style.css 并初始化 <html data-veyra-theme="${props.themeId}" data-theme="${props.defaultPalette}"> 与 <VConfigProvider>，生成本项目 AGENTS.md UI 约束与 scripts/check-veyra-usage.mjs 检查脚本，最后运行一次静态校验确认通过。`,
-    `Read ${skillPath.value} in this project, persist the skill into .agents/skills/veyra-ui-consumer/, and initialize ${props.themeNameEn} (${packageName.value}): verify package.json has no separate conflicting element-plus dependency, import ${packageName.value}/style.css in src/main.ts, mount <html data-veyra-theme="${props.themeId}" data-theme="${props.defaultPalette}"> and <VConfigProvider>, generate project AGENTS.md UI rules plus scripts/check-veyra-usage.mjs, and run the static check to verify.`,
+    `本项目已安装（或即将安装）${packageName.value}。请按以下三步完成该主题包的 AI Skill 接入与强制约束配置：\n1. 定位内置 Skill：安装依赖后，直接从依赖包目录读取内置 Skill 文件 ${skillPath.value}（同目录含 references/、templates/、scripts/）。\n2. 按项目分工配置给前端开发智能体：若由主智能体直接编写前端代码，则将该 Skill 配置给主智能体；若本项目已拆分前端开发子智能体（如 coder 等），则将该 Skill 配置给实际负责写前端代码的子智能体。\n3. 写入 Agent 强制约束：在对应智能体的 Agent 约束文件（如项目 AGENTS.md 或该前端子智能体的 Agent 配置文件）中明确写死——以后每次编写前端代码、开发组件或设计前端界面时，都必须读取并严格按照 ${skillPath.value} 中的规范执行。`,
+    `This project uses ${packageName.value}. Complete the built-in Skill onboarding in three steps:\n1. Locate the built-in Skill directly inside the installed package directory at ${skillPath.value} (alongside its references/, templates/, and scripts/).\n2. Assign the Skill according to this project's agent setup: configure it for the main agent if it writes frontend code directly, or for the dedicated frontend subagent (such as coder) if frontend implementation is delegated.\n3. Add a mandatory rule to that agent's instruction file (e.g. project AGENTS.md or the frontend subagent config) requiring it to read and strictly follow ${skillPath.value} on every frontend coding, component, or UI design task.`,
   ),
 )
 
@@ -68,25 +97,32 @@ async function copyText(text: string, which: 'install' | 'prompt') {
     size="auto"
     :append-to-body="true"
     class="veyra-ai-rules-drawer"
-    :title="copy(`${themeNameZh} · AI 接入与规范初始化`, `${themeNameEn} · AI Setup & Rules`)"
+    :title="copy(`${themeNameZh} · AI 接入与内置 Skill 说明`, `${themeNameEn} · AI Setup & Built-in Skill`)"
   >
     <div class="ai-rules-body">
       <div class="ai-rules-meta">
-        <span class="ai-rules-badge">Skill</span>
+        <span class="ai-rules-badge">Built-in Skill</span>
         <code>{{ skillPath }}</code>
         <span class="ai-rules-hint">
           {{
             copy(
-              `已内置锁定兼容版本 Element Plus 与图标（./icons），可选配色：${palettes.join(' / ')}。`,
-              `Ships version-locked Element Plus & icons (./icons); available themes: ${palettes.join(' / ')}.`,
+              '随 npm 包自动发布，无需额外下载，直接供项目 AI 智能体读取。',
+              'Published inside the npm package — ready for your project AI agent to read directly.',
             )
           }}
         </span>
       </div>
 
+      <div class="ai-capabilities-grid" :aria-label="copy('内置 Skill 核心能力', 'Built-in Skill capabilities')">
+        <article v-for="cap in skillCapabilities" :key="cap.title" class="ai-cap-card">
+          <strong>{{ cap.title }}</strong>
+          <p>{{ cap.desc }}</p>
+        </article>
+      </div>
+
       <div class="ai-rules-box">
         <div class="ai-rules-head">
-          <strong>{{ copy('1. 安装主题包（仅需此单包，无需单独装 element-plus）', '1. Install theme package (single package, no separate element-plus needed)') }}</strong>
+          <strong>{{ copy('1. 安装主题包（仅需单包，已内置锁定版 Element Plus 与图标）', '1. Install theme package (single package with locked Element Plus & icons)') }}</strong>
           <VButton size="small" class="ai-copy-btn" @click="copyText(installCmd, 'install')">
             <VIcon aria-hidden="true"><component :is="copiedInstall ? Check : CopyDocument" /></VIcon>
             <span>{{ copiedInstall ? copy('已复制', 'Copied') : copy('复制命令', 'Copy') }}</span>
@@ -97,7 +133,7 @@ async function copyText(text: string, which: 'install' | 'prompt') {
 
       <div class="ai-rules-box">
         <div class="ai-rules-head">
-          <strong>{{ copy('2. 持久化安装 Skill 并自动建立规范（复制发给目标项目的 AI）', '2. Persist Skill & initialize rules (send this prompt to your project AI)') }}</strong>
+          <strong>{{ copy('2. 复制接入提示词（让目标项目的 AI 自动定位 Skill 并绑定到对应前端智能体）', '2. Copy onboarding prompt (binds the built-in Skill to your frontend agent)') }}</strong>
           <VButton size="small" class="ai-copy-btn" @click="copyText(promptText, 'prompt')">
             <VIcon aria-hidden="true"><component :is="copiedPrompt ? Check : CopyDocument" /></VIcon>
             <span>{{ copiedPrompt ? copy('已复制', 'Copied') : copy('复制提示词', 'Copy Prompt') }}</span>
@@ -148,6 +184,40 @@ async function copyText(text: string, which: 'install' | 'prompt') {
   color: var(--muted, var(--fg-text-secondary, #a3a7b6));
 }
 
+.ai-capabilities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 820px) {
+  .ai-capabilities-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.ai-cap-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line, var(--fg-divider, rgba(255, 255, 255, 0.12)));
+  background: var(--soft, var(--fg-surface-deep, rgba(255, 255, 255, 0.04)));
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.ai-cap-card strong {
+  font-size: 13px;
+  color: var(--fg, var(--fg-text-primary, #eef0f7));
+}
+
+.ai-cap-card p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--muted, var(--fg-text-secondary, #a3a7b6));
+}
+
 .ai-rules-box {
   padding: 14px 16px;
   border-radius: 16px;
@@ -187,8 +257,9 @@ async function copyText(text: string, which: 'install' | 'prompt') {
 .ai-rules-prompt {
   margin: 0;
   font-size: 13px;
-  line-height: 1.65;
+  line-height: 1.7;
   color: var(--fg, var(--fg-text-primary, #eef0f7));
+  white-space: pre-line;
   user-select: all;
 }
 </style>
