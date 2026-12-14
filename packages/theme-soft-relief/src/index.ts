@@ -30,7 +30,7 @@ import { ElDatePickerPanel } from 'element-plus/es/components/date-picker-panel/
 import { ElDescriptions, ElDescriptionsItem } from 'element-plus/es/components/descriptions/index.mjs'
 import { ElDialog } from 'element-plus/es/components/dialog/index.mjs'
 import { ElDivider } from 'element-plus/es/components/divider/index.mjs'
-import { ElDrawer } from 'element-plus/es/components/drawer/index.mjs'
+import { VDrawer } from './drawer.js'
 import { ElDropdown, ElDropdownItem, ElDropdownMenu } from 'element-plus/es/components/dropdown/index.mjs'
 import { ElEmpty } from 'element-plus/es/components/empty/index.mjs'
 import { ElForm, ElFormItem } from 'element-plus/es/components/form/index.mjs'
@@ -88,7 +88,7 @@ import {
 
 import { VNavTabs as SoftReliefNavTabs } from './nav-tabs.js'
 import { VConfigProvider } from './config-provider.js'
-export { VButton, VButtonGroup, VIcon, VConfigProvider, VInput, VCollapse, VCollapseItem, VCollapseTransition }
+export { VButton, VButtonGroup, VDrawer, VIcon, VConfigProvider, VInput, VCollapse, VCollapseItem, VCollapseTransition }
 export const VNavTabs = SoftReliefNavTabs
 export const VCatalogFilter = SoftReliefCatalogFilter
 
@@ -130,7 +130,6 @@ export const VDescriptions: typeof ElDescriptions = /*#__PURE__*/ themeComponent
 export const VDescriptionsItem: typeof ElDescriptionsItem = /*#__PURE__*/ themeComponent(ElDescriptionsItem, 'VDescriptionsItem')
 export const VDialog: typeof ElDialog = /*#__PURE__*/ themeComponent(ElDialog, 'VDialog')
 export const VDivider: typeof ElDivider = /*#__PURE__*/ themeComponent(ElDivider, 'VDivider')
-export const VDrawer: typeof ElDrawer = /*#__PURE__*/ themeComponent(ElDrawer, 'VDrawer')
 export const VDropdown: typeof ElDropdown = /*#__PURE__*/ themeComponent(ElDropdown, 'VDropdown')
 export const VDropdownItem: typeof ElDropdownItem = /*#__PURE__*/ themeComponent(ElDropdownItem, 'VDropdownItem')
 export const VDropdownMenu: typeof ElDropdownMenu = /*#__PURE__*/ themeComponent(ElDropdownMenu, 'VDropdownMenu')
