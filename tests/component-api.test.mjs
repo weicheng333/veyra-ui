@@ -1,11 +1,19 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { test } from 'node:test'
 import { pathToFileURL } from 'node:url'
 import * as ep from '../packages/theme-flat-glass/node_modules/element-plus/es/index.mjs'
 import * as flatGlass from '../packages/theme-flat-glass/dist/components/index.js'
 import * as softRelief from '../packages/theme-soft-relief/dist/components/index.js'
-import { themeComponent } from '../packages/core/src/vue-wrap.mjs'
+import {
+  COMPONENT_MOTION_MATRIX,
+  MOTION_EFFECT_PROP_DEF,
+  resolveComponentMotionEffect,
+  themeComponent,
+} from '../packages/core/src/vue-wrap.mjs'
+import * as coreMotion from '../packages/core/src/motion-effects.mjs'
+import * as caretGlowPkg from '../packages/effects/src/caret-glow.mjs'
 
 const require = createRequire(new URL('../packages/theme-flat-glass/package.json', import.meta.url))
 const { createRenderer, createSSRApp, h, nextTick, ref } = require('vue')
@@ -48,14 +56,18 @@ test('both themes extend all installed Vue definitions independently while retai
   assert.ok(upstream.length > 100)
   for (const [themeId, themeKit] of themes) {
     for (const [key, original] of upstream) {
-      const wrapped = themeKit[`V${key.slice(2)}`]
+      const publicName = `V${key.slice(2)}`
+      const wrapped = themeKit[publicName]
       assert.ok(wrapped, `${themeId}: ${key}`)
       assert.notEqual(wrapped, original, `${themeId}: ${key}`)
-      if (themeId === 'soft-relief' && key === 'ElInput') {
+      if (publicName in COMPONENT_MOTION_MATRIX) {
         for (const propKey of Object.keys(original.props ?? {})) {
           assert.equal(wrapped.props[propKey], original.props[propKey], `${themeId}: ${key}.${propKey}`)
         }
-        assert.deepEqual(wrapped.props.caretGlow, { type: Boolean, default: true })
+        assert.deepEqual(wrapped.props.motionEffect, MOTION_EFFECT_PROP_DEF, `${themeId}: ${key}.motionEffect`)
+        if (themeId === 'soft-relief' && key === 'ElInput') {
+          assert.deepEqual(wrapped.props.caretGlow, { type: Boolean, default: true })
+        }
       } else {
         assert.equal(wrapped.props, original.props, `${themeId}: ${key}`)
       }
@@ -504,4 +516,123 @@ test('VCatalogFilter renders flat filter and VCollapse-backed accordion modes in
     assert.match(accordionHtml, /aria-current="true"/)
     assert.match(accordionHtml, />Button<\/span>/)
   }
+})
+
+test('COMPONENT_MOTION_MATRIX enforces non-conflicting motionEffect resolution and preserves native EP effect prop', async () => {
+  assert.equal(resolveComponentMotionEffect('VButton', 'auto', 'soft-relief'), 'lumen-rim')
+  assert.equal(resolveComponentMotionEffect('VButton', 'auto', 'flat-glass'), 'magnetic')
+  assert.equal(resolveComponentMotionEffect('VInput', 'auto', 'soft-relief'), 'caret-glow')
+  assert.equal(resolveComponentMotionEffect('VInput', 'auto', 'flat-glass'), 'none')
+  assert.equal(resolveComponentMotionEffect('VInput', 'caret-glow', 'flat-glass'), 'caret-glow')
+  assert.equal(resolveComponentMotionEffect('VTag', 'pointer-glow', 'soft-relief'), 'none')
+  assert.equal(resolveComponentMotionEffect('VSegmented', 'border-beam', 'flat-glass'), 'none')
+  assert.equal(resolveComponentMotionEffect('VAlert', false, 'soft-relief'), 'none')
+
+  // Orthogonal native EP `effect` prop stays intact on VTag and VAlert across both themes
+  for (const [themeId, kit] of themes) {
+    assert.equal(kit.VTag.props.effect, ep.ElTag.props.effect, `${themeId}: VTag preserves EP effect`)
+    assert.equal(kit.VAlert.props.effect, ep.ElAlert.props.effect, `${themeId}: VAlert preserves EP effect`)
+    const tagHtml = await renderWithIdProvider(() => h(kit.VTag, { effect: 'plain', motionEffect: 'border-beam' }, () => 'Tag'))
+    assert.match(tagHtml, /el-tag--plain/)
+  }
+
+  // @veyra-ui/effects/caret-glow is SSR-safe and noop when window is unavailable
+  assert.equal(typeof caretGlowPkg.attachCaretGlow, 'function')
+  const noop = caretGlowPkg.attachCaretGlow(null)
+  assert.equal(typeof noop, 'function')
+  assert.equal(typeof noop.updateConfig, 'function')
+  assert.equal(typeof coreMotion.createComponentMotionEnhancer, 'function')
+})
+
+test('createComponentMotionEnhancer switches motionEffect presets mutually exclusively without overlap', async () => {
+  const events = []
+  const renderer = createRenderer({
+    createElement: tag => ({ tag, nodeType: 1, children: [], props: {}, dataset: {}, isConnected: true }),
+    createText: text => ({ text, nodeType: 3 }),
+    createComment: text => ({ text, nodeType: 8 }),
+    insert(node, parent) { node.parent = parent; parent.children.push(node) },
+    remove() {},
+    parentNode: node => node.parent,
+    nextSibling: () => null,
+    setText(node, text) { node.text = text },
+    setElementText(node, text) { node.text = text },
+    patchProp(node, key, _, value) { node.props[key] = value },
+  })
+  const prevWindow = globalThis.window
+  globalThis.window = {}
+  try {
+    const enhancer = coreMotion.createComponentMotionEnhancer({
+      themeId: 'soft-relief',
+      componentName: 'VButton',
+      observeAttributes: [],
+      syncHandlers: {
+        'lumen-rim': () => {
+          events.push('mount:lumen-rim')
+          return () => events.push('unmount:lumen-rim')
+        },
+        'border-beam': () => {
+          events.push('mount:border-beam')
+          return () => events.push('unmount:border-beam')
+        },
+      },
+    })
+    const MotionTestButton = themeComponent({
+      name: 'ElMotionSwitchFixture',
+      props: { type: String },
+      setup() { return () => h('button', 'Run') },
+    }, 'VButton', enhancer)
+
+    const root = { children: [] }
+    const effect = ref('auto')
+    const app = renderer.createApp({
+      render: () => h(MotionTestButton, { motionEffect: effect.value }),
+    })
+    app.mount(root)
+    assert.deepEqual(events, ['mount:lumen-rim'])
+    assert.equal(root.children[0].dataset.veyraMotionEffect, 'lumen-rim')
+
+    effect.value = 'border-beam'
+    await nextTick()
+    assert.deepEqual(events, ['mount:lumen-rim', 'unmount:lumen-rim', 'mount:border-beam'])
+    assert.equal(root.children[0].dataset.veyraMotionEffect, 'border-beam')
+
+    effect.value = 'none'
+    await nextTick()
+    assert.deepEqual(events, ['mount:lumen-rim', 'unmount:lumen-rim', 'mount:border-beam', 'unmount:border-beam'])
+    assert.equal(root.children[0].dataset.veyraMotionEffect, 'none')
+
+    app.unmount()
+  } finally {
+    if (prevWindow === undefined) delete globalThis.window
+    else globalThis.window = prevWindow
+  }
+})
+
+test('Soft Relief global lumen engine yields to V* components and none/press-ripple/magnetic states cleanly', () => {
+  const engineSrc = readFileSync(new URL('../packages/theme-soft-relief/src/lumen-engine.mjs', import.meta.url), 'utf8')
+  const srEnhancersSrc = readFileSync(new URL('../packages/theme-soft-relief/src/enhancers.ts', import.meta.url), 'utf8')
+  const srCss = readFileSync(new URL('../packages/theme-soft-relief/adapters/element-plus/index.css', import.meta.url), 'utf8')
+  const srButtonCss = readFileSync(new URL('../packages/theme-soft-relief/adapters/element-plus/button.css', import.meta.url), 'utf8')
+
+  assert.match(engineSrc, /\[data-sr-lumen="component"\],\s*\[data-veyra-motion-effect\]/)
+  assert.match(engineSrc, /el\.hasAttribute\?\.\('data-veyra-motion-effect'\)/)
+  assert.match(srEnhancersSrc, /host\.dataset\.srLumen = 'component'/)
+  assert.match(srEnhancersSrc, /el\.classList\.toggle\('mg-lumen-segmented', !disabled\)/)
+  assert.match(srCss, /\.el-segmented\[data-veyra-motion-effect="none"\] \.el-segmented__item\.is-selected:not\(\.is-disabled\)::after/)
+  assert.match(srButtonCss, /:not\([^\)]*\[data-veyra-press-ripple\],\s*\[data-veyra-magnetic\][^\)]*\):active/)
+
+  const srLumenCss = readFileSync(new URL('../packages/theme-soft-relief/css/source/lumen.css', import.meta.url), 'utf8')
+  const consumerSkill = readFileSync(new URL('../packages/core/skills/veyra-ui-consumer/SKILL.md', import.meta.url), 'utf8')
+  const switcherGuide = readFileSync(new URL('../packages/core/skills/veyra-ui-consumer/references/theme-mode-switcher.md', import.meta.url), 'utf8')
+  const signatureGuide = readFileSync(new URL('../packages/core/skills/veyra-ui-consumer/references/signature-components.md', import.meta.url), 'utf8')
+  const compSpec = readFileSync(new URL('../docs/specs/COMPONENTS_AND_THEME_CSS.md', import.meta.url), 'utf8')
+  assert.match(srLumenCss, /html\[data-veyra-theme="soft-relief"\][^}]*\.lk-switch/)
+  assert.match(engineSrc, /root\.hasAttribute\('data-theme'\) \? root : document\.documentElement/)
+  assert.match(consumerSkill, /theme-mode-switcher\.md/)
+  assert.match(consumerSkill, /signature-components\.md/)
+  assert.match(switcherGuide, /data-theme-toggle/)
+  assert.match(signatureGuide, /\.capability/)
+  assert.match(signatureGuide, /\.fg-credit-card/)
+  assert.match(compSpec, /COMPONENT_MOTION_MATRIX/)
+  assert.match(compSpec, /sync-consumer-skill\.mjs/)
 })
