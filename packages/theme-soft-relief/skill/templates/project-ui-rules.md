@@ -10,19 +10,22 @@
 2. **组件与图标唯一来源**：
    - 所有交互与展示控件（`VConfigProvider`、`VButton`、`VInput`、`VSelect`、`VOption`、`VSegmented`、`VSlider`、`VSwitch`、`VDialog`、`VDrawer`、`VTable`、`VForm`、`VIcon` 等）必须从 `<THEME_PACKAGE>` 导入。
    - 图标统一从 `<THEME_PACKAGE>/icons` 导入并配合 `<VIcon>` 渲染，严禁零散手写内联 SVG 图标。
+   - **模式切换器与特色组件（推荐选型，按业务可扩展）**：Soft Relief 顶栏明暗切换优先使用官网同款 `<button data-theme-toggle role="switch" />` + `mountSoftReliefLumen`；多配色（`smoked` / `rose` / `polar-lavender`）平铺优先 `VSegmented`、紧凑表单用 `VSelect`、快捷键用 `VCommandPalette`；能力矩阵/资源卡/支付卡等特色组件参考 `references/signature-components.md`（均支持按业务场景合理扩展），切换模式时同步修改 `document.documentElement.dataset.theme`。
    - 严禁在模板中手写 `<el-*>` 裸组件标签，严禁用原生 `<button>` / `<input>` / `<select>` 重新手搓标准控件皮肤。
 
-3. **样式只负责布局，禁止破坏主题皮肤**：
+3. **样式只负责布局，同排控件保持同一尺寸档位**：
    - 业务页面 `<style scoped>` 仅处理排版、网格、间距与响应式；颜色、文字层级、边框与圆角统一引用主题 Token，禁止硬编码割裂色值或 `!important` 覆盖组件内部样式。
+   - 同一横向工具栏或输入行内的 `VSelect`、`VInput`、`VSegmented`、`VButton` 等控件必须统一 `size` 档位（同为 `small`、默认或 `large`）并配合 `align-items: center`，避免大小混搭导致高度失衡。
    - 若使用 `@veyra-ui/theme-flat-glass`，严禁给玻璃表面添加 `backdrop-filter`。
 
 4. **缺失业务模块的同源风格延展**：
    - 遇到组件库未直接覆盖的业务模块（如饼状图、折线图、柱状图等可视化图表，或复杂分析型数据表格、看板等），外框与筛选/分页/操作控件必须复用本主题 `V*` 组件；
    - 内部配色、坐标轴、网格线、Tooltip 与表面层次必须动态读取本主题 CSS Token，并监听 `data-theme` 切换同步更新，保持与主题完全一致的视觉气质、圆角、数值等宽对齐（`tabular-nums`）与材质禁忌。
 
-5. **动效复用与生命周期清理**：
-   - 优先使用 `V*` 组件内置动效，禁止在业务层重复叠加同类流光或磁吸效果。
-   - 如需扩展共享动效，统一调用 `<THEME_PACKAGE>/capabilities` 或 `@veyra-ui/effects/<subpath>`，并在 `onBeforeUnmount` 中释放句柄，严禁复制引擎源码。
+5. **组件级 `motionEffect` 按场景按需切换与互斥**：
+   - 使用 `motion-effect="..."`（`VButton` / `VCard` / `VInput` / `VTag` / `VCheckTag` / `VAlert` / `VSegmented`）按场景声明单一互斥特效，切勿占用 Element Plus 原生 `effect` 属性；详细场景决策按需阅读 `node_modules/<THEME_PACKAGE>/skill/references/motion/<component>.md`。
+   - 密集表单提交/取消、表格行操作与次级徽标保持静默（传 `motion-effect="none"` 或沿用静默默认），仅在主 CTA、AI 生成触发、重点入口卡片与焦点输入使用强调光效。
+   - 自定义非 `V*` DOM 节点需扩展动效时，再调用 `<THEME_PACKAGE>/capabilities` 或 `@veyra-ui/effects/<subpath>` 并在 `onBeforeUnmount` 释放句柄。
 
 6. **交付前必须自检**：
    - 每次编写前端代码或设计界面前先读取 `node_modules/<THEME_PACKAGE>/skill/SKILL.md`（或已同步的同源 Skill）并严格执行；

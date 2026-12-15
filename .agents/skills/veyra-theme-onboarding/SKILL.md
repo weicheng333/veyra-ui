@@ -80,7 +80,7 @@ Tailor the theme package under `packages/theme-<id>/` (`package.json`, `tsconfig
    - CSS custom properties MUST match `^--(?:uds|fg|lg|veyra|fnd)-[a-z0-9]+(?:-[a-z0-9]+)*$` with zero duplicate declarations in the same rule scope.
 2. **Tree-Shakeable `V*` Component Kit (`src/index.ts`)**:
    - Wrap all Element Plus components via `@veyra-ui/core/vue` (`themeComponent` / `createThemePlugin`) using direct `element-plus/es/components/<subpath>/index.mjs` imports (`/*#__PURE__*/`), preserving all native props, emits, slots, ref exposes, and directive exports (`VMessage`, `VMessageBox`, `VNotification`, `VLoadingDirective`, etc.).
-   - Attach per-component theme enhancers (`src/enhancers.ts`) consuming `@veyra-ui/theme-<id>/capabilities` on signature interactive hosts (e.g. `VButton`, `VCard`, `VInput`, `VSegmented`) with clean unmount teardown, `motion="false"` opt-out, and `prefers-reduced-motion` degradation.
+   - Attach per-component theme enhancers (`src/enhancers.ts` + lazy `src/motion-loaders.ts`) via `@veyra-ui/core/motion` (`createComponentMotionEnhancer`, `COMPONENT_MOTION_MATRIX`, `WithMotionEffect`) on motion-enabled hosts (`VButton`, `VCard`, `VInput`, `VTag`, `VCheckTag`, `VAlert`, `VSegmented`) so theme defaults mount synchronously while optional `@veyra-ui/effects/*` JS + CSS lazy-load cleanly, tear down mutually exclusively on switch/unmount, support `motionEffect="none"` opt-out (preserving EP's native `effect` prop), and degrade under `prefers-reduced-motion`. Also sync any theme-scoped global observers (like `lumen-engine`) to yield to `[data-veyra-motion-effect]`.
 3. **Bilingual Writing & Hygiene**:
    - Ensure `theme-manifest.json` `name` and `purpose` describe design responsibility, visual hierarchy, and boundaries only—never `.vue`/`.css` file paths, migration logs, or counts.
    - Never start `vue-i18n` / manifest copy with `@`, `$`, or `|`; never use `<br />` in titles/subtitles; use `@element-plus/icons-vue` only (no unauthorized binary images or standalone SVGs).
@@ -97,13 +97,16 @@ Tailor the theme package under `packages/theme-<id>/` (`package.json`, `tsconfig
 ### Step 5: Conservation Trace & Full Verification Gate
 
 1. Write & verify `packages/theme-<id>/classification-trace.json` (`classification-trace.schema.json` `2.2`) so 100% of extracted `sourceObjects` map 1:1 to `traces` (`ASSET` / `ATTACHMENT` / `RELATION` / `UNRESOLVED`).
-2. Run every generation and validation command after final edits:
+2. Whenever adding new signature components, mode switchers, or `motionEffect` defaults for the theme, update `packages/core/skills/veyra-ui-consumer/` (`SKILL.md` + `references/signature-components.md` / `theme-mode-switcher.md` / `motion/*`) with recommended roles and scenarios (framed as extensible defaults, not rigid locks) and sync into all themes.
+3. Run every generation and validation command after final edits:
    ```bash
    node scripts/build-theme-capabilities.mjs
+   node scripts/sync-consumer-skill.mjs
    pnpm --filter @veyra-ui/theme-<id> build
    node scripts/build-coverage.mjs
+   node scripts/sync-consumer-skill.mjs --check
    pnpm check:design-system
    pnpm typecheck
    pnpm build
    ```
-3. Verify live rendering in Showcase via browser (theme palette switching, isolated stage, `body`/teleported poppers, interactive motion & reduced-motion fallback, zero console errors), complete the 7-point semantic review in `TAXONOMY_AND_SHOWCASE.md` §6, and report exact changed files, observed check outputs, unresolved items needing user decision, and any unverified scope.
+4. Verify live rendering in Showcase via browser (theme palette switching, isolated stage, `body`/teleported poppers, interactive motion & `<ComponentMotionSwitcher>` switching, reduced-motion fallback, zero console errors), complete the 7-point semantic review in `TAXONOMY_AND_SHOWCASE.md` §6, and report exact changed files, observed check outputs, unresolved items needing user decision, and any unverified scope.

@@ -60,7 +60,7 @@ Every page and custom block MUST obey the installed theme's complete visual and 
   - `.mg-recessed` — recessed inset well for inputs, tracks, and sunken containers.
   - `.mg-frosted` — frosted sticky header surface.
   - `.mg-panel` — opaque elevated surface for dialogs, drawers, popovers, and menus.
-- **Motion & Glow**: `VButton`, `VSegmented`, `VInput`, `VCatalogFilter` manage their own Lumen rim / caret glow automatically. Pass `:caret-glow="false"` on `VInput` when caret-chase glow is unwanted; never layer duplicate glow effects on the same node.
+- **Motion & Glow**: `VButton`, `VSegmented`, `VInput`, `VCard`, `VTag`, `VCheckTag`, and `VAlert` support the declarative **`motionEffect`** prop (`motion-effect="..."`) for mutually exclusive, on-demand lighting/physics presets (`VInput` keeps `:caret-glow="false"` backward compatibility when overriding Soft Relief's default `'caret-glow'`). Never layer duplicate glow effects on the same DOM node.
 
 ### B. Flat Glass (`@veyra-ui/theme-flat-glass`)
 - **Peer Palettes**: `data-theme="smoked" | "rose" | "polar-lavender"` (all peer-level, driven by `--fg-*` tokens).
@@ -83,10 +83,32 @@ Always check and reuse what the installed theme package already provides before 
      - **Data & Form Suite**: `VTable`, `VTableColumn`, `VTableV2`, `VDescriptions`, `VStatistic`, `VProgress`, `VPagination`, `VForm`, `VFormItem`, `VInput`, `VInputNumber`, `VSelect`, `VOption`, `VDatePicker`, `VSegmented`, `VSlider`, `VSwitch`, `VCheckbox`, `VRadio`, `VButton`, `VCard`, `VTabs`, `VCollapse`, `VCollapseItem`, `VDialog`, `VDrawer`, `VPopover`, `VTooltip`, `VEmpty`, `VTag`, `VBadge`, `VIcon`, etc.
    - Import icons exclusively from `@veyra-ui/theme-<id>/icons` and render inside `<VIcon>`.
    - **Forbidden**: importing directly from `element-plus`, writing `<el-*>` tags, mixing two `@veyra-ui/theme-*` packages, or hand-coding native `<button>` / `<input>` / `<select>` / `<table>` skins when a `V*` component exists.
-2. **Layout CSS Only**:
+2. **Layout CSS & Toolbar Size Parity**:
    - Page `<style scoped>` owns layout (`grid`, `flex`, spacing, responsive breakpoints), NOT reskinning `.v-*` / `.el-*` internals with `!important` or hardcoded colors.
-3. **Motion Hygiene**:
-   - Rely on built-in `V*` enhancers first. For additional effects, import from `@veyra-ui/theme-<id>/capabilities` or `@veyra-ui/effects/<subpath>`, and always invoke the returned cleanup function in `onBeforeUnmount`.
+   - **Shared-Row Control Sizing**: Controls placed in the same horizontal toolbar, filter bar, or action row (`VSelect`, `VInput`, `VSegmented`, `VButton`, `VDatePicker`, `VInputNumber`) MUST share the same `size` tier (`small`, default, or `large`; keep compact rows consistently `small` and primary toolbars consistently default/`large`) inside a `display: flex; align-items: center` container rather than mixing unmatched control sizes or overriding one component's height manually.
+3. **Component `motionEffect` Routing (Recommended Guidelines & Lazy Split Docs)**:
+   - Use **`motionEffect`** (`motion-effect="..."`) instead of Element Plus's native `effect` prop (`effect` configures light/dark/plain variants on `VTag` / `VAlert` / `VTooltip`).
+   - Passing `<V* motion-effect="..." />` mounts **at most one** effect cleanly on demand (JS + CSS lazy-loaded when non-default) and tears down previous overlays automatically.
+   - **Recommended Defaults (Extensible by Scenario)**: Generally keep dense tables, routine secondary form buttons, and high-frequency status tags quiet (`auto` or `"none"`), and reserve emphasis lighting for primary CTAs, AI triggers, hero cards, and focused inputs — feel free to adapt or extend thoughtfully when your product experience benefits without violating visual locks or layering multiple effects per node.
+   - **Per-Component Routing Index (read ONLY the guide for the component you are using)**:
+
+     | Component | Default (`auto`) | Allowed `motionEffect` Values | Detailed Scenario Guide |
+     | --- | --- | --- | --- |
+     | `VButton` | Soft Relief: `lumen-rim`<br>Flat Glass: `magnetic` | `auto` \| `none` \| `lumen-rim` \| `border-beam` \| `scan-light` \| `laser-glow` \| `pointer-glow` \| `press-ripple` \| `magnetic` | [`references/motion/button.md`](references/motion/button.md) |
+     | `VCard` | Soft Relief: `lumen-rim`<br>Flat Glass: `pointer-glow` | `auto` \| `none` \| `lumen-rim` \| `border-beam` \| `scan-light` \| `laser-glow` \| `pointer-glow` | [`references/motion/card.md`](references/motion/card.md) |
+     | `VInput` | Soft Relief: `caret-glow`<br>Flat Glass: `none` | `auto` \| `none` \| `caret-glow` \| `lumen-rim` \| `border-beam` \| `laser-glow` \| `pointer-glow` | [`references/motion/input.md`](references/motion/input.md) |
+     | `VTag` / `VCheckTag` | `none` | `VTag`: `auto` \| `none` \| `lumen-rim` \| `border-beam` \| `scan-light` \| `laser-glow`<br>`VCheckTag`: omits `scan-light` | [`references/motion/tag.md`](references/motion/tag.md) |
+     | `VAlert` | `none` | `auto` \| `none` \| `lumen-rim` \| `border-beam` \| `scan-light` \| `laser-glow` \| `pointer-glow` | [`references/motion/alert.md`](references/motion/alert.md) |
+     | `VSegmented` | Soft Relief: `lumen-rim`<br>Flat Glass: `goo-indicator` | `auto` \| `none` | [`references/motion/segmented.md`](references/motion/segmented.md) |
+
+   - For custom non-`V*` containers only, import from `@veyra-ui/theme-<id>/capabilities` or `@veyra-ui/effects/<subpath>` and invoke `detach()` in `onBeforeUnmount`.
+4. **Theme Mode & Palette Switcher Selection (Recommended Playbook)**:
+   - Prefer the installed theme's idiomatic switcher rather than generic sun/moon placeholders (`references/theme-mode-switcher.md` — recommended defaults, adaptable to your layout):
+     - **Soft Relief Topbar / Global `light` ↔ `dark` Toggle**: Recommended to use the official Lumen dot-morph switch (`<button type="button" role="switch" data-theme-toggle :aria-checked="themeMode === 'dark'" @click="toggleTheme" />`) driven by `mountSoftReliefLumen(document.documentElement, { interactiveRim: false })` from `@veyra-ui/theme-soft-relief/engine` (plus `@veyra-ui/effects/lumen-rim.css`). In compact forms/drawers, `VSegmented` or `VSelect` + `VOption` works cleanly too.
+     - **Flat Glass 3 Peer Palettes (`smoked` / `rose` / `polar-lavender`)**: Recommended to use `VSegmented` (elastic `goo-indicator`) in headers/toolbars, `VSelect` + `VOption` in compact drawers/forms, or `VCommandPalette` for `⌘K` switching — never expose a binary light/dark toggle for Flat Glass.
+     - Always update `document.documentElement.dataset.theme` synchronously so Teleport overlays and dynamic chart tokens repaint together.
+5. **Signature & Theme-Specific Components (`references/signature-components.md`)**:
+   - When building capability grids, resource catalogs, payment cards, telemetry gauges, language pills, or `⌘K` navigation, check `references/signature-components.md` for recommended role mappings (e.g. Soft Relief `.capability` dot-matrix cards / `.portal-card` / `.language-toggle`; Flat Glass `.fg-credit-card` / telemetry gauge pattern) and extend them cleanly within your domain.
 
 ---
 

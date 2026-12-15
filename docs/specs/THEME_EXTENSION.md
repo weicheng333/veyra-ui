@@ -23,8 +23,9 @@
 
 主题在自身的组件 CSS 中直接实现状态与材质，不维护材质适配矩阵。CSS 接入规则见 [COMPONENTS_AND_THEME_CSS.md](COMPONENTS_AND_THEME_CSS.md)。
 
-1. **动效按需接入**：主题专属效果由主题实现；可复用算法按 DOM 挂载点引入独立动效包。
+1. **动效按需接入**：主题专属效果由主题实现；可复用算法按 DOM 挂载点引入独立动效包。对需支持组件级动态切换的核心交互组件，统一接入 `@veyra-ui/core/motion` 的 `createComponentMotionEnhancer`、`WithMotionEffect` 与按需异步 `motion-loaders.ts`，统一暴露 `motionEffect`（不得占用 EP 原生 `effect`）并接入 Showcase `<ComponentMotionSwitcher>`。
 2. **API 与挂载保真**：不修改第三方组件库（Element Plus）原生 Props / Events / Slots / 键盘模型；浮层组件（Dialog / Drawer / Select / Popover 等）必须在真实挂载点（`body` / teleported popper）验证配色作用域与可读性；每个原创衍生组件必须提供真实可运行实现、完整 Props / Events / Slots、材质与动效引用关系以及可折叠开发映射。
+3. **消费端推荐场景同步**：主题每新增标志性组件、模式切换器形态或新支持 `motionEffect` 的组件，须同步补充到 `packages/core/skills/veyra-ui-consumer/` 对应推荐指南（写明典型身份与适用场景，同时明确支持业务按需扩展）并执行 `node scripts/sync-consumer-skill.mjs`。
 
 ---
 

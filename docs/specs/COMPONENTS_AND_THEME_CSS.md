@@ -1,8 +1,8 @@
 # 组件与主题 CSS（VEYRUI Vue 3 + Element Plus）
 
 - 每个主题包（`@veyra-ui/theme-flat-glass`、`@veyra-ui/theme-soft-relief`）直接基于 Vue 3 与 Element Plus 封装并导出自己的 `V*` 组件套件（如 `VButton`、`VInput`、`VSegmented`、`VDialog`）。
-- 底层组件扩展机制由 `@veyra-ui/core/vue`（`themeComponent` / `createThemePlugin`）和 `@veyra-ui/core/element-plus` 提供，按需挂载各主题专属动效与逻辑（如 Flat Glass 的 `goo-indicator`、`magnetic`、`pointer-glow`；Soft Relief 的 `lumen-rim` 与 `VInput` 光标追光 `lumen-caret`）。
-- 不保留跨框架或跨组件库多平台适配层；组件保留 Element Plus 上游原生 Props、Events、Slots、`v-model`、`ref`/`expose` 与复合父子关系（如 `VTable`/`VTableColumn`、`VSelect`/`VOption`、`VForm`/`VFormItem`）。
+- 底层组件扩展机制由 `@veyra-ui/core/vue`（`themeComponent` / `createThemePlugin`）和 `@veyra-ui/core/motion`（`COMPONENT_MOTION_MATRIX` / `createComponentMotionEnhancer` / `WithMotionEffect`）提供，统一按需挂载与互斥卸载主题动效（Flat Glass 默认 `magnetic` / `pointer-glow` / `goo-indicator`；Soft Relief 默认 `lumen-rim` 与跨主题共享的 `@veyra-ui/effects/caret-glow`）。
+- 不保留跨框架或跨组件库多平台适配层；组件保留 Element Plus 上游原生 Props、Events、Slots、`v-model`、`ref`/`expose`、`effect`（如 `VTag` / `VAlert`）与复合父子关系（如 `VTable`/`VTableColumn`、`VSelect`/`VOption`、`VForm`/`VFormItem`）。
 
 ## 构建主题包组件产物
 
@@ -30,12 +30,25 @@ createApp(App).use(ElementPlusTheme).mount('#app')
 - 仅需静态视觉样式时可只引入 `@veyra-ui/theme-soft-relief/css`；使用主题根入口导出的 `V*` 组件时，主题签名 JS 动效与逻辑会在组件挂载/卸载时自动绑定与清理，无需手动调用 `mountSoftReliefLumen()` 或额外传递 `.mg-lumen-segmented`。
 - 局部多主题并存预览仍可使用 `.veyra-flat-glass` 或 `.veyra-soft-relief` 容器配合 `data-theme`，局部容器内的弹层应显式指定挂载目标或 `popper-class` / `:teleported="false"`。
 
-## Soft Relief `VInput` 独立焦点追光开关 (`caretGlow`)
+## 声明式组件光影切换（`motionEffect` · `@veyra-ui/core/motion`）
 
-- `@veyra-ui/theme-soft-relief` 导出的 `VInput` 提供独立布尔 Prop `caretGlow`（默认 `true`，同样支持 kebab-case `:caret-glow="false"` 或属性 `data-veyra-caret-glow="off"`）。
-- `caretGlow` 仅控制输入框光标/焦点追光画布（`lumen-caret`）的挂载与更新，**独立于**通用 `motion` 总开关：
-  - 关闭时（`:caret-glow="false"`）立即移除追光 `<canvas class="lk-fx">` 与监听并标示 `data-sr-caret-glow="off"`，保留完整输入、`clearable`、`v-model`、键盘操作及其他组件动效，并保留标准内凹输入槽与聚焦边框光晕。
-  - 支持在组件生命周期内动态切换（`true <-> false`），卸载时自动清理监听与画布资源。
+1. **统一命名与零冲突**：所有开放组件级动效切换的组件（当前包括 `VButton`、`VCard`、`VInput`、`VTag`、`VCheckTag`、`VAlert`、`VSegmented`）统一暴露 `motionEffect?: MotionEffectFor<K>`（模板可用 `motion-effect="..."`），默认 `'auto'`（跟随主题签名），支持 `'none'` 关闭，**严禁占⽤ Element Plus 原生 `effect` 属性**。
+2. **互斥调度与按需懒加载**：
+   - 各主题通过 `@veyra-ui/core/motion` 的 `createComponentMotionEnhancer` 维护 `syncHandlers`（仅该主题默认签名动效走同步挂载）与 `asyncLoaders`（通过主题包内独立 `src/motion-loaders.ts` 在首次选用可选动效时按需动态导入 `@veyra-ui/effects/<subpath>` 与 `<subpath>.css`）。
+   - `enhancers.ts` 严禁静态导入 `THEME_ALL_PRESETS` 或全部效果模块，确保首页与基础路由无额外首屏体积开销；同一 DOM 节点切换效果时必须先完整 `teardownActive()` 再挂载新效果，并设置 `data-veyra-motion-effect` 与 `data-veyra-active-motion-effect`。
+   - 宿主载体 CSS 在各主题 `adapters/element-plus/index.css` 中按效果类确定性控制容器溢出：`lumen-rim` / `caret-glow` / `border-beam` 设 `overflow: visible`，`scan-light` / `laser-glow` / `pointer-glow` / `press-ripple` 设 `overflow: hidden`。
+   - 若主题存在页面级全局动效代理（如 Soft Relief `mountSoftReliefLumen` 的 `lumen-engine.mjs`），必须对自身或祖先带有 `data-sr-lumen="component"` / `data-veyra-motion-effect` 的元素完全让渡控制权，不得在 `none` 或其它预设下重新挂载轮廓流光。
+3. **Soft Relief `VInput` 独立焦点追光开关 (`caretGlow`)**：
+   - `VInput` 的光标追光底层已抽离为框架无关共享模块 `@veyra-ui/effects/caret-glow`（不计入 `/interaction-motion` 的 5 类独立光影资产目录）。
+   - `@veyra-ui/theme-soft-relief` 的 `VInput` 默认解析 `auto -> 'caret-glow'`，保留 `:caret-glow="false"` 向下兼容（触发静默并呈现 `data-sr-caret-glow="off"` 聚焦边框）；`@veyra-ui/theme-flat-glass` 的 `VInput` 默认 `auto -> 'none'`，同时支持按需传入 `motion-effect="caret-glow"` 开启。
+
+## 消费端 AI 使用指南同步规则（推荐引导、不限制扩展）
+
+每当仓库**新增主题、新增可复用/标志性组件、开放新的 `motionEffect` 组件能力、或变更推荐模式切换器形态**时，研发交付必须同步维护消费端单一事实源 Skill（`packages/core/skills/veyra-ui-consumer/`）：
+
+1. **按需拆分映射到 `references/`**：在 `SKILL.md` 索引表补充简短路由条目，并在 `references/motion/<component>.md`、`references/signature-components.md` 或 `references/theme-mode-switcher.md` 中写明该组件的**典型身份定位、推荐搭配与接入注意事项**；
+2. **定位为“推荐首选”而非死板限制**：文档只提供合理默认与避坑约束（如材质视觉锁、同节点不叠伪元素、`tabular-nums`），明确允许使用方根据实际业务场景扩展与二次组合；
+3. **同步与机器校验**：修改后必须运行 `node scripts/sync-consumer-skill.mjs` 同步至所有 `@veyra-ui/theme-*/skill/` 并通过 `node scripts/sync-consumer-skill.mjs --check`。
 
 ## VSegmented 窄宽度与滚动
 
