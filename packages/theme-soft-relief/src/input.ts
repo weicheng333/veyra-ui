@@ -1,5 +1,5 @@
 import { ElInput } from 'element-plus/es/components/input/index.mjs'
-import { themeComponent } from '@veyra-ui/core/vue'
+import { themeComponent, type WithMotionEffect } from '@veyra-ui/core/vue'
 import { enhanceSoftReliefInput } from './enhancers.js'
 
 export interface SoftReliefInputExtraProps {
@@ -11,7 +11,7 @@ export interface SoftReliefInputExtraProps {
   caretGlow?: boolean
 }
 
-export type SoftReliefInputComponent = typeof ElInput & {
+export type SoftReliefInputComponent = WithMotionEffect<typeof ElInput, 'VInput'> & {
   new (): { $props: SoftReliefInputExtraProps }
 }
 

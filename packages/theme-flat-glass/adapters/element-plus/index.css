@@ -349,6 +349,11 @@ html[data-veyra-theme="flat-glass"],
   background: transparent;
 }
 :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tree .el-tree-node__content { border-radius: var(--fg-radius-compact); }
+:where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tree:not(:has(> .el-tree-virtual-list)) .el-tree-node__content {
+  height: auto;
+  min-height: var(--el-tree-node-content-height, 34px);
+  padding-block: 2px;
+}
 :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .el-tree.el-tree--highlight-current .el-tree-node.is-current > .el-tree-node__content {
   background: var(--fg-accent-soft);
   color: var(--fg-text-primary);
@@ -755,4 +760,16 @@ html[data-veyra-theme="flat-glass"],
 }
 :where(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) .v-input :is(.el-input-group__append, .el-input-group__prepend) > .v-button > .el-icon {
   display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: middle;
+}
+
+/* On-demand motionEffect carriers: preserve V5 no-blur rule while routing overflow cleanly per effect type. */
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) :is(.v-button:not(.is-text, .is-link), .el-card, .el-tag, .el-check-tag, .el-alert, .v-input .el-input__wrapper):is([data-veyra-lumen-rim], [data-veyra-caret-glow], [data-veyra-border-beam]) {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+:is(html[data-veyra-theme="flat-glass"], .veyra-flat-glass) :is(.v-button:not(.is-text, .is-link), .el-card, .el-tag, .el-check-tag, .el-alert, .v-input .el-input__wrapper):is([data-veyra-scan], [data-veyra-laser], [data-veyra-pointer-glow], [data-veyra-press-ripple]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }

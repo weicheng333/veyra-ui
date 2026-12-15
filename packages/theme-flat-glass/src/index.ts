@@ -86,16 +86,23 @@ import { ElTreeSelect } from 'element-plus/es/components/tree-select/index.mjs'
 import { ElTreeV2 } from 'element-plus/es/components/tree-v2/index.mjs'
 import { ElUpload } from 'element-plus/es/components/upload/index.mjs'
 import { ElWatermark } from 'element-plus/es/components/watermark/index.mjs'
-import { createNavTabs, createThemePlugin, themeComponent } from '@veyra-ui/core/vue'
+import { createNavTabs, createThemePlugin, themeComponent, type WithMotionEffect } from '@veyra-ui/core/vue'
 import {
+  enhanceFlatGlassAlert,
   enhanceFlatGlassCard,
+  enhanceFlatGlassCheckTag,
   enhanceFlatGlassSegmented,
+  enhanceFlatGlassTag,
 } from './enhancers.js'
 
 export { VIcon, VInput, VCollapse, VCollapseItem }
 
 export const VAffix: typeof ElAffix = /*#__PURE__*/ themeComponent(ElAffix, 'VAffix')
-export const VAlert: typeof ElAlert = /*#__PURE__*/ themeComponent(ElAlert, 'VAlert')
+export const VAlert: WithMotionEffect<typeof ElAlert, 'VAlert'> = /*#__PURE__*/ themeComponent(
+  ElAlert,
+  'VAlert',
+  enhanceFlatGlassAlert,
+) as WithMotionEffect<typeof ElAlert, 'VAlert'>
 export const VAnchor: typeof ElAnchor = /*#__PURE__*/ themeComponent(ElAnchor, 'VAnchor')
 export const VAnchorLink: typeof ElAnchorLink = /*#__PURE__*/ themeComponent(ElAnchorLink, 'VAnchorLink')
 export const VAside: typeof ElAside = /*#__PURE__*/ themeComponent(ElAside, 'VAside')
@@ -110,12 +117,20 @@ export const VBreadcrumbItem: typeof ElBreadcrumbItem = /*#__PURE__*/ themeCompo
 export { VButton, VButtonGroup }
 
 export const VCalendar: typeof ElCalendar = /*#__PURE__*/ themeComponent(ElCalendar, 'VCalendar')
-export const VCard: typeof ElCard = /*#__PURE__*/ themeComponent(ElCard, 'VCard', enhanceFlatGlassCard)
+export const VCard: WithMotionEffect<typeof ElCard, 'VCard'> = /*#__PURE__*/ themeComponent(
+  ElCard,
+  'VCard',
+  enhanceFlatGlassCard,
+) as WithMotionEffect<typeof ElCard, 'VCard'>
 export const VCarousel: typeof ElCarousel = /*#__PURE__*/ themeComponent(ElCarousel, 'VCarousel')
 export const VCarouselItem: typeof ElCarouselItem = /*#__PURE__*/ themeComponent(ElCarouselItem, 'VCarouselItem')
 export const VCascader: typeof ElCascader = /*#__PURE__*/ themeComponent(ElCascader, 'VCascader')
 export const VCascaderPanel: typeof ElCascaderPanel = /*#__PURE__*/ themeComponent(ElCascaderPanel, 'VCascaderPanel')
-export const VCheckTag: typeof ElCheckTag = /*#__PURE__*/ themeComponent(ElCheckTag, 'VCheckTag')
+export const VCheckTag: WithMotionEffect<typeof ElCheckTag, 'VCheckTag'> = /*#__PURE__*/ themeComponent(
+  ElCheckTag,
+  'VCheckTag',
+  enhanceFlatGlassCheckTag,
+) as WithMotionEffect<typeof ElCheckTag, 'VCheckTag'>
 export const VCheckbox: typeof ElCheckbox = /*#__PURE__*/ themeComponent(ElCheckbox, 'VCheckbox')
 export const VCheckboxButton: typeof ElCheckboxButton = /*#__PURE__*/ themeComponent(ElCheckboxButton, 'VCheckboxButton')
 export const VCheckboxGroup: typeof ElCheckboxGroup = /*#__PURE__*/ themeComponent(ElCheckboxGroup, 'VCheckboxGroup')
@@ -171,7 +186,11 @@ export const VRate: typeof ElRate = /*#__PURE__*/ themeComponent(ElRate, 'VRate'
 export const VResult: typeof ElResult = /*#__PURE__*/ themeComponent(ElResult, 'VResult')
 export const VRow: typeof ElRow = /*#__PURE__*/ themeComponent(ElRow, 'VRow')
 export const VScrollbar: typeof ElScrollbar = /*#__PURE__*/ themeComponent(ElScrollbar, 'VScrollbar')
-export const VSegmented: typeof ElSegmented = /*#__PURE__*/ themeComponent(ElSegmented, 'VSegmented', enhanceFlatGlassSegmented)
+export const VSegmented: WithMotionEffect<typeof ElSegmented, 'VSegmented'> = /*#__PURE__*/ themeComponent(
+  ElSegmented,
+  'VSegmented',
+  enhanceFlatGlassSegmented,
+) as WithMotionEffect<typeof ElSegmented, 'VSegmented'>
 export const VSelect: typeof ElSelect = /*#__PURE__*/ themeComponent(ElSelect, 'VSelect')
 export const VSelectV2: typeof ElSelectV2 = /*#__PURE__*/ themeComponent(ElSelectV2, 'VSelectV2')
 export const VSkeleton: typeof ElSkeleton = /*#__PURE__*/ themeComponent(ElSkeleton, 'VSkeleton')
@@ -190,7 +209,11 @@ export const VTable: typeof ElTable = /*#__PURE__*/ themeComponent(ElTable, 'VTa
 export const VTableColumn: typeof ElTableColumn = /*#__PURE__*/ themeComponent(ElTableColumn, 'VTableColumn')
 export const VTableV2: typeof ElTableV2 = /*#__PURE__*/ themeComponent(ElTableV2, 'VTableV2')
 export const VTabs: typeof ElTabs = /*#__PURE__*/ themeComponent(ElTabs, 'VTabs')
-export const VTag: typeof ElTag = /*#__PURE__*/ themeComponent(ElTag, 'VTag')
+export const VTag: WithMotionEffect<typeof ElTag, 'VTag'> = /*#__PURE__*/ themeComponent(
+  ElTag,
+  'VTag',
+  enhanceFlatGlassTag,
+) as WithMotionEffect<typeof ElTag, 'VTag'>
 export const VText: typeof ElText = /*#__PURE__*/ themeComponent(ElText, 'VText')
 export const VTimePicker: typeof ElTimePicker = /*#__PURE__*/ themeComponent(ElTimePicker, 'VTimePicker')
 export const VTimeSelect: typeof ElTimeSelect = /*#__PURE__*/ themeComponent(ElTimeSelect, 'VTimeSelect')

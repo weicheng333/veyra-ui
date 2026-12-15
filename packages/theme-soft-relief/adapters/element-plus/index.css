@@ -64,10 +64,78 @@
   box-shadow: none !important;
 }
 
+/* Unified horizontal toolbar control height tiers: 32px (small) / 38px (default) / 44px (large).
+   Uses :is(...) instead of :where(...) so height tiers beat lazy-loaded Element Plus component CSS. */
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-select__wrapper {
+  min-height: 38px;
+  padding: 5px 12px;
+  line-height: 24px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-select--small .el-select__wrapper {
+  min-height: 32px;
+  padding: 3px 10px;
+  line-height: 20px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-select--large .el-select__wrapper {
+  min-height: 44px;
+  padding: 8px 16px;
+  line-height: 24px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input__wrapper,
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-range-editor.el-input__wrapper {
+  min-height: var(--el-input-height, 38px);
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-date-editor--small.el-input__wrapper {
+  min-height: 32px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-date-editor--large.el-input__wrapper {
+  min-height: 44px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-cascader {
+  line-height: 38px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-cascader--small {
+  line-height: 32px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-cascader--large {
+  line-height: 44px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-color-picker {
+  width: 38px;
+  height: 38px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-color-picker--small {
+  width: 32px;
+  height: 32px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-color-picker--large {
+  width: 44px;
+  height: 44px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-number {
+  line-height: 36px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-number--small {
+  line-height: 30px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-number--large {
+  line-height: 42px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-number.is-controls-right :is(.el-input-number__increase, .el-input-number__decrease) {
+  --el-input-number-controls-height: 18px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-number.is-controls-right.el-input-number--small :is(.el-input-number__increase, .el-input-number__decrease) {
+  --el-input-number-controls-height: 15px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-number.is-controls-right.el-input-number--large :is(.el-input-number__increase, .el-input-number__decrease) {
+  --el-input-number-controls-height: 21px;
+}
+
 /* InputTag shares the single sculpted recessed well without inner left/right edge clutter. */
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag {
   --el-input-tag-padding: 4px 10px;
   --el-input-tag-inner-padding: 4px;
+  --el-input-tag-mini-height: var(--el-component-size, 38px);
   border: 0 !important;
   border-radius: 14px;
   background: var(--lk-well) !important;
@@ -100,6 +168,12 @@
 }
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.el-input-tag__prefix, .el-input-tag__suffix) {
   padding-inline: 4px;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag.el-input-tag--small {
+  --el-input-tag-mini-height: var(--el-component-size-small, 32px);
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input-tag.el-input-tag--large {
+  --el-input-tag-mini-height: var(--el-component-size-large, 44px);
 }
 
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-input__inner::placeholder,
@@ -248,12 +322,23 @@
 /* ---- Segmented Control → Recessed Track + Raised Thumb ---- */
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented {
   background: var(--lk-well);
+  min-height: 38px;
   padding: 4px;
-  border-radius: 15px;
+  border-radius: 14px;
   box-shadow:
     inset 0 3px 7px rgb(0 0 0 / calc(0.8 * var(--q))),
     inset 0 2px 5px rgb(80 68 55 / calc(0.18 * var(--p))),
     inset 0 -1.5px 2px rgb(255 255 255 / calc(0.9 * var(--p)));
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented--small {
+  min-height: 32px;
+  padding: 3px;
+  border-radius: 11px;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented--large {
+  min-height: 44px;
+  padding: 5px;
+  border-radius: 16px;
 }
 
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented__item {
@@ -276,39 +361,66 @@
 
 /* Source-faithful subscription switch: Element Plus supplies the radio semantics. */
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) {
-  padding: 5px;
-  border-radius: 16px;
+  min-height: 38px;
+  padding: 4px;
+  border-radius: 14px;
   overflow: visible;
   --el-segmented-item-hover-bg-color: transparent;
   --el-segmented-item-active-bg-color: transparent;
   --el-segmented-item-hover-color: var(--fg);
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented).el-segmented--small {
+  min-height: 32px;
+  padding: 3px;
+  border-radius: 11px;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented).el-segmented--large {
+  min-height: 44px;
+  padding: 5px;
+  border-radius: 16px;
 }
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__group { gap: 4px; }
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item-selected { visibility: hidden; }
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item {
   position: relative;
   isolation: isolate;
-  padding: 8px 18px;
-  border-radius: 11px;
+  min-height: 30px;
+  padding: 4px 16px;
+  border-radius: 10px;
   overflow: visible;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented).el-segmented--small:not(.el-segmented--vertical) .el-segmented__item {
+  min-height: 26px;
+  padding: 3px 12px;
+  border-radius: 8px;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented).el-segmented--large:not(.el-segmented--vertical) .el-segmented__item {
+  min-height: 34px;
+  padding: 5px 18px;
+  border-radius: 11px;
 }
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item.is-selected {
   color: var(--fg);
-  background: radial-gradient(90% 130% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(.3 + .12 * var(--p))), rgb(var(--glow) / 0) 70%), var(--lk-raised);
+  background: radial-gradient(84% 110% at 50% calc(var(--q) * 100%), rgb(var(--glow) / calc(.16 + .06 * var(--p))), rgb(var(--glow) / 0) 68%), var(--lk-raised);
   box-shadow: inset 0 1.5px 0 rgb(255 255 255 / calc(.14 * var(--q) + .95 * var(--p))), 0 3px 8px rgb(0 0 0 / calc(.4 * var(--q) + .14 * var(--p)));
 }
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item.is-selected:not(.is-disabled)::after {
   content: "";
   position: absolute;
   z-index: -1;
-  inset-inline: 22%;
+  inset-inline: 28%;
   top: calc(var(--q) * 100% - 1px);
   height: 2px;
   border-radius: 2px;
   pointer-events: none;
-  background: radial-gradient(50% 100% at 50% 50%, color-mix(in srgb, #fff 55%, rgb(var(--glow))), rgb(var(--glow) / 0));
-  box-shadow: 0 0 10px 1px rgb(var(--glow) / .75), 0 0 26px 4px rgb(var(--glow) / .38);
+  background: radial-gradient(50% 100% at 50% 50%, color-mix(in srgb, #fff 50%, rgb(var(--glow))), rgb(var(--glow) / 0));
+  box-shadow: 0 0 6px 0.5px rgb(var(--glow) / .45), 0 0 14px 2px rgb(var(--glow) / .2);
   opacity: 1;
+  transition: opacity 150ms ease;
+}
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item.is-selected:is(.lk-live, [data-veyra-lumen-rim="active"]):not(.is-disabled)::after,
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented[data-veyra-motion-effect="none"] .el-segmented__item.is-selected:not(.is-disabled)::after {
+  opacity: 0;
 }
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-segmented:is(.mg-lumen-segmented, .v-segmented) .el-segmented__item:has(input:focus-visible) {
   outline: 2px solid var(--accent);
@@ -544,8 +656,14 @@
     0 4px 12px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
-:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination :is(.el-pagination__editor .el-input__wrapper, .el-pagination__sizes .el-select__wrapper) {
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination .el-pagination__editor {
+  --el-input-height: 32px;
+  height: 32px;
+}
+
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-pagination :is(.el-pagination__editor .el-input__wrapper, .el-pagination__sizes .el-select__wrapper) {
   min-height: 32px;
+  height: 32px;
   border-radius: 11px !important;
 }
 
@@ -720,6 +838,12 @@ html[data-veyra-theme="soft-relief"],
   background-color: var(--el-fill-color-light);
 }
 
+:where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .el-tree:not(:has(> .el-tree-virtual-list)) .el-tree-node__content {
+  height: auto;
+  min-height: var(--el-tree-node-content-height, 26px);
+  padding-block: 2px;
+}
+
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief) :is(.el-drawer, .el-dialog, .el-table-v2) {
   background: var(--lk-panel);
   color: var(--fg);
@@ -815,4 +939,16 @@ html[data-veyra-theme="soft-relief"] :is(.v-overlay.el-popper, .v-dialog .el-dia
 }
 :where(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .v-input :is(.el-input-group__append, .el-input-group__prepend) > .v-button > .el-icon {
   display: inline-flex; align-items: center; justify-content: center; line-height: 1; vertical-align: middle;
+}
+
+/* On-demand motionEffect carriers: deterministic overflow & isolation regardless of lazy CSS order. */
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button:not(.is-text, .is-link), .el-card, .el-tag, .el-check-tag, .el-alert, .v-input .el-input__wrapper):is([data-veyra-lumen-rim], [data-veyra-caret-glow], [data-veyra-border-beam]) {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+:is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) :is(.v-button:not(.is-text, .is-link), .el-card, .el-tag, .el-check-tag, .el-alert, .v-input .el-input__wrapper):is([data-veyra-scan], [data-veyra-laser], [data-veyra-pointer-glow], [data-veyra-press-ripple]) {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }

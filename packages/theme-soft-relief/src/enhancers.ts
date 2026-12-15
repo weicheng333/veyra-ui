@@ -1,7 +1,39 @@
-import type { ThemeComponentEnhancerContext, ThemeComponentEnhancerOption } from '@veyra-ui/core/vue'
+import {
+  createComponentMotionEnhancer,
+  type MotionAttachFn,
+  type ThemeComponentEnhancerContext,
+  type ThemeComponentEnhancerOption,
+} from '@veyra-ui/core/vue'
 import { attachThemeLumenRim } from '@veyra-ui/theme-soft-relief/capabilities'
 import { attachSoftReliefCaretField } from './lumen-caret.js'
 import { observeSoftReliefTheme, resolveSoftReliefPalette } from './theme-color.js'
+
+const OPTIONAL_EFFECT_IDS = [
+  'lumen-rim',
+  'caret-glow',
+  'border-beam',
+  'scan-light',
+  'laser-glow',
+  'pointer-glow',
+  'press-ripple',
+  'magnetic',
+] as const
+
+function createSoftReliefAsyncLoaders(
+  lumenOverrides?: Record<string, unknown>,
+): Record<string, () => Promise<MotionAttachFn>> {
+  return Object.fromEntries(
+    OPTIONAL_EFFECT_IDS.map((id) => [
+      id,
+      async () => {
+        const { loadSoftReliefEffect } = await import('./motion-loaders.js')
+        return loadSoftReliefEffect(id, id === 'lumen-rim' ? lumenOverrides : undefined)
+      },
+    ]),
+  )
+}
+
+const asyncLoaders = createSoftReliefAsyncLoaders()
 
 function isCaretGlowEnabled(el: HTMLElement, ctx: ThemeComponentEnhancerContext): boolean {
   if (ctx.props?.caretGlow === false) return false
@@ -11,7 +43,7 @@ function isCaretGlowEnabled(el: HTMLElement, ctx: ThemeComponentEnhancerContext)
   return true
 }
 
-function isButtonDisabled(el: HTMLElement): boolean {
+function isDisabledEl(el: HTMLElement): boolean {
   return (
     el.hasAttribute('disabled') ||
     el.getAttribute('aria-disabled') === 'true' ||
@@ -25,226 +57,315 @@ function buttonProfile(el: HTMLElement) {
     el.classList.contains('el-button--primary') &&
     !el.classList.contains('is-plain')
   return isPrimary
-    ? { haloScale: 0.34, restGlow: 0.16, span: 0.13, wash: 0.36, clickFlash: true }
-    : { haloScale: 0.28, restGlow: 0, span: 0.12, wash: 0.32, clickFlash: true }
+    ? { haloScale: 0.32, restGlow: 0.08, span: 0.12, wash: 0.28, clickFlash: true }
+    : { haloScale: 0.28, restGlow: 0, span: 0.12, wash: 0.28, clickFlash: true }
 }
 
-export const enhanceSoftReliefButton: ThemeComponentEnhancerOption = (el) => {
-  if (el.classList.contains('is-text') || el.classList.contains('is-link')) return
-  el.dataset.srLumen = 'component'
-
-  let rimHandle: ReturnType<typeof attachThemeLumenRim> | undefined
-  const mountRim = () => {
-    if (isButtonDisabled(el)) {
-      rimHandle?.()
-      rimHandle = undefined
-      return
-    }
-    const palette = resolveSoftReliefPalette(el)
-    const cfg = {
-      ...buttonProfile(el),
-      glowColor: palette.glowColor,
-      coreColor: palette.coreColor,
-      themeProgress: palette.themeProgress,
-    }
-    if (rimHandle) {
-      rimHandle.updateConfig?.(cfg)
-    } else {
-      rimHandle = attachThemeLumenRim(el, cfg)
-    }
-  }
-
-  mountRim()
-  const stopTheme = observeSoftReliefTheme(el, (palette) => {
-    rimHandle?.updateConfig?.({
-      glowColor: palette.glowColor,
-      coreColor: palette.coreColor,
-      themeProgress: palette.themeProgress,
+function watchSoftReliefTheme(
+  host: HTMLElement,
+  effectId: string,
+  handle: unknown,
+  profileOverrides: Record<string, unknown> = {},
+): (() => void) | undefined {
+  const updater = (handle as { updateConfig?: (next: Record<string, unknown>) => void } | null)?.updateConfig
+  if (!updater) return undefined
+  return observeSoftReliefTheme(host, () => {
+    void import('./motion-loaders.js').then(({ resolveSoftReliefLazyPreset }) => {
+      updater({
+        ...resolveSoftReliefLazyPreset(effectId, host),
+        ...profileOverrides,
+      })
     })
   })
-  const observer = new MutationObserver(() => mountRim())
-  observer.observe(el, {
-    attributes: true,
-    attributeFilter: ['class', 'disabled', 'aria-disabled'],
-  })
-
-  return () => {
-    observer.disconnect()
-    stopTheme()
-    rimHandle?.()
-    rimHandle = undefined
-    delete el.dataset.srLumen
-  }
 }
 
-export const enhanceSoftReliefSegmented: ThemeComponentEnhancerOption = (el) => {
-  el.classList.add('mg-lumen-segmented')
-  el.dataset.srLumen = 'component'
-  const handles = new Map<HTMLElement, ReturnType<typeof attachThemeLumenRim>>()
-
-  const itemProfile = (item: HTMLElement) =>
-    item.classList.contains('is-selected')
-      ? { haloScale: 0.34, restGlow: 0, returnToRest: false, span: 0.2, wash: 1, clickFlash: true }
-      : { haloScale: 0.4, restGlow: 0, returnToRest: false, span: 0.17, wash: 1, clickFlash: true }
-
-  const syncItems = () => {
-    const palette = resolveSoftReliefPalette(el)
-    const items = new Set(Array.from(el.querySelectorAll<HTMLElement>('.el-segmented__item')))
-    for (const [node, handle] of handles) {
-      if (!items.has(node) || node.classList.contains('is-disabled')) {
-        handle()
-        handles.delete(node)
-      }
-    }
-    for (const item of items) {
-      if (item.classList.contains('is-disabled')) continue
-      item.dataset.srLumen = 'component'
-      const cfg = {
-        ...itemProfile(item),
-        ...(el.querySelector(':scope > .v-segmented__viewport') ? {
-          canvasHost: el,
-          canvasViewport: el.querySelector<HTMLElement>(':scope > .v-segmented__viewport')!,
-        } : {}),
-        glowColor: palette.glowColor,
-        coreColor: palette.coreColor,
-        themeProgress: palette.themeProgress,
-      }
-      const existing = handles.get(item)
-      if (existing) {
-        existing.updateConfig?.(cfg)
-      } else {
-        handles.set(item, attachThemeLumenRim(item, cfg))
-      }
-    }
-  }
-
-  syncItems()
-  const stopTheme = observeSoftReliefTheme(el, (palette) => {
-    for (const handle of handles.values()) {
-      handle.updateConfig?.({
+export const enhanceSoftReliefButton: ThemeComponentEnhancerOption = createComponentMotionEnhancer({
+  themeId: 'soft-relief',
+  componentName: 'VButton',
+  isInactive: (el) =>
+    el.classList.contains('is-text') || el.classList.contains('is-link') || isDisabledEl(el),
+  syncHandlers: {
+    'lumen-rim': (target, host) => {
+      host.dataset.srLumen = 'component'
+      const palette = resolveSoftReliefPalette(host)
+      const handle = attachThemeLumenRim(target, {
+        ...buttonProfile(target),
         glowColor: palette.glowColor,
         coreColor: palette.coreColor,
         themeProgress: palette.themeProgress,
       })
+      return Object.assign(() => handle(), { updateConfig: handle.updateConfig })
+    },
+  },
+  asyncLoaders,
+  onEffectChange: (host) => {
+    host.dataset.srLumen = 'component'
+  },
+  observeTheme: (host, target, effectId, handle) => {
+    if (effectId === 'lumen-rim') {
+      const ref = handle as { updateConfig?: (next: Record<string, unknown>) => void }
+      if (!ref?.updateConfig) return undefined
+      return observeSoftReliefTheme(host, (palette) => {
+        ref.updateConfig?.({
+          ...buttonProfile(target),
+          glowColor: palette.glowColor,
+          coreColor: palette.coreColor,
+          themeProgress: palette.themeProgress,
+        })
+      })
     }
-  })
-  const observer = new MutationObserver(() => syncItems())
-  observer.observe(el, {
-    childList: true,
-    characterData: true,
-    subtree: true,
-    attributes: true,
-    attributeFilter: ['class'],
-  })
+    return watchSoftReliefTheme(host, effectId, handle)
+  },
+})
 
-  return () => {
-    observer.disconnect()
-    stopTheme()
-    for (const [node, handle] of handles) {
-      handle()
-      delete node.dataset.srLumen
+export const enhanceSoftReliefCard: ThemeComponentEnhancerOption = createComponentMotionEnhancer({
+  themeId: 'soft-relief',
+  componentName: 'VCard',
+  syncHandlers: {
+    'lumen-rim': (target, host) => {
+      host.dataset.srLumen = 'component'
+      const palette = resolveSoftReliefPalette(host)
+      const handle = attachThemeLumenRim(target, {
+        haloScale: 0.7,
+        restGlow: 0,
+        span: 0.08,
+        wash: 0.45,
+        clickFlash: false,
+        glowColor: palette.glowColor,
+        coreColor: palette.coreColor,
+        themeProgress: palette.themeProgress,
+      })
+      return Object.assign(() => handle(), { updateConfig: handle.updateConfig })
+    },
+  },
+  asyncLoaders,
+  onEffectChange: (host) => {
+    host.dataset.srLumen = 'component'
+  },
+  observeTheme: (host, _target, effectId, handle) => {
+    if (effectId === 'lumen-rim') {
+      const ref = handle as { updateConfig?: (next: Record<string, unknown>) => void }
+      return observeSoftReliefTheme(host, (palette) => {
+        ref?.updateConfig?.({
+          glowColor: palette.glowColor,
+          coreColor: palette.coreColor,
+          themeProgress: palette.themeProgress,
+        })
+      })
     }
-    handles.clear()
-    delete el.dataset.srLumen
-  }
-}
+    return watchSoftReliefTheme(host, effectId, handle)
+  },
+})
 
-export const enhanceSoftReliefInput: ThemeComponentEnhancerOption = {
-  props: {
+export const enhanceSoftReliefInput: ThemeComponentEnhancerOption = createComponentMotionEnhancer({
+  themeId: 'soft-relief',
+  componentName: 'VInput',
+  extraProps: {
     caretGlow: {
       type: Boolean,
       default: true,
     },
   },
+  observeAttributes: ['class', 'disabled', 'aria-disabled', 'data-veyra-caret-glow'],
+  resolveTarget: (el) => el.querySelector<HTMLElement>('.el-input__wrapper'),
+  isInactive: (el, ctx, effectId) => {
+    if (isDisabledEl(el)) return true
+    if (effectId === 'caret-glow') return !isCaretGlowEnabled(el, ctx)
+    return false
+  },
+  syncHandlers: {
+    'caret-glow': (target, host) => {
+      const input = target.querySelector<HTMLInputElement>('input.el-input__inner')
+      if (!input) return undefined
+      host.dataset.srLumen = 'component'
+      target.dataset.srLumen = 'component'
+      return attachSoftReliefCaretField(target, input)
+    },
+  },
+  asyncLoaders: createSoftReliefAsyncLoaders({ restGlow: 0, haloScale: 0.45, span: 0.14 }),
+  observeTheme: (host, _target, effectId, handle) => {
+    if (effectId === 'caret-glow') return undefined
+    return watchSoftReliefTheme(host, effectId, handle, effectId === 'lumen-rim' ? { restGlow: 0, haloScale: 0.45, span: 0.14 } : {})
+  },
+  onEffectChange: (host, target, effectId, ctx) => {
+    host.dataset.srLumen = 'component'
+    if (target) target.dataset.srLumen = 'component'
+    const enabled = isCaretGlowEnabled(host, ctx)
+    host.dataset.srCaretGlow =
+      enabled && (effectId === 'caret-glow' || effectId === 'lumen-rim' || effectId === 'border-beam')
+        ? 'on'
+        : 'off'
+  },
+})
+
+const TAG_LUMEN_PROFILE = { haloScale: 0.35, restGlow: 0, span: 0.16, wash: 0.4 }
+const ALERT_LUMEN_PROFILE = { haloScale: 0.55, restGlow: 0, span: 0.1, wash: 0.35, clickFlash: false }
+
+export const enhanceSoftReliefTag: ThemeComponentEnhancerOption = createComponentMotionEnhancer({
+  themeId: 'soft-relief',
+  componentName: 'VTag',
+  isInactive: isDisabledEl,
+  asyncLoaders: createSoftReliefAsyncLoaders(TAG_LUMEN_PROFILE),
+  onEffectChange: (host) => {
+    host.dataset.srLumen = 'component'
+  },
+  observeTheme: (host, _target, effectId, handle) =>
+    watchSoftReliefTheme(host, effectId, handle, effectId === 'lumen-rim' ? TAG_LUMEN_PROFILE : {}),
+})
+
+export const enhanceSoftReliefCheckTag: ThemeComponentEnhancerOption = createComponentMotionEnhancer({
+  themeId: 'soft-relief',
+  componentName: 'VCheckTag',
+  isInactive: isDisabledEl,
+  asyncLoaders: createSoftReliefAsyncLoaders(TAG_LUMEN_PROFILE),
+  onEffectChange: (host) => {
+    host.dataset.srLumen = 'component'
+  },
+  observeTheme: (host, _target, effectId, handle) =>
+    watchSoftReliefTheme(host, effectId, handle, effectId === 'lumen-rim' ? TAG_LUMEN_PROFILE : {}),
+})
+
+export const enhanceSoftReliefAlert: ThemeComponentEnhancerOption = createComponentMotionEnhancer({
+  themeId: 'soft-relief',
+  componentName: 'VAlert',
+  asyncLoaders: createSoftReliefAsyncLoaders(ALERT_LUMEN_PROFILE),
+  onEffectChange: (host) => {
+    host.dataset.srLumen = 'component'
+  },
+  observeTheme: (host, _target, effectId, handle) =>
+    watchSoftReliefTheme(host, effectId, handle, effectId === 'lumen-rim' ? ALERT_LUMEN_PROFILE : {}),
+})
+
+export const enhanceSoftReliefSegmented: ThemeComponentEnhancerOption = {
+  props: {
+    motionEffect: {
+      type: String,
+      default: 'auto',
+    },
+  },
   mount(el, initialCtx) {
     el.dataset.srLumen = 'component'
     let latestCtx = initialCtx
-    let detachCaret: (() => void) | undefined
-    let attachedWell: HTMLElement | null = null
-    let attachedInput: HTMLInputElement | null = null
+    const handles = new Map<HTMLElement, ReturnType<typeof attachThemeLumenRim>>()
+    const itemStates = new WeakMap<HTMLElement, { selected: boolean; hasViewport: boolean }>()
 
-    const teardownCaret = () => {
-      detachCaret?.()
-      detachCaret = undefined
-      if (attachedWell) delete attachedWell.dataset.srLumen
-      attachedWell = null
-      attachedInput = null
+    const itemProfile = (selected: boolean) =>
+      selected
+        ? { haloScale: 0.32, restGlow: 0, returnToRest: false, span: 0.18, wash: 0.72, clickFlash: true }
+        : { haloScale: 0.36, restGlow: 0, returnToRest: false, span: 0.16, wash: 0.72, clickFlash: true }
+
+    const clearAll = () => {
+      for (const [node, handle] of handles) {
+        handle()
+        delete node.dataset.srLumen
+      }
+      handles.clear()
     }
 
-    const syncCaret = (ctx: ThemeComponentEnhancerContext) => {
+    const syncItems = (ctx: ThemeComponentEnhancerContext) => {
       latestCtx = ctx
-      const well = el.querySelector<HTMLElement>('.el-input__wrapper')
-      const input = el.querySelector<HTMLInputElement>('input.el-input__inner')
-      const enabled = isCaretGlowEnabled(el, ctx)
-      el.dataset.srCaretGlow = enabled ? 'on' : 'off'
-
-      if (!enabled || !well || !input) {
-        teardownCaret()
+      const requested = ctx.props?.motionEffect ?? ctx.attrs?.['motion-effect'] ?? ctx.attrs?.motionEffect
+      const disabled = requested === 'none' || requested === false || requested === 'false'
+      el.dataset.veyraMotionEffect = disabled ? 'none' : 'lumen-rim'
+      el.dataset.veyraActiveMotionEffect = disabled ? 'none' : 'lumen-rim'
+      el.classList.toggle('mg-lumen-segmented', !disabled)
+      if (disabled) {
+        clearAll()
         return
       }
-      if (well === attachedWell && input === attachedInput && detachCaret) {
-        return
+      el.dataset.srLumen = 'component'
+      const palette = resolveSoftReliefPalette(el)
+      const viewport = el.querySelector<HTMLElement>(':scope > .v-segmented__viewport')
+      const hasViewport = Boolean(viewport)
+      const items = new Set(Array.from(el.querySelectorAll<HTMLElement>('.el-segmented__item')))
+      for (const [node, handle] of handles) {
+        if (!items.has(node) || node.classList.contains('is-disabled')) {
+          handle()
+          delete node.dataset.srLumen
+          handles.delete(node)
+        }
       }
-      teardownCaret()
-      attachedWell = well
-      attachedInput = input
-      well.dataset.srLumen = 'component'
-      detachCaret = attachSoftReliefCaretField(well, input)
+      for (const item of items) {
+        if (item.classList.contains('is-disabled')) continue
+        item.dataset.srLumen = 'component'
+        const selected = item.classList.contains('is-selected')
+        const prev = itemStates.get(item)
+        const cfg = {
+          ...itemProfile(selected),
+          ...(viewport
+            ? {
+                canvasHost: el,
+                canvasViewport: viewport,
+              }
+            : {}),
+          glowColor: palette.glowColor,
+          coreColor: palette.coreColor,
+          themeProgress: palette.themeProgress,
+        }
+        const existing = handles.get(item)
+        if (existing) {
+          if (!prev || prev.selected !== selected || prev.hasViewport !== hasViewport) {
+            existing.updateConfig?.(cfg)
+            itemStates.set(item, { selected, hasViewport })
+          }
+        } else {
+          handles.set(item, attachThemeLumenRim(item, cfg))
+          itemStates.set(item, { selected, hasViewport })
+        }
+      }
     }
 
-    syncCaret(initialCtx)
-    const observer = new MutationObserver(() => syncCaret(latestCtx))
+    syncItems(initialCtx)
+    const stopTheme = observeSoftReliefTheme(el, (palette) => {
+      for (const handle of handles.values()) {
+        handle.updateConfig?.({
+          glowColor: palette.glowColor,
+          coreColor: palette.coreColor,
+          themeProgress: palette.themeProgress,
+        })
+      }
+    })
+    const observer = new MutationObserver((records) => {
+      if (el.dataset.veyraMotionEffect === 'none') return
+      const isRelevant = records.some((record) => {
+        if (record.type === 'attributes') return true
+        return [...record.addedNodes, ...record.removedNodes].some(
+          (node) => !(typeof HTMLElement !== 'undefined' && node instanceof HTMLElement && node.classList.contains('veyra-lumen-rim-canvas')),
+        )
+      })
+      if (isRelevant) syncItems(latestCtx)
+    })
     observer.observe(el, {
       childList: true,
-      subtree: false,
+      characterData: true,
+      subtree: true,
       attributes: true,
-      attributeFilter: ['data-veyra-caret-glow'],
+      attributeFilter: ['class'],
     })
 
     return {
       update(nextCtx) {
-        syncCaret(nextCtx)
+        syncItems(nextCtx)
       },
       unmount() {
         observer.disconnect()
-        teardownCaret()
-        delete el.dataset.srCaretGlow
+        stopTheme()
+        clearAll()
+        el.classList.remove('mg-lumen-segmented')
         delete el.dataset.srLumen
+        delete el.dataset.veyraMotionEffect
+        delete el.dataset.veyraActiveMotionEffect
       },
     }
   },
 }
 
-export const enhanceSoftReliefCard: ThemeComponentEnhancerOption = (el) => {
-  el.dataset.srLumen = 'component'
-  const palette = resolveSoftReliefPalette(el)
-  const rimHandle = attachThemeLumenRim(el, {
-    haloScale: 0.7,
-    restGlow: 0,
-    span: 0.08,
-    wash: 0.45,
-    clickFlash: false,
-    glowColor: palette.glowColor,
-    coreColor: palette.coreColor,
-    themeProgress: palette.themeProgress,
-  })
-  const stopTheme = observeSoftReliefTheme(el, (next) => {
-    rimHandle.updateConfig?.({
-      glowColor: next.glowColor,
-      coreColor: next.coreColor,
-      themeProgress: next.themeProgress,
-    })
-  })
-  return () => {
-    stopTheme()
-    rimHandle()
-    delete el.dataset.srLumen
-  }
-}
-
 export const softReliefEnhancers: Record<string, ThemeComponentEnhancerOption> = {
   VButton: enhanceSoftReliefButton,
-  VSegmented: enhanceSoftReliefSegmented,
-  VInput: enhanceSoftReliefInput,
   VCard: enhanceSoftReliefCard,
+  VInput: enhanceSoftReliefInput,
+  VTag: enhanceSoftReliefTag,
+  VCheckTag: enhanceSoftReliefCheckTag,
+  VAlert: enhanceSoftReliefAlert,
+  VSegmented: enhanceSoftReliefSegmented,
 }

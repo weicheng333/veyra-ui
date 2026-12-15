@@ -1,4 +1,11 @@
 import { ElInput } from 'element-plus/es/components/input/index.mjs'
-import { themeComponent } from '@veyra-ui/core/vue'
+import { themeComponent, type WithMotionEffect } from '@veyra-ui/core/vue'
+import { enhanceFlatGlassInput } from './enhancers.js'
 
-export const VInput: typeof ElInput = /*#__PURE__*/ themeComponent(ElInput, 'VInput')
+export type FlatGlassInputComponent = WithMotionEffect<typeof ElInput, 'VInput'>
+
+export const VInput: FlatGlassInputComponent = /*#__PURE__*/ themeComponent(
+  ElInput,
+  'VInput',
+  enhanceFlatGlassInput,
+) as FlatGlassInputComponent

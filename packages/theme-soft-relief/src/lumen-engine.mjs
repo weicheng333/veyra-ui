@@ -92,7 +92,8 @@ export function mountSoftReliefLumen(root, options = {}) {
     [255, 255, 255],
     [64, 59, 54],
   ]
-  const isLight = () => root.dataset.theme !== 'dark'
+  const themeTarget = () => (root.hasAttribute('data-theme') ? root : document.documentElement)
+  const isLight = () => themeTarget().dataset.theme !== 'dark'
   const T = new Spring(isLight() ? 1 : 0, 95, 15.5)
   let P = T.x
   let GLOW = GLOWS[0]
@@ -166,6 +167,9 @@ export function mountSoftReliefLumen(root, options = {}) {
     }
   })
   themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] })
+  if (root !== document.documentElement) {
+    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
+  }
   cleanups.push(() => themeObserver.disconnect())
 
   function rrect(c, x, y, w, h, r) {
@@ -260,7 +264,7 @@ export function mountSoftReliefLumen(root, options = {}) {
       const Y = -M
       const CW = this.w + 2 * M
       const CH = this.h + 2 * M
-      const gap = o.gap ?? lerp(2.5, 6, P) * Math.max(0.45, s)
+      const gap = o.gap ?? lerp(2.5, 3.2, P) * Math.max(0.45, s)
       const at = createRoundedPerimeter(R.x - gap, R.y - gap, R.w + 2 * gap, R.h + 2 * gap, R.r + gap)
       const N = 64
       const pts = []
@@ -270,8 +274,8 @@ export function mountSoftReliefLumen(root, options = {}) {
       const A = a => Math.min(1, a * gg)
 
       let g = ctx.createRadialGradient(mx, my, 0, mx, my, M)
-      g.addColorStop(0, rgba(GLOW, A(0.26)))
-      g.addColorStop(0.45, rgba(GLOW, A(0.085)))
+      g.addColorStop(0, rgba(GLOW, A(lerp(0.26, 0.16, P))))
+      g.addColorStop(0.45, rgba(GLOW, A(lerp(0.085, 0.05, P))))
       g.addColorStop(1, rgba(GLOW, 0))
       ctx.fillStyle = g
       ctx.fillRect(mx - M, my - M, 2 * M, 2 * M)
@@ -283,22 +287,23 @@ export function mountSoftReliefLumen(root, options = {}) {
       rrect(ctx, R.x, R.y, R.w, R.h, R.r)
       ctx.clip()
       g = ctx.createRadialGradient(mx, my, 0, mx, my, wr)
-      g.addColorStop(0, rgba(GLOW, A(lerp(0.46, 0.72, P) * wash)))
-      g.addColorStop(0.45, rgba(GLOW, A(lerp(0.16, 0.3, P) * wash)))
+      g.addColorStop(0, rgba(GLOW, A(lerp(0.46, 0.44, P) * wash)))
+      g.addColorStop(0.45, rgba(GLOW, A(lerp(0.16, 0.15, P) * wash)))
       g.addColorStop(1, rgba(GLOW, 0))
       ctx.fillStyle = g
       ctx.fillRect(R.x, R.y, R.w, R.h)
       ctx.restore()
 
+      const haloS = s * lerp(1, 0.66, P)
       hctx.setTransform(K, 0, 0, K, M * K, M * K)
       hctx.clearRect(X, Y, CW, CH)
       hctx.lineCap = hctx.lineJoin = 'round'
       hctx.translate(-OFF, 0)
       hctx.shadowOffsetX = OFF * K
       for (const [lw, blur, a, trim] of HALO) {
-        hctx.shadowBlur = blur * s * K
+        hctx.shadowBlur = blur * haloS * K
         hctx.shadowColor = rgba(GLOW, a)
-        hctx.lineWidth = lw * s
+        hctx.lineWidth = lw * haloS
         hctx.beginPath()
         for (let i = trim; i <= N - trim; i++) hctx.lineTo(pts[i][0], pts[i][1])
         hctx.stroke()
@@ -316,10 +321,10 @@ export function mountSoftReliefLumen(root, options = {}) {
         }
         ctx.restore()
       }
-      comp(false, gg * (1 + lerp(0.85, 0.15, P)))
-      comp(true, gg * 0.35)
+      comp(false, gg * lerp(1.85, 0.82, P))
+      comp(true, gg * lerp(0.35, 0.2, P))
 
-      const fw = clamp(s * 1.15, 0.5, 1)
+      const fw = clamp(s * lerp(1.15, 0.78, P), lerp(0.5, 0.34, P), 1)
       const fa = Math.min(1, power)
       for (let i = 0; i < N; i++) {
         const w = Math.pow(Math.sin((Math.PI * (i + 0.5)) / N), 0.7)
@@ -616,7 +621,11 @@ export function mountSoftReliefLumen(root, options = {}) {
     : FIELD
 
   const isScopedOff = el => {
-    if (el.dataset?.srLumen === 'component' || el.closest?.('[data-sr-lumen="component"]')) return true
+    if (
+      el.dataset?.srLumen === 'component' ||
+      el.hasAttribute?.('data-veyra-motion-effect') ||
+      el.closest?.('[data-sr-lumen="component"], [data-veyra-motion-effect]')
+    ) return true
     const offEl = el.closest?.('[data-lk-off]')
     return Boolean(offEl && root.contains(offEl))
   }

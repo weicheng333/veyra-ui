@@ -166,14 +166,15 @@
   :is(.veyra-soft-relief, .mg-scope) .billing-toggle button.active { color: var(--fg); box-shadow: inset 0 1.5px 0 rgb(255 255 255 / calc(.14 * var(--q) + .95 * var(--p))), 0 3px 8px rgb(0 0 0 / calc(.4 * var(--q) + .14 * var(--p))); }
 
   /* ---- theme switch (C01) ---- */
-  :is(.veyra-soft-relief, .mg-scope) .nav-actions .lk-switch, :is(.veyra-soft-relief, .mg-scope) .lk-switch {
-    --d: .4; position: relative; isolation: isolate; width: 68px; min-width: 68px; height: 36px; min-height: 36px; padding: 0; border-radius: 13px; background: var(--lk-well); overflow: visible;
+  :is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .nav-actions .lk-switch,
+  :is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .lk-switch {
+    --d: .4; position: relative; isolation: isolate; width: 68px; min-width: 68px; height: 36px; min-height: 36px; padding: 0; border: 0; cursor: pointer; border-radius: 13px; background: var(--lk-well); overflow: visible;
     box-shadow: inset 0 3px 8px rgb(0 0 0 / calc(.9 * var(--q))), inset 0 0 0 1px rgb(0 0 0 / calc(.6 * var(--q))), 0 1.5px 0 rgb(255 255 255 / calc(.08 * var(--q))),
       inset 0 2px 5px rgb(80 68 55 / calc(.22 * var(--p))), inset 0 -1.5px 2px rgb(255 255 255 / calc(.95 * var(--p))), 0 0 0 1px rgb(255 255 255 / calc(.4 * var(--p)));
   }
-  :is(.veyra-soft-relief, .mg-scope) .lk-switch:hover { background: var(--lk-well); }
-  :is(.veyra-soft-relief, .mg-scope) .lk-switch > :not(.lk-knob):not(.lk-fx) { display: none; }
-  :is(.veyra-soft-relief, .mg-scope) .lk-knob {
+  :is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .lk-switch:hover { background: var(--lk-well); }
+  :is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .lk-switch > :not(.lk-knob):not(.lk-fx) { display: none; }
+  :is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .lk-knob {
     position: absolute; left: 0; top: 4px; width: 28px; height: 28px; border-radius: 9px; z-index: 1; pointer-events: none; will-change: transform, width; background: var(--lk-raised);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(.2 * var(--q))), inset 0 1.5px 0 rgb(255 255 255 / calc(.26 * var(--q) + .95 * var(--p))),
       0 3px 8px rgb(0 0 0 / calc(.5 * var(--q))), 0 3px 7px rgb(70 58 45 / calc(.26 * var(--p)));
@@ -221,8 +222,8 @@
     :is(.veyra-soft-relief, .mg-scope) .brand-mark { width: 25px; height: 25px; }
     :is(.veyra-soft-relief, .mg-scope) .nav-actions { gap: 5px; }
     :is(.veyra-soft-relief, .mg-scope) .nav-actions :is(.icon-button, .language-toggle, .search-launch, #auth-entry) { min-width: 36px; height: 36px; min-height: 36px; padding: 0 8px; border-radius: 11px; font-size: 12px; }
-    :is(.veyra-soft-relief, .mg-scope) .nav-actions .lk-switch { width: 58px; min-width: 58px; height: 32px; min-height: 32px; }
-    :is(.veyra-soft-relief, .mg-scope) .lk-knob { width: 24px; height: 24px; }
+    :is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .nav-actions .lk-switch { width: 58px; min-width: 58px; height: 32px; min-height: 32px; }
+    :is(html[data-veyra-theme="soft-relief"], .veyra-soft-relief, .mg-scope) .lk-knob { width: 24px; height: 24px; }
     :is(.veyra-soft-relief, .mg-scope) .capability, :is(.veyra-soft-relief, .mg-scope) .portal-entry { min-height: 92px; padding: 14px 16px; border-radius: 20px; align-items: center; }
     :is(.veyra-soft-relief, .mg-scope) .capability-copy strong, :is(.veyra-soft-relief, .mg-scope) .portal-entry .capability-copy strong { font-size: 18px; }
     :is(.veyra-soft-relief, .mg-scope) .card-grid.portal-grid { gap: 12px; }

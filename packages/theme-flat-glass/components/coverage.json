@@ -9,13 +9,13 @@
     "theme": 42,
     "conditional": 11,
     "skip": 7,
-    "epThemed": 40,
+    "epThemed": 41,
     "nativeThemed": 10
   },
   "appearanceCapabilities": {
     "themeId": "flat-glass",
     "elementPlusVersion": "2.14.7",
-    "sourceFingerprint": "2f0e4b53a941abd8d97f7e5e840fcefdfc22fd91d3342306f03e33e188f8693a",
+    "sourceFingerprint": "5d41e09467a73b9786c91fd9f410d510168c7474afbf73453ac2ca3df0366d82",
     "components": {
       "color": {
         "componentName": "Color",
@@ -1635,8 +1635,7 @@
               "surface"
             ],
             "evidence": [
-              "--el-bg-color:",
-              "--el-fill-color:"
+              ".el-tag"
             ],
             "implementationStatus": "implemented",
             "validationStatus": "static-verified"
@@ -2659,7 +2658,7 @@
       "decision": "theme",
       "ep": {
         "selector": ".el-tag",
-        "status": "none"
+        "status": "themed"
       },
       "native": {
         "selector": null,
@@ -3289,9 +3288,9 @@
     "baseline": "2.14.7",
     "componentPreviewCount": 78,
     "counts": {
-      "explicit": 59,
+      "explicit": 60,
       "shared": 11,
-      "inherited": 4,
+      "inherited": 3,
       "not-applicable": 8
     },
     "kinds": {
@@ -3998,8 +3997,10 @@
         "kind": "component",
         "anatomy": "Status label and background",
         "preview": "element-plus",
-        "adapter": "inherited",
-        "selectors": []
+        "adapter": "explicit",
+        "selectors": [
+          ".el-tag"
+        ]
       },
       {
         "id": "timeline",
