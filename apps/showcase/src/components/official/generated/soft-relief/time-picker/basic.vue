@@ -18,7 +18,6 @@ const value2 = ref()
 </script>
 
 <style scoped>
-
 :deep(.example-basic .el-date-editor) {
   margin: 8px;
 }

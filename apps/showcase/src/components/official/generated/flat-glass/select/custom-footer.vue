@@ -83,7 +83,6 @@ const clear = () => {
 </script>
 
 <style scoped>
-
 .option-input {
   width: 100%;
   margin-bottom: 8px;

@@ -8,6 +8,11 @@ import AssetCardPreview from './AssetCardPreview.vue'
 
 const OfficialExamples = defineAsyncComponent(() => import('./official/OfficialExamples.vue'))
 const ThemePrimitiveExample = defineAsyncComponent(() => import('./ThemePrimitiveExample.vue'))
+const ComponentMotionSwitcher = defineAsyncComponent(() => import('./ComponentMotionSwitcher.vue'))
+import {
+  COMPONENT_MOTION_MATRIX,
+  type MotionComponentKey,
+} from '@veyra-ui/core/vue'
 import {
   getCategoryDefinition,
   groupAssetsBySubcategory,
@@ -43,6 +48,14 @@ const lang = computed(() => (locale.value === 'zh-CN' ? 'zh' : 'en'))
 const copy = (zh: string, en: string) => (locale.value === 'zh-CN' ? zh : en)
 
 const { selectedAnchorId, subcategory, selectAsset, clearSelection } = useTaxonomySelection()
+
+function motionKeyFor(catalogEntryId?: string): MotionComponentKey | null {
+  if (!catalogEntryId) return null
+  for (const [key, spec] of Object.entries(COMPONENT_MOTION_MATRIX)) {
+    if (spec.catalogEntryId === catalogEntryId) return key as MotionComponentKey
+  }
+  return null
+}
 
 const useWorkbench = computed(() => usesTaxonomyWorkbench(props.category))
 const toolbarTarget = inject(TAXONOMY_TOOLBAR_TARGET, null)
@@ -296,6 +309,13 @@ watch(selectedAnchorId, async next => {
         </nav>
         <div :key="selectedEntry.asset.id" class="tx-detail-stage" :data-detail-anchor="selectedEntry.asset.anchorId">
           <template v-if="selectedEntry.asset.catalogEntryId && officialExampleGroups.includes(selectedEntry.asset.catalogEntryId)">
+            <ComponentMotionSwitcher
+              v-if="motionKeyFor(selectedEntry.asset.catalogEntryId)"
+              :asset="selectedEntry.asset"
+              :theme="surfaceVariant"
+              :component-key="motionKeyFor(selectedEntry.asset.catalogEntryId)!"
+              :own-detail-header="!$slots[`asset-${selectedEntry.asset.id}`]"
+            />
             <section v-if="$slots[`asset-${selectedEntry.asset.id}`]" class="tx-featured-section" :aria-label="copy('主题特色示例', 'Featured theme showcase')">
               <slot
                 :name="`asset-${selectedEntry.asset.id}`"
@@ -306,7 +326,7 @@ watch(selectedAnchorId, async next => {
             <OfficialExamples
               :asset="selectedEntry.asset"
               :theme="surfaceVariant"
-              :has-featured="Boolean($slots[`asset-${selectedEntry.asset.id}`])"
+              :has-featured="Boolean($slots[`asset-${selectedEntry.asset.id}`]) || Boolean(motionKeyFor(selectedEntry.asset.catalogEntryId))"
             />
           </template>
           <ThemePrimitiveExample v-else-if="selectedEntry.asset.catalogEntryId && primitiveEntries.has(selectedEntry.asset.catalogEntryId)"

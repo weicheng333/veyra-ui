@@ -61,7 +61,6 @@ const tableData = [
 </script>
 
 <style scoped>
-
 :deep(.example-showcase .el-loading-mask) {
   z-index: 9;
 }

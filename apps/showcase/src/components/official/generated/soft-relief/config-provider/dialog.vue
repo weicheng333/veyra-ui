@@ -193,14 +193,15 @@ const globalConfig = computed<GlobalConfig>(() => {
 </template>
 
 <style scoped>
-
 /* Bounce Animation */
 .dialog-bounce-enter-active, .dialog-bounce-leave-active, :deep(.dialog-bounce-enter-active .el-dialog), :deep(.dialog-bounce-leave-active .el-dialog) {
   transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+
 .dialog-bounce-enter-from, .dialog-bounce-leave-to {
   opacity: 0;
 }
+
 :deep(.dialog-bounce-enter-from .el-dialog), :deep(.dialog-bounce-leave-to .el-dialog) {
   transform: scale(0.3) translateY(-50px);
   opacity: 0;

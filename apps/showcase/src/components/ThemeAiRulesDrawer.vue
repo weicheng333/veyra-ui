@@ -57,12 +57,19 @@ const skillCapabilities = computed(() => [
       'Extends uncovered modules (pie/line charts, complex data tables, custom views) using live theme tokens and material rules.',
     ),
   },
+  {
+    title: copy('按场景推荐的动效与模式切换', 'Scenario-Guided Motion & Mode Switchers'),
+    desc: copy(
+      '提供 VButton/VCard/VInput 等组件 motionEffect 按需切换、点阵/分段模式切换器及点阵能力卡/支付卡等特色组件推荐指南（支持按实际业务合理扩展）。',
+      'Covers on-demand motionEffect presets, idiomatic mode/palette switchers, and signature component recommendations without blocking domain extensions.',
+    ),
+  },
 ])
 
 const promptText = computed(() =>
   copy(
-    `本项目已安装（或即将安装）${packageName.value}。请按以下三步完成该主题包的 AI Skill 接入与强制约束配置：\n1. 定位内置 Skill：安装依赖后，直接从依赖包目录读取内置 Skill 文件 ${skillPath.value}（同目录含 references/、templates/、scripts/）。\n2. 按项目分工配置给前端开发智能体：若由主智能体直接编写前端代码，则将该 Skill 配置给主智能体；若本项目已拆分前端开发子智能体（如 coder 等），则将该 Skill 配置给实际负责写前端代码的子智能体。\n3. 写入 Agent 强制约束：在对应智能体的 Agent 约束文件（如项目 AGENTS.md 或该前端子智能体的 Agent 配置文件）中明确写死——以后每次编写前端代码、开发组件或设计前端界面时，都必须读取并严格按照 ${skillPath.value} 中的规范执行。`,
-    `This project uses ${packageName.value}. Complete the built-in Skill onboarding in three steps:\n1. Locate the built-in Skill directly inside the installed package directory at ${skillPath.value} (alongside its references/, templates/, and scripts/).\n2. Assign the Skill according to this project's agent setup: configure it for the main agent if it writes frontend code directly, or for the dedicated frontend subagent (such as coder) if frontend implementation is delegated.\n3. Add a mandatory rule to that agent's instruction file (e.g. project AGENTS.md or the frontend subagent config) requiring it to read and strictly follow ${skillPath.value} on every frontend coding, component, or UI design task.`,
+    `本项目已安装（或即将安装）${packageName.value}。请按以下三步完成该主题包的 AI Skill 接入与强制约束配置：\n1. 定位内置 Skill：安装依赖后，直接从依赖包目录读取内置 Skill 文件 ${skillPath.value}（同目录 references/ 含各组件 motionEffect、模式切换器与特色组件推荐指南，以及 templates/、scripts/）。\n2. 按项目分工配置给前端开发智能体：若由主智能体直接编写前端代码，则将该 Skill 配置给主智能体；若本项目已拆分前端开发子智能体（如 coder 等），则将该 Skill 配置给实际负责写前端代码的子智能体。\n3. 写入 Agent 强制约束：在对应智能体的 Agent 约束文件（如项目 AGENTS.md 或该前端子智能体的 Agent 配置文件）中明确写死——以后每次编写前端代码、开发组件或设计前端界面时，都必须读取并严格按照 ${skillPath.value} 中的规范执行。`,
+    `This project uses ${packageName.value}. Complete the built-in Skill onboarding in three steps:\n1. Locate the built-in Skill directly inside the installed package directory at ${skillPath.value} (alongside references/ for per-component motionEffect, mode switchers, and signature components, plus templates/ and scripts/).\n2. Assign the Skill according to this project's agent setup: configure it for the main agent if it writes frontend code directly, or for the dedicated frontend subagent (such as coder) if frontend implementation is delegated.\n3. Add a mandatory rule to that agent's instruction file (e.g. project AGENTS.md or the frontend subagent config) requiring it to read and strictly follow ${skillPath.value} on every frontend coding, component, or UI design task.`,
   ),
 )
 

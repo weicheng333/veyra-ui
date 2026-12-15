@@ -94,7 +94,6 @@ const fixedColumns = columns.map((column, columnIndex) => {
 </script>
 
 <style scoped>
-
 :deep(.el-table-v2__demo-filter) {
   border-top: var(--el-border);
   margin: 12px -12px -12px;

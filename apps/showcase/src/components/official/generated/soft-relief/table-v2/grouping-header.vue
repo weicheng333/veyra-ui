@@ -106,19 +106,21 @@ const headerClass = ({
 </script>
 
 <style scoped>
-
 :deep(.el-el-table-v2__header-row .custom-header-cell) {
   border-right: 1px solid var(--el-border-color);
 }
+
 :deep(.el-el-table-v2__header-row .custom-header-cell:last-child) {
   border-right: none;
 }
+
 :deep(.el-primary-color) {
   background-color: var(--el-color-primary);
   color: var(--el-color-white);
   font-size: 14px;
   font-weight: bold;
 }
+
 :deep(.el-primary-color .custom-header-cell) {
   padding: 0 4px;
 }

@@ -44,7 +44,6 @@ const visible = ref(false)
 </script>
 
 <style scoped>
-
 .singleton-tooltip {
   transition: transform 0.3s var(--el-transition-function-fast-bezier);
 }

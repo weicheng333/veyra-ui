@@ -110,7 +110,6 @@
 </template>
 
 <style scoped>
-
 .tooltip-base-box {
   width: 600px;
 }

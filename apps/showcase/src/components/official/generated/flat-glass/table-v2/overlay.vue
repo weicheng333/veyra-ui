@@ -55,7 +55,6 @@ const data = generateData(columns, 200)
 </script>
 
 <style scoped>
-
 :deep(.example-showcase .el-table-v2__overlay) {
   z-index: 9;
 }

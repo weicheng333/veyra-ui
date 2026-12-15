@@ -167,8 +167,7 @@ const dataSource = ref<Tree[]>([
 </script>
 
 <style scoped>
-
-.custom-tree-node {
+:deep(.custom-tree-node) {
   flex: 1;
   display: flex;
   align-items: center;

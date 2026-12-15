@@ -58,7 +58,6 @@ const tableData: User[] = [
 </script>
 
 <style scoped>
-
 :deep(.el-table .warning-row) {
   --el-table-tr-bg-color: var(--el-color-warning-light-9);
 }

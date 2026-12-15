@@ -43,10 +43,10 @@ const onSubmit = () => {
 </script>
 
 <style scoped>
-
 :deep(.demo-form-inline .el-input) {
   --el-input-width: 220px;
 }
+
 :deep(.demo-form-inline .el-select) {
   --el-select-width: 220px;
 }

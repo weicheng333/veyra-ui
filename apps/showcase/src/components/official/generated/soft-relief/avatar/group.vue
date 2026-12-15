@@ -46,7 +46,6 @@ const circleUrl =
 </script>
 
 <style scoped>
-
 .my-collapse-avatar {
   color: #409eff;
 }

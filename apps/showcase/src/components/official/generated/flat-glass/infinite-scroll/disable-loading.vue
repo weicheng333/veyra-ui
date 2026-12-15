@@ -30,7 +30,6 @@ const load = () => {
 </script>
 
 <style scoped>
-
 .infinite-list-wrapper {
   height: 300px;
   text-align: center;
@@ -40,6 +39,7 @@ const load = () => {
   margin: 0;
   list-style: none;
 }
+
 .infinite-list-wrapper .list-item {
   display: flex;
   align-items: center;

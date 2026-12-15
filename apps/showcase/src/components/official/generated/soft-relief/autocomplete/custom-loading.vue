@@ -133,7 +133,6 @@ onMounted(() => {
 </style>
 
 <style scoped>
-
 .circular {
   display: inline;
   height: 30px;
@@ -176,29 +175,26 @@ onMounted(() => {
   animation-delay: 0.8s;
 }
 @keyframes loading-rotate {
-
-to {
+  to {
     transform: rotate(360deg);
   }
 }
 @keyframes loading-dash {
-
-0% {
+  0% {
     stroke-dasharray: 1, 200;
     stroke-dashoffset: 0;
   }
-50% {
+  50% {
     stroke-dasharray: 90, 150;
     stroke-dashoffset: -40px;
   }
-100% {
+  100% {
     stroke-dasharray: 90, 150;
     stroke-dashoffset: -120px;
   }
 }
 @keyframes custom-spin-move {
-
-to {
+  to {
     opacity: 1;
   }
 }

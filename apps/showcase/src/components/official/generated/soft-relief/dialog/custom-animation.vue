@@ -82,47 +82,57 @@ code {
 </style>
 
 <style scoped>
-
 /* Scale Animation */
 .dialog-scale-enter-active, .dialog-scale-leave-active, :deep(.dialog-scale-enter-active .el-dialog), :deep(.dialog-scale-leave-active .el-dialog) {
   transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
 }
+
 .dialog-scale-enter-from, .dialog-scale-leave-to {
   opacity: 0;
 }
+
 :deep(.dialog-scale-enter-from .el-dialog), :deep(.dialog-scale-leave-to .el-dialog) {
   transform: scale(0.5);
   opacity: 0;
 }
+
 /* Slide Animation */
 .dialog-slide-enter-active, .dialog-slide-leave-active, :deep(.dialog-slide-enter-active .el-dialog), :deep(.dialog-slide-leave-active .el-dialog) {
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
+
 .dialog-slide-enter-from, .dialog-slide-leave-to {
   opacity: 0;
 }
+
 :deep(.dialog-slide-enter-from .el-dialog), :deep(.dialog-slide-leave-to .el-dialog) {
   transform: translateY(-100px);
   opacity: 0;
 }
+
 /* Bounce Animation */
 .dialog-bounce-enter-active, .dialog-bounce-leave-active, :deep(.dialog-bounce-enter-active .el-dialog), :deep(.dialog-bounce-leave-active .el-dialog) {
   transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
+
 .dialog-bounce-enter-from, .dialog-bounce-leave-to {
   opacity: 0;
 }
+
 :deep(.dialog-bounce-enter-from .el-dialog), :deep(.dialog-bounce-leave-to .el-dialog) {
   transform: scale(0.3) translateY(-50px);
   opacity: 0;
 }
+
 /* Object Configuration Animation */
 .dialog-custom-object-enter-active, .dialog-custom-object-leave-active, :deep(.dialog-custom-object-enter-active .el-dialog), :deep(.dialog-custom-object-leave-active .el-dialog) {
   transition: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
+
 .dialog-custom-object-enter-from, .dialog-custom-object-leave-to {
   opacity: 0;
 }
+
 :deep(.dialog-custom-object-enter-from .el-dialog), :deep(.dialog-custom-object-leave-to .el-dialog) {
   transform: rotate(180deg) scale(0.5);
   opacity: 0;

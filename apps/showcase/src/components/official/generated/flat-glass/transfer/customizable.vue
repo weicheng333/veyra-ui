@@ -103,7 +103,6 @@ const handleChange = (
 </script>
 
 <style scoped>
-
 .transfer-footer {
   margin-left: 15px;
   padding: 6px 5px;

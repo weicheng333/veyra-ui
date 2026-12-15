@@ -273,6 +273,11 @@ const quickPaletteCode = computed(() => {
     : id === 'flat-glass' ? ['smoked', 'rose', 'polar-lavender'] : props.palettes
   const imports = id === 'flat-glass'
     ? "import '@veyra-ui/theme-flat-glass/css/palettes/rose.css'\nimport '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'\n\n" : ''
+  const switcherHint = id === 'soft-relief'
+    ? `\n\n// Recommended topbar switch: dot-morph toggle (<button data-theme-toggle role="switch" @click="setTheme(...)" />)\n// import '@veyra-ui/effects/lumen-rim.css'\n// import { mountSoftReliefLumen } from '@veyra-ui/theme-soft-relief/engine'\n// mountSoftReliefLumen(document.documentElement, { interactiveRim: false })`
+    : id === 'flat-glass'
+      ? `\n\n// Recommended header switcher: <VSegmented v-model="palette" size="small" :options="[...]" />`
+      : ''
   return `${imports}// main.ts — keep one theme family on the HTML root
 document.documentElement.dataset.veyraTheme = '${id}'
 document.documentElement.dataset.theme = '${values[0] ?? 'light'}'
@@ -280,7 +285,7 @@ document.documentElement.dataset.theme = '${values[0] ?? 'light'}'
 // Call with one of: ${values.join(', ')}
 export function setTheme(value: ${values.map(value => `'${value}'`).join(' | ') || 'string'}) {
   document.documentElement.dataset.theme = value
-}`
+}${switcherHint}`
 })
 
 </script>

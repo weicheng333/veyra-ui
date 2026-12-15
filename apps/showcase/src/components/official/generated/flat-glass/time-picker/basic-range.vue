@@ -44,7 +44,6 @@ const disabledSeconds = (hour: number, minute: number) => {
 </script>
 
 <style scoped>
-
 :deep(.example-basic .el-date-editor) {
   margin: 8px;
 }

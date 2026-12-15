@@ -93,8 +93,7 @@ const open3 = () => {
 </script>
 
 <style scoped>
-
-.custom-dragging-message-box.is-dragging {
+:deep(.custom-dragging-message-box.is-dragging) {
   border: 2px dashed var(--el-color-primary);
   opacity: 0.65;
 }

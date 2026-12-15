@@ -62,10 +62,8 @@ const handleCheckAll = (val: CheckboxValueType) => {
 </script>
 
 <style scoped>
-
 .custom-header {
-
-:deep(.el-checkbox) {
+  :deep(.el-checkbox) {
     display: flex;
     height: unset;
   }

@@ -71,7 +71,6 @@ const handleTabsEdit = (
 </script>
 
 <style scoped>
-
 .demo-tabs > :deep(.el-tabs__content) {
   padding: 32px;
   color: #6b778c;

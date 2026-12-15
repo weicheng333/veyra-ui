@@ -63,7 +63,6 @@ const handleClose = (key: string, keyPath: string[]) => {
 </script>
 
 <style scoped>
-
 :deep(.el-menu-vertical-demo:not(.el-menu--collapse)) {
   width: 200px;
   min-height: 400px;

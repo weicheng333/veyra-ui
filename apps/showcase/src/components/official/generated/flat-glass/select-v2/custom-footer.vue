@@ -70,10 +70,8 @@ const clear = () => {
 </script>
 
 <style scoped>
-
 .select-footer {
-
-display: flex;
+  display: flex;
   flex-direction: column;
 
   .option-input {

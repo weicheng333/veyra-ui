@@ -63,6 +63,31 @@ export default defineConfig({
           if (id.includes('/@element-plus/icons-vue/')) {
             return 'vendor-ep-icons'
           }
+          if (id.includes('/packages/effects/')) {
+            if (
+              id.endsWith('/lumen-rim.mjs') ||
+              id.endsWith('/caret-glow.mjs') ||
+              id.endsWith('/pointer-track.mjs')
+            ) {
+              return 'veyra-effects-base'
+            }
+            if (
+              id.endsWith('/scan-light.mjs') ||
+              id.endsWith('/magnetic.mjs') ||
+              id.endsWith('/pointer-glow.mjs') ||
+              id.endsWith('/goo-indicator.mjs')
+            ) {
+              return 'veyra-effects-surface'
+            }
+            if (
+              id.endsWith('/border-beam.mjs') ||
+              id.endsWith('/laser-glow.mjs') ||
+              id.endsWith('/press-ripple.mjs') ||
+              id.endsWith('/particle-field.mjs')
+            ) {
+              return 'veyra-effects-extras'
+            }
+          }
         },
       },
     },

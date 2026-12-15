@@ -49,7 +49,6 @@ const beforeAvatarUpload: UploadProps['beforeUpload'] = (rawFile) => {
 </style>
 
 <style scoped>
-
 :deep(.avatar-uploader .el-upload) {
   border: 1px dashed var(--el-border-color);
   border-radius: 6px;
@@ -58,9 +57,11 @@ const beforeAvatarUpload: UploadProps['beforeUpload'] = (rawFile) => {
   overflow: hidden;
   transition: var(--el-transition-duration-fast);
 }
+
 :deep(.avatar-uploader .el-upload:hover) {
   border-color: var(--el-color-primary);
 }
+
 :deep(.el-icon.avatar-uploader-icon) {
   font-size: 28px;
   color: #8c939d;

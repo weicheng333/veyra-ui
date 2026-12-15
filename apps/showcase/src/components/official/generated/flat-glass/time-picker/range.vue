@@ -33,10 +33,10 @@ const value2 = ref<[Date, Date]>([
 </script>
 
 <style scoped>
-
 :deep(.demo-range .el-date-editor) {
   margin: 8px;
 }
+
 :deep(.demo-range .el-range-separator) {
   box-sizing: content-box;
 }

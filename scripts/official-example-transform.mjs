@@ -255,28 +255,220 @@ export function transformTsxScriptToTs(scriptContent) {
   return { code: transformNode(sf), needsH, needsFragment }
 }
 
-/** Scope plain `<style>` blocks safely while preserving `.el-*` descendant selectors via `:deep(...)`. */
-export function scopeCssText(css) {
-  const cleaned = css.replace(/(^|\n)\s*body\s*\{[^}]*\}/g, '$1')
-  return cleaned.replace(/(^|\n|\})\s*([^@{}\n][^{}]*?)\s*\{/g, (_full, prefix, selectorGroup) => {
-    const wrapped = selectorGroup
-      .split(',')
-      .map(sel => {
-        const trimmed = sel.trim()
-        if (!trimmed || trimmed.includes(':deep(') || !trimmed.includes('.el-')) return trimmed
-        const idx = trimmed.indexOf('.el-')
-        if (idx === 0) return `:deep(${trimmed})`
-        const head = trimmed.slice(0, idx).trimEnd()
-        const tail = trimmed.slice(idx)
-        const lastSpace = head.lastIndexOf(' ')
-        if (head.endsWith('.') === false && lastSpace === -1 && !/[>+~]$/.test(head)) {
-          return `:deep(${trimmed})`
-        }
-        return `${head} :deep(${tail})`
-      })
-      .join(', ')
-    return `${prefix}\n${wrapped} {`
-  })
+function skipCssString(css, start) {
+  const quote = css[start]
+  let i = start + 1
+  while (i < css.length) {
+    if (css[i] === '\\') i += 2
+    else if (css[i] === quote) return i + 1
+    else i++
+  }
+  return css.length
+}
+
+function skipCssComment(css, start) {
+  const end = css.indexOf('*/', start + 2)
+  return end === -1 ? css.length : end + 2
+}
+
+function splitTopLevelCommas(input) {
+  const out = []
+  let depthParen = 0
+  let depthBracket = 0
+  let start = 0
+  for (let i = 0; i < input.length; i++) {
+    const ch = input[i]
+    if (ch === '"' || ch === "'") {
+      i = skipCssString(input, i) - 1
+    } else if (ch === '/' && input[i + 1] === '*') {
+      i = skipCssComment(input, i) - 1
+    } else if (ch === '(') {
+      depthParen++
+    } else if (ch === ')' && depthParen > 0) {
+      depthParen--
+    } else if (ch === '[') {
+      depthBracket++
+    } else if (ch === ']' && depthBracket > 0) {
+      depthBracket--
+    } else if (ch === ',' && depthParen === 0 && depthBracket === 0) {
+      out.push(input.slice(start, i))
+      start = i + 1
+    }
+  }
+  out.push(input.slice(start))
+  return out
+}
+
+function findDeepSplitIndex(sel, deepClasses) {
+  let minIdx = sel.indexOf('.el-')
+  for (const cls of deepClasses) {
+    const token = `.${cls}`
+    let from = 0
+    while (from < sel.length) {
+      const idx = sel.indexOf(token, from)
+      if (idx === -1) break
+      const after = sel[idx + token.length]
+      if (!after || !/[A-Za-z0-9_-]/.test(after)) {
+        if (minIdx === -1 || idx < minIdx) minIdx = idx
+        break
+      }
+      from = idx + token.length
+    }
+  }
+  return minIdx
+}
+
+function rewriteSelectorGroup(selectorGroup, deepClasses, insideDeep) {
+  if (insideDeep) return { text: selectorGroup.trim(), isDeep: true }
+  let anyDeep = false
+  const rewritten = splitTopLevelCommas(selectorGroup)
+    .map(raw => {
+      const trimmed = raw.trim()
+      if (!trimmed) return trimmed
+      if (trimmed.includes(':deep(')) {
+        anyDeep = true
+        return trimmed
+      }
+      const idx = findDeepSplitIndex(trimmed, deepClasses)
+      if (idx === -1) return trimmed
+      anyDeep = true
+      if (idx === 0) return `:deep(${trimmed})`
+      const head = trimmed.slice(0, idx).trimEnd()
+      const tail = trimmed.slice(idx)
+      const lastSpace = head.lastIndexOf(' ')
+      if (!head.endsWith('.') && lastSpace === -1 && !/[>+~]$/.test(head)) {
+        return `:deep(${trimmed})`
+      }
+      return `${head} :deep(${tail})`
+    })
+    .join(', ')
+  return { text: rewritten, isDeep: anyDeep }
+}
+
+function scopeCssBlockList(css, deepClasses, insideDeep) {
+  let out = ''
+  let i = 0
+  while (i < css.length) {
+    if (/\s/.test(css[i])) {
+      const wsStart = i
+      while (i < css.length && /\s/.test(css[i])) i++
+      out += css.slice(wsStart, i)
+      continue
+    }
+    if (css[i] === '/' && css[i + 1] === '*') {
+      const next = skipCssComment(css, i)
+      out += css.slice(i, next)
+      i = next
+      continue
+    }
+
+    // Read prelude / declaration up to `{` or `;`
+    const headerStart = i
+    let depthParen = 0
+    let depthBracket = 0
+    let terminator = ''
+    while (i < css.length) {
+      const ch = css[i]
+      if (ch === '"' || ch === "'") {
+        i = skipCssString(css, i)
+      } else if (ch === '/' && css[i + 1] === '*') {
+        i = skipCssComment(css, i)
+      } else if (ch === '(') {
+        depthParen++
+        i++
+      } else if (ch === ')' && depthParen > 0) {
+        depthParen--
+        i++
+      } else if (ch === '[') {
+        depthBracket++
+        i++
+      } else if (ch === ']' && depthBracket > 0) {
+        depthBracket--
+        i++
+      } else if ((ch === '{' || ch === ';') && depthParen === 0 && depthBracket === 0) {
+        terminator = ch
+        break
+      } else {
+        i++
+      }
+    }
+
+    const rawHeader = css.slice(headerStart, i)
+    if (terminator === ';') {
+      out += rawHeader + ';'
+      i++
+      continue
+    }
+    if (terminator !== '{') {
+      out += rawHeader
+      break
+    }
+
+    // Match balanced block `{ ... }`
+    const blockStart = i + 1
+    let depth = 1
+    i = blockStart
+    while (i < css.length && depth > 0) {
+      const ch = css[i]
+      if (ch === '"' || ch === "'") {
+        i = skipCssString(css, i)
+      } else if (ch === '/' && css[i + 1] === '*') {
+        i = skipCssComment(css, i)
+      } else if (ch === '{') {
+        depth++
+        i++
+      } else if (ch === '}') {
+        depth--
+        if (depth === 0) break
+        i++
+      } else {
+        i++
+      }
+    }
+    const rawBody = css.slice(blockStart, i)
+    if (css[i] === '}') i++
+
+    const trimmedHeader = rawHeader.trim()
+    if (trimmedHeader === 'body' && !insideDeep) {
+      continue
+    }
+    if (trimmedHeader.startsWith('@')) {
+      if (/^@(?:-\w+-)?keyframes\b/i.test(trimmedHeader)) {
+        out += `${trimmedHeader} {${rawBody}}`
+      } else {
+        out += `${trimmedHeader} {${scopeCssBlockList(rawBody, deepClasses, insideDeep)}}`
+      }
+      continue
+    }
+
+    const { text: wrappedSelector, isDeep } = rewriteSelectorGroup(rawHeader, deepClasses, insideDeep)
+    const hasNestedRule = /\{/.test(rawBody.replace(/\/\*[\s\S]*?\*\//g, ''))
+    const scopedBody = hasNestedRule ? scopeCssBlockList(rawBody, deepClasses, isDeep) : rawBody
+    out += `${wrappedSelector} {${scopedBody}}`
+  }
+  return out
+}
+
+function collectScriptDeepClasses(scriptBody) {
+  const classes = new Set()
+  if (!scriptBody) return classes
+  const sf = ts.createSourceFile('script.ts', scriptBody, ts.ScriptTarget.Latest, false, ts.ScriptKind.TS)
+  function visit(node) {
+    if (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node)) {
+      for (const token of node.text.trim().split(/\s+/)) {
+        if (/^[a-zA-Z_-][a-zA-Z0-9_-]*$/.test(token)) classes.add(token)
+      }
+    }
+    ts.forEachChild(node, visit)
+  }
+  ts.forEachChild(sf, visit)
+  return classes
+}
+
+/** Scope plain `<style>` blocks safely while preserving `.el-*` and dynamic render/callback selectors via `:deep(...)`. */
+export function scopeCssText(css, options = {}) {
+  const deepClasses = options.deepClasses instanceof Set ? options.deepClasses : new Set(options.deepClasses ?? [])
+  return scopeCssBlockList(css, deepClasses, false).replace(/^\s*\n/, '').trimEnd()
 }
 
 function collectUsedUtilities(templateText, scriptText) {
@@ -410,11 +602,12 @@ _veyraUnmounted(() => _veyraThemeObserver?.disconnect())`,
     code += `\n<script setup lang="ts">\n${vImport}</script>\n`
   }
 
+  const deepClasses = collectScriptDeepClasses(scriptBody)
   code = code.replace(/<style(?:\s[^>]*)?>([\s\S]*?)<\/style>/g, full => {
     const tagHeader = full.slice(0, full.indexOf('>') + 1)
     if (/\bscoped\b/.test(tagHeader)) return full
     const inner = full.slice(tagHeader.length, -'</style>'.length)
-    return `<style scoped>\n${scopeCssText(inner.trim())}\n</style>`
+    return `<style scoped>\n${scopeCssText(inner.trim(), { deepClasses })}\n</style>`
   })
 
   const tmpl = code.match(/<template>([\s\S]*)<\/template>/)?.[1] ?? ''

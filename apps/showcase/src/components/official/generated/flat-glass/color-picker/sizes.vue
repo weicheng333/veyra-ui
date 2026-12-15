@@ -14,7 +14,6 @@ const color = ref('#409EFF')
 </script>
 
 <style scoped>
-
 :deep(.demo-color-sizes .el-color-picker:not(:last-child)) {
   margin-right: 16px;
 }

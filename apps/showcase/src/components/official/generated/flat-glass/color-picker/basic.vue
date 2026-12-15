@@ -18,7 +18,6 @@ const color2 = ref()
 </script>
 
 <style scoped>
-
 .demo-color-block {
   display: flex;
   align-items: center;

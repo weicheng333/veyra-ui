@@ -15,7 +15,6 @@ const load = () => {
 </script>
 
 <style scoped>
-
 .infinite-list {
   height: 300px;
   padding: 0;

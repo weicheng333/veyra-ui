@@ -10,7 +10,6 @@
 </template>
 
 <style scoped>
-
 .is-selected {
   color: #1989fa;
 }

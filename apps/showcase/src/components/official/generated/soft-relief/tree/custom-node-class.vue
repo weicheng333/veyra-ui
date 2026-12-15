@@ -82,19 +82,17 @@ const data: Tree[] = [
 </script>
 
 <style scoped>
-
-.is-penultimate > :deep(.el-tree-node__content .el-tree-node__label) {
+:deep(.is-penultimate > .el-tree-node__content .el-tree-node__label) {
   color: #626aef;
 }
-.is-penultimate > :deep(.el-tree-node__children > div) {
-
-display: inline-block;
+:deep(.is-penultimate > .el-tree-node__children > div) {
+  display: inline-block;
   margin-right: 4px;
 
-  &:not(:first-child) :deep(.el-tree-node__content) {
+  &:not(:first-child) .el-tree-node__content {
     padding-left: 0px !important;
   }
-:deep(.el-tree-node__content) {
+  .el-tree-node__content {
     padding-right: 16px;
   }
 }

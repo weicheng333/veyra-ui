@@ -70,7 +70,6 @@ onMounted(() => {
 </script>
 
 <style scoped>
-
 .my-autocomplete li {
   line-height: normal;
   padding: 7px;

@@ -100,7 +100,6 @@ function onSubmit() {
 </script>
 
 <style scoped>
-
 :deep(.el-radio-group) {
   margin-right: 12px;
 }

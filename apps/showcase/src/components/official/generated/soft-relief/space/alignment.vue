@@ -32,7 +32,6 @@
 </template>
 
 <style scoped>
-
 .alignment-container {
   width: 240px;
   margin-bottom: 20px;

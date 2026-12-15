@@ -75,10 +75,10 @@ Row.inheritAttrs = false
 </script>
 
 <style scoped>
-
 :deep(.el-table-v2__row-depth-0) {
   height: 50px;
 }
+
 :deep(.el-table-v2__cell-text) {
   overflow: hidden;
   text-overflow: ellipsis;

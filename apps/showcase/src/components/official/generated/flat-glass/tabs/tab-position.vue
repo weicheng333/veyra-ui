@@ -24,13 +24,13 @@ const tabPosition = ref<TabsInstance['tabPosition']>('left')
 </script>
 
 <style scoped>
-
 .demo-tabs > :deep(.el-tabs__content) {
   padding: 32px;
   color: #6b778c;
   font-size: 32px;
   font-weight: 600;
 }
+
 :deep(.el-tabs--right .el-tabs__content), :deep(.el-tabs--left .el-tabs__content) {
   height: 100%;
 }

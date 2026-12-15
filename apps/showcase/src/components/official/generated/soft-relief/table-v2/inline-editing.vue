@@ -104,12 +104,12 @@ const data = ref(generateData(columns, 200))
 </script>
 
 <style scoped>
-
-.table-v2-inline-editing-trigger {
+:deep(.table-v2-inline-editing-trigger) {
   border: 1px transparent dotted;
   padding: 4px;
 }
-.table-v2-inline-editing-trigger:hover {
+
+:deep(.table-v2-inline-editing-trigger:hover) {
   border-color: var(--el-color-primary);
 }
 </style>
