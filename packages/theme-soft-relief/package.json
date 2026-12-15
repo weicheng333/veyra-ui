@@ -1,6 +1,6 @@
 {
   "name": "@veyra-ui/theme-soft-relief",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Veyra UI Soft Relief theme Vue 3 / Element Plus components with built-in Lumen motion, warm tactile surfaces, and dual-mode tokens.",
   "license": "MIT",
   "sideEffects": [
