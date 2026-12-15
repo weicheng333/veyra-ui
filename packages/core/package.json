@@ -23,6 +23,10 @@
       "types": "./src/vue-wrap.d.mts",
       "default": "./src/vue-wrap.mjs"
     },
+    "./motion": {
+      "types": "./src/motion-effects.d.mts",
+      "default": "./src/motion-effects.mjs"
+    },
     "./element-plus": {
       "types": "./src/element-plus.d.mts",
       "default": "./src/element-plus.mjs"

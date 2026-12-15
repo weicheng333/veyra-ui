@@ -200,3 +200,12 @@ export function createThemePlugin(components, directives = {}) {
 
 export { createNavTabs } from './nav-tabs.mjs'
 export { createCatalogFilter } from './catalog-filter.mjs'
+export {
+  COMPONENT_MOTION_MATRIX,
+  MOTION_EFFECT_CATALOG,
+  MOTION_EFFECT_PROP_DEF,
+  createComponentMotionEnhancer,
+  getComponentMotionSpec,
+  normalizeMotionEffectInput,
+  resolveComponentMotionEffect,
+} from './motion-effects.mjs'

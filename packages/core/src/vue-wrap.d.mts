@@ -94,3 +94,30 @@ export function createCatalogFilter(
     select: (id: string) => boolean
   }
 >
+
+export type {
+  AlertMotionEffect,
+  ButtonMotionEffect,
+  CardMotionEffect,
+  CheckTagMotionEffect,
+  ComponentMotionEffectMap,
+  ComponentMotionEnhancerOptions,
+  ComponentMotionSpec,
+  InputMotionEffect,
+  MotionAttachFn,
+  MotionComponentKey,
+  MotionEffectId,
+  MotionEffectMeta,
+  SegmentedMotionEffect,
+  TagMotionEffect,
+  WithMotionEffect,
+} from './motion-effects.mjs'
+export {
+  COMPONENT_MOTION_MATRIX,
+  MOTION_EFFECT_CATALOG,
+  MOTION_EFFECT_PROP_DEF,
+  createComponentMotionEnhancer,
+  getComponentMotionSpec,
+  normalizeMotionEffectInput,
+  resolveComponentMotionEffect,
+} from './motion-effects.mjs'
