@@ -141,6 +141,16 @@ export interface PointerGlowOptions extends BaseCapabilityOptions {
   blendMode?: string
 }
 
+export interface CaretGlowOptions extends BaseCapabilityOptions {
+  input?: HTMLInputElement | null
+  glowColor?: string
+  coreColor?: string
+  themeProgress?: number
+  intensity?: number
+  wash?: number
+  scale?: number
+}
+
 export interface LumenRimOptions extends BaseCapabilityOptions {
   /** Optional unclipped render host; pointer tracking still belongs to the element. */
   canvasHost?: HTMLElement
@@ -248,6 +258,7 @@ export const SCROLL_REVEAL_DEFAULTS: Record<string, unknown>
 export const TEXT_SCRAMBLE_DEFAULTS: Record<string, unknown>
 export const POINTER_GLOW_DEFAULTS: Record<string, unknown>
 export const LUMEN_RIM_DEFAULTS: Record<string, unknown>
+export const CARET_GLOW_DEFAULTS: Record<string, unknown>
 export const BORDER_BEAM_DEFAULTS: Record<string, unknown>
 export const SCAN_LIGHT_DEFAULTS: Record<string, unknown>
 export const LASER_GLOW_DEFAULTS: Record<string, unknown>
@@ -287,6 +298,7 @@ export function attachTextScramble(element: HTMLElement | null, options?: TextSc
 export function attachPointerGlow(element: HTMLElement | null, options?: PointerGlowOptions): CapabilityHandle
 export function createRoundedPerimeter(x: number, y: number, w: number, h: number, r: number): (u: number) => [number, number]
 export function attachLumenRim(element: HTMLElement | null, options?: LumenRimOptions): CapabilityHandle
+export function attachCaretGlow(element: HTMLElement | null, options?: CaretGlowOptions): CapabilityHandle
 export function applyBorderBeamConfig(element: HTMLElement | null, options?: BorderBeamOptions): CapabilityHandle
 export function applyScanLightConfig(element: HTMLElement | null, options?: ScanLightOptions): CapabilityHandle
 export function applyLaserGlowConfig(element: HTMLElement | null, options?: LaserGlowOptions): CapabilityHandle

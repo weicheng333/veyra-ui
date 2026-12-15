@@ -285,7 +285,7 @@ export function attachLumenRim(element, options = {}) {
     const Y = -margin
     const CW = w + 2 * margin
     const CH = h + 2 * margin
-    const gap = lerp(2.5, 6, light) * Math.max(0.45, s)
+    const gap = lerp(2.5, 3.2, light) * Math.max(0.45, s)
     const at = createRoundedPerimeter(-gap, -gap, w + 2 * gap, h + 2 * gap, r + gap)
     const N = 64
     const pts = []
@@ -300,8 +300,8 @@ export function attachLumenRim(element, options = {}) {
 
     // 1. Outer ambient radial aura
     let grad = ctx.createRadialGradient(mx, my, 0, mx, my, margin)
-    grad.addColorStop(0, rgba(glowRgb, A(0.26)))
-    grad.addColorStop(0.45, rgba(glowRgb, A(0.085)))
+    grad.addColorStop(0, rgba(glowRgb, A(lerp(0.26, 0.16, light))))
+    grad.addColorStop(0.45, rgba(glowRgb, A(lerp(0.085, 0.05, light))))
     grad.addColorStop(1, rgba(glowRgb, 0))
     ctx.fillStyle = grad
     ctx.fillRect(mx - margin, my - margin, 2 * margin, 2 * margin)
@@ -314,8 +314,8 @@ export function attachLumenRim(element, options = {}) {
       traceRoundedRect(ctx, 0, 0, w, h, r)
       ctx.clip()
       grad = ctx.createRadialGradient(mx, my, 0, mx, my, wr)
-      grad.addColorStop(0, rgba(glowRgb, A(lerp(0.46, 0.72, light) * washStrength)))
-      grad.addColorStop(0.45, rgba(glowRgb, A(lerp(0.16, 0.30, light) * washStrength)))
+      grad.addColorStop(0, rgba(glowRgb, A(lerp(0.46, 0.44, light) * washStrength)))
+      grad.addColorStop(0.45, rgba(glowRgb, A(lerp(0.16, 0.15, light) * washStrength)))
       grad.addColorStop(1, rgba(glowRgb, 0))
       ctx.fillStyle = grad
       ctx.fillRect(0, 0, w, h)
@@ -323,6 +323,7 @@ export function attachLumenRim(element, options = {}) {
     }
 
     // 3. 4-pass offscreen Gaussian shadow halo
+    const haloScale = s * lerp(1, 0.66, light)
     hctx.setTransform(dpr, 0, 0, dpr, margin * dpr, margin * dpr)
     hctx.clearRect(X, Y, CW, CH)
     hctx.lineCap = 'round'
@@ -330,9 +331,9 @@ export function attachLumenRim(element, options = {}) {
     hctx.translate(-OFFSCREEN_SHIFT, 0)
     hctx.shadowOffsetX = OFFSCREEN_SHIFT * dpr
     for (const [lw, blur, alpha, trim] of HALO_PASSES) {
-      hctx.shadowBlur = blur * s * dpr
+      hctx.shadowBlur = blur * haloScale * dpr
       hctx.shadowColor = rgba(glowRgb, alpha)
-      hctx.lineWidth = lw * s
+      hctx.lineWidth = lw * haloScale
       hctx.beginPath()
       for (let i = trim; i <= N - trim; i++) {
         if (i === trim) hctx.moveTo(pts[i][0], pts[i][1])
@@ -353,11 +354,11 @@ export function attachLumenRim(element, options = {}) {
       }
       ctx.restore()
     }
-    compositeHalo(false, power * (1 + lerp(0.85, 0.15, light)))
-    compositeHalo(true, power * 0.35)
+    compositeHalo(false, power * lerp(1.85, 0.82, light))
+    compositeHalo(true, power * lerp(0.35, 0.2, light))
 
     // 4. Tapered core luminous filament
-    const fw = clamp(s * 1.15, 0.5, 1)
+    const fw = clamp(s * lerp(1.15, 0.78, light), lerp(0.5, 0.34, light), 1)
     const fa = Math.min(1, power)
     for (let i = 0; i < N; i++) {
       const weight = Math.pow(Math.sin((Math.PI * (i + 0.5)) / N), 0.7)

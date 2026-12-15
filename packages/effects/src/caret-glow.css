@@ -1,0 +1,20 @@
+/* Shared Effect CSS: @veyra-ui/effects/caret-glow.css */
+[data-veyra-caret-glow] {
+  position: relative;
+  isolation: isolate;
+  overflow: visible;
+}
+
+.veyra-caret-glow-canvas {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  max-width: none !important;
+  max-height: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .veyra-caret-glow-canvas {
+    opacity: 0;
+  }
+}

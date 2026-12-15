@@ -88,6 +88,11 @@
       "import": "./src/lumen-rim.mjs"
     },
     "./lumen-rim.css": "./src/lumen-rim.css",
+    "./caret-glow": {
+      "types": "./src/index.d.mts",
+      "import": "./src/caret-glow.mjs"
+    },
+    "./caret-glow.css": "./src/caret-glow.css",
     "./border-beam": {
       "types": "./src/index.d.mts",
       "import": "./src/border-beam.mjs"
