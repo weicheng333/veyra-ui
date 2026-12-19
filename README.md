@@ -1,6 +1,6 @@
 # Veyra UI · Veyra Design System
 
-**Version:** 0.9.0
+**Version:** 0.9.0 · **Live site:** [https://www.cursortrial.top/](https://www.cursortrial.top/)
 
 **Veyra UI** is a multi-theme, framework-agnostic UI design system shipped as an npm monorepo. Two independently installable visual themes — **Flat Glass** and **Soft Relief** — sit on shared design tokens and taxonomy (`@veyra-ui/core`) and a standalone, tree-shakeable interaction & motion package (`@veyra-ui/effects`). Each theme package ships framework-agnostic CSS plus a Vue 3 / Element Plus `V*` component suite.
 
