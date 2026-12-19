@@ -90,7 +90,7 @@ Always check and reuse what the installed theme package already provides before 
    - Use **`motionEffect`** (`motion-effect="..."`) instead of Element Plus's native `effect` prop (`effect` configures light/dark/plain variants on `VTag` / `VAlert` / `VTooltip`).
    - Passing `<V* motion-effect="..." />` mounts **at most one** effect cleanly on demand (JS + CSS lazy-loaded when non-default) and tears down previous overlays automatically.
    - **Recommended Defaults (Extensible by Scenario)**: Generally keep dense tables, routine secondary form buttons, and high-frequency status tags quiet (`auto` or `"none"`), and reserve emphasis lighting for primary CTAs, AI triggers, hero cards, and focused inputs — feel free to adapt or extend thoughtfully when your product experience benefits without violating visual locks or layering multiple effects per node.
-   - **Per-Component Routing Index (read ONLY the guide for the component you are using)**:
+   - **Mandatory Scoped Lookup Rule (Read What You Use, Before Designing or Coding)**: Whenever a task uses **any** component in the table below, you **MUST** open and read its linked guide (`references/motion/*.md`) **before** designing or writing code. Read **only** the guide(s) for the components actually involved in the current task — do **not** skip the ones you use, and do **not** preload every row in the table when unrelated components are not used:
 
      | Component | Default (`auto`) | Allowed `motionEffect` Values | Detailed Scenario Guide |
      | --- | --- | --- | --- |

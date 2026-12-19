@@ -630,6 +630,7 @@ test('Soft Relief global lumen engine yields to V* components and none/press-rip
   assert.match(engineSrc, /root\.hasAttribute\('data-theme'\) \? root : document\.documentElement/)
   assert.match(consumerSkill, /theme-mode-switcher\.md/)
   assert.match(consumerSkill, /signature-components\.md/)
+  assert.match(consumerSkill, /MUST.*read.*references\/motion/i)
   assert.match(switcherGuide, /data-theme-toggle/)
   assert.match(signatureGuide, /\.capability/)
   assert.match(signatureGuide, /\.fg-credit-card/)

@@ -23,8 +23,8 @@
    - 内部配色、坐标轴、网格线、Tooltip 与表面层次必须动态读取本主题 CSS Token，并监听 `data-theme` 切换同步更新，保持与主题完全一致的视觉气质、圆角、数值等宽对齐（`tabular-nums`）与材质禁忌。
 
 5. **组件级 `motionEffect` 按场景按需切换与互斥**：
-   - 使用 `motion-effect="..."`（`VButton` / `VCard` / `VInput` / `VTag` / `VCheckTag` / `VAlert` / `VSegmented`）按场景声明单一互斥特效，切勿占用 Element Plus 原生 `effect` 属性；详细场景决策按需阅读 `node_modules/<THEME_PACKAGE>/skill/references/motion/<component>.md`。
-   - 密集表单提交/取消、表格行操作与次级徽标保持静默（传 `motion-effect="none"` 或沿用静默默认），仅在主 CTA、AI 生成触发、重点入口卡片与焦点输入使用强调光效。
+   - **按需必读规则**：只要本次设计或编码用到了 `SKILL.md` 动效对照表中的组件（`VButton` / `VCard` / `VInput` / `VTag` / `VCheckTag` / `VAlert` / `VSegmented`），动手前**必须**查阅表中链接的对应专项文件 `node_modules/<THEME_PACKAGE>/skill/references/motion/<component>.md`；**只读本次实际涉及的组件说明**，未用到的行不必全读。
+   - 使用 `motion-effect="..."` 按场景推荐声明单一互斥特效，切勿占用 Element Plus 原生 `effect` 属性；建议仅在主 CTA、AI 触发、重点卡片与焦点输入使用强调光效，常规次级按钮/密集表格/静态状态标签保持静默（或按实际业务合理扩展）。
    - 自定义非 `V*` DOM 节点需扩展动效时，再调用 `<THEME_PACKAGE>/capabilities` 或 `@veyra-ui/effects/<subpath>` 并在 `onBeforeUnmount` 释放句柄。
 
 6. **交付前必须自检**：
