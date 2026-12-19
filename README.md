@@ -1,34 +1,46 @@
-# Veyra Design System
+# Veyra UI · Veyra Design System
 
-**Version:** 0.3.1 · **Status:** V1 foundation
+**Version:** 0.9.0
 
-Veyra Design System is the official website and documentation portal for **Veyra UI**, a framework-agnostic UI design system with independently publishable visual themes. The pnpm Monorepo is maintained as `veyra-ui` on GitHub. The showcase site is built with Vue 3, TypeScript, Vite, and Vue Router.
+**Veyra UI** is a multi-theme, framework-agnostic UI design system shipped as an npm monorepo. Two independently installable visual themes — **Flat Glass** and **Soft Relief** — sit on shared design tokens and taxonomy (`@veyra-ui/core`) and a standalone, tree-shakeable interaction & motion package (`@veyra-ui/effects`). Each theme package ships framework-agnostic CSS plus a Vue 3 / Element Plus `V*` component suite.
 
-The public site has two presentation layers:
+`apps/showcase` is the official showcase and design workbench (Vue 3, TypeScript, Vite, Vue Router):
 
-- **Official landing page (`/`)** — a cinematic, SpaceX-inspired product homepage for the design system.
-- **Internal product platform (`/explore` onward)** — the documentation-style shell with the library overview, theme catalog, component gallery, platform guidance, adapter guide, and roadmap.
+- **Landing page (`/`)** — the public product homepage for the design system.
+- **Theme catalog (`/themes`)** — theme entries and their UI Kits (`/themes/flat-glass/components`, `/themes/soft-relief/components`), with live samples, usage notes, code snippets and Quick Start.
+- **Interaction & Motion Studio (`/interaction-motion`)** — live previews, schema-driven parameter tuning, presets and dev code mapping for shared motion capabilities.
+- **Integration guide (`/guides/integration`)** — installation and integration entry points.
+
+## Published packages
+
+| Package | Role |
+| --- | --- |
+| `@veyra-ui/core` | Shared style-independent tokens, authoritative taxonomy, composition validator and motion-effect catalog |
+| `@veyra-ui/effects` | Zero-dependency interaction & motion primitives with per-subpath ESM + CSS |
+| `@veyra-ui/theme-flat-glass` | Flat Glass V5 theme — three peer color palettes: `smoked` / `rose` / `polar-lavender` |
+| `@veyra-ui/theme-soft-relief` | Soft Relief theme — `light` / `dark` color palettes with the Lumen engine |
 
 ## Repository layout
 
 ```text
-veyra-design-system/
+ui-design-system/
 ├── apps/
-│   └── showcase/                       # Official Vue website & Interaction/Motion Workbench
+│   └── showcase/                       # Official Vue website & Interaction/Motion Studio
 ├── packages/
-│   ├── core/                           # Shared style-independent tokens & authoritative 63-subcategory taxonomy (@veyra-ui/core)
-│   ├── effects/                        # @veyra-ui/effects — independent, tree-shakeable interaction & motion package
-│   ├── theme-flat-glass/               # First publishable theme (Dark Minimal Glass / V5)
-│   │   ├── theme-manifest.json         # Six-category theme asset manifest
+│   ├── core/                           # @veyra-ui/core — tokens, taxonomy, validator, motion catalog
+│   ├── effects/                        # @veyra-ui/effects — independent, tree-shakeable motion package
+│   ├── theme-flat-glass/               # @veyra-ui/theme-flat-glass — Flat Glass V5
 │   │   ├── tokens/ + schemas/          # Material + color palette design intent
-│   │   ├── css/ + css/palettes/        # Framework-agnostic CSS + peer color palettes
-│   │   ├── adapters/element-plus/      # Optional Element Plus CSS adapter
-│   │   └── dist/capabilities.*         # Tree-shaken bundled interaction & motion functions
-│   └── theme-liquid-glass/             # Second reference theme (Liquid Glass)
+│   │   ├── css/ + css/palettes/        # CSS + peer color palettes (smoked / rose / polar-lavender)
+│   │   ├── adapters/element-plus/      # Element Plus CSS adapter
+│   │   └── skill/                      # Built-in AI Skill for consumers
+│   └── theme-soft-relief/              # @veyra-ui/theme-soft-relief — Soft Relief (light / dark)
 ├── docs/
-│   ├── specs/                          # Clean, zero-overlap core specifications
+│   ├── specs/                          # Core specifications
 │   └── guides/                         # Local dev, deployment, platform & adapter guides
-├── AGENTS.md                           # Concise AI entry point & spec index
+├── scripts/                            # Build, validation and release scripts
+├── tests/                              # Design-system and API tests
+├── AGENTS.md                           # AI entry point & spec index
 └── pnpm-workspace.yaml
 ```
 
@@ -50,31 +62,26 @@ The showcase site runs on the Vite development server (normally `http://localhos
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Public landing page. Full-screen hero, material showcase, capabilities, theme preview, and the primary **Explore** entry. |
-| `/explore` | Internal library overview: product positioning and core capabilities. |
-| `/themes` | Theme catalog inside the documentation shell. |
-| `/themes/flat-glass` | Compatibility redirect to the component gallery. |
-| `/themes/flat-glass/components` | UI Kit for Dark Minimal Glass: categorized sidebar, live samples, usage notes, code snippets and Quick Start. |
-| `/themes/liquid-glass/components` | Second reference UI Kit demonstrating multi-theme shared-capability isolation and tree-shaking. |
-| `/interaction-motion` | Public global Shared Interaction & Motion Design Workbench (live previews, Schema-driven parameter tuning, presets and dev code mapping). |
-| `/guides/platforms` | Platform usage guidance. |
-| `/guides/component-adapters` | Third-party component-library adapter guidance. |
-| `/roadmap` | Project roadmap (hidden in production builds). |
-
-The landing page and the internal shell deliberately use different layouts and navigation, while sharing one Vue Router history and the browser's normal back/forward behavior. Route changes always reset the scroll position to the top instantly.
+| `/` | Public landing page. |
+| `/themes` | Theme catalog. |
+| `/themes/flat-glass/components` | Flat Glass UI Kit: categorized sidebar, live samples, usage notes, code snippets and Quick Start. |
+| `/themes/flat-glass/templates/admin-console` | Admin console template built with Flat Glass. |
+| `/themes/soft-relief/components` | Soft Relief UI Kit: categorized sidebar, live samples, usage notes, code snippets and Quick Start. |
+| `/themes/soft-relief/templates/ai-portal` | AI portal template built with Soft Relief. |
+| `/interaction-motion` | Shared Interaction & Motion Studio. |
+| `/guides/integration` | Integration and platform guidance. |
 
 ## Build
 
 ```bash
 pnpm build
 pnpm typecheck
+pnpm check:design-system
 ```
 
-The root scripts run **Turborepo** (`turbo run build` / `turbo run typecheck`). The first build is cached under `.turbo/`; subsequent unchanged builds report `FULL TURBO`. No Turborepo key is required for local builds. Remote caching is optional and would require Vercel Remote Cache credentials (`TURBO_TOKEN`, `TURBO_TEAM`).
+The root scripts run **Turborepo** (`turbo run build` / `turbo run typecheck`). No Turborepo key is required for local builds. The static website output is `apps/showcase/dist`; deploy it to any static host with SPA fallback so unknown paths serve `index.html`.
 
-The static website output is `apps/showcase/dist`. It can be deployed to any static hosting provider. Configure SPA fallback so unknown paths serve `index.html`.
-
-## Install the first theme in another project
+## Install a theme in another project
 
 The packages are published on the public npm registry, so no custom registry or token is needed:
 
@@ -82,7 +89,7 @@ The packages are published on the public npm registry, so no custom registry or 
 pnpm add @veyra-ui/theme-flat-glass
 ```
 
-Import the CSS after the component library's default stylesheet:
+`element-plus` and `@element-plus/icons-vue` are direct dependencies of the theme packages, so they are installed with the theme. Import the CSS after the component library's default stylesheet:
 
 ```ts
 import 'element-plus/dist/index.css'
@@ -90,13 +97,17 @@ import '@veyra-ui/theme-flat-glass/css'
 import '@veyra-ui/theme-flat-glass/element-plus'
 ```
 
-The theme package does **not** install or bundle Element Plus. Install `element-plus` separately in the consuming application. The Element Plus adapter is an optional stylesheet integration.
+The Element Plus adapter is an optional stylesheet integration. For Soft Relief, import `@veyra-ui/theme-soft-relief/css` (plus `@veyra-ui/theme-soft-relief/css/light` or `@veyra-ui/theme-soft-relief/css/dark`).
 
-> npm packages: `@veyra-ui/core` (shared tokens) and `@veyra-ui/theme-flat-glass` (first theme). The scope `@veyra-ui` is the public npm organization scope for Veyra UI.
+> The `@veyra-ui` scope is the public npm organization scope for Veyra UI.
 
-## Sub-theme palettes
+### Components and motion effects
 
-Palettes are optional stylesheets inside the theme package — no extra package to install. Import them **after** the theme CSS (and the Element Plus adapter):
+Theme packages export a Vue 3 `V*` component suite (`VButton`, `VCard`, `VInput`, `VTag`, `VAlert`, `VSegmented`, `VNavTabs`, `VCatalogFilter` and more) wrapping Element Plus. Components opt into a single mutually exclusive motion effect with the `motion-effect` prop (for example `auto`, `none`, `lumen-rim`, `caret-glow`, `border-beam`, `scan-light`, `laser-glow`, `pointer-glow`, `press-ripple`, `magnetic`); `@veyra-ui/core/motion` exports the catalog and resolver, and `@veyra-ui/effects` exposes each effect as a standalone subpath (`@veyra-ui/effects/caret-glow`, `@veyra-ui/effects/press-ripple`, …).
+
+## Color palettes
+
+Flat Glass ships three peer color palettes as optional stylesheets inside the theme package — no extra package to install. Import them **after** the theme CSS and the Element Plus adapter:
 
 ```ts
 import '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'
@@ -109,7 +120,7 @@ import '@veyra-ui/theme-flat-glass/css/palettes/polar-lavender.css'
 | id | Look | Notes |
 | --- | --- | --- |
 | `smoked` | dark | V5 default, built into `css/index.css` (no import needed) |
-| `rose` | dark | experimental |
+| `rose` | dark | peer color palette |
 | `polar-lavender` | light | 极地薰衣草紫 — `linear-gradient(110deg, #E8EDF7 0%, #BCC8E6 55%, #9299C9 100%)`, replacing only the flat-surface layer of the seven-layer V5 stack |
 
 Use `data-palette` on `<html>` for a whole page, on a container for a group, or on one material element; a nested `data-palette="smoked"` switches back to the default. The Element Plus adapter reads the same `--fg-*` hooks, so third-party widgets follow the palette. Full contract, token and nesting rules: `packages/theme-flat-glass/README.md`.
@@ -131,7 +142,7 @@ Components do not compose themselves. The theme also ships the outer skeleton �
 </div></div>
 ```
 
-Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) provide shared geometry across palettes. See the clean core specifications: [Architecture](docs/specs/ARCHITECTURE.md) · [Taxonomy & Showcase](docs/specs/TAXONOMY_AND_SHOWCASE.md) · [Shared Capabilities](docs/specs/SHARED_CAPABILITIES.md) · [Theme Extension](docs/specs/THEME_EXTENSION.md) · [Rebuild Plan](docs/specs/REBUILD_PLAN.md).
+Rhythm tokens (`--fg-space-1…10`, `--fg-container-max`, `--fg-section-gap`, `--fg-display-size`) provide shared geometry across palettes. See the core specifications: [Architecture](docs/specs/ARCHITECTURE.md) · [Taxonomy & Showcase](docs/specs/TAXONOMY_AND_SHOWCASE.md) · [Shared Capabilities](docs/specs/SHARED_CAPABILITIES.md) · [Theme Extension](docs/specs/THEME_EXTENSION.md) · [Rebuild Plan](docs/specs/REBUILD_PLAN.md).
 
 ## Documentation index
 
